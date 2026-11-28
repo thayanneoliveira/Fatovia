@@ -1,5 +1,5 @@
 """Render reviewed-plan draft with sealed Algenib audio; no publish or approval."""
-import argparse,bisect,difflib,hashlib,json,math,subprocess,unicodedata,wave
+import argparse,bisect,hashlib,json,math,subprocess,wave
 from pathlib import Path
 import numpy as np
 from PIL import Image
@@ -7,10 +7,10 @@ from faster_whisper import WhisperModel
 from .v5_legacy.kinetic_captions import KineticCaptions
 from .reel_art import scene
 from .narration import generate
+from .reel_alignment import norm,recover
 from .engine import save,load
 W,H,FPS=1080,1920,24
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
-def norm(s):return "".join(c for c in unicodedata.normalize("NFKD",s.casefold()) if c.isalnum() and not unicodedata.combining(c))
 def render(plan,audio,out):
     out=Path(out);out.mkdir(parents=True,exist_ok=True)
     seal=load(audio.with_suffix(".json"))
@@ -19,22 +19,12 @@ def render(plan,audio,out):
     if not 15<=duration<=118.4:raise ValueError("duration out of bounds")
     pcm=subprocess.check_output(["ffmpeg","-v","error","-i",str(audio),"-ac","1","-ar","16000","-f","f32le","-"])
     model=WhisperModel("small",device="cpu",compute_type="int8",cpu_threads=4)
-    segments,_=model.transcribe(np.frombuffer(pcm,dtype="<f4").copy(),language="pt",word_timestamps=True,beam_size=5)
-    words=[dict(text=w.word.strip(),start=float(w.start),end=float(w.end)) for seg in segments for w in seg.words if norm(w.word) and w.end>w.start]
-    ref=[];owners=[]
-    for i,line in enumerate(plan["script"].strip().splitlines()):
-        for w in line.split():
-            if norm(w):ref.append(norm(w));owners.append(i)
-    m=difflib.SequenceMatcher(a=ref,b=[norm(w["text"]) for w in words],autojunk=False)
-    if m.ratio()<.94:raise ValueError("ASR disagreement")
-    starts=[]
-    matches={a+j:b+j for a,b,n in m.get_matching_blocks() for j in range(n)}
-    for i in range(len(plan["shots"])):
-        hits=[words[matches[j]]["start"] for j,k in enumerate(owners) if k==i and j in matches]
-        if not hits:raise ValueError("missing aligned shot")
-        starts.append(min(hits))
-    starts[0]=0
-    if any(b-a<.4 for a,b in zip(starts,starts[1:])):raise ValueError("shot overlap")
+    def transcribe(**options):
+        segments,_=model.transcribe(np.frombuffer(pcm,dtype="<f4").copy(),language="pt",word_timestamps=True,**options)
+        return [dict(text=w.word.strip(),start=float(w.start),end=float(w.end)) for seg in segments for w in seg.words if norm(w.word) and w.end>w.start]
+    def record(result):
+        save(out/"alignment.json",{"audio_sha256":seal["sha256"],"script_sha256":plan["script_sha256"],"publish_allowed":False,**result})
+    words,starts,asr_match,asr_pass=recover(plan["script"],len(plan["shots"]),duration,transcribe,record)
     groups=[];run=[]
     for w in words:
         if run and (len(run)>=3 or len(" ".join(x["text"] for x in run+[w]))>24):
@@ -72,7 +62,7 @@ def render(plan,audio,out):
     sheet=Image.new("RGB",(180*6,320*math.ceil(len(thumb)/6)),"#142f29")
     for i,im in enumerate(thumb):sheet.paste(im,(180*(i%6),320*(i//6)))
     sheet.save(out/"storyboard.jpg",quality=94)
-    save(out/"report.json",{"status":"draft_requires_independent_review","publish_allowed":False,"video_sha256":sha(target),"audio_sha256":sha(audio),"script_sha256":plan["script_sha256"],"caption_sha256":hashlib.sha256(plan["caption"].encode()).hexdigest(),"asr_match":m.ratio(),"word_count":len(words),"shots":len(thumb),"duration":frames/FPS,"resolution":[W,H],"fps":FPS,"rms":rms,"peak":peak,"voice":"Algenib","visual_revision":"V6","logo_sha256":sha(logo)})
+    save(out/"report.json",{"status":"draft_requires_independent_review","publish_allowed":False,"video_sha256":sha(target),"audio_sha256":sha(audio),"script_sha256":plan["script_sha256"],"caption_sha256":hashlib.sha256(plan["caption"].encode()).hexdigest(),"asr_match":asr_match,"asr_pass":asr_pass,"word_count":len(words),"shots":len(thumb),"duration":frames/FPS,"resolution":[W,H],"fps":FPS,"rms":rms,"peak":peak,"voice":"Algenib","visual_revision":"V6","logo_sha256":sha(logo)})
 def main():
     ap=argparse.ArgumentParser();ap.add_argument("--out",type=Path,required=True);ap.add_argument("--cache",type=Path,required=True);args=ap.parse_args()
     plan=load(args.out/"plan.json")
