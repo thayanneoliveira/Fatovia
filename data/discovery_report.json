@@ -1,34 +1,23 @@
 {
-  "generated_at": "2026-11-28T09:54:43.148781-03:00",
+  "generated_at": "2026-11-28T18:41:31.289147-03:00",
   "note": "Topic co-occurrence is not corroboration of an individual claim or proof of virality.",
   "publication_authorized": false,
   "signals": [
     {
-      "id": "dec506acb34138e9b5c6",
-      "published_at": "2026-11-27T19:40:00-03:00",
+      "id": "9610cf4a1831206c6941",
+      "published_at": "2026-11-28T13:19:00-03:00",
       "source": "agencia_brasil",
       "status": "discovery_only",
-      "title": "Distribuidoras de energia oferecem descontos para renegociar dívidas",
+      "title": "Lula pede desculpas por fala sobre saúde de Fernando Henrique Cardoso",
       "topics": [
-        "infraestrutura"
+        "saude"
       ],
-      "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-11/distribuidoras-de-energia-oferecem-descontos-para-renegociar-dividas"
-    },
-    {
-      "id": "b77fd7a65b389f48e0ee",
-      "published_at": "2026-11-27T19:29:00-03:00",
-      "source": "agencia_brasil",
-      "status": "discovery_only",
-      "title": "Com bandeira tarifária verde, energia não terá custo extra em dezembro",
-      "topics": [
-        "infraestrutura"
-      ],
-      "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-11/com-bandeira-tarifaria-verde-energia-nao-tera-custo-extra-em-dezembro"
+      "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-11/lula-pede-desculpa-por-fala-sobre-saude-de-fernando-henrique-cardoso"
     }
   ],
   "sources": {
     "agencia_brasil": {
-      "eligible_signals": 2,
+      "eligible_signals": 1,
       "status": "ok"
     },
     "ibge": {
@@ -42,14 +31,14 @@
   },
   "topic_groups": [
     {
-      "document_count": 2,
+      "document_count": 1,
       "explore_links": 0,
       "source_count": 1,
       "sources": [
         "agencia_brasil"
       ],
       "status": "research_required",
-      "topic": "infraestrutura"
+      "topic": "saude"
     }
   ]
 }
