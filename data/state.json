@@ -437,60 +437,6 @@
     },
     {
       "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
-      "caption": "Quem deve avisar sobre os riscos nas rodovias federais?\n\nTratar do dever da Polícia Rodoviária Federal de registrar e comunicar defeitos e condições de risco.\n\nSe aprovada, a medida pode disciplinar a comunicação dos riscos. Comunicar não equivale a executar o reparo.\n\nPL 5945/2026 | Registro de 2026-11-23. Proposta, não benefício comprovado.\n\nFonte oficial: https://www.camara.leg.br/propostas-legislativas/2659020\nID editorial: camara:2659020/0df9252ed4b520/premium-editorial-v1\n#FatoVia #PoliticasPublicas\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem sempre comenta sobre as condições da estrada.",
-      "cards": [
-        "docs/media/camara-2659020/0df9252ed4b520/premium-editorial-v1/01.jpg",
-        "docs/media/camara-2659020/0df9252ed4b520/premium-editorial-v1/02.jpg",
-        "docs/media/camara-2659020/0df9252ed4b520/premium-editorial-v1/03.jpg",
-        "docs/media/camara-2659020/0df9252ed4b520/premium-editorial-v1/04.jpg",
-        "docs/media/camara-2659020/0df9252ed4b520/premium-editorial-v1/05.jpg",
-        "docs/media/camara-2659020/0df9252ed4b520/premium-editorial-v1/06.jpg",
-        "docs/media/camara-2659020/0df9252ed4b520/premium-editorial-v1/07.jpg"
-      ],
-      "discovery_source_count": 0,
-      "editorial_score": 83,
-      "evidence": {
-        "checked_at": "2026-11-28T10:01:33.678051-03:00",
-        "claims": [
-          {
-            "basis": "identificacao_da_proposicao",
-            "field": "title"
-          },
-          {
-            "basis": "ementa_oficial_atribuida",
-            "field": "summary"
-          },
-          {
-            "basis": "registro_de_tramitacao",
-            "field": "stage"
-          }
-        ],
-        "content_sha256": "91e8376aa3527d036cfbce1611b9a030fdf9b889b475f1134b019fd064358e34",
-        "kind": "official_document_attribution",
-        "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
-        "record_date": "2026-11-23",
-        "schema": 1,
-        "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2659020"
-      },
-      "explore_signal_count": 0,
-      "id": "camara:2659020",
-      "public_url": "https://www.camara.leg.br/propostas-legislativas/2659020",
-      "source_name": "Câmara dos Deputados",
-      "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2659020",
-      "stage": "Apresentação de Proposição",
-      "stage_date": "2026-11-23",
-      "status": "ready",
-      "summary": "Altera a Lei nº 9.503, de 23 de setembro de 1997 (Código de Trânsito Brasileiro), para tratar sobre o dever da Polícia Rodoviária Federal registrar e comunicar os defeitos e as condições de risco das rodovias e estradas federais aos responsáveis por sua conservação e aos governos federal e estadual.",
-      "summary_hash": "2efefcb25880bc",
-      "template_revision": "premium-editorial-v1",
-      "title": "PL 5945/2026",
-      "topics": [
-        "seguranca"
-      ],
-      "version": "0df9252ed4b520"
-    },
-    {
-      "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
       "caption": "Como poderia mudar o acolhimento de vítimas nas unidades de saúde?\n\nAssegurar acolhimento em sala reservada e informação sobre direitos a vítimas de outras formas de violência.\n\nSe aprovada e implementada, a proposta pode ampliar as garantias de acolhimento previstas na legislação.\n\nPL 5961/2026 | Registro de 2026-11-25. Proposta, não benefício comprovado.\n\nFonte oficial: https://www.camara.leg.br/propostas-legislativas/2659462\nID editorial: camara:2659462/b523d110082ee1/premium-editorial-v1\n#FatoVia #PoliticasPublicas\n\nSalve este post para acompanhar a tramitação. Compartilhe com respeito, sem expor vítimas.",
       "cards": [
         "docs/media/camara-2659462/b523d110082ee1/premium-editorial-v1/01.jpg",
@@ -1128,18 +1074,24 @@
         "tecnologia"
       ],
       "version": "1d2626b8ceaffc"
+    },
+    {
+      "evidence_sha256": "91e8376aa3527d036cfbce1611b9a030fdf9b889b475f1134b019fd064358e34",
+      "format": "carousel",
+      "id": "camara:2659020",
+      "media_id": "18100286900680403",
+      "permalink": "https://www.instagram.com/p/DgVrOT8mqLr/",
+      "published_at": "2026-11-29T17:21:32.715116-03:00",
+      "summary": "Altera a Lei nº 9.503, de 23 de setembro de 1997 (Código de Trânsito Brasileiro), para tratar sobre o dever da Polícia Rodoviária Federal registrar e comunicar os defeitos e as condições de risco das rodovias e estradas federais aos responsáveis por sua conservação e aos governos federal e estadual.",
+      "summary_hash": "2efefcb25880bc",
+      "title": "PL 5945/2026",
+      "topics": [
+        "seguranca"
+      ],
+      "version": "0df9252ed4b520"
     }
   ],
-  "publishing": {
-    "container_id": "18115840814156683",
-    "format": "carousel",
-    "id": "camara:2659020",
-    "protocol": 2,
-    "staged_at": "2026-11-29T17:20:33.646792-03:00",
-    "started_at": "2026-11-29T17:20:30.921880-03:00",
-    "status": "publish_pending",
-    "version": "0df9252ed4b520"
-  },
+  "publishing": null,
   "reel_pending": [],
   "replacement_request": {
     "authorization": "owner_requested_replacement_after_manual_deletion_2026-11-15",
