@@ -18,19 +18,28 @@ def verify_source(s,session=requests):
         return False
     try:
         with session.get(s["url"],timeout=(8,25),stream=True,allow_redirects=False) as r:
-            if r.status_code!=200:return False
+            if r.status_code!=200:
+                print("source check",s["name"],"HTTP",r.status_code,flush=True)
+                return False
             raw=bytearray()
             for part in r.iter_content(65536):
                 raw.extend(part)
                 if len(raw)>5_000_000:return False
             # Some Planalto legacy pages are Latin-1; match against both decodings.
             texts=[source_text(raw.decode(enc,errors="replace")) for enc in ("utf-8","latin-1")]
-            return all(any(a.casefold() in t for t in texts) for a in s["anchors"])
-    except (requests.RequestException,OSError,ValueError):return False
+            missing=[a for a in s["anchors"] if not any(a.casefold() in t for t in texts)]
+            if missing:print("source check",s["name"],"missing anchors",missing,flush=True)
+            return not missing
+    except (requests.RequestException,OSError,ValueError) as exc:
+        print("source check",s["name"],type(exc).__name__,flush=True)
+        return False
 def preview_plan(check=verify_source):
     row=json.loads((ROOT/"data/reel_rare_earth_preview.json").read_text(encoding="utf-8"))
-    if row["scope"]!="private_preview_only" or not all(check(s) for s in row["sources"]):
-        raise ValueError("preview source not verified")
+    if row["scope"]!="private_preview_only":
+        raise ValueError("invalid preview scope")
+    failed=[s["name"] for s in row["sources"] if not check(s)]
+    if failed:
+        raise ValueError("preview source not verified: "+", ".join(failed))
     row=choose(row);beats=row["beats"]
     if len(beats)!=12 or not 90<=sum(len(b.split()) for b in beats)<=250 or len(row["shot_kinds"])!=len(beats) or any("\n" in b for b in beats):
         raise ValueError("preview beats")
