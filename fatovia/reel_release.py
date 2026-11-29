@@ -18,7 +18,7 @@ def release(bundle,review,stage,now=None,source_check=verify_live,editorial_chec
     if plan.get("scope")=="private_preview_only" or str(plan.get("id","")).startswith("preview:"):
         raise ValueError("private preview cannot be released")
     from .reel_editorial import reconstruct,rejected
-    if rejected(plan.get("id"),review.get("run_id")):raise ValueError("owner rejected reel")
+    if rejected(plan.get("id"),review.get("run_id"),version=plan.get("version")):raise ValueError("owner rejected reel")
     reconstruct(plan,now)
     item=plan["source"]
     file=bundle/"reel.mp4";digest=sha(file);policy=load("data/multiformat_experiment.json");state=load("data/state.json")
@@ -34,7 +34,7 @@ def release(bundle,review,stage,now=None,source_check=verify_live,editorial_chec
         and file.stat().st_size<=mf.MAX_VIDEO and datetime.fromisoformat(review["checked_at"])<=now):raise ValueError("independent review or technical binding missing")
     ident=plan["id"];ver=plan["version"]
     if not re.fullmatch(r"reel:[a-z0-9_-]+",ident) or not re.fullmatch(r"[0-9a-f]{14}",ver):raise ValueError("identity")
-    if not mf.owner_authorized({"id":ident,"format":"reel","voice":"Algenib","visual_revision":"V6"},policy):raise ValueError("publisher not authorized")
+    if not mf.owner_authorized({"id":ident,"version":ver,"format":"reel","voice":"Algenib","visual_revision":"V6","script_sha256":plan["script_sha256"]},policy):raise ValueError("publisher not authorized")
     if state.get("publishing"):raise ValueError("active transaction; defer Reel only")
     if any(x.get("id") in (ident,item["id"]) for k in ("published","reel_pending","withdrawn_publications") for x in state.get(k,[])):raise ValueError("already used source")
     path=Path("docs/media/reels")/(ident.replace(":","-")+"-"+ver+".mp4")
