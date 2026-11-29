@@ -21,7 +21,7 @@ def render(plan,audio,out):
     model=WhisperModel("small",device="cpu",compute_type="int8",cpu_threads=4)
     def transcribe(**options):
         segments,_=model.transcribe(np.frombuffer(pcm,dtype="<f4").copy(),language="pt",word_timestamps=True,**options)
-        return [dict(text=w.word.strip(),start=float(w.start),end=float(w.end)) for seg in segments for w in seg.words if norm(w.word) and w.end>w.start]
+        return [dict(text=w.word.strip(),start=float(w.start),end=float(w.end)) for seg in segments for w in seg.words if (norm(w.word) or w.word.strip()=="%") and w.end>w.start]
     def record(result):
         save(out/"alignment.json",{"audio_sha256":seal["sha256"],"script_sha256":plan["script_sha256"],"publish_allowed":False,**result})
     words,starts,asr_match,asr_pass=recover(plan["script"],len(plan["shots"]),duration,transcribe,record)
