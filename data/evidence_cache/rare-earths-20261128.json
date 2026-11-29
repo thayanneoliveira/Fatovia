@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "records": [
+    {
+      "name": "ANM",
+      "url": "https://www.gov.br/anm/pt-br/assuntos/noticias/autorizacoes-de-pesquisa-para-terras-raras-tiveram-um-aumento-de-485-4-entre-2021-e-2025-veja-dados-no-portal-de-minerais-criticos-e-estrategicos/",
+      "excerpts": [
+        "Exportou U$14,9 milhões relativos ao concentrado e importou U$30,6 milhões em produtos da indústria da transformação mineral",
+        "uma das maiores reservas mundiais",
+        "2025"
+      ],
+      "notes": "Publicação de 14/10/2026, dados de 2025: exportação de concentrado e importação de óxidos e ímãs são categorias diferentes; o Brasil dispõe de reservas significativas.",
+      "sha256": "1687c3cde2cf3b351b8a9e10df4d863a23241dea010f619a683b6a2dbe3fa19d",
+      "collected_on": "2026-11-28",
+      "method": "editorial_web_excerpts",
+      "scope": "private_preview_only",
+      "episode": "rare-earths-20261128"
+    },
+    {
+      "name": "IEA",
+      "url": "https://www.iea.org/reports/rare-earth-elements/executive-summary",
+      "excerpts": [
+        "production of sintered permanent magnets",
+        "reach 94% in 2024",
+        "wind turbines"
+      ],
+      "notes": "Relatório Rare Earth Elements (2026), CC BY 4.0. Participação chinesa de 94% na produção global de ímãs permanentes sinterizados em 2024; ímãs usados em veículos elétricos, turbinas eólicas e motores industriais. A transformação mineral exige várias etapas técnicas.",
+      "sha256": "e25ba0b3d2ad83768c5342ec64ce59cef7ae6a8c70e72aa70684719207eaf17c",
+      "collected_on": "2026-11-28",
+      "method": "editorial_web_excerpts",
+      "scope": "private_preview_only",
+      "episode": "rare-earths-20261128"
+    },
+    {
+      "name": "Planalto",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15506.htm",
+      "excerpts": [
+        "15.506",
+        "PNMCE",
+        "CIMCE"
+      ],
+      "notes": "Lei nº 15.506, de 16 de setembro de 2026, institui a política nacional de minerais críticos e estratégicos e o conselho de industrialização; o texto institui a política, não comprova resultados industriais.",
+      "sha256": "afdb43e295a028075715e2922c8975dcb08ad6910994d2b0017a9726a28fcca6",
+      "collected_on": "2026-11-28",
+      "method": "editorial_web_excerpts",
+      "scope": "private_preview_only",
+      "episode": "rare-earths-20261128"
+    }
+  ]
+}
