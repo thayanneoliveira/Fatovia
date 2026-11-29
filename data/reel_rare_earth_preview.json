@@ -1,0 +1,76 @@
+{
+  "scope": "private_preview_only",
+  "id": "rare-earths-20261128",
+  "title": "O Brasil tem a riqueza. Mas quem ganha com ela?",
+  "approach": "discovery",
+  "signals": {
+    "contradiction": 5,
+    "curiosity": 5,
+    "tradeoff": 5,
+    "evidence": 4,
+    "mechanism": 3
+  },
+  "approach_reason": "A contradição entre recursos geológicos e domínio industrial explica o dilema.",
+  "sources": [
+    {
+      "name": "ANM",
+      "url": "https://www.gov.br/anm/pt-br/assuntos/noticias/autorizacoes-de-pesquisa-para-terras-raras-tiveram-um-aumento-de-485-4-entre-2021-e-2025-veja-dados-no-portal-de-minerais-criticos-e-estrategicos",
+      "anchors": [
+        "14,9",
+        "30,6",
+        "uma das maiores reservas mundiais"
+      ]
+    },
+    {
+      "name": "IEA",
+      "url": "https://www.iea.org/reports/rare-earth-elements/executive-summary",
+      "anchors": [
+        "sintered permanent magnets",
+        "94%",
+        "2024",
+        "wind turbines"
+      ]
+    },
+    {
+      "name": "Planalto",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15506.htm",
+      "anchors": [
+        "15.506",
+        "PNMCE",
+        "CIMCE"
+      ]
+    }
+  ],
+  "hook": "O que seu celular tem a ver com uma disputa que envolve algumas das maiores economias do mundo?",
+  "beats": [
+    "O que seu celular tem a ver com uma disputa que envolve algumas das maiores economias do mundo?",
+    "Ele pode conter terras raras. Esses elementos ajudam a fabricar ímãs usados em eletrônicos, motores elétricos e turbinas eólicas.",
+    "E o Brasil possui uma das maiores reservas do planeta. Então por que ter o minério não basta?",
+    "Imagine vender cacau e comprar de volta chocolate. Quem fica com o valor criado pela transformação?",
+    "Com as terras raras, a lógica é parecida. Entre a mina e o ímã, existem várias etapas industriais complexas.",
+    "Em dois mil e vinte e cinco, o Brasil exportou quase quinze milhões de dólares em concentrados de terras raras.",
+    "No mesmo ano, importou mais de trinta milhões em produtos da transformação desses elementos. São categorias diferentes, mas ajudam a entender o desafio.",
+    "A China, por sua vez, dominava a produção mundial de ímãs permanentes sinterizados, com noventa e quatro por cento em dois mil e vinte e quatro.",
+    "Em setembro de dois mil e vinte e seis, o Brasil instituiu uma política nacional para minerais críticos e estratégicos.",
+    "Exportar pode atrair investimentos e gerar receitas mais cedo. Industrializar pode agregar valor, mas exige capital, tecnologia, tempo e cuidado ambiental.",
+    "Parcerias internacionais com processamento local e transferência de tecnologia também podem fazer parte do caminho.",
+    "A questão não é só quanto minério temos. É quanto valor conseguimos gerar com ele. Que caminho você escolheria?"
+  ],
+  "questions": [
+    "Exportar, industrializar ou combinar os caminhos?"
+  ],
+  "shot_kinds": [
+    "phone",
+    "technologies",
+    "deposit",
+    "cocoa",
+    "chain",
+    "exports",
+    "imports",
+    "magnets",
+    "law",
+    "choices",
+    "partnership",
+    "reflection"
+  ]
+}

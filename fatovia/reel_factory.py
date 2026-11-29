@@ -5,6 +5,7 @@ from .engine import load, save, now_local
 from .editorial_audit import approved
 from .evidence import verify_live
 from .reel_narrative import narrative_for,validate,REVISION
+from .reel_strategy import choose
 
 TAGS={
  "economia":["Economia","Impostos","EconomiaBrasileira"],
@@ -29,14 +30,16 @@ def caption(plan):
     return text
 def build_plan(item, manuscript):
     row=validate(item,manuscript)
+    selected=choose(row)
+    row=validate(item,selected)
     topic=next((x for x in item["topics"] if x in TAGS),None)
     if not topic:raise ValueError("no thematic art profile")
     qs=row["questions"]
     hook=row["hook"];proposal=row["proposal"];conditional=row["conditional"]
     script="\n".join(row["beats"])+"\n"
     seed=digest(item["id"]+"/"+item["version"])
-    plan={"schema":1,"id":"reel:"+item["id"].replace(":","-"),"version":digest(script+seed+REVISION+"V6-caption2")[:14],
-        "narrative_revision":REVISION,"topic":topic,"seed":seed,"hook":hook,"proposal":proposal,"conditional":conditional,
+    plan={"schema":1,"id":"reel:"+item["id"].replace(":","-"),"version":digest(script+seed+REVISION+row["approach"]+"V6-caption3")[:14],
+        "narrative_revision":REVISION,"approach":row["approach"],"approach_reason":row["approach_reason"],"topic":topic,"seed":seed,"hook":hook,"proposal":proposal,"conditional":conditional,
         "questions":qs,"source":item,"script":script,"script_sha256":digest(script),
         "shots":[{"kind":k,"line":i,"art_seed":digest(seed+k)[:16]} for i,k in enumerate(SHOTS)],
         "voice":"Algenib","visual_revision":"V6","status":"draft_requires_independent_review"}
@@ -53,9 +56,13 @@ def select(state,now,check=approved,live=verify_live,reviewer=narrative_for,excl
         except (ValueError,TypeError,KeyError,OSError):continue
     return None
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument("--out",type=Path,required=True);args=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument("--out",type=Path,required=True);ap.add_argument("--preview",action="store_true");args=ap.parse_args()
     policy=load("data/multiformat_experiment.json")
-    plan=select(load("data/state.json"),now_local(),excluded=(policy.get("owner_per_content_authorization") or {}).get("excluded_ids",[]))
+    if args.preview:
+        from .reel_preview import preview_plan
+        plan=preview_plan()
+    else:
+        plan=select(load("data/state.json"),now_local(),excluded=(policy.get("owner_per_content_authorization") or {}).get("excluded_ids",[]))
     if not plan:
         print("NO_SOURCE_APPROVED_REEL_MANUSCRIPT");return
     args.out.mkdir(parents=True,exist_ok=True)

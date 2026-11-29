@@ -15,6 +15,8 @@ REVIEWS=("editorial_review","audio_review","visual_review","source_review","tech
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def release(bundle,review,stage,now=None,source_check=verify_live,editorial_check=approved):
     now=now or now_local();bundle=Path(bundle);plan=load(bundle/"plan.json");report=load(bundle/"report.json")
+    if plan.get("scope")=="private_preview_only" or str(plan.get("id","")).startswith("preview:"):
+        raise ValueError("private preview cannot be released")
     item=plan["source"]
     if not editorial_check(item,now) or not source_check(item):raise ValueError("source review expired or changed")
     if plan!=build_plan(item,narrative_for(item)):raise ValueError("plan not reconstructible from reviewed source")
