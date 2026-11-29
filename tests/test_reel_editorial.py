@@ -132,3 +132,19 @@ class LockedScriptTests(unittest.TestCase):
         item["format"]="reel";policy=load("data/multiformat_experiment.json")
         self.assertFalse(owner_authorized({**item,"version":"7ca5b71659427b"},policy))
         self.assertFalse(owner_authorized({**item,"script_sha256":"0"*64},policy))
+
+class ManualHandoffTests(unittest.TestCase):
+    def test_production_selection_excludes_manual_reel(self):
+        from fatovia.engine import load
+        from unittest.mock import Mock
+        policy=load("data/multiformat_experiment.json")
+        self.assertIn("reel:editorial-rare-earths-value-chain",policy["owner_per_content_authorization"]["excluded_ids"])
+        check=Mock(side_effect=AssertionError("manual episode must not contact sources"))
+        p,a=ed.select({},datetime.fromisoformat("2026-11-29T20:00:00-03:00"),excluded=policy["owner_per_content_authorization"]["excluded_ids"],check=check)
+        if p:self.assertNotEqual(p["id"],"reel:editorial-rare-earths-value-chain")
+        self.assertTrue(any(x.get("decision")=="ineligible" and x.get("id")=="rare-earths-value-chain" for x in a))
+    def test_review_and_publisher_refuse_manual_reel(self):
+        from fatovia.multiformat import owner_authorized
+        from fatovia.engine import load
+        with self.assertRaisesRegex(ValueError,"owner rejected"):validate_review({"run_id":46313412606},datetime.fromisoformat("2026-11-29T20:00:00-03:00"))
+        self.assertFalse(owner_authorized({"id":"reel:editorial-rare-earths-value-chain","format":"reel","voice":"Algenib","visual_revision":"V6"},load("data/multiformat_experiment.json")))

@@ -88,7 +88,10 @@
     "excluded_ids": [
       "camara:2654163",
       "reel:creche-v5",
-      "reel:camara-2658959"
+      "reel:camara-2658959",
+      "reel:editorial-rare-earths-value-chain",
+      "reel:rare-earths-20261128",
+      "preview:rare-earths-20261128"
     ],
     "instruction": "Publicar todos os itens individualmente elegiveis, ate os limites diarios, somente pela rota homologada. Esta autorizacao nao substitui gates tecnicos nem altera approved_items antes de teste de integracao.",
     "integration_status": "pending_schema_and_publisher_tests",
@@ -310,5 +313,16 @@
     "scope": "Aprovação do padrão audiovisual, não liberação automática de conteúdo sem revisão individual.",
     "status": "enabled_after_ci",
     "editorial_policy": "data/reel_editorial_docket.json"
-  }
+  },
+  "manual_only_content": [
+    {
+      "id": "reel:editorial-rare-earths-value-chain",
+      "run_id": 46313412606,
+      "artifact_id": 15331001240,
+      "disposition": "owner_manual_publication_pending_confirmation",
+      "confirmed_published": false,
+      "date": "2026-11-29",
+      "reason": "Owner assumed manual publication; cancel extraordinary release and exclude all automatic revisions."
+    }
+  ]
 }

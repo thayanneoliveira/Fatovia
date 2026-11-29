@@ -27,6 +27,13 @@
       "scope": "revision",
       "reason": "owner_requested_rewrite_and_visual_correction",
       "date": "2026-11-29"
+    },
+    {
+      "run_id": 46313412606,
+      "artifact_id": 15331001240,
+      "scope": "automatic_delivery_only",
+      "reason": "owner_manual_publication_not_editorial_rejection",
+      "date": "2026-11-29"
     }
   ],
   "candidates": [
@@ -371,6 +378,15 @@
         }
       ],
       "caption_context": "Ter reservas minerais é diferente de dominar o processamento industrial. Os dados de comércio de 2025 são categorias distintas, e a concentração chinesa citada refere-se a ímãs permanentes sinterizados em 2024."
+    }
+  ],
+  "manual_handoffs": [
+    {
+      "id": "reel:editorial-rare-earths-value-chain",
+      "run_id": 46313412606,
+      "artifact_id": 15331001240,
+      "disposition": "manual_only_pending_confirmation",
+      "date": "2026-11-29"
     }
   ]
 }

@@ -19,9 +19,11 @@ def release(bundle,review,stage,now=None,source_check=verify_live,editorial_chec
         raise ValueError("private preview cannot be released")
     from .reel_editorial import reconstruct,rejected
     if rejected(plan.get("id"),review.get("run_id"),version=plan.get("version")):raise ValueError("owner rejected reel")
+    policy=load("data/multiformat_experiment.json")
+    if plan.get("id") in (policy.get("owner_per_content_authorization") or {}).get("excluded_ids",[]):raise ValueError("manual-only or excluded reel")
     reconstruct(plan,now)
     item=plan["source"]
-    file=bundle/"reel.mp4";digest=sha(file);policy=load("data/multiformat_experiment.json");state=load("data/state.json")
+    file=bundle/"reel.mp4";digest=sha(file);state=load("data/state.json")
     if not (review.get("reviewer") and review.get("scope")=="independent_final_media" and all(review.get(k)=="approved" for k in REVIEWS)
         and review.get("video_sha256")==report.get("video_sha256")==digest and review.get("script_sha256")==report.get("script_sha256")==plan["script_sha256"]
         and review.get("caption_sha256")==report.get("caption_sha256")==hashlib.sha256(plan["caption"].encode()).hexdigest()
