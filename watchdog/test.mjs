@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {decide,decideProduction} from './src/index.mjs';
+import {readFileSync} from 'node:fs';
+import {decide,decideProduction,PRODUCTION_CAROUSEL_REVISION} from './src/index.mjs';
 const cases=[
   [
     "missed",
@@ -553,7 +554,7 @@ test("network failure is classified without raw exception",async()=>{
 });
 
 const prodPolicy={status:"approved",max_spend_brl:0,start_date:"2026-11-18",daily_caps:{carousel:4,reel:1},pilot_transition:{authorized:true},owner_per_content_authorization:{decision:"authorized_by_owner_pending_operational_validation",max_spend_brl:0,daily_caps:{carousel:4,reel:1},carousel_ids:[],reel_ids:[],excluded_ids:["camara:9"]},criteria_authorization:{status:"enabled_after_ci",carousel:true},v6_authorization:{status:"enabled_after_ci",owner_profile_approved:true},approved_items:[{id:"reel:next",version:"v",format:"reel"}]};
-const prodState={published:[],pending:[{id:"camara:8",version:"v",status:"ready",template_revision:"didactic-v4"}],reel_pending:[{id:"reel:next",version:"v",status:"ready",voice:"Algenib",visual_revision:"V6"}]};
+const prodState={published:[],pending:[{id:"camara:8",version:"v",status:"ready",template_revision:PRODUCTION_CAROUSEL_REVISION}],reel_pending:[{id:"reel:next",version:"v",status:"ready",voice:"Algenib",visual_revision:"V6"}]};
 for(const h of [8,11,14,17,20])test("production slot "+h,()=>assert.equal(decideProduction(prodState,prodPolicy,[],new Date(Date.UTC(2026,10,27,h+3,25)),"true").action,"dispatch"));
 test("production min gap and no replay",()=>assert.equal(decideProduction({...prodState,published:[{published_at:"2026-11-27T16:48:00-03:00",format:"reel"}]},prodPolicy,[],new Date("2026-11-27T20:25:00Z"),"true").reason,"minimum_gap"));
 test("production rejects excluded source",()=>assert.equal(decideProduction({...prodState,pending:[{...prodState.pending[0],id:"camara:9"}]},prodPolicy,[],new Date("2026-11-27T11:25:00Z"),"true").reason,"no_eligible_candidate"));
@@ -573,3 +574,9 @@ test("factory respects approved daily reel",()=>assert.equal(factoryDecision({..
 import {attestedFreeTier} from "./src/index.mjs";
 const evidence={schema:1,status:"verified_free_tier",project:"FatoVia-TTS",billing:"not_configured_as_shown",max_spend_brl:0,model:"gemini-3.8-flash-tts",voice:"Algenib",key_suffix_sha256:"a".repeat(64)};
 test("free evidence and veto",()=>{assert(attestedFreeTier(evidence));assert(!attestedFreeTier(evidence,"false"));assert(!attestedFreeTier({...evidence,status:"revoked"}));assert(!attestedFreeTier({...evidence,billing:"enabled"}));});
+
+// Regression: production follows the exact revision required by Python.
+test("watchdog production template equals publisher renderer revision",()=>{const python=readFileSync(new URL("../fatovia/premium_carousel.py",import.meta.url),"utf8");assert.equal(PRODUCTION_CAROUSEL_REVISION,python.match(/^REVISION\s*=\s*["']([^"']+)["']/m)?.[1]);});
+test("premium recovery when first morning slot was fulfilled",()=>{const now=new Date("2026-11-28T20:25:00Z");const state={...prodState,published:[{id:"camara:old",version:"v",format:"carousel",published_at:"2026-11-28T08:20:31-03:00"}],pending:[{id:"camara:2658959",version:"312e525a513387",status:"ready",template_revision:"premium-editorial-v1"}],reel_pending:[]};assert.equal(decideProduction(state,prodPolicy,[],now,"true").action,"dispatch");});
+test("production does not recover retired template",()=>assert.equal(decideProduction({...prodState,pending:[{...prodState.pending[0],template_revision:"didactic-v4"}]},prodPolicy,[],new Date("2026-11-28T20:25:00Z"),"true").reason,"no_eligible_candidate"));
+test("authorized civic candidate recovery uses same production template",()=>assert.equal(decideProduction({...prodState,pending:[{...prodState.pending[0],id:"civic:ipca"}]},prodPolicy,[],new Date("2026-11-28T20:25:00Z"),"true").action,"dispatch"));
