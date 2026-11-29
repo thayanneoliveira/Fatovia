@@ -87,7 +87,8 @@
     "decision": "authorized_by_owner_pending_operational_validation",
     "excluded_ids": [
       "camara:2654163",
-      "reel:creche-v5"
+      "reel:creche-v5",
+      "reel:camara-2658959"
     ],
     "instruction": "Publicar todos os itens individualmente elegiveis, ate os limites diarios, somente pela rota homologada. Esta autorizacao nao substitui gates tecnicos nem altera approved_items antes de teste de integracao.",
     "integration_status": "pending_schema_and_publisher_tests",
@@ -277,7 +278,7 @@
   "timezone": "America/Sao_Paulo",
   "v6_authorization": {
     "approved_date": "2026-11-27",
-    "autonomous_generation": "not_yet_generic; V6 episode renderer validated; new episodes require new scene plans and factual review",
+    "autonomous_generation": "independent_editorial_docket_v1; factual and final media review remain mandatory",
     "daily_caps": {
       "carousel": 4,
       "reel": 1
@@ -307,6 +308,7 @@
       "transaction_reconciliation"
     ],
     "scope": "Aprovação do padrão audiovisual, não liberação automática de conteúdo sem revisão individual.",
-    "status": "enabled_after_ci"
+    "status": "enabled_after_ci",
+    "editorial_policy": "data/reel_editorial_docket.json"
   }
 }

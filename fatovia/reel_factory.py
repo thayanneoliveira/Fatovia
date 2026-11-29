@@ -62,7 +62,10 @@ def main():
         from .reel_preview import preview_plan
         plan=preview_plan()
     else:
-        plan=select(load("data/state.json"),now_local(),excluded=(policy.get("owner_per_content_authorization") or {}).get("excluded_ids",[]))
+        from .reel_editorial import select as select_editorial
+        plan,audit=select_editorial(load("data/state.json"),now_local(),excluded=(policy.get("owner_per_content_authorization") or {}).get("excluded_ids",[]))
+        args.out.mkdir(parents=True,exist_ok=True)
+        save(args.out/"editorial_selection.json",{"revision":"editorial-docket-v1","checked_at":now_local().isoformat(),"decisions":audit})
     if not plan:
         print("NO_SOURCE_APPROVED_REEL_MANUSCRIPT");return
     args.out.mkdir(parents=True,exist_ok=True)

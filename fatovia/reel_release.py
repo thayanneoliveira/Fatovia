@@ -17,20 +17,24 @@ def release(bundle,review,stage,now=None,source_check=verify_live,editorial_chec
     now=now or now_local();bundle=Path(bundle);plan=load(bundle/"plan.json");report=load(bundle/"report.json")
     if plan.get("scope")=="private_preview_only" or str(plan.get("id","")).startswith("preview:"):
         raise ValueError("private preview cannot be released")
+    from .reel_editorial import reconstruct,rejected
+    if rejected(plan.get("id"),review.get("run_id")):raise ValueError("owner rejected reel")
+    reconstruct(plan,now)
     item=plan["source"]
-    if not editorial_check(item,now) or not source_check(item):raise ValueError("source review expired or changed")
-    if plan!=build_plan(item,narrative_for(item)):raise ValueError("plan not reconstructible from reviewed source")
     file=bundle/"reel.mp4";digest=sha(file);policy=load("data/multiformat_experiment.json");state=load("data/state.json")
     if not (review.get("reviewer") and review.get("scope")=="independent_final_media" and all(review.get(k)=="approved" for k in REVIEWS)
         and review.get("video_sha256")==report.get("video_sha256")==digest and review.get("script_sha256")==report.get("script_sha256")==plan["script_sha256"]
         and review.get("caption_sha256")==report.get("caption_sha256")==hashlib.sha256(plan["caption"].encode()).hexdigest()
         and review.get("logo_sha256")==report.get("logo_sha256")==policy["approved_logo"]["sha256"]
+        and report.get("caption_source")=="editorial_script" and report.get("caption_word_coverage")==1.0
+        and report.get("captions_sha256")==sha(bundle/"captions.json")
         and report.get("voice")=="Algenib" and report.get("visual_revision")=="V6" and report.get("asr_match",0)>=.94
         and 0<report.get("duration",0)<=120 and report.get("shots",0)>=12 and report.get("resolution")==[1080,1920] and report.get("fps")==24
         and .025<report.get("rms",0)<.4 and 0<report.get("peak",0)<1
         and file.stat().st_size<=mf.MAX_VIDEO and datetime.fromisoformat(review["checked_at"])<=now):raise ValueError("independent review or technical binding missing")
     ident=plan["id"];ver=plan["version"]
     if not re.fullmatch(r"reel:[a-z0-9_-]+",ident) or not re.fullmatch(r"[0-9a-f]{14}",ver):raise ValueError("identity")
+    if not mf.owner_authorized({"id":ident,"format":"reel","voice":"Algenib","visual_revision":"V6"},policy):raise ValueError("publisher not authorized")
     if state.get("publishing"):raise ValueError("active transaction; defer Reel only")
     if any(x.get("id") in (ident,item["id"]) for k in ("published","reel_pending","withdrawn_publications") for x in state.get(k,[])):raise ValueError("already used source")
     path=Path("docs/media/reels")/(ident.replace(":","-")+"-"+ver+".mp4")
@@ -41,7 +45,7 @@ def release(bundle,review,stage,now=None,source_check=verify_live,editorial_chec
         shutil.copyfile(file,path)
         return {"status":"host_staged","path":str(path),"sha256":digest}
     if not mf.safe_file(path,"docs/media/reels") or sha(path)!=digest:raise ValueError("not hosted locally")
-    ready={"id":ident,"version":ver,"format":"reel","status":"ready","caption":plan["caption"],"voice":"Algenib","visual_revision":"V6","source_urls":[item["source_url"],item["public_url"]],"script_sha256":plan["script_sha256"],"video_sha256":digest,"video_path":str(path),"topics":item["topics"],"title":plan["hook"],"editorial_score":item.get("editorial_score",0)}
+    ready={"id":ident,"version":ver,"format":"reel","status":"ready","caption":plan["caption"],"voice":"Algenib","visual_revision":"V6","source_urls":[s["url"] for s in plan["sources"]],"script_sha256":plan["script_sha256"],"video_sha256":digest,"video_path":str(path),"topics":item["topics"],"title":plan["hook"],"editorial_score":item.get("editorial_score",0)}
     if not mf.reel_qualified(ready) or not mf.owner_authorized(ready,policy):raise ValueError("publisher not authorized")
     with requests.get(mf.reel_url(ready),stream=True,timeout=(8,45),allow_redirects=False) as response:
         if response.status_code!=200 or "video/mp4" not in response.headers.get("content-type","").lower():raise ValueError("public MP4 absent")
