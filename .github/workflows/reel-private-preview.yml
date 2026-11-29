@@ -1,8 +1,8 @@
 name: FatoVia | Rare-earths private preview
 on:
   push:
-    branches: [main, 'fix/reel-asr-numeric-20261128', 'fix/reel-preview-routing-20261128', 'fix/reel-preview-source-20261128', 'fix/reel-evidence-cache-20261128']
-    paths: ['.github/workflows/reel-private-preview.yml', 'data/reel_rare_earth_preview.json', 'fatovia/reel_preview.py', 'fatovia/reel_preview_guard.py', 'fatovia/reel_mineral_art.py', 'tests/test_reel_preview_routing.py', 'fatovia/preview_evidence.py', 'data/evidence_cache/**', 'tests/test_preview_evidence.py', 'fatovia/reel_alignment.py', 'fatovia/reel_render.py', 'fatovia/reel_numbers.py', 'tests/test_reel_numbers.py']
+    branches: [main, 'fix/reel-editorial-captions-20261128', 'fix/reel-asr-numeric-20261128', 'fix/reel-preview-routing-20261128', 'fix/reel-preview-source-20261128', 'fix/reel-evidence-cache-20261128']
+    paths: ['.github/workflows/reel-private-preview.yml', 'data/reel_rare_earth_preview.json', 'fatovia/reel_preview.py', 'fatovia/reel_preview_guard.py', 'fatovia/reel_mineral_art.py', 'tests/test_reel_preview_routing.py', 'fatovia/preview_evidence.py', 'data/evidence_cache/**', 'tests/test_preview_evidence.py', 'fatovia/reel_alignment.py', 'fatovia/reel_render.py', 'fatovia/reel_numbers.py', 'tests/test_reel_numbers.py', 'fatovia/reel_captions.py', 'tests/test_reel_captions.py']
   workflow_dispatch:
 permissions:
   contents: read
