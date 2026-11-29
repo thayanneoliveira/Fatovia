@@ -705,6 +705,110 @@
         "infraestrutura"
       ],
       "version": "42517694849646"
+    },
+    {
+      "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+      "caption": "Por que o empréstimo não custa a mesma coisa que a Selic?\n\nEm 2026-11-29, a série oficial do Banco Central registrou meta Selic de 13,75% ao ano.\n\nA meta Selic é definida pelo Copom e integra a condução da política monetária.\n\nA meta anual não informa o rendimento diário nem a taxa de um empréstimo específico.\n\nFonte oficial: https://dadosabertos.bcb.gov.br/dataset/432-taxa-de-juros---meta-selic-definida-pelo-copom\nMetodologia: https://www.bcb.gov.br/controleinflacao/historicotaxasjuros\nAPI: https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados\nID editorial: civic:selic/632b7973516afc/premium-editorial-v1\n#FatoVia #Economia #Cidadania #PoliticasPublicas\n\nSalve este post para consultar os indicadores. Compartilhe com quem sempre confunde a Selic com os juros do cartão.",
+      "cards": [
+        "docs/media/civic-selic/632b7973516afc/premium-editorial-v1/01.jpg",
+        "docs/media/civic-selic/632b7973516afc/premium-editorial-v1/02.jpg",
+        "docs/media/civic-selic/632b7973516afc/premium-editorial-v1/03.jpg",
+        "docs/media/civic-selic/632b7973516afc/premium-editorial-v1/04.jpg",
+        "docs/media/civic-selic/632b7973516afc/premium-editorial-v1/05.jpg",
+        "docs/media/civic-selic/632b7973516afc/premium-editorial-v1/06.jpg",
+        "docs/media/civic-selic/632b7973516afc/premium-editorial-v1/07.jpg"
+      ],
+      "discovery_source_count": 0,
+      "editorial_score": 80,
+      "evidence": {
+        "checked_at": "2026-11-29T18:07:48.829744-03:00",
+        "claims": [
+          {
+            "basis": "official_series",
+            "field": "observation"
+          }
+        ],
+        "content_sha256": "0a83ed6991ec21c69487eae8c14cdc586bfb700b409c9b22273b82b9af4c1223",
+        "kind": "official_series_observation",
+        "limitations": "Não comprova causalidade nem impacto individual.",
+        "record_date": "2026-11-29",
+        "schema": 1,
+        "source": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados"
+      },
+      "explore_signal_count": 0,
+      "id": "civic:selic",
+      "observation": {
+        "period": "2026-11-29",
+        "value": "13.75"
+      },
+      "public_url": "https://dadosabertos.bcb.gov.br/dataset/432-taxa-de-juros---meta-selic-definida-pelo-copom",
+      "source_name": "Banco Central",
+      "source_url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados",
+      "stage": "Observação oficial",
+      "stage_date": "2026-11-29",
+      "status": "ready",
+      "summary": "Meta Selic definida pelo Copom: 13,75% ao ano. Não representa a taxa de um empréstimo individual.",
+      "summary_hash": "632b7973516afc",
+      "template_revision": "premium-editorial-v1",
+      "title": "Selic e crédito",
+      "topics": [
+        "economia"
+      ],
+      "version": "632b7973516afc"
+    },
+    {
+      "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+      "caption": "O que está previsto nesta proposta?\n\nPL 6004/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-11-27. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2660487\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660487\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2660487/3b264e0622b4ec/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
+      "cards": [
+        "docs/media/camara-2660487/3b264e0622b4ec/premium-editorial-v1/01.jpg",
+        "docs/media/camara-2660487/3b264e0622b4ec/premium-editorial-v1/02.jpg",
+        "docs/media/camara-2660487/3b264e0622b4ec/premium-editorial-v1/03.jpg",
+        "docs/media/camara-2660487/3b264e0622b4ec/premium-editorial-v1/04.jpg",
+        "docs/media/camara-2660487/3b264e0622b4ec/premium-editorial-v1/05.jpg",
+        "docs/media/camara-2660487/3b264e0622b4ec/premium-editorial-v1/06.jpg",
+        "docs/media/camara-2660487/3b264e0622b4ec/premium-editorial-v1/07.jpg"
+      ],
+      "discovery_source_count": 0,
+      "editorial_score": 62,
+      "evidence": {
+        "checked_at": "2026-11-29T18:07:48.829744-03:00",
+        "claims": [
+          {
+            "basis": "identificacao_da_proposicao",
+            "field": "title"
+          },
+          {
+            "basis": "ementa_oficial_atribuida",
+            "field": "summary"
+          },
+          {
+            "basis": "registro_de_tramitacao",
+            "field": "stage"
+          }
+        ],
+        "content_sha256": "fdd8de2c721c6252cd32882e706ffe997c94358c65dba1fd5ae66c2cac77f3a3",
+        "kind": "official_document_attribution",
+        "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
+        "record_date": "2026-11-27",
+        "schema": 1,
+        "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660487"
+      },
+      "explore_signal_count": 0,
+      "id": "camara:2660487",
+      "public_url": "https://www.camara.leg.br/propostas-legislativas/2660487",
+      "source_name": "Câmara dos Deputados",
+      "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660487",
+      "stage": "Apresentação de Proposição",
+      "stage_date": "2026-11-27",
+      "status": "ready",
+      "summary": "Institui a Política Nacional Juventude Negra Viva, de enfrentamento à violência contra a juventude negra e de promoção de seus direitos.",
+      "summary_hash": "2dfae589a1fb25",
+      "template_revision": "premium-editorial-v1",
+      "title": "PL 6004/2026",
+      "topics": [
+        "seguranca"
+      ],
+      "version": "3b264e0622b4ec"
     }
   ],
   "publication_holds": [
