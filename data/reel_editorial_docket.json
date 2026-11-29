@@ -161,5 +161,66 @@
       "caption_context": "Ter reservas minerais é diferente de dominar o processamento industrial. Os dados de comércio de 2025 são categorias distintas, e a concentração chinesa citada refere-se a ímãs permanentes sinterizados em 2024."
     }
   ],
-  "research_note": "Initial migration carries one reconstructed source dossier. Do not claim three-way comparison or exact approved manuscript recovery. Supervisor expands and compares independently researched candidates, preserving versions and rejected history."
+  "research_note": "Initial migration carries one reconstructed source dossier. Do not claim three-way comparison or exact approved manuscript recovery. Supervisor expands and compares independently researched candidates, preserving versions and rejected history.",
+  "research_comparison": [
+    {
+      "date": "2026-11-29",
+      "method": "owner_requested_research_cycle; editorial heuristic, not measured engagement; independent from carousel queue",
+      "entries": [
+        {
+          "id": "rare-earths-value-chain",
+          "scores": {
+            "reflection": 5,
+            "daily_life": 4,
+            "curiosity": 5,
+            "timeliness": 4,
+            "sharing": 4
+          },
+          "score": 89,
+          "decision": "production_candidate_subject_to_live_source_gate",
+          "reason": "Strong industrial value-chain contradiction, strategic technology and direct policy connection; authored manuscript and dedicated visual profile exist.",
+          "sources": [
+            "https://www.gov.br/anm/pt-br/assuntos/noticias/autorizacoes-de-pesquisa-para-terras-raras-tiveram-um-aumento-de-485-4-entre-2021-e-2025-veja-dados-no-portal-de-minerais-criticos-e-estrategicos/",
+            "https://www.iea.org/reports/rare-earth-elements/executive-summary",
+            "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15506.htm"
+          ]
+        },
+        {
+          "id": "energy-time-of-use",
+          "title": "Por que o horário de consumo pode mudar sua conta de luz?",
+          "scores": {
+            "reflection": 4,
+            "daily_life": 5,
+            "curiosity": 4,
+            "timeliness": 5,
+            "sharing": 4
+          },
+          "score": 88,
+          "decision": "research_only_requires_manuscript_and_visual_plan",
+          "reason": "ANEEL technical proposal from 09/11/2026; same consumption can yield different costs depending on hour. Needs current regulatory status recheck, balanced script and dedicated scene plan; do not treat as approved rule.",
+          "sources": [
+            "https://www.gov.br/aneel/pt-br/assuntos/noticias/2026/tarifa-hora-certa-proposta-preve-enquadramento-automatico-de-consumidores-que-usam-mais-de-500-kwh-mes"
+          ]
+        },
+        {
+          "id": "pix-automatico-control",
+          "title": "Pix Automático: conveniência e controle dos pagamentos",
+          "scores": {
+            "reflection": 3,
+            "daily_life": 5,
+            "curiosity": 4,
+            "timeliness": 2,
+            "sharing": 4
+          },
+          "score": 74,
+          "decision": "research_only_requires_manuscript_and_visual_plan",
+          "reason": "Recurring payments through prior consent; strong everyday application but older launch and no new event verified. BCB pages require JavaScript for some clients; source gate must independently pass before production.",
+          "sources": [
+            "https://www.bcb.gov.br/meubc/faqs/p/pix-automatico",
+            "https://www.bcb.gov.br/estabilidadefinanceira/pix-automatico"
+          ]
+        }
+      ]
+    }
+  ]
 }
