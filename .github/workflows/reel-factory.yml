@@ -1,8 +1,8 @@
 name: FatoVia | V6 factory isolated
 on:
   push:
-    branches: ['feature/reel-editorial-docket-20261129', 'feature/v6-reel-factory-20261127', 'fix/reel-factory-recovery-20261127', 'fix/gemini-free-tier-attestation-20261127', 'fix/gemini-mask-20261127', 'fix/reel-asr-recovery-20261128', 'feature/reel-narrative-independent-20261128', 'feature/adaptive-reels-20261128', 'fix/reel-preview-routing-20261128', 'fix/reel-editorial-captions-20261128', 'fix/reel-asr-numeric-20261128', main]
-    paths: ['fatovia/reel_editorial.py', 'data/reel_editorial_docket.json', 'tests/test_reel_editorial.py', 'fatovia/reel_review_request.py', '.github/workflows/reel-factory.yml', 'fatovia/reel_factory.py', 'fatovia/reel_narrative.py', 'fatovia/reel_strategy.py', 'fatovia/reel_preview.py', 'fatovia/reel_mineral_art.py', 'fatovia/reel_art.py', 'data/reel_rare_earth_preview.json', 'tests/test_reel_strategy.py', 'data/reel_narratives.json', 'tests/test_reel_factory.py', 'tests/test_reel_narrative.py', 'fatovia/reel_render.py', 'fatovia/reel_alignment.py', 'tests/test_reel_alignment.py', 'fatovia/reel_numbers.py', 'tests/test_reel_numbers.py', 'fatovia/reel_captions.py', 'tests/test_reel_captions.py', 'fatovia/reel_release.py', 'fatovia/free_tier.py', 'data/gemini_free_tier.json']
+    branches: ['ops/editorial-reel-render-request-20261129', 'feature/reel-editorial-docket-20261129', 'feature/v6-reel-factory-20261127', 'fix/reel-factory-recovery-20261127', 'fix/gemini-free-tier-attestation-20261127', 'fix/gemini-mask-20261127', 'fix/reel-asr-recovery-20261128', 'feature/reel-narrative-independent-20261128', 'feature/adaptive-reels-20261128', 'fix/reel-preview-routing-20261128', 'fix/reel-editorial-captions-20261128', 'fix/reel-asr-numeric-20261128', main]
+    paths: ['data/reel_render_requests/20261129-editorial.json', 'fatovia/reel_editorial.py', 'data/reel_editorial_docket.json', 'tests/test_reel_editorial.py', 'fatovia/reel_review_request.py', '.github/workflows/reel-factory.yml', 'fatovia/reel_factory.py', 'fatovia/reel_narrative.py', 'fatovia/reel_strategy.py', 'fatovia/reel_preview.py', 'fatovia/reel_mineral_art.py', 'fatovia/reel_art.py', 'data/reel_rare_earth_preview.json', 'tests/test_reel_strategy.py', 'data/reel_narratives.json', 'tests/test_reel_factory.py', 'tests/test_reel_narrative.py', 'fatovia/reel_render.py', 'fatovia/reel_alignment.py', 'tests/test_reel_alignment.py', 'fatovia/reel_numbers.py', 'tests/test_reel_numbers.py', 'fatovia/reel_captions.py', 'tests/test_reel_captions.py', 'fatovia/reel_release.py', 'fatovia/free_tier.py', 'data/gemini_free_tier.json']
   schedule:
     - cron: '5 12 * * *'
   workflow_dispatch:
@@ -13,6 +13,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   test:
+    outputs:
+      render_requested: ${{ steps.request.outputs.requested }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -23,8 +25,24 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - run: python -m compileall -q fatovia
       - run: python -m unittest discover -s tests -v
+      - name: Validate one-time owner render request
+        id: request
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo 'requested=false' >> "$GITHUB_OUTPUT"
+          request='data/reel_render_requests/20261129-editorial.json'
+          if [[ ! -f "$request" ]]; then exit 0; fi
+          if [[ ! "$BEFORE_SHA" =~ ^[0-9a-f]{40}$ || "$BEFORE_SHA" == '0000000000000000000000000000000000000000' ]]; then exit 0; fi
+          git fetch --no-tags --depth=1 origin "$BEFORE_SHA"
+          if ! git diff --name-only --diff-filter=A "$BEFORE_SHA" "$GITHUB_SHA" -- "$request" | grep -Fxq "$request"; then exit 0; fi
+          python -c 'import json,sys; assert json.load(open(sys.argv[1])) == {"id":"owner-20261129-editorial-render-01","scope":"draft_only","max_spend_brl":0,"editorial_revision":"editorial-docket-v1"}' "$request"
+          echo 'requested=true' >> "$GITHUB_OUTPUT"
   draft:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'push'
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'push' || needs.test.outputs.render_requested == 'true')
     needs: test
     runs-on: ubuntu-latest
     timeout-minutes: 35
