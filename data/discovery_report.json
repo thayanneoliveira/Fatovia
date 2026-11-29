@@ -1,8 +1,19 @@
 {
-  "generated_at": "2026-11-29T00:00:08.200423-03:00",
+  "generated_at": "2026-11-29T10:15:12.915975-03:00",
   "note": "Topic co-occurrence is not corroboration of an individual claim or proof of virality.",
   "publication_authorized": false,
   "signals": [
+    {
+      "id": "3c99c35d90b59dff62f0",
+      "published_at": "2026-11-29T07:12:00-03:00",
+      "source": "agencia_brasil",
+      "status": "discovery_only",
+      "title": "Futebol de botão sobrevive na era digital",
+      "topics": [
+        "tecnologia"
+      ],
+      "url": "https://agenciabrasil.ebc.com.br/cultura/noticia/2026-11/futebol-de-botao-sobrevive-na-era-digital"
+    },
     {
       "id": "9610cf4a1831206c6941",
       "published_at": "2026-11-28T13:19:00-03:00",
@@ -17,7 +28,7 @@
   ],
   "sources": {
     "agencia_brasil": {
-      "eligible_signals": 1,
+      "eligible_signals": 2,
       "status": "ok"
     },
     "ibge": {
@@ -39,6 +50,16 @@
       ],
       "status": "research_required",
       "topic": "saude"
+    },
+    {
+      "document_count": 1,
+      "explore_links": 0,
+      "source_count": 1,
+      "sources": [
+        "agencia_brasil"
+      ],
+      "status": "research_required",
+      "topic": "tecnologia"
     }
   ]
 }
