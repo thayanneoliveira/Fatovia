@@ -1085,7 +1085,13 @@
       "version": "a9ab7e30775280"
     }
   ],
-  "publishing": null,
+  "publishing": {
+    "format": "carousel",
+    "id": "camara:2658959",
+    "started_at": "2026-11-29T08:20:27.749403-03:00",
+    "status": "checkpointed",
+    "version": "312e525a513387"
+  },
   "reel_pending": [],
   "replacement_request": {
     "authorization": "owner_requested_replacement_after_manual_deletion_2026-11-15",
