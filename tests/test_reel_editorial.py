@@ -37,3 +37,71 @@ class EditorialDocketTests(unittest.TestCase):
     def test_no_forced_question(self):
         row={**self.r,"questions":[]}
         self.assertNotIn("Conte nos comentários",ed.build(row,self.now)["caption"])
+
+class SourceRecoveryTests(unittest.TestCase):
+    def setUp(self):
+        self.now=datetime.fromisoformat("2026-11-29T17:30:00-03:00")
+        self.d=ed.load_docket()
+        self.r=self.d["candidates"][0]
+    def response(self,status=200,body="",headers=None):
+        from unittest.mock import MagicMock
+        r=MagicMock()
+        r.__enter__.return_value=r
+        r.status_code=status
+        r.headers=headers if headers is not None else {"Content-Type":"text/html"}
+        r.iter_content.return_value=[body.encode()]
+        return r
+    def test_official_law_mirror_and_original_anchors(self):
+        from unittest.mock import Mock
+        s=self.r["sources"][2]
+        session=Mock()
+        session.get.side_effect=[self.response(403),self.response(body="<p>15.506 PNMCE CIMCE</p>")]
+        result=ed.verify_source(s,session)
+        self.assertTrue(ed.live_valid(result,s))
+        self.assertEqual(result["verified_url"],ed.LAW_MIRRORS[0])
+        self.assertEqual(result["attempts"][0]["http_status"],403)
+    def test_missing_anchor_not_transient(self):
+        from unittest.mock import Mock
+        session=Mock()
+        session.get.return_value=self.response(body="<p>14,9 30,6</p>")
+        result=ed.verify_source(self.r["sources"][0],session)
+        self.assertEqual(result["reason"],"missing_anchors")
+        self.assertFalse(result["transient"])
+        self.assertEqual(session.get.call_count,1)
+    def test_timeout_then_live(self):
+        import requests
+        from unittest.mock import Mock
+        session=Mock()
+        s=self.r["sources"][0]
+        session.get.side_effect=[requests.ReadTimeout(),self.response(body="<p>"+" ".join(s["anchors"])+"</p>")]
+        result=ed.verify_source(s,session)
+        self.assertTrue(ed.live_valid(result,s))
+        self.assertEqual(result["attempts"][0]["reason"],"ReadTimeout")
+    def test_redirect_to_untrusted_origin_rejected(self):
+        from unittest.mock import Mock
+        session=Mock()
+        session.get.return_value=self.response(302,headers={"Location":"https://example.org/fake"})
+        r=ed.verify_source(self.r["sources"][0],session)
+        self.assertEqual(r["reason"],"redirect_not_authorized")
+        self.assertFalse(r["transient"])
+    def test_cache_only_after_transient_and_never_release(self):
+        def unavailable(s):return {"url":s["url"],"mode":"failed","reason":"ReadTimeout","transient":True}
+        p,a=ed.select({},self.now,docket=self.d,check=unavailable)
+        self.assertIsNotNone(p)
+        self.assertFalse(p["publish_allowed"])
+        self.assertEqual(a[-1]["decision"],"selected_private_render_cache")
+        self.assertTrue(all(e["publish_allowed"] is False for e in a[-1]["evidence"]))
+        with self.assertRaisesRegex(ValueError,"live source check failed"):ed.reconstruct(p,self.now,check=unavailable)
+        p,a=ed.select({},self.now,docket=self.d,check=lambda s:{**unavailable(s),"transient":False})
+        self.assertIsNone(p)
+        self.assertEqual(a[-1]["evidence"][0]["reason"],"ReadTimeout")
+    def test_expired_cache_never_renewed(self):
+        p=ed.build(self.r,self.now)
+        s=self.r["sources"][0]
+        self.assertIsNone(ed.draft_evidence(p,s,{"url":s["url"],"mode":"failed","transient":True},self.now+timedelta(days=3)))
+    def test_cache_cannot_replace_unrelated_source_or_changed_anchors(self):
+        p=ed.build(self.r,self.now)
+        s={**self.r["sources"][0],"anchors":["14,9"]}
+        self.assertIsNone(ed.draft_evidence(p,s,{"url":s["url"],"mode":"failed","transient":True},self.now))
+        s=self.r["sources"][0]
+        self.assertIsNone(ed.draft_evidence({**p,"id":"reel:editorial-other"},s,{"url":s["url"],"mode":"failed","transient":True},self.now))

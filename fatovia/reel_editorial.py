@@ -1,7 +1,9 @@
 """Independent Reel editorial docket. Never consumes the carousel pending queue.
 A candidate is a researched manuscript, NOT an approval to publish.
 """
-import hashlib,json,re
+import hashlib,json,re,unicodedata
+from urllib.parse import urljoin
+from .preview_evidence import cached_source,TRANSIENT_HTTP
 from datetime import datetime
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -33,20 +35,73 @@ def score(row):
 def trusted_url(url):
     p=urlsplit(url)
     h=p.hostname or ""
-    return p.scheme=="https" and not p.username and not p.password and p.port in (None,443) and (h.endswith(".gov.br") or h=="gov.br" or h in {"www.iea.org","www.ilo.org","www.oecd.org","www.worldbank.org","www.imf.org","www.who.int","www.bcb.gov.br","www.ibge.gov.br"})
-def verify_source(s,session=requests):
-    if not trusted_url(s["url"]):return False
+    return p.scheme=="https" and not p.username and not p.password and p.port in (None,443) and (h.endswith(".gov.br") or h=="gov.br" or h in {"www2.camara.leg.br","legis.senado.gov.br","www.iea.org","www.ilo.org","www.oecd.org","www.worldbank.org","www.imf.org","www.who.int","www.bcb.gov.br","www.ibge.gov.br"})
+# Explicit same-law mirrors, not arbitrary search results or substitute claims.
+LAW_URL="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15506.htm"
+LAW_MIRRORS=("https://www2.camara.leg.br/legin/fed/lei/2026/lei-15506-16-setembro-2026-799928-publicacaooriginal-181356-pl.html","https://legis.senado.gov.br/norma/43923839")
+def normalized(s):
+    return " ".join(unicodedata.normalize("NFKC",s).casefold().split())
+def probe(url,anchors,session):
+    result={"url":url}
+    if not trusted_url(url):return {**result,"reason":"untrusted_url","transient":False}
     try:
-        with session.get(s["url"],timeout=(8,25),stream=True,allow_redirects=False) as r:
-            if r.status_code!=200:return False
-            raw=bytearray()
-            for part in r.iter_content(65536):
-                raw.extend(part)
-                if len(raw)>5_000_000:return False
-            texts=[source_text(raw.decode(enc,errors="replace")) for enc in ("utf-8","latin-1")]
-            if not all(any(a.casefold() in t for t in texts) for a in s["anchors"]):return False
-            return {"name":s["name"],"url":s["url"],"sha256":hashlib.sha256(raw).hexdigest(),"mode":"live"}
-    except (requests.RequestException,OSError,ValueError):return False
+        # Only follow same-host HTTPS redirects with identical path apart from trailing slash.
+        current=url
+        for hop in range(3):
+            with session.get(current,timeout=(8,20),stream=True,allow_redirects=False,headers={"User-Agent":"FatoVia-Editorial/1.1 (public-source verification)","Accept":"text/html,application/xhtml+xml"}) as r:
+                status=r.status_code
+                if status in (301,302,303,307,308):
+                    target=urljoin(current,r.headers.get("Location",""))
+                    a,b=urlsplit(current),urlsplit(target)
+                    if not trusted_url(target) or a.hostname!=b.hostname or a.path.rstrip("/")!=b.path.rstrip("/") or a.query!=b.query or target==current:
+                        return {**result,"reason":"redirect_not_authorized","http_status":status,"transient":False}
+                    current=target
+                    continue
+                if status!=200:return {**result,"reason":"http_error","http_status":status,"transient":status in TRANSIENT_HTTP}
+                ct=r.headers.get("Content-Type","").lower()
+                if not any(x in ct for x in ("text/html","application/xhtml+xml")):return {**result,"reason":"unexpected_content_type","transient":False}
+                raw=bytearray()
+                for part in r.iter_content(65536):
+                    raw.extend(part)
+                    if len(raw)>5_000_000:return {**result,"reason":"response_too_large","transient":False}
+                texts=[normalized(source_text(raw.decode(enc,errors="replace"))) for enc in ("utf-8","latin-1")]
+                missing=[a for a in anchors if not any(normalized(a) in t for t in texts)]
+                if missing:return {**result,"reason":"missing_anchors","missing_anchors":missing,"http_status":200,"transient":False}
+                return {**result,"mode":"live","resolved_url":current,"sha256":hashlib.sha256(raw).hexdigest(),"http_status":200}
+        return {**result,"reason":"redirect_limit","transient":False}
+    except requests.exceptions.SSLError:return {**result,"reason":"tls_error","transient":False}
+    except (requests.Timeout,requests.ConnectionError) as exc:return {**result,"reason":type(exc).__name__,"transient":True}
+    except (requests.RequestException,OSError,ValueError) as exc:return {**result,"reason":type(exc).__name__,"transient":False}
+def verify_source(s,session=requests):
+    # A successful official mirror must independently contain every original anchor.
+    # Never treat a missing anchor, 404, TLS error, or changed content as transient.
+    attempts=[]
+    endpoints=[s["url"]]
+    if s["url"]==LAW_URL and set(s["anchors"])=={"15.506","PNMCE","CIMCE"}:endpoints.extend(LAW_MIRRORS)
+    for url in endpoints:
+        r=probe(url,s["anchors"],session);attempts.append(r)
+        if r.get("mode")=="live":
+            return {"name":s["name"],"url":s["url"],"mode":"live","verified_url":r["resolved_url"],"sha256":r["sha256"],"attempts":attempts}
+        if not r.get("transient"):break
+        # Retry at most once for transport errors/5xx; not rate limit or access denial.
+        if r.get("http_status") in (408,500,502,503,504) or r.get("reason") in ("Timeout","ReadTimeout","ConnectTimeout","ConnectionError"):
+            r=probe(url,s["anchors"],session);attempts.append(r)
+            if r.get("mode")=="live":return {"name":s["name"],"url":s["url"],"mode":"live","verified_url":r["resolved_url"],"sha256":r["sha256"],"attempts":attempts}
+            if not r.get("transient"):break
+    return {"name":s["name"],"url":s["url"],"mode":"failed","reason":attempts[-1]["reason"],"transient":all(a.get("transient") is True for a in attempts),"attempts":attempts}
+def live_valid(result,s):
+    return isinstance(result,dict) and result.get("mode")=="live" and result.get("url")==s["url"] and re.fullmatch(r"[a-f0-9]{64}",str(result.get("sha256",""))) is not None
+def draft_evidence(plan,s,result,now):
+    # The old private-preview excerpts may support PRIVATE RENDERING ONLY.
+    # The exact same dossier must still pass reconstruct() with live sources
+    # before host/queue; no cache is recognized by release or publishing.
+    if plan.get("id")!="reel:editorial-rare-earths-value-chain" or not isinstance(result,dict) or result.get("mode")!="failed" or result.get("transient") is not True or result.get("url")!=s["url"]:return None
+    # Bind cached evidence to the original reviewed anchors, not a changed or empty list.
+    preview=json.loads((ROOT/"data/reel_rare_earth_preview.json").read_text(encoding="utf-8"))
+    if s not in preview.get("sources",[]):return None
+    cached=cached_source(s,"rare-earths-20261128",now=now.date())
+    if not cached:return None
+    return {**cached,"mode":"private_render_cache","publish_allowed":False,"live_failure":result}
 def validate(row,now):
     if not re.fullmatch(r"[a-z0-9_-]+",row["id"]) or row.get("status")!="candidate" or row["topic"] not in TOPICS:raise ValueError("candidate identity")
     checked=datetime.fromisoformat(row["checked_at"])
@@ -93,11 +148,16 @@ def select(state,now,excluded=(),docket=None,check=verify_source):
     ranked.sort(key=lambda x:(-x[0]["relevance_score"],x[0]["id"],x[0]["version"]))
     for plan,row in ranked:
         evidence=[check(s) for s in plan["sources"]]
-        if all(isinstance(e,dict) and e.get("mode")=="live" and e.get("url")==s["url"] and re.fullmatch(r"[a-f0-9]{64}",str(e.get("sha256",""))) for e,s in zip(evidence,plan["sources"])):
-            audit.append({"id":plan["id"],"decision":"selected","score":plan["relevance_score"],"evidence":evidence})
+        resolved=[]
+        for s,e in zip(plan["sources"],evidence):
+            if live_valid(e,s):resolved.append(e)
+            else:resolved.append(draft_evidence(plan,s,e,now) or (e if isinstance(e,dict) else {"name":s["name"],"url":s["url"],"mode":"failed","reason":"no_detail"}))
+        if all(live_valid(e,s) or (e.get("mode")=="private_render_cache" and e.get("publish_allowed") is False) for e,s in zip(resolved,plan["sources"])):
+            cached=any(e.get("mode")=="private_render_cache" for e in resolved)
+            audit.append({"id":plan["id"],"decision":"selected_private_render_cache" if cached else "selected","score":plan["relevance_score"],"evidence":resolved,"publish_allowed":False})
             audit.extend({"id":p["id"],"decision":"lower_rank","score":p["relevance_score"]} for p,_ in ranked if p["id"]!=plan["id"] and not any(a["id"]==p["id"] for a in audit))
             return plan,audit
-        audit.append({"id":plan["id"],"decision":"source_not_verified","score":plan["relevance_score"]})
+        audit.append({"id":plan["id"],"decision":"source_not_verified","score":plan["relevance_score"],"evidence":resolved})
     return None,audit
 def reconstruct(plan,now,check=verify_source):
     if plan.get("scope")!="editorial_draft" or plan.get("editorial_revision")!=REVISION or rejected(plan.get("id")):raise ValueError("retired or rejected editorial plan")
@@ -110,5 +170,5 @@ def reconstruct(plan,now,check=verify_source):
     if len(rows)!=1:raise ValueError("editorial plan not reconstructible")
     for s in plan["sources"]:
         r=check(s)
-        if not isinstance(r,dict) or r.get("mode")!="live" or r.get("url")!=s["url"] or not re.fullmatch(r"[a-f0-9]{64}",str(r.get("sha256",""))):raise ValueError("live source check failed")
+        if not live_valid(r,s):raise ValueError("live source check failed: "+s["name"]+" / "+str(r.get("reason","unverified") if isinstance(r,dict) else "unverified"))
     return rows[0]
