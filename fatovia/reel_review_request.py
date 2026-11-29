@@ -6,6 +6,8 @@ REVIEW_FIELDS=("editorial_review","audio_review","visual_review","source_review"
 def validate(row,now=None):
     now=now or datetime.now(timezone.utc)
     if type(row.get("run_id")) is not int or row["run_id"]<=0:raise ValueError("factory run ID")
+    from .reel_editorial import rejected
+    if rejected(None,row["run_id"]):raise ValueError("owner rejected factory run")
     if row.get("scope")!="independent_final_media" or not isinstance(row.get("reviewer"),str) or not row["reviewer"].strip():raise ValueError("review identity")
     if any(row.get(k)!="approved" for k in REVIEW_FIELDS):raise ValueError("review incomplete")
     for k in ("video_sha256","script_sha256","caption_sha256","logo_sha256"):

@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "revision": "editorial-docket-v1",
+  "weights": {
+    "reflection": 25,
+    "daily_life": 25,
+    "curiosity": 20,
+    "timeliness": 15,
+    "sharing": 15
+  },
+  "minimum_score": 70,
+  "max_age_hours": 72,
+  "rejected": [
+    {
+      "id": "reel:camara-2658959",
+      "version": "6a53e3ef9ef43c",
+      "run_id": 46261729303,
+      "artifact_id": 15309839960,
+      "reason": "owner_rejected_topic_and_selection_process",
+      "date": "2026-11-29"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "rare-earths-value-chain",
+      "title": "O Brasil tem a riqueza. Mas quem ganha com ela?",
+      "topic": "economia",
+      "checked_at": "2026-11-28T21:45:12-03:00",
+      "status": "candidate",
+      "public_connection": "Política nacional de minerais críticos, industrialização e comércio exterior.",
+      "reason": "Contradição entre potencial mineral brasileiro e domínio industrial; conexão direta com eletrônicos e escolhas de política econômica.",
+      "scores": {
+        "reflection": 5,
+        "daily_life": 4,
+        "curiosity": 5,
+        "timeliness": 4,
+        "sharing": 4
+      },
+      "approach": "discovery",
+      "approach_reason": "A contradição entre recursos geológicos e domínio industrial explica o dilema.",
+      "signals": {
+        "contradiction": 5,
+        "curiosity": 5,
+        "tradeoff": 5,
+        "evidence": 4,
+        "mechanism": 3
+      },
+      "source_status": "needs_live_revalidation",
+      "sources": [
+        {
+          "name": "ANM",
+          "url": "https://www.gov.br/anm/pt-br/assuntos/noticias/autorizacoes-de-pesquisa-para-terras-raras-tiveram-um-aumento-de-485-4-entre-2021-e-2025-veja-dados-no-portal-de-minerais-criticos-e-estrategicos/",
+          "anchors": [
+            "14,9",
+            "30,6",
+            "uma das maiores reservas mundiais"
+          ]
+        },
+        {
+          "name": "IEA",
+          "url": "https://www.iea.org/reports/rare-earth-elements/executive-summary",
+          "anchors": [
+            "sintered permanent magnets",
+            "94%",
+            "2024",
+            "wind turbines"
+          ]
+        },
+        {
+          "name": "Planalto",
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15506.htm",
+          "anchors": [
+            "15.506",
+            "PNMCE",
+            "CIMCE"
+          ]
+        }
+      ],
+      "beats": [
+        "O celular que você está usando agora pode conter elementos que existem em abundância no subsolo brasileiro.",
+        "Ele pode conter terras raras. Esses elementos ajudam a fabricar ímãs usados em eletrônicos, motores elétricos e turbinas eólicas.",
+        "E o Brasil possui uma das maiores reservas do planeta. Então por que ter o minério não basta?",
+        "Imagine vender cacau e comprar de volta chocolate. Quem fica com o valor criado pela transformação?",
+        "Com as terras raras, a lógica é parecida. Entre a mina e o ímã, existem várias etapas industriais complexas.",
+        "Em dois mil e vinte e cinco, o Brasil exportou quase quinze milhões de dólares em concentrados de terras raras.",
+        "No mesmo ano, importou mais de trinta milhões em produtos da transformação desses elementos. São categorias diferentes, mas ajudam a entender o desafio.",
+        "A China, por sua vez, dominava a produção mundial de ímãs permanentes sinterizados, com noventa e quatro por cento em dois mil e vinte e quatro.",
+        "Em setembro de dois mil e vinte e seis, o Brasil instituiu uma política nacional para minerais críticos e estratégicos.",
+        "Exportar pode atrair investimentos e gerar receitas mais cedo. Industrializar pode agregar valor, mas exige capital, tecnologia, tempo e cuidado ambiental.",
+        "Parcerias internacionais com processamento local e transferência de tecnologia também podem fazer parte do caminho.",
+        "A questão não é só quanto minério temos. É quanto valor conseguimos gerar com ele. Exportar, industrializar ou combinar os dois caminhos?"
+      ],
+      "questions": [
+        "Exportar, industrializar ou combinar os dois caminhos?"
+      ],
+      "shot_kinds": [
+        "phone",
+        "technologies",
+        "deposit",
+        "cocoa",
+        "chain",
+        "exports",
+        "imports",
+        "magnets",
+        "law",
+        "choices",
+        "partnership",
+        "reflection"
+      ],
+      "art_profile": "minerals_value_chain",
+      "manuscript_origin": "reconstructed_from_previous_editorial_reference_not_exact_approved_original",
+      "claim_sources": [
+        {
+          "lines": [
+            1,
+            2,
+            4
+          ],
+          "sources": [
+            "ANM",
+            "IEA"
+          ]
+        },
+        {
+          "lines": [
+            5,
+            6
+          ],
+          "sources": [
+            "ANM"
+          ]
+        },
+        {
+          "lines": [
+            7
+          ],
+          "sources": [
+            "IEA"
+          ]
+        },
+        {
+          "lines": [
+            8
+          ],
+          "sources": [
+            "Planalto"
+          ]
+        },
+        {
+          "lines": [
+            9,
+            10
+          ],
+          "sources": [
+            "ANM",
+            "IEA",
+            "Planalto"
+          ]
+        }
+      ],
+      "caption_context": "Ter reservas minerais é diferente de dominar o processamento industrial. Os dados de comércio de 2025 são categorias distintas, e a concentração chinesa citada refere-se a ímãs permanentes sinterizados em 2024."
+    }
+  ],
+  "research_note": "Initial migration carries one reconstructed source dossier. Do not claim three-way comparison or exact approved manuscript recovery. Supervisor expands and compares independently researched candidates, preserving versions and rejected history."
+}
