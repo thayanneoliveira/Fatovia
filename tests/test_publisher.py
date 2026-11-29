@@ -215,11 +215,10 @@ class PublishTests(unittest.TestCase):
             with patch("fatovia.publisher.STATE_PATH", Path(folder) / "state.json"):
                 prepare(self.state, NOW, CFG)
                 with patch("fatovia.publisher.verify_media"):
-                    with self.assertRaises(requests.Timeout):
-                        deliver(self.state, NOW, CFG, client=meta, source_check=lambda item: True)
-                self.assertEqual(self.state["publishing"]["status"], "uncertain")
-                again = prepare(self.state, NOW, CFG)
-                self.assertEqual(again["action"], "reconcile")
+                    result=deliver(self.state,NOW,CFG,client=meta,source_check=lambda item: True)
+                self.assertEqual(result["kind"],"prepublish")
+                self.assertIsNone(self.state["publishing"])
+                self.assertEqual(meta.published,[])
 
     def test_post_ja_registrado_nao_e_repetido(self):
         self.state["published"].append({
@@ -288,3 +287,60 @@ class RejectedQueueTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class TransactionRecoveryTests(PublishTests):
+    def test_staging_never_posts_and_checkpoint_has_container(self):
+        from fatovia.publisher import stage_delivery,publish_staged
+        meta=FakeMeta()
+        with tempfile.TemporaryDirectory() as folder,patch("fatovia.publisher.STATE_PATH",Path(folder)/"state.json"),patch("fatovia.publisher.verify_media"):
+            prepare(self.state,NOW,CFG)
+            r=stage_delivery(self.state,NOW,CFG,client=meta,source_check=lambda item:True)
+            self.assertEqual(r["action"],"staged")
+            self.assertEqual(meta.published,[])
+            self.assertEqual(self.state["publishing"]["status"],"publish_pending")
+            self.assertEqual(self.state["publishing"]["container_id"],r["container_id"])
+            self.assertEqual(publish_staged(self.state,NOW,CFG,client=meta)["action"],"published")
+    def test_legacy_uncertain_held_after_read_only_history_check(self):
+        from fatovia import multiformat as mf
+        with tempfile.TemporaryDirectory() as folder,patch("fatovia.publisher.STATE_PATH",Path(folder)/"state.json"):
+            prepare(self.state,NOW,CFG)
+            self.state["publishing"].pop("protocol")
+            self.state["publishing"]["status"]="uncertain"
+            meta=FakeMeta()
+            self.assertEqual(reconcile(self.state,NOW,CFG,client=meta)["kind"],"uncertain")
+            self.assertIsNone(self.state["publishing"])
+            self.assertTrue(mf.blocked_item(self.state,self.state["pending"][0],NOW))
+            self.assertTrue(mf.blocked_item(self.state,{**self.state["pending"][0],"version":"new"},NOW))
+            self.assertEqual(meta.published,[])
+            self.assertEqual(len(mf.reserved_history(self.state)),1)
+    def test_failed_final_post_never_replays_and_can_recover(self):
+        from fatovia.publisher import stage_delivery,publish_staged,reconcile_holds
+        meta=FakeMeta()
+        with tempfile.TemporaryDirectory() as folder,patch("fatovia.publisher.STATE_PATH",Path(folder)/"state.json"),patch("fatovia.publisher.verify_media"):
+            prepare(self.state,NOW,CFG)
+            stage_delivery(self.state,NOW,CFG,client=meta,source_check=lambda item:True)
+            with patch.object(meta,"publish",side_effect=requests.Timeout) as call:
+                with self.assertRaises(requests.Timeout):publish_staged(self.state,NOW,CFG,client=meta)
+                with self.assertRaises(PublicationError):publish_staged(self.state,NOW,CFG,client=meta)
+                self.assertEqual(call.call_count,1)
+            self.assertEqual(reconcile(self.state,NOW,CFG,client=meta)["kind"],"uncertain")
+            meta.existing_media={"id":"verified","permalink":"https://www.instagram.com/p/mock/","timestamp":NOW.isoformat()}
+            self.assertEqual(reconcile_holds(self.state,NOW,CFG,client=meta),["verified"])
+            self.assertEqual(self.state["publication_holds"][0]["resolution"],"published_verified")
+            self.assertEqual(self.state["published"][0]["media_id"],"verified")
+            self.assertEqual(meta.published,[])
+    def test_known_failure_only_blocks_affected_revision_with_bounded_retry(self):
+        from datetime import timedelta
+        from fatovia import multiformat as mf
+        from fatovia.publisher import hold_transaction
+        with tempfile.TemporaryDirectory() as folder,patch("fatovia.publisher.STATE_PATH",Path(folder)/"state.json"):
+            prepare(self.state,NOW,CFG)
+            a=self.state["pending"][0]
+            hold_transaction(self.state,a,NOW,"prepublish","wait_children")
+            self.assertTrue(mf.blocked_item(self.state,a,NOW))
+            self.assertFalse(mf.blocked_item(self.state,{**a,"id":"camara:999"},NOW))
+            self.assertFalse(mf.blocked_item(self.state,a,NOW+timedelta(days=1)))
+            self.assertEqual(mf.reserved_history(self.state),[])
+            self.state["publishing"]=dict(self.state["publication_holds"][0]["transaction"])
+            hold_transaction(self.state,a,NOW+timedelta(days=1),"prepublish","wait_children")
+            self.assertTrue(mf.blocked_item(self.state,a,NOW+timedelta(days=2)))

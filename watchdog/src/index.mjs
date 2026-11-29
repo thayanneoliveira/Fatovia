@@ -42,25 +42,37 @@ export function decideProduction(state,policy,runs,now,gate){
   if(!Array.isArray(state.published)||!Array.isArray(state.pending)||!Array.isArray(state.reel_pending)||!Array.isArray(runs))return out("invalid_snapshot","attention");
   if((state.blackout_dates||[]).includes(day))return out("blackout");
   if(runs.some(r=>r.status!=="completed"))return out("workflow_active");
-  if(state.publishing)return out("transaction_requires_reconciliation","attention");
   const fmt=({8:"carousel",11:"carousel",14:"reel",17:"carousel",20:"carousel"})[h];
   if(!fmt||m>40)return out("outside_window");
   if(m<20)return out("primary_schedule_grace");
   const localDate=x=>new Date(Date.parse(x)-10800000).toISOString().slice(0,10);
   const localHour=x=>new Date(Date.parse(x)-10800000).getUTCHours();
   if(state.published.some(x=>!x.published_at||!Number.isFinite(Date.parse(x.published_at))||Date.parse(x.published_at)>t))return out("invalid_history","attention");
-  const today=state.published.filter(x=>localDate(x.published_at)===day);
+  const attempts=runs.filter(r=>r.event!=="push"&&r.created_at&&Number.isFinite(Date.parse(r.created_at))&&localDate(r.created_at)===day&&localHour(r.created_at)===h);
+  if(state.publishing){
+    if(attempts.filter(r=>r.event==="workflow_dispatch").length>=2||attempts.length>=4)return out("retry_budget_reached","attention");
+    if(attempts.some(r=>t-Date.parse(r.updated_at||r.created_at)<10*60000))return out("recent_attempt_cooldown");
+    return out("transaction_requires_reconciliation","dispatch");
+  }
+  const holds=state.publication_holds||[];
+  if(!Array.isArray(holds)||holds.some(x=>!x.transaction||!Number.isFinite(Date.parse(x.transaction.started_at))||!Number.isFinite(Date.parse(x.held_at))||!["uncertain","prepublish"].includes(x.kind)))return out("invalid_publication_holds","attention");
+  const unresolved=holds.filter(x=>x.resolution==null);
+  const reservations=unresolved.filter(x=>x.kind==="uncertain").map(x=>({published_at:x.transaction.started_at,format:x.transaction.format||"carousel"}));
+  const today=[...state.published,...reservations].filter(x=>localDate(x.published_at)===day);
   if(today.length>=5||today.filter(x=>(x.format||"carousel")===fmt).length>=caps[fmt])return out("quota_reached");
   if(today.some(x=>localHour(x.published_at)===h))return out("slot_already_published");
   if(today.some(x=>t-Date.parse(x.published_at)<3*3600000))return out("minimum_gap");
   const ids=fmt==="reel"?owner.reel_ids:owner.carousel_ids;
   const eligible=(fmt==="reel"?state.reel_pending:state.pending).some(x=>{
     if(x.status!=="ready"||(owner.excluded_ids||[]).includes(x.id)||state.published.some(p=>p.id===x.id&&p.version===x.version))return false;
+    const related=unresolved.filter(a=>a.transaction.id===x.id);
+    if(related.some(a=>a.kind==="uncertain"))return false;
+    const exact=related.filter(a=>a.transaction.version===x.version);
+    if(exact.length>=2||exact.some(a=>localDate(a.held_at)>=day))return false;
     if(fmt==="carousel")return x.template_revision===PRODUCTION_CAROUSEL_REVISION&&((ids||[]).includes(x.id)||(policy.criteria_authorization?.status==="enabled_after_ci"&&policy.criteria_authorization?.carousel===true&&/^(?:camara:\d+|civic:(?:selic|ipca|emprego|energia))$/.test(x.id)));
     return (policy.approved_items||[]).some(p=>p.id===x.id&&p.version===x.version&&p.format==="reel")&&((ids||[]).includes(x.id)||(policy.v6_authorization?.status==="enabled_after_ci"&&policy.v6_authorization?.owner_profile_approved===true&&x.voice==="Algenib"&&x.visual_revision==="V6"));
   });
   if(!eligible)return out("no_eligible_candidate");
-  const attempts=runs.filter(r=>r.event!=="push"&&r.created_at&&Number.isFinite(Date.parse(r.created_at))&&localDate(r.created_at)===day&&localHour(r.created_at)===h);
   if(attempts.some(r=>["failure","timed_out","action_required","startup_failure"].includes(r.conclusion)))return out("failure_requires_diagnosis","attention");
   if(attempts.filter(r=>r.event==="workflow_dispatch").length>=2||attempts.length>=4)return out("retry_budget_reached","attention");
   if(attempts.some(r=>t-Date.parse(r.updated_at||r.created_at)<10*60000))return out("recent_attempt_cooldown");
@@ -69,7 +81,7 @@ export function decideProduction(state,policy,runs,now,gate){
 
 const BASE="https://api.github.com/repos/thayanneoliveira/Fatovia";
 const WORKFLOW="/actions/workflows/publish.yml";
-export const REVISION="watchdog-production-v6";
+export const REVISION="watchdog-production-v7";
 
 class CheckError extends Error {
   constructor(stage,reason){super(reason);this.stage=stage;this.reason=reason;}
