@@ -1,0 +1,20 @@
+{
+  "date": "2026-11-29",
+  "incident_date": "2026-11-28",
+  "cause": "production watchdog accepted retired didactic-v4 while publisher and eight ready candidates used premium-editorial-v1",
+  "evidence": {
+    "confirmed_publication": {
+      "run": 46139396289,
+      "media_id": "17955796263304195",
+      "permalink": "https://www.instagram.com/p/DgSIoLlkVQ9/"
+    },
+    "late_scheduled_idle_run": 46177942378,
+    "cloudflare_reason": "no_eligible_candidate",
+    "cloudflare_mode": "active",
+    "github_read": "ok",
+    "gate_enabled": true
+  },
+  "correction": "align production watchdog with current premium revision and authorized civic IDs; regression test compares renderer revision; no publisher gates changed",
+  "status": "fix_pending_ci_and_live_recovery",
+  "max_spend_brl": 0
+}

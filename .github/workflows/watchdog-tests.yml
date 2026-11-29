@@ -1,8 +1,8 @@
 name: FatoVia | Watchdog tests
 on:
   push:
-    branches: [main, fix/autonomy-chain-20261127, fix/reel-factory-recovery-20261127, fix/gemini-free-tier-attestation-20261127]
-    paths: ["watchdog/**", ".github/workflows/watchdog-tests.yml"]
+    branches: [main, fix/watchdog-premium-carousel-20261129, fix/autonomy-chain-20261127, fix/reel-factory-recovery-20261127, fix/gemini-free-tier-attestation-20261127]
+    paths: ["watchdog/**", ".github/workflows/watchdog-tests.yml", "fatovia/premium_carousel.py", "fatovia/multiformat.py"]
   workflow_dispatch:
 permissions:
   contents: read

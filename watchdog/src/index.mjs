@@ -31,6 +31,8 @@ export function decide(state,policy,runs,now,gate){
   return out("missed_or_unfulfilled_slot","dispatch");
 }
 
+export const PRODUCTION_CAROUSEL_REVISION="premium-editorial-v1";
+
 export function decideProduction(state,policy,runs,now,gate){
   const t=now.getTime(), local=new Date(t-10800000), day=local.toISOString().slice(0,10), h=local.getUTCHours(), m=local.getUTCMinutes();
   const out=(reason,action="observe")=>({action,reason,day});
@@ -54,7 +56,7 @@ export function decideProduction(state,policy,runs,now,gate){
   const ids=fmt==="reel"?owner.reel_ids:owner.carousel_ids;
   const eligible=(fmt==="reel"?state.reel_pending:state.pending).some(x=>{
     if(x.status!=="ready"||(owner.excluded_ids||[]).includes(x.id)||state.published.some(p=>p.id===x.id&&p.version===x.version))return false;
-    if(fmt==="carousel")return x.template_revision==="didactic-v4"&&((ids||[]).includes(x.id)||(policy.criteria_authorization?.status==="enabled_after_ci"&&policy.criteria_authorization?.carousel===true&&/^camara:\d+$/.test(x.id)));
+    if(fmt==="carousel")return x.template_revision===PRODUCTION_CAROUSEL_REVISION&&((ids||[]).includes(x.id)||(policy.criteria_authorization?.status==="enabled_after_ci"&&policy.criteria_authorization?.carousel===true&&/^(?:camara:\d+|civic:(?:selic|ipca|emprego|energia))$/.test(x.id)));
     return (policy.approved_items||[]).some(p=>p.id===x.id&&p.version===x.version&&p.format==="reel")&&((ids||[]).includes(x.id)||(policy.v6_authorization?.status==="enabled_after_ci"&&policy.v6_authorization?.owner_profile_approved===true&&x.voice==="Algenib"&&x.visual_revision==="V6"));
   });
   if(!eligible)return out("no_eligible_candidate");
@@ -67,7 +69,7 @@ export function decideProduction(state,policy,runs,now,gate){
 
 const BASE="https://api.github.com/repos/thayanneoliveira/Fatovia";
 const WORKFLOW="/actions/workflows/publish.yml";
-export const REVISION="watchdog-production-v5";
+export const REVISION="watchdog-production-v6";
 
 class CheckError extends Error {
   constructor(stage,reason){super(reason);this.stage=stage;this.reason=reason;}
