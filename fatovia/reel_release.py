@@ -9,7 +9,7 @@ from .engine import load,save,now_local
 from .evidence import verify_live
 from .editorial_audit import approved
 from .reel_factory import build_plan
-from .didactic import reviewed
+from .reel_narrative import narrative_for
 from . import multiformat as mf
 REVIEWS=("editorial_review","audio_review","visual_review","source_review","technical_review","closing_review")
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
@@ -17,7 +17,7 @@ def release(bundle,review,stage,now=None,source_check=verify_live,editorial_chec
     now=now or now_local();bundle=Path(bundle);plan=load(bundle/"plan.json");report=load(bundle/"report.json")
     item=plan["source"]
     if not editorial_check(item,now) or not source_check(item):raise ValueError("source review expired or changed")
-    if plan!=build_plan(item,reviewed(item)):raise ValueError("plan not reconstructible from reviewed source")
+    if plan!=build_plan(item,narrative_for(item)):raise ValueError("plan not reconstructible from reviewed source")
     file=bundle/"reel.mp4";digest=sha(file);policy=load("data/multiformat_experiment.json");state=load("data/state.json")
     if not (review.get("reviewer") and review.get("scope")=="independent_final_media" and all(review.get(k)=="approved" for k in REVIEWS)
         and review.get("video_sha256")==report.get("video_sha256")==digest and review.get("script_sha256")==report.get("script_sha256")==plan["script_sha256"]
