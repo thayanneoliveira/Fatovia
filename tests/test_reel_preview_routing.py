@@ -26,3 +26,14 @@ class PreviewRoutingTests(unittest.TestCase):
             (p/"report.json").write_text(json.dumps(report));self.assertEqual(verify(path,True),EXPECTED_ID)
             (p/"reel.mp4").write_bytes(b"wrong video")
             with self.assertRaises(ValueError):verify(path,True)
+
+    def test_anm_canonical_url_and_source_diagnostics(self):
+        from fatovia.reel_preview import preview_plan
+        from unittest.mock import Mock
+        seen=[]
+        def check(source):
+            seen.append(source["name"])
+            if source["name"]=="ANM":self.assertTrue(source["url"].endswith("/"))
+            return source["name"]!="ANM"
+        with self.assertRaisesRegex(ValueError,"ANM"):preview_plan(check)
+        self.assertEqual(seen,["ANM","IEA","Planalto"])
