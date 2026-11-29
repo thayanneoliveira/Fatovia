@@ -22,7 +22,8 @@ jobs:
       - run: python -m compileall -q fatovia
       - run: python -m unittest discover -s tests -v
   draft:
-    if: github.ref == 'refs/heads/main'
+    # Retired on owner manual handoff; keep source and tests for historical audit.
+    if: ${{ false }}
     needs: test
     runs-on: ubuntu-latest
     timeout-minutes: 35

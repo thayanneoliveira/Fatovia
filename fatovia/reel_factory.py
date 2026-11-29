@@ -59,6 +59,8 @@ def main():
     ap=argparse.ArgumentParser();ap.add_argument("--out",type=Path,required=True);ap.add_argument("--preview",action="store_true");args=ap.parse_args()
     policy=load("data/multiformat_experiment.json")
     if args.preview:
+        if "reel:editorial-rare-earths-value-chain" in (policy.get("owner_per_content_authorization") or {}).get("excluded_ids",[]):
+            print("MANUAL_ONLY_REEL_PREVIEW_RETIRED");return
         from .reel_preview import preview_plan
         plan=preview_plan()
     else:
