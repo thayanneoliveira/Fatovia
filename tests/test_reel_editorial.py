@@ -132,3 +132,28 @@ class LockedScriptTests(unittest.TestCase):
         item["format"]="reel";policy=load("data/multiformat_experiment.json")
         self.assertFalse(owner_authorized({**item,"version":"7ca5b71659427b"},policy))
         self.assertFalse(owner_authorized({**item,"script_sha256":"0"*64},policy))
+
+class PriorSourceApprovalTests(unittest.TestCase):
+    def setUp(self):
+        self.now=datetime.fromisoformat("2026-11-29T20:00:00-03:00")
+        self.p=ed.build(ed.load_docket()["candidates"][0],self.now)
+        self.run=46313412606
+        self.video="8f809b3c7055f6c0da0056085558537f66121db61a6199f215fd8e7c1105f504"
+    def test_exact_approved_revision_reuses_prior_validation(self):
+        from unittest.mock import Mock
+        check=Mock(side_effect=AssertionError("unnecessary network call"))
+        self.assertEqual(ed.reconstruct(self.p,self.now,check=check,run_id=self.run,video_sha256=self.video),self.p)
+        check.assert_not_called()
+    def test_wrong_run_or_video_rejected(self):
+        for run,video in ((self.run+1,self.video),(self.run,"0"*64)):
+            with self.assertRaisesRegex(ValueError,"source approval identity"):
+                ed.reconstruct(self.p,self.now,check=lambda s:False,run_id=run,video_sha256=video)
+    def test_changed_sources_claims_caption_or_script_rejected(self):
+        for k,v in (("sources",[]),("claim_sources",[]),("caption","changed"),("script","changed")):
+            with self.assertRaises(ValueError):ed.reconstruct({**self.p,k:v},self.now,check=lambda s:False,run_id=self.run,video_sha256=self.video)
+    def test_expired_approval_returns_to_live_gate(self):
+        with self.assertRaisesRegex(ValueError,"live source check failed"):
+            ed.reconstruct(self.p,self.now+timedelta(hours=5),check=lambda s:False,run_id=self.run,video_sha256=self.video)
+    def test_no_provenance_uses_live_gate(self):
+        with self.assertRaisesRegex(ValueError,"live source check failed"):
+            ed.reconstruct(self.p,self.now,check=lambda s:False)

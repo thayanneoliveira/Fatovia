@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "approvals": [
+    {
+      "id": "reel:editorial-rare-earths-value-chain",
+      "version": "dcd64bbbc3fc9b",
+      "run_id": 46313412606,
+      "artifact_id": 15331001240,
+      "video_sha256": "8f809b3c7055f6c0da0056085558537f66121db61a6199f215fd8e7c1105f504",
+      "script_sha256": "8b08166c90b244b701c70431d27043523bddff98df8a124e48c84272f9e8e3b9",
+      "dossier_sha256": "865a239c9b4802aad55ec95d9cd1247dc1499d2e971a50900c5ba56a5632e591",
+      "caption_sha256": "fe00f26a0d7912483d2e4bb49ca0266ab450adaa5ddb04fddbfb886e0b5947b3",
+      "sources": [
+        {
+          "name": "ANM",
+          "url": "https://www.gov.br/anm/pt-br/assuntos/noticias/autorizacoes-de-pesquisa-para-terras-raras-tiveram-um-aumento-de-485-4-entre-2021-e-2025-veja-dados-no-portal-de-minerais-criticos-e-estrategicos/",
+          "anchors": [
+            "14,9",
+            "30,6",
+            "uma das maiores reservas mundiais"
+          ]
+        },
+        {
+          "name": "IEA",
+          "url": "https://www.iea.org/reports/rare-earth-elements/executive-summary",
+          "anchors": [
+            "sintered permanent magnets",
+            "94%",
+            "2024",
+            "wind turbines"
+          ]
+        },
+        {
+          "name": "Planalto",
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15506.htm",
+          "anchors": [
+            "15.506",
+            "PNMCE",
+            "CIMCE"
+          ]
+        }
+      ],
+      "claim_sources": [
+        {
+          "lines": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "sources": [
+            "ANM",
+            "IEA"
+          ]
+        },
+        {
+          "lines": [
+            6,
+            7,
+            8
+          ],
+          "sources": [
+            "ANM",
+            "IEA"
+          ]
+        },
+        {
+          "lines": [
+            9,
+            10,
+            11
+          ],
+          "sources": [
+            "ANM",
+            "IEA",
+            "Planalto"
+          ]
+        }
+      ],
+      "decision": "approved",
+      "basis": "owner_confirmed_prior_editorial_source_validation",
+      "confirmed_on": "2026-11-29",
+      "expires_at": "2026-11-30T00:00:00-03:00",
+      "note": "Proprietária confirmou que a validação factual já foi realizada e não deve ser repetida. ANM e IEA foram relatadas como verificadas na conversa; o runner registrou falhas de acesso. Este registro é uma aprovação editorial humana, não uma resposta HTTP 200 nem prova de download das páginas. Não promove cache privado a evidência ao vivo. Não aprova áudio, mídia, hospedagem ou publicação."
+    }
+  ]
+}

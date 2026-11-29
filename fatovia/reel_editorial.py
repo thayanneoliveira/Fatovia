@@ -174,7 +174,28 @@ def select(state,now,excluded=(),docket=None,check=verify_source):
             return plan,audit
         audit.append({"id":plan["id"],"decision":"source_not_verified","score":plan["relevance_score"],"evidence":resolved})
     return None,audit
-def reconstruct(plan,now,check=verify_source):
+def approved_source_receipt(plan,now,run_id,video_sha256):
+    """Reuse explicitly recorded prior editorial approval for exact media only.
+    Do not confuse owner attestation with runner live verification or draft cache.
+    """
+    data=json.loads((ROOT/"data/reel_source_approvals.json").read_text(encoding="utf-8"))
+    if data.get("schema")!=1 or not isinstance(data.get("approvals"),list):raise ValueError("invalid source approval manifest")
+    rows=[r for r in data["approvals"] if r.get("id")==plan.get("id") and r.get("version")==plan.get("version")]
+    if not rows:return None
+    if len(rows)!=1:raise ValueError("ambiguous source approval")
+    r=rows[0]
+    expiry=datetime.fromisoformat(r["expires_at"])
+    if expiry.tzinfo is None or now>=expiry:return None
+    if r.get("confirmed_on")!=now.astimezone(expiry.tzinfo).date().isoformat():return None
+    if r.get("decision")!="approved" or r.get("basis")!="owner_confirmed_prior_editorial_source_validation" or r.get("run_id")!=run_id or r.get("video_sha256")!=video_sha256:
+        raise ValueError("source approval identity mismatch")
+    for key in ("id","version","script_sha256","dossier_sha256","sources","claim_sources"):
+        if r.get(key)!=plan.get(key):raise ValueError("source approval content mismatch: "+key)
+    if r.get("caption_sha256")!=hash_text(plan["caption"]) or hash_text(plan["script"])!=r["script_sha256"]:
+        raise ValueError("source approval text mismatch")
+    return r
+
+def reconstruct(plan,now,check=verify_source,*,run_id=None,video_sha256=None):
     if plan.get("scope")!="editorial_draft" or plan.get("editorial_revision")!=REVISION or rejected(plan.get("id"),version=plan.get("version")):raise ValueError("retired or rejected editorial plan")
     rows=[]
     for row in load_docket()["candidates"]:
@@ -183,6 +204,8 @@ def reconstruct(plan,now,check=verify_source):
             if rebuilt==plan:rows.append(rebuilt)
         except (ValueError,TypeError,KeyError,AttributeError):continue
     if len(rows)!=1:raise ValueError("editorial plan not reconstructible")
+    if run_id is not None and video_sha256 is not None and approved_source_receipt(plan,now,run_id,video_sha256):
+        return rows[0]
     for s in plan["sources"]:
         r=check(s)
         if not live_valid(r,s):raise ValueError("live source check failed: "+s["name"]+" / "+str(r.get("reason","unverified") if isinstance(r,dict) else "unverified"))
