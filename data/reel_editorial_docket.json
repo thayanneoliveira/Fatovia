@@ -18,9 +18,221 @@
       "artifact_id": 15309839960,
       "reason": "owner_rejected_topic_and_selection_process",
       "date": "2026-11-29"
+    },
+    {
+      "id": "reel:editorial-rare-earths-value-chain",
+      "version": "7ca5b71659427b",
+      "run_id": 46310353990,
+      "artifact_id": 15329219670,
+      "scope": "revision",
+      "reason": "owner_requested_rewrite_and_visual_correction",
+      "date": "2026-11-29"
     }
   ],
   "candidates": [
+    {
+      "id": "rare-earths-value-chain",
+      "title": "O Brasil tem a riqueza. Mas quem ganha com ela?",
+      "topic": "economia",
+      "checked_at": "2026-11-28T21:45:12-03:00",
+      "status": "candidate",
+      "public_connection": "Política nacional de minerais críticos, industrialização e comércio exterior.",
+      "reason": "Contradição entre potencial mineral brasileiro e domínio industrial; conexão direta com eletrônicos e escolhas de política econômica.",
+      "scores": {
+        "reflection": 5,
+        "daily_life": 4,
+        "curiosity": 5,
+        "timeliness": 4,
+        "sharing": 4
+      },
+      "approach": "discovery",
+      "approach_reason": "Curiosidade progressiva, descoberta, quebra de expectativa e analogia econômica, conforme roteiro reconstruído na conversa e correção solicitada.",
+      "signals": {
+        "contradiction": 5,
+        "curiosity": 5,
+        "tradeoff": 5,
+        "evidence": 4,
+        "mechanism": 3
+      },
+      "source_status": "needs_live_revalidation",
+      "sources": [
+        {
+          "name": "ANM",
+          "url": "https://www.gov.br/anm/pt-br/assuntos/noticias/autorizacoes-de-pesquisa-para-terras-raras-tiveram-um-aumento-de-485-4-entre-2021-e-2025-veja-dados-no-portal-de-minerais-criticos-e-estrategicos/",
+          "anchors": [
+            "14,9",
+            "30,6",
+            "uma das maiores reservas mundiais"
+          ]
+        },
+        {
+          "name": "IEA",
+          "url": "https://www.iea.org/reports/rare-earth-elements/executive-summary",
+          "anchors": [
+            "sintered permanent magnets",
+            "94%",
+            "2024",
+            "wind turbines"
+          ]
+        },
+        {
+          "name": "Planalto",
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15506.htm",
+          "anchors": [
+            "15.506",
+            "PNMCE",
+            "CIMCE"
+          ]
+        }
+      ],
+      "beats": [
+        "O celular que você está usando agora pode conter elementos que existem em abundância no subsolo brasileiro.",
+        "E é justamente por causa desses elementos que grandes potências estão disputando espaço no mercado mundial. São as chamadas terras raras.",
+        "Elas estão presentes em celulares, motores elétricos, turbinas eólicas e tecnologias militares.",
+        "Mas existe um detalhe curioso nessa história. Ter o minério não significa dominar a tecnologia.",
+        "Imagine que o Brasil venda cacau para outro país. Esse país transforma o cacau em chocolate e vende o produto de volta para nós.",
+        "Quem fica com o valor gerado pela transformação? Com as terras raras, existe uma discussão parecida.",
+        "Enquanto o Brasil possui uma das maiores reservas do mundo, a China domina grande parte do processamento e da fabricação de produtos de maior valor agregado, como os ímãs permanentes.",
+        "E é justamente nessa etapa que está uma parte importante do valor econômico e estratégico.",
+        "Ou seja: não basta extrair. A grande questão é quem pesquisa, processa, industrializa e transforma esse recurso em tecnologia.",
+        "É por isso que a discussão sobre terras raras não envolve apenas mineração. Ela envolve indústria, inovação, soberania e estratégia econômica.",
+        "No fim, a pergunta não é só se o Brasil tem riqueza no subsolo. A pergunta é: o país vai apenas exportar a matéria-prima ou também disputar o valor gerado por ela?",
+        "Qual estratégia você escolheria para o Brasil: exportar, industrializar ou combinar os dois caminhos?"
+      ],
+      "questions": [
+        "Qual estratégia você escolheria para o Brasil: exportar, industrializar ou combinar os dois caminhos?"
+      ],
+      "shot_kinds": [
+        "phone_story",
+        "global_market",
+        "applications",
+        "deposit_level",
+        "cocoa_trade",
+        "value_capture",
+        "brazil_china",
+        "magnets_industry",
+        "processing_chain",
+        "strategy",
+        "economic_choice",
+        "closing_choice"
+      ],
+      "art_profile": "minerals_story_v2",
+      "manuscript_origin": "owner_requested_reconstruction_20261129_preserves_supplied_opening_not_exact_missing_historical_middle",
+      "claim_sources": [
+        {
+          "lines": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "sources": [
+            "ANM",
+            "IEA"
+          ]
+        },
+        {
+          "lines": [
+            6,
+            7,
+            8
+          ],
+          "sources": [
+            "ANM",
+            "IEA"
+          ]
+        },
+        {
+          "lines": [
+            9,
+            10,
+            11
+          ],
+          "sources": [
+            "ANM",
+            "IEA",
+            "Planalto"
+          ]
+        }
+      ],
+      "caption_context": "Ter reservas minerais não equivale a dominar a tecnologia. O Brasil dispõe de grandes reservas de terras raras; a China concentra etapas industriais. Exportação e industrialização envolvem escolhas econômicas e tecnológicas.",
+      "research_support": [
+        {
+          "url": "https://www.iea.org/reports/rare-earth-elements/executive-summary",
+          "note": "IEA confirms strategic applications including defence, concentrated processing and magnet production; independent live semantic review still required."
+        },
+        {
+          "url": "https://www.usgs.gov/mission-areas/energy-and-minerals/science/minerals-and-american-energy",
+          "note": "USGS corroborates defence, renewable energy, cell phone and magnet applications. Supplemental editorial research, not a replacement for live production sources."
+        }
+      ],
+      "script_lock": "owner-reconstruction-20261129",
+      "visual_revision_detail": "minerals-story-v2-level-strata"
+    }
+  ],
+  "research_note": "Initial migration carries one reconstructed source dossier. Do not claim three-way comparison or exact approved manuscript recovery. Supervisor expands and compares independently researched candidates, preserving versions and rejected history.",
+  "research_comparison": [
+    {
+      "date": "2026-11-29",
+      "method": "owner_requested_research_cycle; editorial heuristic, not measured engagement; independent from carousel queue",
+      "entries": [
+        {
+          "id": "rare-earths-value-chain",
+          "scores": {
+            "reflection": 5,
+            "daily_life": 4,
+            "curiosity": 5,
+            "timeliness": 4,
+            "sharing": 4
+          },
+          "score": 89,
+          "decision": "production_candidate_subject_to_live_source_gate",
+          "reason": "Strong industrial value-chain contradiction, strategic technology and direct policy connection; authored manuscript and dedicated visual profile exist.",
+          "sources": [
+            "https://www.gov.br/anm/pt-br/assuntos/noticias/autorizacoes-de-pesquisa-para-terras-raras-tiveram-um-aumento-de-485-4-entre-2021-e-2025-veja-dados-no-portal-de-minerais-criticos-e-estrategicos/",
+            "https://www.iea.org/reports/rare-earth-elements/executive-summary",
+            "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15506.htm"
+          ]
+        },
+        {
+          "id": "energy-time-of-use",
+          "title": "Por que o horário de consumo pode mudar sua conta de luz?",
+          "scores": {
+            "reflection": 4,
+            "daily_life": 5,
+            "curiosity": 4,
+            "timeliness": 5,
+            "sharing": 4
+          },
+          "score": 88,
+          "decision": "research_only_requires_manuscript_and_visual_plan",
+          "reason": "ANEEL technical proposal from 09/11/2026; same consumption can yield different costs depending on hour. Needs current regulatory status recheck, balanced script and dedicated scene plan; do not treat as approved rule.",
+          "sources": [
+            "https://www.gov.br/aneel/pt-br/assuntos/noticias/2026/tarifa-hora-certa-proposta-preve-enquadramento-automatico-de-consumidores-que-usam-mais-de-500-kwh-mes"
+          ]
+        },
+        {
+          "id": "pix-automatico-control",
+          "title": "Pix Automático: conveniência e controle dos pagamentos",
+          "scores": {
+            "reflection": 3,
+            "daily_life": 5,
+            "curiosity": 4,
+            "timeliness": 2,
+            "sharing": 4
+          },
+          "score": 74,
+          "decision": "research_only_requires_manuscript_and_visual_plan",
+          "reason": "Recurring payments through prior consent; strong everyday application but older launch and no new event verified. BCB pages require JavaScript for some clients; source gate must independently pass before production.",
+          "sources": [
+            "https://www.bcb.gov.br/meubc/faqs/p/pix-automatico",
+            "https://www.bcb.gov.br/estabilidadefinanceira/pix-automatico"
+          ]
+        }
+      ]
+    }
+  ],
+  "superseded_manuscripts": [
     {
       "id": "rare-earths-value-chain",
       "title": "O Brasil tem a riqueza. Mas quem ganha com ela?",
@@ -159,68 +371,6 @@
         }
       ],
       "caption_context": "Ter reservas minerais é diferente de dominar o processamento industrial. Os dados de comércio de 2025 são categorias distintas, e a concentração chinesa citada refere-se a ímãs permanentes sinterizados em 2024."
-    }
-  ],
-  "research_note": "Initial migration carries one reconstructed source dossier. Do not claim three-way comparison or exact approved manuscript recovery. Supervisor expands and compares independently researched candidates, preserving versions and rejected history.",
-  "research_comparison": [
-    {
-      "date": "2026-11-29",
-      "method": "owner_requested_research_cycle; editorial heuristic, not measured engagement; independent from carousel queue",
-      "entries": [
-        {
-          "id": "rare-earths-value-chain",
-          "scores": {
-            "reflection": 5,
-            "daily_life": 4,
-            "curiosity": 5,
-            "timeliness": 4,
-            "sharing": 4
-          },
-          "score": 89,
-          "decision": "production_candidate_subject_to_live_source_gate",
-          "reason": "Strong industrial value-chain contradiction, strategic technology and direct policy connection; authored manuscript and dedicated visual profile exist.",
-          "sources": [
-            "https://www.gov.br/anm/pt-br/assuntos/noticias/autorizacoes-de-pesquisa-para-terras-raras-tiveram-um-aumento-de-485-4-entre-2021-e-2025-veja-dados-no-portal-de-minerais-criticos-e-estrategicos/",
-            "https://www.iea.org/reports/rare-earth-elements/executive-summary",
-            "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15506.htm"
-          ]
-        },
-        {
-          "id": "energy-time-of-use",
-          "title": "Por que o horário de consumo pode mudar sua conta de luz?",
-          "scores": {
-            "reflection": 4,
-            "daily_life": 5,
-            "curiosity": 4,
-            "timeliness": 5,
-            "sharing": 4
-          },
-          "score": 88,
-          "decision": "research_only_requires_manuscript_and_visual_plan",
-          "reason": "ANEEL technical proposal from 09/11/2026; same consumption can yield different costs depending on hour. Needs current regulatory status recheck, balanced script and dedicated scene plan; do not treat as approved rule.",
-          "sources": [
-            "https://www.gov.br/aneel/pt-br/assuntos/noticias/2026/tarifa-hora-certa-proposta-preve-enquadramento-automatico-de-consumidores-que-usam-mais-de-500-kwh-mes"
-          ]
-        },
-        {
-          "id": "pix-automatico-control",
-          "title": "Pix Automático: conveniência e controle dos pagamentos",
-          "scores": {
-            "reflection": 3,
-            "daily_life": 5,
-            "curiosity": 4,
-            "timeliness": 2,
-            "sharing": 4
-          },
-          "score": 74,
-          "decision": "research_only_requires_manuscript_and_visual_plan",
-          "reason": "Recurring payments through prior consent; strong everyday application but older launch and no new event verified. BCB pages require JavaScript for some clients; source gate must independently pass before production.",
-          "sources": [
-            "https://www.bcb.gov.br/meubc/faqs/p/pix-automatico",
-            "https://www.bcb.gov.br/estabilidadefinanceira/pix-automatico"
-          ]
-        }
-      ]
     }
   ]
 }

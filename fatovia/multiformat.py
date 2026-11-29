@@ -128,6 +128,13 @@ def owner_authorized(item, policy):
     if not isinstance(item_id, str) or item_id in authorization.get("excluded_ids", []):
         return False
     fmt = kind(item)
+    if fmt=="reel" and item_id.startswith("reel:editorial-"):
+        from .reel_editorial import rejected,script_lock,hash_text
+        try:
+            if rejected(item_id,version=item.get("version")):return False
+            lock=script_lock(item_id)
+            if lock and item.get("script_sha256")!=hash_text(lock["script"]):return False
+        except (OSError,ValueError,TypeError,KeyError):return False
     if fmt not in CAPS:
         return False
     ids = authorization.get("reel_ids" if fmt == "reel" else "carousel_ids", [])

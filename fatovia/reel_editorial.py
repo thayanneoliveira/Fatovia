@@ -19,15 +19,29 @@ MAX_AGE=72
 TOPICS={"economia","saude","educacao","seguranca","ambiente","tecnologia","infraestrutura"}
 GENERIC_SHOTS={"human_hook","context_detail","street","document","document_detail","mechanism","mechanism_detail","people","tradeoff","comparison","questions","reflection"}
 MINERAL_SHOTS=["phone","technologies","deposit","cocoa","chain","exports","imports","magnets","law","choices","partnership","reflection"]
+STORY_SHOTS=["phone_story","global_market","applications","deposit_level","cocoa_trade","value_capture","brazil_china","magnets_industry","processing_chain","strategy","economic_choice","closing_choice"]
 def hash_text(s):return hashlib.sha256(s.encode()).hexdigest()
 def canonical(x):return json.dumps(x,ensure_ascii=False,sort_keys=True,separators=(",",":"))
 def load_docket():
     row=json.loads(DOCKET.read_text(encoding="utf-8"))
     if row.get("schema")!=1 or row.get("revision")!=REVISION or row.get("weights")!=WEIGHTS or row.get("minimum_score")!=MIN_SCORE or row.get("max_age_hours")!=MAX_AGE or not isinstance(row.get("candidates"),list) or not isinstance(row.get("rejected"),list):raise ValueError("invalid editorial docket")
     return row
-def rejected(ident,run_id=None,docket=None):
+def rejected(ident,run_id=None,docket=None,version=None):
     d=load_docket() if docket is None else docket
-    return any(r.get("id")==ident or (run_id is not None and r.get("run_id")==run_id) for r in d["rejected"])
+    return any((run_id is not None and r.get("run_id")==run_id) or
+               (ident is not None and r.get("id")==ident and (r.get("scope")!="revision" or version==r.get("version"))) for r in d["rejected"])
+def script_lock(ident):
+    data=json.loads((ROOT/"data/reel_locked_scripts.json").read_text(encoding="utf-8"))
+    if data.get("schema")!=1 or not isinstance(data.get("locks"),dict):raise ValueError("invalid script lock manifest")
+    return data["locks"].get(ident.removeprefix("reel:editorial-"))
+def enforce_lock(row):
+    lock=script_lock(row["id"])
+    if lock is None:
+        if row.get("script_lock"):raise ValueError("script lock not registered")
+        return
+    if row.get("script_lock")!=lock["revision"] or row.get("alternatives") or "\n".join(row["beats"])+"\n"!=lock["script"] or row["shot_kinds"]!=lock["shot_kinds"] or row["art_profile"]!=lock["art_profile"]:
+        raise ValueError("locked script or scene plan changed")
+
 def score(row):
     s=row["scores"]
     if set(s)!=set(WEIGHTS) or any(type(v) is not int or not 0<=v<=5 for v in s.values()):raise ValueError("invalid relevance signals")
@@ -113,9 +127,10 @@ def validate(row,now):
     if not isinstance(sources,list) or not sources or len({s["name"] for s in sources})!=len(sources) or len({s["url"] for s in sources})!=len(sources):raise ValueError("sources")
     for s in sources:
         if not trusted_url(s["url"]) or not isinstance(s["anchors"],list) or not s["anchors"] or not all(isinstance(a,str) and a.strip() for a in s["anchors"]):raise ValueError("source anchors")
-    chosen=choose(row);beats=chosen["beats"];shots=chosen["shot_kinds"]
+    enforce_lock(row)
+    chosen=choose(row);enforce_lock(chosen);beats=chosen["beats"];shots=chosen["shot_kinds"]
     if len(beats)!=12 or len(set(beats))!=12 or not 90<=sum(len(b.split()) for b in beats)<=250 or any(not isinstance(b,str) or b.strip()!=b or "\\n" in b or not 4<=len(b.split())<=45 for b in beats):raise ValueError("oral manuscript")
-    if len(shots)!=len(beats) or (chosen["art_profile"]=="minerals_value_chain" and (row["id"]!="rare-earths-value-chain" or shots!=MINERAL_SHOTS)) or (chosen["art_profile"]=="generic_documentary" and not set(shots)<=GENERIC_SHOTS) or chosen["art_profile"] not in {"minerals_value_chain","generic_documentary"}:raise ValueError("art profile")
+    if len(shots)!=len(beats) or (chosen["art_profile"]=="minerals_value_chain" and (row["id"]!="rare-earths-value-chain" or shots!=MINERAL_SHOTS)) or (chosen["art_profile"]=="generic_documentary" and not set(shots)<=GENERIC_SHOTS) or (chosen["art_profile"]=="minerals_story_v2" and (row["id"]!="rare-earths-value-chain" or shots!=STORY_SHOTS)) or chosen["art_profile"] not in {"minerals_value_chain","minerals_story_v2","generic_documentary"}:raise ValueError("art profile")
     if not isinstance(chosen["questions"],list) or len(chosen["questions"])>2 or not all(isinstance(q,str) and q.endswith("?") for q in chosen["questions"]):raise ValueError("questions")
     names={s["name"] for s in sources};claims=chosen["claim_sources"]
     if not isinstance(claims,list) or not claims or any(not c.get("lines") or not c.get("sources") or not set(c["sources"])<=names or any(type(i) is not int or not 0<=i<len(beats) for i in c["lines"]) for c in claims):raise ValueError("claim mapping")
@@ -142,7 +157,7 @@ def select(state,now,excluded=(),docket=None,check=verify_source):
     for row in d["candidates"]:
         try:
             plan=build(row,now)
-            if plan["id"] in used or plan["id"] in excluded or rejected(plan["id"],docket=d):raise ValueError("used or rejected")
+            if plan["id"] in used or plan["id"] in excluded or rejected(plan["id"],docket=d,version=plan["version"]):raise ValueError("used or rejected")
             ranked.append((plan,row))
         except (KeyError,TypeError,ValueError,AttributeError) as e:audit.append({"id":row.get("id"),"decision":"ineligible","reason":str(e)})
     ranked.sort(key=lambda x:(-x[0]["relevance_score"],x[0]["id"],x[0]["version"]))
@@ -160,7 +175,7 @@ def select(state,now,excluded=(),docket=None,check=verify_source):
         audit.append({"id":plan["id"],"decision":"source_not_verified","score":plan["relevance_score"],"evidence":resolved})
     return None,audit
 def reconstruct(plan,now,check=verify_source):
-    if plan.get("scope")!="editorial_draft" or plan.get("editorial_revision")!=REVISION or rejected(plan.get("id")):raise ValueError("retired or rejected editorial plan")
+    if plan.get("scope")!="editorial_draft" or plan.get("editorial_revision")!=REVISION or rejected(plan.get("id"),version=plan.get("version")):raise ValueError("retired or rejected editorial plan")
     rows=[]
     for row in load_docket()["candidates"]:
         try:

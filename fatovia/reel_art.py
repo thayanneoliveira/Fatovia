@@ -50,7 +50,7 @@ def document(a,x,y,w,h,title,seed):
     a.box(x+7,y+9,w,h,"#a4b4a2",8);a.box(x,y,w,h,C,8);a.box(x,y,w,50,G,8);a.text(x+w/2,y+25,title,19,C)
     for j in range(5):a.line([(x+20,y+78+j*33),(x+w-20-(j%3)*20,y+78+j*33)],"#b0baad",3)
 def scene(plan,i,t):
-    if plan.get("scope")=="private_preview_only" or plan.get("art_profile")=="minerals_value_chain":
+    if plan.get("scope")=="private_preview_only" or plan.get("art_profile") in {"minerals_value_chain","minerals_story_v2"}:
         from .reel_mineral_art import scene as mineral_scene
         return mineral_scene(plan,i,t)
     seed=plan["seed"];bg,accent,contrast=PALETTES[int(seed[:3],16)%len(PALETTES)]

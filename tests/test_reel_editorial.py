@@ -22,7 +22,7 @@ class EditorialDocketTests(unittest.TestCase):
         weak={**self.r,"scores":{k:1 for k in ed.WEIGHTS}}
         self.assertIsNone(ed.select({},self.now,docket={**self.d,"candidates":[weak]},check=self.live)[0])
     def test_rank_over_old_queue(self):
-        low=copy.deepcopy(self.r);low["id"]="other-topic";low["art_profile"]="generic_documentary";low["shot_kinds"]=sorted(ed.GENERIC_SHOTS);low["scores"]["reflection"]=3
+        low=copy.deepcopy(self.r);low["id"]="other-topic";low.pop("script_lock",None);low["art_profile"]="generic_documentary";low["shot_kinds"]=sorted(ed.GENERIC_SHOTS);low["scores"]["reflection"]=3
         p,a=ed.select({},self.now,docket={**self.d,"candidates":[low,self.r]},check=self.live)
         self.assertEqual(p["id"],"reel:editorial-rare-earths-value-chain")
     def test_reject_exact_run_and_preserve_carousel(self):
@@ -105,3 +105,30 @@ class SourceRecoveryTests(unittest.TestCase):
         self.assertIsNone(ed.draft_evidence(p,s,{"url":s["url"],"mode":"failed","transient":True},self.now))
         s=self.r["sources"][0]
         self.assertIsNone(ed.draft_evidence({**p,"id":"reel:editorial-other"},s,{"url":s["url"],"mode":"failed","transient":True},self.now))
+
+class LockedScriptTests(unittest.TestCase):
+    def setUp(self):
+        self.row=copy.deepcopy(ed.load_docket()["candidates"][0])
+        self.now=datetime.fromisoformat("2026-11-29T10:00:00-03:00")
+    def test_exact_locked_script(self):
+        p=ed.build(self.row,self.now)
+        self.assertEqual(p["script"],ed.script_lock(self.row["id"])["script"])
+        self.assertEqual([s["kind"] for s in p["shots"]],ed.STORY_SHOTS)
+        self.assertEqual(p["art_profile"],"minerals_story_v2")
+    def test_reject_rewrite_alternative_and_scene_swap(self):
+        for key,value in [("beats",["Alteração indevida de texto."]+self.row["beats"][1:]),("shot_kinds",list(reversed(self.row["shot_kinds"]))),("alternatives",[{"approach":"discovery","beats":self.row["beats"]}])]:
+            row=copy.deepcopy(self.row);row[key]=value
+            with self.assertRaisesRegex(ValueError,"locked script"):ed.build(row,self.now)
+    def test_reject_old_revision_not_new_topic(self):
+        p=ed.build(self.row,self.now)
+        self.assertTrue(ed.rejected(p["id"],version="7ca5b71659427b"))
+        self.assertFalse(ed.rejected(p["id"],version=p["version"]))
+        with self.assertRaisesRegex(ValueError,"owner rejected"):validate_review({"run_id":46310353990},self.now)
+    def test_script_gate_in_publisher(self):
+        from fatovia.multiformat import owner_authorized
+        from fatovia.engine import load
+        p=ed.build(self.row,self.now)
+        item={k:p[k] for k in ("id","version","voice","visual_revision","script_sha256")}
+        item["format"]="reel";policy=load("data/multiformat_experiment.json")
+        self.assertFalse(owner_authorized({**item,"version":"7ca5b71659427b"},policy))
+        self.assertFalse(owner_authorized({**item,"script_sha256":"0"*64},policy))
