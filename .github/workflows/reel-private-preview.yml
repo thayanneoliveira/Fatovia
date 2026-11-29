@@ -1,0 +1,76 @@
+name: FatoVia | Rare-earths private preview
+on:
+  push:
+    branches: [main, 'fix/reel-preview-routing-20261128']
+    paths: ['.github/workflows/reel-private-preview.yml', 'data/reel_rare_earth_preview.json', 'fatovia/reel_preview.py', 'fatovia/reel_preview_guard.py', 'fatovia/reel_mineral_art.py', 'tests/test_reel_preview_routing.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: fatovia-reel-private-preview-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m compileall -q fatovia
+      - run: python -m unittest discover -s tests -v
+  draft:
+    if: github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - name: Select exact rare-earths preview; no regular fallback
+        run: |
+          python -m fatovia.reel_factory --out reel-draft --preview
+          python -m fatovia.reel_preview_guard reel-draft/plan.json
+          echo "PREVIEW_ID=preview:rare-earths-20261128"
+
+      - name: Verify owner free tier evidence against masked key suffix
+        id: cost
+        env:
+          FREE_OVERRIDE: ${{ vars.FATOVIA_GEMINI_FREE_TIER_VERIFIED }}
+          FATOVIA_GEMINI_API_KEY: ${{ secrets.FATOVIA_GEMINI_API_KEY }}
+        run: python -m fatovia.free_tier
+      - name: Restore audio cache
+        if: hashFiles('reel-draft/script.txt') != ''
+        uses: actions/cache@v4
+        with:
+          path: reel-audio-cache
+          key: v6-algenib-${{ hashFiles('reel-draft/script.txt') }}
+      - name: Render only when free-tier attestation is configured
+        if: hashFiles('reel-draft/plan.json') != '' && steps.cost.outputs.verified == 'true'
+        env:
+          FATOVIA_GEMINI_FREE_TIER_VERIFIED: ${{ steps.cost.outputs.verified }}
+          FATOVIA_GEMINI_API_KEY: ${{ secrets.FATOVIA_GEMINI_API_KEY }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg fonts-lato
+          python -m pip install numpy faster-whisper
+          python -m fatovia.reel_render --out reel-draft --cache reel-audio-cache
+      - name: Verify final preview identity and media
+        if: steps.cost.outputs.verified == 'true'
+        run: python -m fatovia.reel_preview_guard reel-draft/plan.json --final
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rare-earths-v6-preview
+          path: reel-draft/
+          if-no-files-found: ignore
+          retention-days: 7
+
+# Fresh run after owner credential rotation, 2026-11-27.
