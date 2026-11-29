@@ -1,0 +1,15 @@
+{
+  "incident": "2026-11-29",
+  "run": 46256729267,
+  "job": 141326919950,
+  "item": "camara:2658959",
+  "version": "312e525a513387",
+  "error": {
+    "http": 400,
+    "code": 9007,
+    "subcode": 2207027
+  },
+  "finding": "The old log did not identify the precise failing API call; original transaction cannot be assumed unpublished. The watchdog recovery succeeded.",
+  "fix": "Wait for children and parent; persist container checkpoint in Git before any final POST. Reconcile legacy transaction against complete authorized Meta history before quarantining; uncertain items never replay, reserve original slot, other eligible content can continue. Known prepublish failures retry at most once on a later day.",
+  "status": "pending_ci_deployment_and_live_reconciliation"
+}

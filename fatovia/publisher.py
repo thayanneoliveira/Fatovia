@@ -1,6 +1,6 @@
 """Publicador seguro para Instagram. Nunca publica sem ativação explícita.
 
-Uso: python -m fatovia.publisher status|prepare|deliver|reconcile
+Uso: python -m fatovia.publisher status|prepare|stage|publish_staged|reconcile
 A confirmação da transação Git ocorre NO WORKFLOW, antes do primeiro POST da Meta.
 """
 from __future__ import annotations
@@ -160,6 +160,49 @@ def isolate_rejected(state, now, report):
     return removed
 
 
+def hold_transaction(state,item,now,kind,phase,error=None):
+    tx=state["publishing"]
+    record={"transaction":dict(tx),"item":dict(item),"kind":kind,"phase":phase,"held_at":now.isoformat(),"resolution":None}
+    if error is not None:
+        record["error_type"]=type(error).__name__
+        if isinstance(error,PublicationError):record["error_code"]=error.code
+        if isinstance(error,requests.HTTPError) and error.response is not None:
+            record["http_status"]=error.response.status_code
+            try:
+                e=error.response.json().get("error",{})
+                for k in ("code","error_subcode"):
+                    if type(e.get(k)) is int:record["meta_"+k]=e[k]
+            except (ValueError,TypeError,AttributeError):pass
+    state.setdefault("publication_holds",[]).append(record)
+    state["publishing"]=None
+    save(STATE_PATH,state)
+    return {"action":"isolated","id":item["id"],"kind":kind,"phase":phase}
+
+def observed_time(found,now):
+    try:
+        t=datetime.fromisoformat(found["timestamp"].replace("Z","+00:00")).astimezone(TZ)
+        if t<=now:return t
+    except (KeyError,ValueError,TypeError,AttributeError):pass
+    # Conservatively count an undated recovered publication at reconciliation time.
+    return now
+
+def reconcile_holds(state,now,cfg,client=None):
+    holds=[h for h in state.get("publication_holds",[]) if h["kind"]=="uncertain" and h.get("resolution") is None]
+    if not holds:return []
+    client=client or MetaClient(cfg)
+    client.account()
+    recovered=[]
+    for h in holds:
+        found=client.existing(h["item"])
+        if found:
+            state["publishing"]=dict(h["transaction"])
+            h["resolution"]="published_verified"
+            h["resolved_at"]=now.isoformat()
+            h["media_id"]=str(found["id"])
+            finalize(state,h["item"],str(found["id"]),found.get("permalink"),observed_time(found,now))
+            recovered.append(str(found["id"]))
+    return recovered
+
 def prepare(state, now, cfg):
     if not cfg["enabled"]:
         return {"action": "disabled", "reason": "IG_PUBLISH_ENABLED não está true"}
@@ -168,6 +211,8 @@ def prepare(state, now, cfg):
     if state.get("publishing"):
         return {"action": "reconcile", "reason": "Publicação anterior requer conciliação"}
     if mf.mode(now):
+        recovered=reconcile_holds(state,now,cfg)
+        if recovered:return {"action":"recovered_held","media_ids":recovered}
         if (state.get("replacement_request") or {}).get("status") in ("awaiting_deletion","deletion_verified"):
             return {"action":"idle","reason":"Substituicao anterior requer conciliacao"}
         try:
@@ -175,14 +220,14 @@ def prepare(state, now, cfg):
         except (OSError,ValueError,TypeError,KeyError,AttributeError):
             isolated=[]
         if isolated:save(STATE_PATH,state)
-        candidates=[p for p in state.get("pending",[])+state.get("reel_pending",[]) if mf.allowed(state,p,now) and (mf.reel_qualified(p) if mf.kind(p)=="reel" else qualified(p,now) and approved(p,now))]
+        candidates=[p for p in state.get("pending",[])+state.get("reel_pending",[]) if not mf.blocked_item(state,p,now) and mf.allowed(state,p,now) and (mf.reel_qualified(p) if mf.kind(p)=="reel" else qualified(p,now) and approved(p,now))]
         target=os.getenv("FATOVIA_EXACT_REEL_TARGET","")
         if target:
             candidates=[p for p in candidates if p["id"]==target and mf.kind(p)=="reel"]
         candidates.sort(key=lambda p:(-p.get("editorial_score",0),p["id"]))
         if not candidates:return {"action":"idle","reason":"Nenhuma midia multiformato com marca, evidencia, revisao e cota validadas","isolated":isolated}
         item=candidates[0]
-        state["publishing"]={"id":item["id"],"version":item["version"],"format":mf.kind(item),"started_at":now.isoformat(),"status":"checkpointed"}
+        state["publishing"]={"id":item["id"],"version":item["version"],"format":mf.kind(item),"started_at":now.isoformat(),"status":"checkpointed","protocol":2}
         save(STATE_PATH,state)
         return {"action":"prepared","id":item["id"],"version":item["version"],"format":mf.kind(item)}
     request=state.get("replacement_request") or {}
@@ -211,6 +256,7 @@ def prepare(state, now, cfg):
         "version": item["version"],
         "started_at": now.isoformat(),
         "status": "checkpointed",
+        "protocol": 2,
     }
     save(STATE_PATH, state)
     return {"action": "prepared", "id": item["id"], "version": item["version"]}
@@ -266,7 +312,7 @@ class MetaClient:
     def recent(self):
         result = self.request(
             "GET", f'{self.cfg["ig_id"]}/media',
-            params={"fields": "id,caption,permalink", "limit": 100},
+            params={"fields": "id,caption,permalink,timestamp", "limit": 100},
         )
         rows = result.get("data")
         if not isinstance(rows, list) or any(not isinstance(m, dict) for m in rows):
@@ -363,12 +409,12 @@ def finalize(state, item, mid, permalink, now):
     save(STATE_PATH, state)
 
 
-def deliver(state, now, cfg, client=None, http=None, source_check=verify_live):
+def stage_delivery(state, now, cfg, client=None, http=None, source_check=verify_live):
     if not cfg["enabled"] or not cfg["token"] or not cfg["ig_id"].isdigit():
         raise PublicationError("Envio desabilitado ou sem credenciais")
     item = media_item(state)
     tx = state["publishing"]
-    if tx["status"] != "checkpointed":
+    if tx["status"] != "checkpointed" or tx.get("protocol")!=2:
         raise PublicationError("Transação não permite novo POST; apenas conciliação")
     if now.date().isoformat() in state.get("blackout_dates", []):
         raise PublicationError("Bloqueio editorial da data")
@@ -386,7 +432,7 @@ def deliver(state, now, cfg, client=None, http=None, source_check=verify_live):
             raise PublicationError("Publicação antiga ainda visível","replacement_old_visible")
     found = client.existing(item)
     if found:
-        finalize(state, item, str(found["id"]), found.get("permalink"), now)
+        finalize(state, item, str(found["id"]), found.get("permalink"), observed_time(found,now))
         return {"action": "recovered", "media_id": str(found["id"])}
     if mf.mode(now):
         if not mf.allowed(state,item,now):
@@ -403,29 +449,69 @@ def deliver(state, now, cfg, client=None, http=None, source_check=verify_live):
             raise PublicationError("Fonte oficial mudou ou não respondeu; envio bloqueado")
         urls = public_urls(item)
         verify_media(urls, http=http)
-    tx["status"] = "uncertain"  # Persistir antes do primeiro POST, sem retry cego.
-    save(STATE_PATH, state)
+    phase="create_reel" if is_reel else "create_children"
     try:
         if is_reel:
             parent=client.create({"media_type":"REELS","video_url":mf.reel_url(item),"caption":item["caption"],"share_to_feed":"true"})
         else:
-            children = [client.create({"image_url": url, "is_carousel_item": "true"}) for url in urls]
-            parent = client.create({
-                "media_type": "CAROUSEL", "children": ",".join(children),
-                "caption": item["caption"],
-            })
+            children=[client.create({"image_url":url,"is_carousel_item":"true"}) for url in urls]
+            phase="wait_children"
+            for child in children:client.ready(child)
+            phase="create_parent"
+            parent=client.create({"media_type":"CAROUSEL","children":",".join(children),"caption":item["caption"]})
+        phase="wait_parent"
         client.ready(parent)
-        mid = client.publish(parent)
-        try:
-            permalink = client.permalink(mid)
-        except requests.RequestException:
-            permalink = None
-        finalize(state, item, mid, permalink, now)
-        return {"action": "published", "media_id": mid, "permalink": permalink}
-    except Exception:
-        # A API pode ter recebido o pedido mesmo sem resposta. Não publicar de novo.
-        save(STATE_PATH, state)
+        tx.update(status="publish_pending",container_id=parent,staged_at=now.isoformat())
+        save(STATE_PATH,state)
+        return {"action":"staged","id":item["id"],"container_id":parent}
+    except (PublicationError,requests.RequestException) as exc:
+        # This process contains no media_publish call. A container is not a post.
+        # Keep account-level auth failures fail-closed rather than rotating the queue.
+        if isinstance(exc,requests.HTTPError) and exc.response is not None and exc.response.status_code in (401,403):
+            raise
+        return hold_transaction(state,item,now,"prepublish",phase,exc)
+
+def publish_staged(state,now,cfg,client=None):
+    """Called once by the workflow, ONLY after durable Git publish_pending checkpoint."""
+    if not cfg["enabled"] or not cfg["token"] or not cfg["ig_id"].isdigit():
+        raise PublicationError("Envio desabilitado ou sem credenciais")
+    item=media_item(state)
+    tx=state["publishing"]
+    parent=tx.get("container_id")
+    if tx.get("protocol")!=2 or tx.get("status")!="publish_pending" or not isinstance(parent,str) or not parent:
+        raise PublicationError("Checkpoint de envio definitivo ausente","missing_publish_checkpoint")
+    client=client or MetaClient(cfg)
+    client.account()
+    found=client.existing(item)
+    if found:
+        finalize(state,item,str(found["id"]),found.get("permalink"),observed_time(found,now))
+        return {"action":"recovered","media_id":str(found["id"])}
+    if now.date().isoformat() in state.get("blackout_dates",[]) or (mf.mode(now) and not mf.allowed(state,item,now)) or (not mf.mode(now) and not pilot_allowed(state,item,now)):
+        return hold_transaction(state,item,now,"prepublish","final_gate")
+    # A second readiness check avoids the common 9007 processing race.
+    try:client.ready(parent)
+    except (PublicationError,requests.RequestException) as exc:
+        if isinstance(exc,requests.HTTPError) and exc.response is not None and exc.response.status_code in (401,403):raise
+        return hold_transaction(state,item,now,"prepublish","recheck_parent",exc)
+    tx["status"]="uncertain"
+    save(STATE_PATH,state)
+    try:
+        mid=client.publish(parent)
+        try:permalink=client.permalink(mid)
+        except requests.RequestException:permalink=None
+        finalize(state,item,mid,permalink,now)
+        return {"action":"published","media_id":mid,"permalink":permalink}
+    except (PublicationError,requests.RequestException) as exc:
+        # Never repeat a final POST. Keep its exact container and item for read-only reconciliation.
+        tx["failure_phase"]="media_publish"
+        save(STATE_PATH,state)
         raise
+
+def deliver(state,now,cfg,client=None,http=None,source_check=verify_live):
+    """Compatibility helper for local mock tests only; live CLI uses two Git checkpoints."""
+    if client is None:raise PublicationError("Use workflow with durable checkpoints")
+    result=stage_delivery(state,now,cfg,client,http,source_check)
+    return publish_staged(state,now,cfg,client) if result["action"]=="staged" else result
 
 
 def reconcile(state, now, cfg, client=None):
@@ -436,16 +522,18 @@ def reconcile(state, now, cfg, client=None):
     client.account()
     found = client.existing(item)
     if found:
-        finalize(state, item, str(found["id"]), found.get("permalink"), now)
+        finalize(state, item, str(found["id"]), found.get("permalink"), observed_time(found,now))
         return {"action": "recovered", "media_id": str(found["id"])}
-    state["publishing"]["status"] = "uncertain"
-    save(STATE_PATH, state)
-    return {"action": "needs_attention", "reason": "Sem confirmação da Meta. Nenhuma repetição automática."}
+    tx=state["publishing"]
+    # A v2 checkpointed transaction cannot have executed media_publish: the
+    # workflow persists publish_pending first. Legacy checkpoints prove nothing.
+    kind="prepublish" if tx.get("protocol")==2 and tx.get("status")=="checkpointed" else "uncertain"
+    return hold_transaction(state,item,now,kind,"reconcile_no_marker")
 
 
 def main():
-    if len(sys.argv) != 2 or sys.argv[1] not in {"status", "prepare", "deliver", "reconcile", "probe"}:
-        raise SystemExit("Uso: python -m fatovia.publisher status|prepare|deliver|reconcile|probe")
+    if len(sys.argv) != 2 or sys.argv[1] not in {"status", "prepare", "stage", "publish_staged", "reconcile", "probe"}:
+        raise SystemExit("Uso: python -m fatovia.publisher status|prepare|stage|publish_staged|reconcile|probe")
     cmd = sys.argv[1]
     state = load(STATE_PATH)
     cfg = config()
@@ -468,13 +556,15 @@ def main():
             result = {"action": "hosting_verified", "status": "JPEG_PUBLIC_OK"}
         elif cmd == "prepare":
             result = prepare(state, now, cfg)
-        elif cmd == "deliver":
-            result = deliver(state, now, cfg)
+        elif cmd == "stage":
+            result = stage_delivery(state, now, cfg)
+        elif cmd == "publish_staged":
+            result = publish_staged(state, now, cfg)
         else:
             result = reconcile(state, now, cfg)
         print(json.dumps(result, ensure_ascii=False))
     except (PublicationError, requests.RequestException) as exc:
-        result = {"action": "blocked", "reason": type(exc).__name__}
+        result = {"action": "blocked", "reason": type(exc).__name__, "phase": (state.get("publishing") or {}).get("failure_phase",cmd)}
         if isinstance(exc, PublicationError):
             result["code"] = exc.code
         if isinstance(exc, requests.HTTPError) and exc.response is not None:

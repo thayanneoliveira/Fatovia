@@ -65,6 +65,19 @@ def valid_hash(value):
 def slot(now):
     local=now.astimezone(TZ)
     return SLOTS.get(local.hour) if local.minute<=45 else None
+def blocked_item(state,item,now):
+    # An unknown final POST blocks the entire editorial identity, including regenerated versions.
+    # Known prepublish failures permit at most one retry on a later day.
+    holds=[h for h in state.get("publication_holds",[]) if h.get("resolution") is None and h["transaction"]["id"]==item["id"]]
+    if any(h["kind"]=="uncertain" for h in holds):return True
+    exact=[h for h in holds if h["transaction"]["version"]==item["version"]]
+    return len(exact)>=2 or any(datetime.fromisoformat(h["held_at"]).astimezone(TZ).date()>=now.astimezone(TZ).date() for h in exact)
+
+def reserved_history(state):
+    # An uncertain attempt consumes its original slot and budget, never a confirmed publication.
+    return [{"published_at":h["transaction"]["started_at"],"format":h["transaction"].get("format","carousel")}
+            for h in state.get("publication_holds",[]) if h.get("resolution") is None and h["kind"]=="uncertain"]
+
 def quota(state,now,fmt,item=None):
     local=now.astimezone(TZ)
     # Owner-authorized extraordinary window, exact Maria v2 only, expires today.
@@ -78,7 +91,7 @@ def quota(state,now,fmt,item=None):
                    and (item or {}).get("video_sha256")=="88cf094dc5a501c54510b7127347a194292a087bde6155dcca5a63af30e1da9d")
     if (slot(now)!=fmt and not extraordinary) or local.date().isoformat() in state.get("blackout_dates",[]):return False
     history=[]
-    for p in state.get("published",[]):
+    for p in state.get("published",[])+reserved_history(state):
         stamp=datetime.fromisoformat(p["published_at"].replace("Z","+00:00")).astimezone(TZ)
         if stamp.date()==now.astimezone(TZ).date():
             if kind(p) not in CAPS:return False
@@ -138,7 +151,7 @@ def allowed(state,item,now,policy=None):
     try:
         p=load_policy() if policy is None else policy
         fmt=kind(item)
-        if (not owner_authorized(item,p) or not transition_authorized(state,now,p) or p["status"] not in ("prepared_guarded", "approved") or p["daily_caps"]!=CAPS or p["max_spend_brl"]!=0
+        if (blocked_item(state,item,now) or not owner_authorized(item,p) or not transition_authorized(state,now,p) or p["status"] not in ("prepared_guarded", "approved") or p["daily_caps"]!=CAPS or p["max_spend_brl"]!=0
                 or now.astimezone(TZ).date()<date.fromisoformat(p["start_date"]) or not quota(state,now,fmt,item)):
             return False
         if any((x["id"],x["version"])==(item["id"],item["version"]) for x in state.get("published",[])):return False

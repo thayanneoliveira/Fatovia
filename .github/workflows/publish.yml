@@ -3,7 +3,7 @@ name: "FatoVia | Publicacao Instagram controlada"
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, fix/publish-transaction-recovery-20261129]
     paths:
       - ".github/workflows/publish.yml"
       - "fatovia/publisher.py"
@@ -82,9 +82,29 @@ jobs:
           git fetch origin main
           git rebase origin/main
           git push origin HEAD:main
-      - name: Entregar midia na conta validada
+      - name: Criar e aguardar conteineres Meta sem publicar
+        id: stage
         if: steps.prep.outputs.action == 'prepared'
-        run: python -m fatovia.publisher deliver
+        shell: bash
+        run: |
+          python -m fatovia.publisher stage > /tmp/fatovia_stage.json
+          cat /tmp/fatovia_stage.json
+          echo "action=$(python -c 'import json;print(json.load(open("/tmp/fatovia_stage.json"))["action"])')" >> "$GITHUB_OUTPUT"
+      - name: Persistir checkpoint definitivo e conteiner antes do media_publish
+        if: steps.stage.outputs.action == 'staged'
+        run: |
+          git add data/state.json
+          if git diff --cached --quiet; then
+            echo "::error::Checkpoint definitivo nao gravado"
+            exit 1
+          fi
+          git commit -m "FatoVia: reservar conteiner antes de media_publish [skip ci]"
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
+      - name: Enviar uma unica vez apos checkpoint duravel
+        if: steps.stage.outputs.action == 'staged'
+        run: python -m fatovia.publisher publish_staged
       - name: Conciliar transacao anterior sem novo POST
         if: steps.prep.outputs.action == 'reconcile'
         run: python -m fatovia.publisher reconcile

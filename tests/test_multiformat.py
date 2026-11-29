@@ -133,7 +133,7 @@ class MixedTests(unittest.TestCase):
             self.assertEqual(pub.deliver(state,NOW,CFG,client=client)["action"],"published")
         self.assertEqual(client.calls[0][1]["media_type"],"REELS")
         self.assertEqual(state["published"][0]["format"],"reel");self.assertEqual(state["reel_pending"],[])
-        self.assertEqual([x[0] for x in client.calls],["create","ready","publish"])
+        self.assertEqual([x[0] for x in client.calls],["create","ready","ready","publish"])
     def test_reel_hosting_blocks_posts(self):
         state={"pending":[],"reel_pending":[dict(REEL)],"published":[]}
         client=FakeMeta()
