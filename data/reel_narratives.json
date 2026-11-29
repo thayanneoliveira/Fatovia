@@ -33,7 +33,14 @@
         "Se a proposta for aprovada, a possibilidade de financiamento aumenta, mas o resultado depende das decisões de aplicação.",
         "Como escolher entre prevenção e combate?",
         "E como saber se o dinheiro chegou às ações previstas? É isso que vale acompanhar."
-      ]
+      ],
+      "approach": "perspectives",
+      "signals": {
+        "stakeholders": 5,
+        "tradeoff": 5,
+        "daily_life": 4
+      },
+      "approach_reason": "Relacionar quem sofre a fumaça, quem combate incêndios e quem aloca recursos."
     },
     {
       "id": "camara:2659020",
@@ -66,7 +73,14 @@
         "Se o texto for aprovado, será preciso acompanhar como essa comunicação funciona na prática.",
         "Qual deveria ser o prazo para comunicar um risco?",
         "E como saber se o reparo foi realizado? A informação só é parte da solução."
-      ]
+      ],
+      "approach": "investigation",
+      "signals": {
+        "evidence": 4,
+        "mechanism": 5,
+        "curiosity": 4
+      },
+      "approach_reason": "Rastrear o caminho do aviso ao reparo."
     },
     {
       "id": "camara:2659342",
@@ -99,7 +113,14 @@
         "Se aprovado, o planejamento pode ganhar diretrizes comuns, mas o efeito real depende da execução.",
         "Como dividir as responsabilidades entre quem cuida das árvores e quem cuida da rede?",
         "E que informações ajudariam a acompanhar esse planejamento? Pense nisso na próxima caminhada."
-      ]
+      ],
+      "approach": "perspectives",
+      "signals": {
+        "stakeholders": 5,
+        "tradeoff": 5,
+        "daily_life": 5
+      },
+      "approach_reason": "Convivência entre árvores, moradores e rede elétrica."
     },
     {
       "id": "camara:2660119",
@@ -132,7 +153,14 @@
         "Se aprovado e implementado, o programa pode ajudar na preservação e na pesquisa desses registros.",
         "Como organizar a digitalização com qualidade?",
         "E quais seriam as condições de acesso? Vale acompanhar o que o texto final vai estabelecer."
-      ]
+      ],
+      "approach": "discovery",
+      "signals": {
+        "contradiction": 4,
+        "curiosity": 5,
+        "tradeoff": 3
+      },
+      "approach_reason": "A descoberta de um documento antigo conecta memória e preservação."
     }
   ]
 }

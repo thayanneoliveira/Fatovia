@@ -5,6 +5,7 @@ A missing or stale manuscript is not eligible for rendering.
 """
 import json
 from pathlib import Path
+from .reel_strategy import choose
 REVISION="oral-story-v1"
 MANIFEST=Path(__file__).resolve().parent.parent/"data/reel_narratives.json"
 SOURCE_KEYS=("id","version","title","summary","stage","stage_date")
@@ -20,7 +21,7 @@ def validate(item,row):
         if not isinstance(row.get(key),str) or not row[key].strip() or len(row[key])>500:
             raise ValueError("reel narrative missing "+key)
     qs=row.get("questions")
-    if not isinstance(qs,list) or len(qs)!=2 or len(set(qs))!=2 or not all(isinstance(q,str) and q.endswith("?") and 8<=len(q)<=200 for q in qs):
+    if not isinstance(qs,list) or len(qs)>2 or len(set(qs))!=len(qs) or not all(isinstance(q,str) and q.endswith("?") and 8<=len(q)<=200 for q in qs):
         raise ValueError("reel narrative questions")
     beats=row.get("beats")
     if not isinstance(beats,list) or len(beats)!=BEAT_COUNT or not all(isinstance(b,str) and b.strip()==b and 4<=len(b.split())<=45 and "\n" not in b and "\r" not in b for b in beats):
@@ -45,4 +46,9 @@ def narrative_for(item,manifest=None):
         return None
     if len(rows)!=1:
         raise ValueError("duplicate reel narrative")
-    return validate(item,rows[0])
+    row=rows[0]
+    # Validate each authored variant against the exact same source before selection.
+    validate(item,row)
+    for alt in row.get("alternatives",[]):
+        validate(item,{**row,**alt})
+    return validate(item,choose(row))
