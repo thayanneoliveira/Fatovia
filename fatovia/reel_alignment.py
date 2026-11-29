@@ -2,6 +2,7 @@
 import difflib
 import math
 import unicodedata
+from .reel_numbers import tokens,quantities
 
 MIN_MATCH = .94
 
@@ -13,15 +14,14 @@ class AlignmentError(ValueError):
     pass
 
 def assess(script, shots, words, duration):
-    ref, owners = [], []
+    reference, owners = [], []
     lines = script.strip().splitlines()
     if len(lines)!=shots or not math.isfinite(duration) or duration<=0:
         return {"reason":"invalid_plan","ratio":0.0}
     for i,line in enumerate(lines):
-        for w in line.split():
-            if norm(w):
-                ref.append(norm(w)); owners.append(i)
-    if not ref or not words:
+        for v,_,__ in tokens(line.split()):
+            reference.append(v); owners.append(i)
+    if not reference or not words:
         return {"reason":"empty_transcription","ratio":0.0}
     prev=-1.0
     for w in words:
@@ -29,15 +29,22 @@ def assess(script, shots, words, duration):
         if not (math.isfinite(start) and math.isfinite(end) and 0<=start<end<=duration+.25 and start>=prev):
             return {"reason":"invalid_timestamps","ratio":0.0}
         prev=start
-    m=difflib.SequenceMatcher(a=ref,b=[norm(w["text"]) for w in words],autojunk=False)
+    recognized=tokens([w["text"] for w in words])
+    observed=[v for v,_,__ in recognized]
+    expected_numbers=quantities([(v,0,0) for v in reference]); observed_numbers=quantities(recognized)
+    raw_ratio=difflib.SequenceMatcher(a=[norm(w) for w in script.split() if norm(w)],b=[norm(w["text"]) for w in words if norm(w["text"])],autojunk=False).ratio()
+    m=difflib.SequenceMatcher(a=reference,b=observed,autojunk=False)
     ratio=m.ratio()
-    result={"ratio":ratio,"reference_words":len(ref),"recognized_words":len(words)}
+    result={"ratio":ratio,"raw_ratio":raw_ratio,"normalization":"pt-cardinal-v1","reference_words":len(reference),"recognized_words":len(observed),"expected_quantities":expected_numbers,"recognized_quantities":observed_numbers,
+            "transcript":" ".join(w["text"] for w in words),"differences":[{"kind":k,"expected":reference[a:b],"recognized":observed[c:d]} for k,a,b,c,d in m.get_opcodes() if k!="equal"]}
+    if expected_numbers!=observed_numbers:
+        return {**result,"reason":"numeric disagreement"}
     if ratio<MIN_MATCH:
         return {**result,"reason":"ASR disagreement"}
     matches={a+j:b+j for a,b,n in m.get_matching_blocks() for j in range(n)}
     starts=[]
     for i in range(shots):
-        hits=[words[matches[j]]["start"] for j,k in enumerate(owners) if k==i and j in matches]
+        hits=[words[recognized[matches[j]][1]]["start"] for j,k in enumerate(owners) if k==i and j in matches]
         if not hits:
             return {**result,"reason":"missing aligned shot","shot":i}
         starts.append(min(hits))

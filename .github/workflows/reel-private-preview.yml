@@ -1,8 +1,8 @@
 name: FatoVia | Rare-earths private preview
 on:
   push:
-    branches: [main, 'fix/reel-preview-routing-20261128', 'fix/reel-preview-source-20261128', 'fix/reel-evidence-cache-20261128']
-    paths: ['.github/workflows/reel-private-preview.yml', 'data/reel_rare_earth_preview.json', 'fatovia/reel_preview.py', 'fatovia/reel_preview_guard.py', 'fatovia/reel_mineral_art.py', 'tests/test_reel_preview_routing.py', 'fatovia/preview_evidence.py', 'data/evidence_cache/**', 'tests/test_preview_evidence.py']
+    branches: [main, 'fix/reel-asr-numeric-20261128', 'fix/reel-preview-routing-20261128', 'fix/reel-preview-source-20261128', 'fix/reel-evidence-cache-20261128']
+    paths: ['.github/workflows/reel-private-preview.yml', 'data/reel_rare_earth_preview.json', 'fatovia/reel_preview.py', 'fatovia/reel_preview_guard.py', 'fatovia/reel_mineral_art.py', 'tests/test_reel_preview_routing.py', 'fatovia/preview_evidence.py', 'data/evidence_cache/**', 'tests/test_preview_evidence.py', 'fatovia/reel_alignment.py', 'fatovia/reel_render.py', 'fatovia/reel_numbers.py', 'tests/test_reel_numbers.py']
   workflow_dispatch:
 permissions:
   contents: read
@@ -47,8 +47,9 @@ jobs:
           FATOVIA_GEMINI_API_KEY: ${{ secrets.FATOVIA_GEMINI_API_KEY }}
         run: python -m fatovia.free_tier
       - name: Restore audio cache
+        id: audio_cache
         if: hashFiles('reel-draft/script.txt') != ''
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: reel-audio-cache
           key: v6-algenib-${{ hashFiles('reel-draft/script.txt') }}
@@ -62,6 +63,12 @@ jobs:
           sudo apt-get install -y ffmpeg fonts-lato
           python -m pip install numpy faster-whisper
           python -m fatovia.reel_render --out reel-draft --cache reel-audio-cache
+      - name: Preserve sealed audio even if alignment fails
+        if: always() && steps.cost.outputs.verified == 'true' && steps.audio_cache.outputs.cache-hit != 'true' && hashFiles('reel-audio-cache/*.wav') != '' && hashFiles('reel-audio-cache/*.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: reel-audio-cache
+          key: v6-algenib-${{ hashFiles('reel-draft/script.txt') }}
       - name: Verify final preview identity and media
         if: steps.cost.outputs.verified == 'true'
         run: python -m fatovia.reel_preview_guard reel-draft/plan.json --final
