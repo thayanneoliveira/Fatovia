@@ -800,6 +800,75 @@
       "version": "42517694849646"
     }
   ],
+  "publication_holds": [
+    {
+      "held_at": "2026-11-29T08:35:46.469870-03:00",
+      "item": {
+        "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+        "caption": "Queimadas: de onde pode vir o dinheiro para prevenção?\n\nIncluir prevenção, monitoramento, controle e combate a incêndios florestais e queimadas, além de pesquisa, desenvolvimento e inovação tecnológica.\n\nSe aprovada, a medida pode ampliar as atividades financiáveis pelo fundo. Isso não garante recursos efetivamente destinados.\n\nPL 5932/2026 | Registro de 2026-11-23. Proposta, não benefício comprovado.\n\nFonte oficial: https://www.camara.leg.br/propostas-legislativas/2658959\nID editorial: camara:2658959/312e525a513387/premium-editorial-v1\n#FatoVia #PoliticasPublicas\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender como a prevenção de queimadas pode ser financiada.",
+        "cards": [
+          "docs/media/camara-2658959/312e525a513387/premium-editorial-v1/01.jpg",
+          "docs/media/camara-2658959/312e525a513387/premium-editorial-v1/02.jpg",
+          "docs/media/camara-2658959/312e525a513387/premium-editorial-v1/03.jpg",
+          "docs/media/camara-2658959/312e525a513387/premium-editorial-v1/04.jpg",
+          "docs/media/camara-2658959/312e525a513387/premium-editorial-v1/05.jpg",
+          "docs/media/camara-2658959/312e525a513387/premium-editorial-v1/06.jpg",
+          "docs/media/camara-2658959/312e525a513387/premium-editorial-v1/07.jpg"
+        ],
+        "discovery_source_count": 0,
+        "editorial_score": 89,
+        "evidence": {
+          "checked_at": "2026-11-28T10:01:33.678051-03:00",
+          "claims": [
+            {
+              "basis": "identificacao_da_proposicao",
+              "field": "title"
+            },
+            {
+              "basis": "ementa_oficial_atribuida",
+              "field": "summary"
+            },
+            {
+              "basis": "registro_de_tramitacao",
+              "field": "stage"
+            }
+          ],
+          "content_sha256": "f2673c0886ac2abb680e74be756b1a1b7a17f203fdf43b25809b1ea8f1d0628d",
+          "kind": "official_document_attribution",
+          "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
+          "record_date": "2026-11-23",
+          "schema": 1,
+          "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2658959"
+        },
+        "explore_signal_count": 0,
+        "id": "camara:2658959",
+        "public_url": "https://www.camara.leg.br/propostas-legislativas/2658959",
+        "source_name": "Câmara dos Deputados",
+        "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2658959",
+        "stage": "Apresentação de Proposição",
+        "stage_date": "2026-11-23",
+        "status": "ready",
+        "summary": "Altera a Lei nº 12.114, de 9 de dezembro de 2009, para incluir a prevenção, o monitoramento, o controle e o combate a incêndios florestais e queimadas, bem como a pesquisa, o desenvolvimento e a inovação tecnológica relacionados ao tema, entre as atividades passíveis de aplicação dos recursos do Fundo Nacional sobre Mudança do Clima.",
+        "summary_hash": "2118170e136bb6",
+        "template_revision": "premium-editorial-v1",
+        "title": "PL 5932/2026",
+        "topics": [
+          "ambiente"
+        ],
+        "version": "312e525a513387"
+      },
+      "kind": "uncertain",
+      "phase": "reconcile_no_marker",
+      "resolution": null,
+      "transaction": {
+        "format": "carousel",
+        "id": "camara:2658959",
+        "started_at": "2026-11-29T08:20:27.749403-03:00",
+        "status": "uncertain",
+        "version": "312e525a513387"
+      }
+    }
+  ],
   "published": [
     {
       "id": "historico:boas-vindas",
@@ -1085,13 +1154,7 @@
       "version": "a9ab7e30775280"
     }
   ],
-  "publishing": {
-    "format": "carousel",
-    "id": "camara:2658959",
-    "started_at": "2026-11-29T08:20:27.749403-03:00",
-    "status": "uncertain",
-    "version": "312e525a513387"
-  },
+  "publishing": null,
   "reel_pending": [],
   "replacement_request": {
     "authorization": "owner_requested_replacement_after_manual_deletion_2026-11-15",
