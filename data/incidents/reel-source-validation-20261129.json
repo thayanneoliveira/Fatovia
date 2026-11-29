@@ -1,0 +1,16 @@
+{
+  "incident": "source_not_verified",
+  "runs": [
+    46278372758,
+    46306299952
+  ],
+  "previous_preview_run": 46215666320,
+  "previous_preview_live_errors": {
+    "ANM": "ReadTimeout",
+    "IEA": "HTTP 403",
+    "Planalto": "ReadTimeout"
+  },
+  "current_exact_errors": "not recorded by previous verifier",
+  "fix": "Structured per-source diagnostics, bounded retry, explicit same-law official mirrors, private-render-only fallback to exact unexpired existing excerpt records after strictly transient failures. Live source checks remain mandatory in reconstruct and release; no new cache dates or publication approval.",
+  "status": "pending_ci_and_live_render"
+}
