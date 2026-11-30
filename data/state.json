@@ -1202,7 +1202,14 @@
       "version": "2e8099b1f9d01a"
     }
   ],
-  "publishing": null,
+  "publishing": {
+    "format": "carousel",
+    "id": "civic:selic",
+    "protocol": 2,
+    "started_at": "2026-11-30T11:25:31.187642-03:00",
+    "status": "checkpointed",
+    "version": "632b7973516afc"
+  },
   "reel_pending": [],
   "replacement_request": {
     "authorization": "owner_requested_replacement_after_manual_deletion_2026-11-15",
