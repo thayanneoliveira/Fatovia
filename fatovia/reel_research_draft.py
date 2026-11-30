@@ -1,0 +1,72 @@
+"""Source-bound, rule-based oral draft generator. No editorial or publication approval."""
+import hashlib
+import re
+from .engine import validate_candidate, fresh_stage
+from .evidence import verify_live
+from .reel_narrative import validate
+from .reel_factory import build_plan
+from .claim_audit import audit_draft
+
+ANGLES = {
+    "economia": ("Quem paga a conta quando uma política pública muda?", "Como seriam distribuídos os custos e os benefícios?", "Quem poderia ficar de fora da medida?"),
+    "saude": ("O que muda entre uma promessa de atendimento e o acesso real?", "Como seria garantido o acesso ao atendimento?", "Que recursos seriam necessários para colocar a medida em prática?"),
+    "educacao": ("Como saber se uma proposta para a educação chegaria à sala de aula?", "Como seria medida a melhoria na educação?", "Que obstáculos poderiam dificultar a implementação?"),
+    "seguranca": ("Como avaliar uma mudança proposta para a segurança pública?", "Quais indicadores permitiriam avaliar os resultados?", "Que salvaguardas deveriam acompanhar a implementação?"),
+    "ambiente": ("Quem acompanha os efeitos de uma decisão sobre o meio ambiente?", "Como seriam fiscalizados os efeitos ambientais?", "Quem assumiria os custos de implementação?"),
+    "tecnologia": ("Uma mudança nas regras de tecnologia pode chegar ao nosso cotidiano?", "Como seriam protegidos os direitos das pessoas?", "Quem fiscalizaria o cumprimento das novas regras?"),
+    "infraestrutura": ("Como uma proposta de infraestrutura sairia do papel?", "Como seriam definidos os recursos para a execução?", "Quais indicadores permitiriam acompanhar a entrega?")
+}
+
+def draft(item, now):
+    if validate_candidate(item) or not fresh_stage(item, now):
+        raise ValueError("invalid or stale official document")
+    topic = next((t for t in item["topics"] if t in ANGLES), None)
+    if not topic:
+        raise ValueError("no editorial angle")
+    summary = item["summary"]
+    # Use an entire official ementa rather than truncating a condition or silently paraphrasing.
+    if not 8 <= len(summary.split()) <= 35 or len(summary) > 400 or any(ch in summary for ch in '\n\r'):
+        raise ValueError("source too complex for rule-based narration")
+    hook, q1, q2 = ANGLES[topic]
+    quote = 'Segundo a ementa oficial: "' + summary + '"'
+    beats = [hook, "Para entender o debate, vale começar pelo documento, não pela promessa.",
+             "A Câmara dos Deputados registra a seguinte proposição: " + item["title"] + ".",
+             quote, "Esse texto descreve o objeto da proposição, não demonstra seus resultados.",
+             "O número do projeto permite acompanhar o texto e suas mudanças na fonte oficial.",
+             "Não basta conhecer o objetivo: é preciso entender as regras de implementação.",
+             "O documento, sozinho, não permite concluir que uma mudança já esteja em vigor.",
+             q1, q2, "Essas perguntas ajudam a separar o objetivo anunciado da execução concreta.",
+             "O link do documento oficial está na descrição para você consultar e tirar suas conclusões."]
+    row = {**{k:item[k] for k in ("id","version","title","summary","stage","stage_date")},
+           "anchors":[summary], "hook":hook, "proposal":quote,
+           "conditional":"A ementa não comprova aprovação, vigência ou resultado.",
+           "questions":[q1,q2], "beats":beats, "approach":"investigation",
+           "approach_reason":"Leitura documental e perguntas sobre implementação.", "signals":{"evidence":5,"mechanism":4,"curiosity":4}}
+    # Existing validation expects a conservative status marker; it does not attest legal status.
+    row["beats"][7] = "O documento, sozinho, não diz se a medida ainda está em discussão ou já entrou em vigor."
+    validate(item,row)
+    triage = audit_draft({"titulo":hook,"perguntas":[q1,q2],"citacao":summary},item)
+    if triage["findings"]:
+        raise ValueError("independent rule triage rejected")
+    plan = build_plan(item,row)
+    plan.update(scope="research_draft", publish_allowed=False, status="draft_requires_independent_review",
+                manuscript_origin="rule_based_source_bound_v1", source_snapshot_sha256=hashlib.sha256(summary.encode()).hexdigest(),
+                source_urls=[item["public_url"]], triage=triage)
+    # The legacy caption assumes the bill is still in discussion, which is not established by this adapter.
+    plan["caption"] = "\n\n".join([hook, quote, "A ementa não comprova aprovação, vigência ou resultados.", q1+"\n"+q2,
+        "Fonte oficial: "+item["public_url"], "ID editorial: "+plan["id"]+"/"+plan["version"], "#FatoVia #PoliticasPublicas"])
+    return plan
+
+def select(report, now, live=verify_live, maximum=8):
+    decisions=[]
+    for row in report.get("candidates",[])[:maximum]:
+        item=row.get("document",{})
+        try:
+            plan=draft(item,now)
+            if not live(item):
+                raise ValueError("official source changed or unavailable")
+            decisions.append({"id":item["id"],"decision":"private_draft_selected","publish_allowed":False})
+            return plan,decisions
+        except (ValueError,TypeError,KeyError,AttributeError) as exc:
+            decisions.append({"id":row.get("id"),"decision":"ineligible","reason":str(exc)})
+    return None,decisions
