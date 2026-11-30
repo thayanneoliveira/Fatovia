@@ -25,6 +25,50 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - run: python -m compileall -q fatovia
       - run: python -m unittest discover -s tests -v
+  operational-preflight:
+    if: github.event_name == 'pull_request'
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - name: Execute actual official-source discovery and factory selection
+        run: |
+          python -m fatovia.reel_research --out operational-preflight
+          python -m fatovia.reel_factory --out operational-preflight
+      - name: Verify operational evidence instead of treating no output as success
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path("operational-preflight")
+          research = json.loads((root / "research.json").read_text())
+          factory = json.loads((root / "factory_status.json").read_text())
+          print("Research:", research["status"], "candidates:", len(research["candidates"]))
+          print("Factory:", factory["status"])
+          assert research["publish_allowed"] is False
+          assert factory["publish_allowed"] is False
+          failures = []
+          if research["status"] != "research_candidates_available" or not research["candidates"]:
+              failures.append("No live eligible research candidates")
+          if factory["status"] != "draft_selected" or not (root / "plan.json").is_file():
+              failures.append("No original eligible manuscript selected")
+          if failures:
+              raise SystemExit("; ".join(failures))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: operational-preflight
+          path: operational-preflight/
+          if-no-files-found: error
+          retention-days: 7
   draft:
     if: github.ref == 'refs/heads/main' && github.event_name != 'push'
     needs: test
