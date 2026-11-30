@@ -319,10 +319,44 @@
       "id": "reel:editorial-rare-earths-value-chain",
       "run_id": 46313412606,
       "artifact_id": 15331001240,
-      "disposition": "owner_manual_publication_pending_confirmation",
+      "disposition": "owner_reported_manual_publication_excluded_from_automation",
       "confirmed_published": false,
       "date": "2026-11-29",
-      "reason": "Owner assumed manual publication; cancel extraordinary release and exclude all automatic revisions."
+      "reason": "Owner assumed manual publication; cancel extraordinary release and exclude all automatic revisions.",
+      "owner_reported_published": true,
+      "owner_reported_at": "2026-11-30",
+      "confirmation_scope": "Owner reported publication; Meta media ID not independently reconciled."
     }
-  ]
+  ],
+  "autonomy_contract": {
+    "revision": "2026-11-30.1",
+    "status": "partial_implementation_pending_end_to_end_validation",
+    "no_minimum_count": true,
+    "max_spend_brl": 0,
+    "daily_caps": {
+      "carousel": 4,
+      "reel": 1
+    },
+    "stages": {
+      "research": "fresh official sources and auditable ranking",
+      "curation": "compare new themes and reject used or excluded identities",
+      "manuscript": "original oral story independent of carousel queue",
+      "render": "real MP4 Algenib V6 synchronized captions",
+      "review": "independent factual and final audiovisual evidence bound to exact media",
+      "carousel": "premium-editorial-v1 flexible card count",
+      "delivery": "public byte integrity and durable queue",
+      "publication": "reconciliation quota intervals deduplication",
+      "watchdog": "bounded recovery without bypassing gates",
+      "governance": "single versioned policy; no stage self-approves"
+    },
+    "validation_required": [
+      "live discovery",
+      "new manuscript generation",
+      "actual MP4 render",
+      "independent factual and audiovisual review",
+      "host and queue verification",
+      "Meta transaction reconciliation",
+      "watchdog recovery"
+    ]
+  }
 }
