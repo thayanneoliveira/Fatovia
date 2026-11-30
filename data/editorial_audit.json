@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T20:10:44.466741-03:00",
+  "generated_at": "2026-11-30T01:16:59.568455-03:00",
   "limitations": "Independent rule-based check of the official source, approved template and bytes; not general factual or semantic review.",
   "policy": "documentary-template-v4-didactic",
   "reviews": [
@@ -13,7 +13,7 @@
         "cc945ab07f9da873da558bbbf03219579812f3541fda5af582171b850527cc7b",
         "a325327e5212d0dbf83a87e6339014779929c470d7086fa2dde3e7089514e5ef"
       ],
-      "checked_at": "2026-11-29T20:10:44.466741-03:00",
+      "checked_at": "2026-11-30T01:16:59.568455-03:00",
       "claim_matrix": {
         "document_id": "camara:2658959",
         "entries": [
@@ -266,267 +266,6 @@
     },
     {
       "card_sha256": [
-        "d530fc3eb4c7ef9a828e5ebbeefd01ead5af702023b67de25b8ac6069a953f07",
-        "08979de7c2dba04c894be0378919cb21b7121d29dcc982c1b8bac3a043f7d7ae",
-        "e6595129867b5df8a860eff4b5c89b17d3664fb2f3c921f9b780221e22857637",
-        "bd6f4260765e91a923bab4d7cf6fe47be3fe4adb9c9d96a39bc1a6e09bff9ac6",
-        "349e9696c61c78227502a6ef412141df42f8d9aa6f2b98d6876f2b83c9eacd44",
-        "838c8c8e1461d8d1a00e724eb720d15d4cccd6975c29f79e44965f97c2914c19",
-        "551764894235d7ccb1f9c206c5c9fd80635a15de686529a6de39489304fc9eab"
-      ],
-      "checked_at": "2026-11-29T20:10:44.466741-03:00",
-      "claim_matrix": {
-        "document_id": "camara:2659462",
-        "entries": [
-          {
-            "evidence": {
-              "end": 119,
-              "excerpt": "acolhimento em sala reservada",
-              "field": "summary",
-              "field_sha256": "bcd72b33b9b403996eab0a344575b8ed86cf5f04450ea6ec1990d5fbb9a476c9",
-              "start": 90,
-              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2659462"
-            },
-            "limitation": "Paráfrase, explicação geral ou cenário condicional; âncora não comprova impacto.",
-            "location": "card_01",
-            "text": "Como poderia mudar o acolhimento de vítimas nas unidades de saúde? | O projeto propõe assegurar acolhimento em sala reservada e informação sobre direitos a vítimas de outras formas de violência.",
-            "type": "reviewed_question"
-          },
-          {
-            "evidence": {
-              "end": 203,
-              "excerpt": "violência psicológica, moral, patrimonial",
-              "field": "summary",
-              "field_sha256": "bcd72b33b9b403996eab0a344575b8ed86cf5f04450ea6ec1990d5fbb9a476c9",
-              "start": 162,
-              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2659462"
-            },
-            "limitation": "Paráfrase, explicação geral ou cenário condicional; âncora não comprova impacto.",
-            "location": "card_01",
-            "text": "Como poderia mudar o acolhimento de vítimas nas unidades de saúde? | O projeto propõe assegurar acolhimento em sala reservada e informação sobre direitos a vítimas de outras formas de violência.",
-            "type": "reviewed_question"
-          },
-          {
-            "evidence": {
-              "end": 119,
-              "excerpt": "acolhimento em sala reservada",
-              "field": "summary",
-              "field_sha256": "bcd72b33b9b403996eab0a344575b8ed86cf5f04450ea6ec1990d5fbb9a476c9",
-              "start": 90,
-              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2659462"
-            },
-            "limitation": "Paráfrase, explicação geral ou cenário condicional; âncora não comprova impacto.",
-            "location": "card_02",
-            "text": "O que está sendo proposto? | Assegurar acolhimento em sala reservada e informação sobre direitos a vítimas de outras formas de violência.",
-            "type": "reviewed_proposal"
-          },
-          {
-            "evidence": {
-              "end": 203,
-              "excerpt": "violência psicológica, moral, patrimonial",
-              "field": "summary",
-              "field_sha256": "bcd72b33b9b403996eab0a344575b8ed86cf5f04450ea6ec1990d5fbb9a476c9",
-              "start": 162,
-              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2659462"
-            },
-            "limitation": "Paráfrase, explicação geral ou cenário condicional; âncora não comprova impacto.",
-            "location": "card_02",
-            "text": "O que está sendo proposto? | Assegurar acolhimento em sala reservada e informação sobre direitos a vítimas de outras formas de violência.",
-            "type": "reviewed_proposal"
-          },
-          {
-            "evidence": {
-              "end": 119,
-              "excerpt": "acolhimento em sala reservada",
-              "field": "summary",
-              "field_sha256": "bcd72b33b9b403996eab0a344575b8ed86cf5f04450ea6ec1990d5fbb9a476c9",
-              "start": 90,
-              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2659462"
-            },
-            "limitation": "Paráfrase, explicação geral ou cenário condicional; âncora não comprova impacto.",
-            "location": "card_03",
-            "text": "Onde entra a política? | A ementa menciona violência psicológica, moral, patrimonial e outras formas diversas do estupro e da violência física.",
-            "type": "reviewed_mechanism"
-          },
-          {
-            "evidence": {
-              "end": 203,
-              "excerpt": "violência psicológica, moral, patrimonial",
-              "field": "summary",
-              "field_sha256": "bcd72b33b9b403996eab0a344575b8ed86cf5f04450ea6ec1990d5fbb9a476c9",
-              "start": 162,
-              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2659462"
-            },
-            "limitation": "Paráfrase, explicação geral ou cenário condicional; âncora não comprova impacto.",
-            "location": "card_03",
-            "text": "Onde entra a política? | A ementa menciona violência psicológica, moral, patrimonial e outras formas diversas do estupro e da violência física.",
-            "type": "reviewed_mechanism"
-          },
-          {
-            "evidence": {
-              "end": 119,
-              "excerpt": "acolhimento em sala reservada",
-              "field": "summary",
-              "field_sha256": "bcd72b33b9b403996eab0a344575b8ed86cf5f04450ea6ec1990d5fbb9a476c9",
-              "start": 90,
-              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2659462"
-            },
-            "limitation": "Paráfrase, explicação geral ou cenário condicional; âncora não comprova impacto.",
-            "location": "card_04",
-            "text": "O que pode mudar? | Se aprovada e implementada, a proposta pode ampliar as garantias de acolhimento previstas na legislação.",
-            "type": "reviewed_conditional"
-          },
-          {
-            "evidence": {
-              "end": 203,
-              "excerpt": "violência psicológica, moral, patrimonial",
-              "field": "summary",
-              "field_sha256": "bcd72b33b9b403996eab0a344575b8ed86cf5f04450ea6ec1990d5fbb9a476c9",
-              "start": 162,
-              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2659462"
-            },
-            "limitation": "Paráfrase, explicação geral ou cenário condicional; âncora não comprova impacto.",
-            "location": "card_04",
-            "text": "O que pode mudar? | Se aprovada e implementada, a proposta pode ampliar as garantias de acolhimento previstas na legislação.",
-            "type": "reviewed_conditional"
-          },
-          {
-            "evidence": {
-              "end": 119,
-              "excerpt": "acolhimento em sala reservada",
-              "field": "summary",
-              "field_sha256": "bcd72b33b9b403996eab0a344575b8ed86cf5f04450ea6ec1990d5fbb9a476c9",
-              "start": 90,
-              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2659462"
-            },
-            "limitation": "Paráfrase, explicação geral ou cenário condicional; âncora não comprova impacto.",
-            "location": "card_05",
-            "text": "O que acompanhar? | Como seriam organizados os espaços reservados? Que orientações seriam oferecidas e como verificar a implementação?",
-            "type": "reviewed_questions"
-          },
-          {
-            "evidence": {
-              "end": 203,
-              "excerpt": "violência psicológica, moral, patrimonial",
-              "field": "summary",
-              "field_sha256": "bcd72b33b9b403996eab0a344575b8ed86cf5f04450ea6ec1990d5fbb9a476c9",
-              "start": 162,
-              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2659462"
-            },
-            "limitation": "Paráfrase, explicação geral ou cenário condicional; âncora não comprova impacto.",
-            "location": "card_05",
-            "text": "O que acompanhar? | Como seriam organizados os espaços reservados? Que orientações seriam oferecidas e como verificar a implementação?",
-            "type": "reviewed_questions"
-          },
-          {
-            "evidence": {
-              "end": 26,
-              "excerpt": "Apresentação de Proposição",
-              "field": "stage",
-              "field_sha256": "7ad4f3a2409e2196a7e3ccc89d81061c388c76f096e8a3e5181944076982a9b7",
-              "start": 0,
-              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2659462"
-            },
-            "limitation": "Registro de tramitação.",
-            "location": "card_06",
-            "text": "Apresentação de Proposição",
-            "type": "procedural_record"
-          },
-          {
-            "evidence": {
-              "end": 10,
-              "excerpt": "2026-11-25",
-              "field": "stage_date",
-              "field_sha256": "661df755a6fb12fe02c26c036e7f26e1958b88fe84e39ad3156c4a67968ecf2e",
-              "start": 0,
-              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2659462"
-            },
-            "limitation": "Não comprova vigência.",
-            "location": "card_06",
-            "text": "2026-11-25",
-            "type": "record_date"
-          },
-          {
-            "evidence": {
-              "end": 12,
-              "excerpt": "PL 5961/2026",
-              "field": "title",
-              "field_sha256": "a033fce6a2a10c7819e4de2c7835ca5bc196a94de377c74e2fef6e8895974938",
-              "start": 0,
-              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2659462"
-            },
-            "limitation": "Fonte para leitura integral.",
-            "location": "card_07",
-            "text": "PL 5961/2026",
-            "type": "source_reference"
-          },
-          {
-            "evidence": {
-              "end": 119,
-              "excerpt": "acolhimento em sala reservada",
-              "field": "summary",
-              "field_sha256": "bcd72b33b9b403996eab0a344575b8ed86cf5f04450ea6ec1990d5fbb9a476c9",
-              "start": 90,
-              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2659462"
-            },
-            "limitation": "Paráfrase revisada.",
-            "location": "caption",
-            "text": "Assegurar acolhimento em sala reservada e informação sobre direitos a vítimas de outras formas de violência.",
-            "type": "reviewed_proposal"
-          },
-          {
-            "evidence": {
-              "end": 203,
-              "excerpt": "violência psicológica, moral, patrimonial",
-              "field": "summary",
-              "field_sha256": "bcd72b33b9b403996eab0a344575b8ed86cf5f04450ea6ec1990d5fbb9a476c9",
-              "start": 162,
-              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2659462"
-            },
-            "limitation": "Impacto potencial.",
-            "location": "caption",
-            "text": "Se aprovada e implementada, a proposta pode ampliar as garantias de acolhimento previstas na legislação.",
-            "type": "reviewed_conditional"
-          },
-          {
-            "evidence": null,
-            "limitation": "Convite não factual; não comprova vigência ou impacto.",
-            "location": "card_07",
-            "text": "Compartilhe com respeito, sem expor vítimas.",
-            "type": "contextual_cta"
-          },
-          {
-            "evidence": null,
-            "limitation": "Convite não factual.",
-            "location": "caption",
-            "text": "Compartilhe com respeito, sem expor vítimas.",
-            "type": "contextual_cta"
-          }
-        ],
-        "limitation": "Revisão editorial de narrativa controlada; não verifica impacto real ou texto integral.",
-        "policy": "didactic-v4",
-        "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2659462",
-        "unverified_dimensions": [
-          "legal_effect",
-          "implementation",
-          "budget",
-          "causality",
-          "social_impact"
-        ],
-        "version": "b523d110082ee1"
-      },
-      "claim_matrix_sha256": "b1b4b02b96857090ebd935b79b051b6edcd41e2c7849d3849435b4860e819830",
-      "closing_media_sha256": "551764894235d7ccb1f9c206c5c9fd80635a15de686529a6de39489304fc9eab",
-      "content_sha256": "fb0d30991363031bcd760f81744072afd7b104837be5aaad3c5326fe53897d1e",
-      "decision": "approved_documentary_only",
-      "id": "camara:2659462",
-      "issues": [],
-      "logo_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
-      "policy": "documentary-template-v4-didactic",
-      "version": "b523d110082ee1"
-    },
-    {
-      "card_sha256": [
         "ce4eb15d9b2ba0c95eac10cd71d3c2226a0c021d2480ec3cb8534a6301c872ca",
         "dcebb6fd50f564a1d0ee4c90d9bd24fc45eb9da610ec712474a9e58df2872408",
         "fd56297659a69359adb298f3d8a1f3e673c49ccffeaaa56d9583fc05099e70e7",
@@ -535,7 +274,7 @@
         "098a8355aa3bd756f51eacb05feb4b03ba9ff298b2a4fde82d23e02fee25ce75",
         "06faa456a2a8407e2471698914819d4fbf9adc39dbcd24e24aa59c4185cdadd1"
       ],
-      "checked_at": "2026-11-29T20:10:44.466741-03:00",
+      "checked_at": "2026-11-30T01:16:59.568455-03:00",
       "claim_matrix": {
         "document_id": "camara:2659342",
         "entries": [
@@ -796,7 +535,7 @@
         "a5cc840d895564faae4acfd9e99cff461c73c1b5369934478527027e62fbd1fa",
         "6f349617723f0390e700640392447058efb71553fcad45e840c244ad0e81f263"
       ],
-      "checked_at": "2026-11-29T20:10:44.466741-03:00",
+      "checked_at": "2026-11-30T01:16:59.568455-03:00",
       "claim_matrix": {
         "document_id": "camara:2660442",
         "entries": [
@@ -1057,7 +796,7 @@
         "690339a649c72618e7bff46eca55a9062e77698dc5b1ea1c51a0b840d883ac36",
         "0c21b244a355b235bfef0e5301e592c155e033a1e8bd22043e005f0030d00bd3"
       ],
-      "checked_at": "2026-11-29T20:10:44.466741-03:00",
+      "checked_at": "2026-11-30T01:16:59.568455-03:00",
       "claim_matrix": {
         "document_id": "camara:2660478",
         "entries": [
@@ -1227,7 +966,7 @@
         "cbb4cf8cf8665963dd5f977c6df77ef8b8715e6acdad8ec258a393e4776ff3be",
         "0b3b428a8a94e5c2f9a16dd3ded25064447efa71b86850633c81b2341f372d40"
       ],
-      "checked_at": "2026-11-29T20:10:44.466741-03:00",
+      "checked_at": "2026-11-30T01:16:59.568455-03:00",
       "claim_matrix": {
         "document_id": "camara:2660488",
         "entries": [
@@ -1397,7 +1136,7 @@
         "51f8a5360c8414b59b135c0c35b78fa88e3c84c3898a1af0f5a2d09ddb1c1096",
         "a2eba319097b3c17a50f4b67b2db5c2ed1a8e0cc338b034207766b4b3ccd223d"
       ],
-      "checked_at": "2026-11-29T20:10:44.466741-03:00",
+      "checked_at": "2026-11-30T01:16:59.568455-03:00",
       "claim_matrix": {
         "document_id": "civic:selic",
         "entries": [
@@ -1506,7 +1245,7 @@
         "382db042319ecfc9675ad70e2fe167f866ad3eeecaef19d33857b08a3fb72374",
         "57c2805d201cfd2841a2aae43ea93118b3b931a2bb5b5c9a1027d5d49499f38a"
       ],
-      "checked_at": "2026-11-29T20:10:44.466741-03:00",
+      "checked_at": "2026-11-30T01:16:59.568455-03:00",
       "claim_matrix": {
         "document_id": "camara:2660487",
         "entries": [
@@ -1665,6 +1404,115 @@
       "logo_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
       "policy": "documentary-template-v4-didactic",
       "version": "3b264e0622b4ec"
+    },
+    {
+      "card_sha256": [
+        "f3ddb800115189e1f7b004606998b21738f01c7771f3dd89afd35e07e7be4d4f",
+        "399046695acdcb5fb1e21af5c4e0f2ec5d94e24cc73e3dea9f8955f477a6d32a",
+        "6b2ab4eb6e5e76d083026d9ae3e4a57db03a5b480870154d9b47b930c6486129",
+        "2855622c8ca7e8747e942b4bba6e58a335b0c030ed5622eb16a6c65109ff3daf",
+        "d3d7095621efae4403d4e898ab17ec00c786f517ab4a52c9bdb80260dfb8cfcf",
+        "8c213de8cf9ee4c25b9b029cb9d5285deadb5728450b9afb3f456f1a0e9e432f",
+        "e146bd79c666bdf71d13e039398f13f63d4c2245f2cbdfce696bdfb5a7bf3bb0"
+      ],
+      "checked_at": "2026-11-30T01:16:59.568455-03:00",
+      "claim_matrix": {
+        "document_id": "civic:ipca",
+        "entries": [
+          {
+            "evidence": {
+              "dataset": "https://sidra.ibge.gov.br/tabela/1737",
+              "url": "https://www.ibge.gov.br/explica/inflacao.php"
+            },
+            "limitation": "No causal attribution; fixed explanatory template.",
+            "location": "card_01",
+            "text": "Seu mercado subiu mais que a inflação? | O índice nacional e a cesta de compras de uma família não são a mesma coisa.",
+            "type": "controlled_explanation"
+          },
+          {
+            "evidence": {
+              "period": "2026-10",
+              "url": "https://apisidra.ibge.gov.br/values/t/1737/n1/all/v/63/p/last%2012",
+              "value": "0.14"
+            },
+            "limitation": "No causal attribution; fixed explanatory template.",
+            "location": "card_02",
+            "text": "O dado oficial | Em 2026-10, o IPCA nacional registrou variação mensal de 0,14%, segundo o IBGE.",
+            "type": "official_observation"
+          },
+          {
+            "evidence": {
+              "dataset": "https://sidra.ibge.gov.br/tabela/1737",
+              "url": "https://www.ibge.gov.br/explica/inflacao.php"
+            },
+            "limitation": "No causal attribution; fixed explanatory template.",
+            "location": "card_03",
+            "text": "Onde entra a política pública? | O IPCA é a referência do regime de metas de inflação. A política monetária busca a estabilidade de preços.",
+            "type": "controlled_explanation"
+          },
+          {
+            "evidence": {
+              "dataset": "https://sidra.ibge.gov.br/tabela/1737",
+              "url": "https://www.ibge.gov.br/explica/inflacao.php"
+            },
+            "limitation": "No causal attribution; fixed explanatory template.",
+            "location": "card_04",
+            "text": "E o seu bolso? | Cada família compra uma combinação diferente de produtos e serviços. A variação de suas despesas pode ser diferente do índice.",
+            "type": "controlled_explanation"
+          },
+          {
+            "evidence": {
+              "dataset": "https://sidra.ibge.gov.br/tabela/1737",
+              "url": "https://www.ibge.gov.br/explica/inflacao.php"
+            },
+            "limitation": "No causal attribution; fixed explanatory template.",
+            "location": "card_05",
+            "text": "Como comparar | Compare períodos iguais. A taxa mensal não é o acumulado em doze meses.",
+            "type": "controlled_explanation"
+          },
+          {
+            "evidence": {
+              "dataset": "https://sidra.ibge.gov.br/tabela/1737",
+              "url": "https://www.ibge.gov.br/explica/inflacao.php"
+            },
+            "limitation": "No causal attribution; fixed explanatory template.",
+            "location": "card_06",
+            "text": "O que este dado não prova | O IPCA sozinho não identifica a causa de cada aumento de preço nem o resultado de uma medida pública.",
+            "type": "controlled_explanation"
+          },
+          {
+            "evidence": {
+              "dataset": "https://sidra.ibge.gov.br/tabela/1737",
+              "url": "https://www.ibge.gov.br/explica/inflacao.php"
+            },
+            "limitation": "No causal attribution; fixed explanatory template.",
+            "location": "card_07",
+            "text": "Confira a fonte | IBGE | Inflação e poder de compra\n\nSérie oficial na legenda.",
+            "type": "controlled_explanation"
+          },
+          {
+            "location": "caption",
+            "text": "Seu mercado subiu mais que a inflação?\n\nEm 2026-10, o IPCA nacional registrou variação mensal de 0,14%, segundo o IBGE.\n\nO IPCA é a referência do regime de metas de inflação. A política monetária busca a estabilidade de preços.\n\nO IPCA sozinho não identifica a causa de cada aumento de preço nem o resultado de uma medida pública.\n\nFonte oficial: https://sidra.ibge.gov.br/tabela/1737\nMetodologia: https://www.ibge.gov.br/explica/inflacao.php\nAPI: https://apisidra.ibge.gov.br/values/t/1737/n1/all/v/63/p/last%2012\nID editorial: civic:ipca/2e8099b1f9d01a/premium-editorial-v1\n#FatoVia #Economia #Cidadania #PoliticasPublicas\n\nSalve este post para consultar os indicadores. Compartilhe com quem compara o índice de inflação com o carrinho do mercado.",
+            "type": "reconstructed_caption"
+          }
+        ],
+        "policy": "civic-series-v1",
+        "source_url": "https://apisidra.ibge.gov.br/values/t/1737/n1/all/v/63/p/last%2012",
+        "unverified_dimensions": [
+          "causality",
+          "individual_impact"
+        ],
+        "version": "2e8099b1f9d01a"
+      },
+      "claim_matrix_sha256": "03e533598216f4df12109ec7bbe2939d8ccd1551bf0e0f4b8af93764a059c91f",
+      "closing_media_sha256": "e146bd79c666bdf71d13e039398f13f63d4c2245f2cbdfce696bdfb5a7bf3bb0",
+      "content_sha256": "9d7040cea56949fcab10d3f4721043f113cb9ad88a079a43ae64d213b62e27a7",
+      "decision": "approved_documentary_only",
+      "id": "civic:ipca",
+      "issues": [],
+      "logo_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+      "policy": "documentary-template-v4-didactic",
+      "version": "2e8099b1f9d01a"
     }
   ]
 }
