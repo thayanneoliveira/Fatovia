@@ -24,14 +24,18 @@ def draft(item, now):
     if not topic:
         raise ValueError("no editorial angle")
     summary = item["summary"]
-    # Use an entire official ementa rather than truncating a condition or silently paraphrasing.
-    if not 8 <= len(summary.split()) <= 35 or len(summary) > 400 or any(ch in summary for ch in '\n\r'):
-        raise ValueError("source too complex for rule-based narration")
+    # No source length gate. The full official text is retained in plan["source"].
+    # A short ementa can be read verbatim; a longer one remains documentary
+    # evidence, not a truncated quotation or an unsupported paraphrase.
     hook, q1, q2 = ANGLES[topic]
-    quote = 'Segundo a ementa oficial: "' + summary + '"'
+    quote_fits_audio = len(summary.split()) <= 35 and len(summary) <= 400 and not any(ch in summary for ch in '\n\r')
+    quote = ('Segundo a ementa oficial: "' + summary + '"' if quote_fits_audio else
+             "A ementa completa está no documento oficial indicado na descrição deste vídeo.")
+    documentary_beat = (quote if quote_fits_audio else
+                        "O ponto de partida para avaliar essa proposição é entender exatamente quais regras ela pretende estabelecer ou modificar.")
     beats = [hook, "Para entender o debate, vale começar pelo documento, não pela promessa.",
              "A Câmara dos Deputados registra a seguinte proposição: " + item["title"] + ".",
-             quote, "Esse texto descreve o objeto da proposição, não demonstra seus resultados.",
+             documentary_beat, "Esse texto descreve o objeto da proposição, não demonstra seus resultados.",
              "O número do projeto permite acompanhar o texto e suas mudanças na fonte oficial.",
              "Não basta conhecer o objetivo: é preciso entender as regras de implementação.",
              "O documento, sozinho, não permite concluir que uma mudança já esteja em vigor.",
@@ -51,13 +55,13 @@ def draft(item, now):
     plan = build_plan(item,row)
     plan.update(scope="research_draft", publish_allowed=False, status="draft_requires_independent_review",
                 manuscript_origin="rule_based_source_bound_v1", source_snapshot_sha256=hashlib.sha256(summary.encode()).hexdigest(),
-                source_urls=[item["public_url"]], triage=triage)
+                source_urls=[item["public_url"]], triage=triage, source_quoted_in_narration=quote_fits_audio)
     # The legacy caption assumes the bill is still in discussion, which is not established by this adapter.
     plan["caption"] = "\n\n".join([hook, quote, "A ementa não comprova aprovação, vigência ou resultados.", q1+"\n"+q2,
         "Fonte oficial: "+item["public_url"], "ID editorial: "+plan["id"]+"/"+plan["version"], "#FatoVia #PoliticasPublicas"])
     return plan
 
-def select(report, now, live=verify_live, maximum=8):
+def select(report, now, live=verify_live, maximum=None):
     decisions=[]
     for row in report.get("candidates",[])[:maximum]:
         item=row.get("document",{})
