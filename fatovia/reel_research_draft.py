@@ -17,6 +17,20 @@ ANGLES = {
     "infraestrutura": ("Como uma proposta de infraestrutura sairia do papel?", "Como seriam definidos os recursos para a execução?", "Quais indicadores permitiriam acompanhar a entrega?")
 }
 
+def documentary_excerpt(summary):
+    # Explicit partial quotation, never a substitute for the full source.
+    words = summary.split()
+    if len(words) <= 35 and len(summary) <= 400:
+        return summary
+    for match in re.finditer(r"[;.!?](?:\s|$)", summary):
+        candidate = summary[:match.start()+1].strip()
+        if 8 <= len(candidate.split()) <= 30 and len(candidate) <= 320:
+            return candidate
+        if len(candidate.split()) > 30:
+            break
+    match = re.match(r"(?:\S+\s+){11,23}\S+", summary)
+    return match.group(0).strip() if match else ""
+
 def draft(item, now):
     if validate_candidate(item) or not fresh_stage(item, now):
         raise ValueError("invalid or stale official document")
@@ -31,8 +45,13 @@ def draft(item, now):
     quote_fits_audio = len(summary.split()) <= 35 and len(summary) <= 400 and not any(ch in summary for ch in '\n\r')
     quote = ('Segundo a ementa oficial: "' + summary + '"' if quote_fits_audio else
              "A ementa completa está no documento oficial indicado na descrição deste vídeo.")
+    excerpt = documentary_excerpt(summary)
+    if not excerpt:
+        raise ValueError("no safely attributable excerpt")
     documentary_beat = (quote if quote_fits_audio else
-                        "O ponto de partida para avaliar essa proposição é entender exatamente quais regras ela pretende estabelecer ou modificar.")
+                        'Um trecho da ementa diz: "' + excerpt + '".')
+    if not quote_fits_audio:
+        quote = 'Trecho da ementa oficial: "' + excerpt + '". Consulte o texto integral na fonte.'
     beats = [hook, "Para entender o debate, vale começar pelo documento, não pela promessa.",
              "A Câmara dos Deputados registra a seguinte proposição: " + item["title"] + ".",
              documentary_beat, "Esse texto descreve o objeto da proposição, não demonstra seus resultados.",
@@ -55,13 +74,13 @@ def draft(item, now):
     plan = build_plan(item,row)
     plan.update(scope="research_draft", publish_allowed=False, status="draft_requires_independent_review",
                 manuscript_origin="rule_based_source_bound_v1", source_snapshot_sha256=hashlib.sha256(summary.encode()).hexdigest(),
-                source_urls=[item["public_url"]], triage=triage, source_quoted_in_narration=quote_fits_audio)
+                source_urls=[item["public_url"]], triage=triage, source_quoted_in_narration=quote_fits_audio, documentary_excerpt=excerpt)
     # The legacy caption assumes the bill is still in discussion, which is not established by this adapter.
     plan["caption"] = "\n\n".join([hook, quote, "A ementa não comprova aprovação, vigência ou resultados.", q1+"\n"+q2,
         "Fonte oficial: "+item["public_url"], "ID editorial: "+plan["id"]+"/"+plan["version"], "#FatoVia #PoliticasPublicas"])
     return plan
 
-def select(report, now, live=verify_live, maximum=None):
+def select(report, now, live=verify_live, maximum=None, review=None):
     decisions=[]
     for row in report.get("candidates",[])[:maximum]:
         item=row.get("document",{})
@@ -69,6 +88,12 @@ def select(report, now, live=verify_live, maximum=None):
             plan=draft(item,now)
             if not live(item):
                 raise ValueError("official source changed or unavailable")
+            if review is not None:
+                result = review(plan, now)
+                decisions.append({"id":item["id"],"decision":result["decision"],"review":result,"publish_allowed":False})
+                if result["decision"] != "documentary_checks_passed":
+                    continue
+                plan["pre_render_review"] = result
             decisions.append({"id":item["id"],"decision":"private_draft_selected","publish_allowed":False})
             return plan,decisions
         except (ValueError,TypeError,KeyError,AttributeError) as exc:
