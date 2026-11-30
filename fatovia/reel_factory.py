@@ -68,12 +68,16 @@ def main():
         plan,audit=select_editorial(load("data/state.json"),now_local(),excluded=(policy.get("owner_per_content_authorization") or {}).get("excluded_ids",[]))
         args.out.mkdir(parents=True,exist_ok=True)
         save(args.out/"editorial_selection.json",{"revision":"editorial-docket-v1","checked_at":now_local().isoformat(),"decisions":audit})
+        if not plan and (args.out/"research.json").is_file():
+            from .reel_research_draft import select as select_research_draft
+            plan, research_audit = select_research_draft(load(args.out/"research.json"), now_local())
+            save(args.out/"research_draft_selection.json", {"decisions":research_audit,"publish_allowed":False})
     if not plan:
         args.out.mkdir(parents=True,exist_ok=True)
         save(args.out/"factory_status.json",{"status":"no_eligible_manuscript","publish_allowed":False,"checked_at":now_local().isoformat()})
         print("NO_SOURCE_APPROVED_REEL_MANUSCRIPT");return
     args.out.mkdir(parents=True,exist_ok=True)
-    save(args.out/"factory_status.json",{"status":"draft_selected","publish_allowed":False,"id":plan["id"],"version":plan["version"],"checked_at":now_local().isoformat()})
+    save(args.out/"factory_status.json",{"status":"private_research_draft_selected" if plan.get("scope")=="research_draft" else "draft_selected","publish_allowed":False,"id":plan["id"],"version":plan["version"],"checked_at":now_local().isoformat()})
     save(args.out/"plan.json",plan)
     (args.out/"script.txt").write_text(plan["script"],encoding="utf-8")
     (args.out/"caption.txt").write_text(plan["caption"],encoding="utf-8")
