@@ -213,6 +213,9 @@ def prepare(state, now, cfg):
     if mf.mode(now):
         recovered=reconcile_holds(state,now,cfg)
         if recovered:return {"action":"recovered_held","media_ids":recovered}
+        client = MetaClient(cfg)
+        client.account()
+        guard_recent_untracked(state, now, client)
         if (state.get("replacement_request") or {}).get("status") in ("awaiting_deletion","deletion_verified"):
             return {"action":"idle","reason":"Substituicao anterior requer conciliacao"}
         try:
@@ -409,6 +412,27 @@ def finalize(state, item, mid, permalink, now):
     save(STATE_PATH, state)
 
 
+def guard_recent_untracked(state, now, client):
+    """Fail closed on untracked posts affecting today's quota or minimum gap."""
+    known = {str(p.get("media_id")) for p in state.get("published", [])}
+    seen = set()
+    for row in client.recent():
+        mid = str(row.get("id") or "")
+        if not mid or mid in seen:
+            raise PublicationError("Historico Meta ambiguo", "meta_history_invalid")
+        seen.add(mid)
+        if mid in known:
+            continue
+        try:
+            stamp = datetime.fromisoformat(row["timestamp"].replace("Z", "+00:00"))
+            if stamp.tzinfo is None or stamp > now:
+                raise ValueError("invalid timestamp")
+        except (KeyError, ValueError, TypeError, AttributeError):
+            raise PublicationError("Data Meta invalida", "meta_history_invalid") from None
+        if stamp.astimezone(TZ).date() == now.astimezone(TZ).date() or now - stamp < timedelta(hours=3):
+            raise PublicationError("Publicacao externa requer conciliacao", "meta_untracked_publication")
+
+
 def stage_delivery(state, now, cfg, client=None, http=None, source_check=verify_live):
     if not cfg["enabled"] or not cfg["token"] or not cfg["ig_id"].isdigit():
         raise PublicationError("Envio desabilitado ou sem credenciais")
@@ -435,6 +459,7 @@ def stage_delivery(state, now, cfg, client=None, http=None, source_check=verify_
         finalize(state, item, str(found["id"]), found.get("permalink"), observed_time(found,now))
         return {"action": "recovered", "media_id": str(found["id"])}
     if mf.mode(now):
+        guard_recent_untracked(state, now, client)
         if not mf.allowed(state,item,now):
             raise PublicationError("Cota, marca ou aprovacoes multiformato invalidas","multiformat_gate")
     elif is_reel or not pilot_allowed(state,item,now):
@@ -493,6 +518,8 @@ def publish_staged(state,now,cfg,client=None):
     except (PublicationError,requests.RequestException) as exc:
         if isinstance(exc,requests.HTTPError) and exc.response is not None and exc.response.status_code in (401,403):raise
         return hold_transaction(state,item,now,"prepublish","recheck_parent",exc)
+    if mf.mode(now):
+        guard_recent_untracked(state, now, client)
     tx["status"]="uncertain"
     save(STATE_PATH,state)
     try:
