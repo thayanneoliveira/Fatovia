@@ -344,3 +344,32 @@ class TransactionRecoveryTests(PublishTests):
             self.state["publishing"]=dict(self.state["publication_holds"][0]["transaction"])
             hold_transaction(self.state,a,NOW+timedelta(days=1),"prepublish","wait_children")
             self.assertTrue(mf.blocked_item(self.state,a,NOW+timedelta(days=2)))
+
+
+class ExternalPublicationGuardTests(unittest.TestCase):
+    def test_untracked_post_blocks_today_and_cross_midnight_gap(self):
+        from fatovia.publisher import guard_recent_untracked
+        from unittest.mock import Mock
+        now = datetime.fromisoformat("2026-11-30T01:00:00-03:00")
+        client = Mock()
+        for stamp in ("2026-11-30T00:30:00-03:00", "2026-11-29T23:30:00-03:00"):
+            client.recent.return_value = [{"id":"123","timestamp":stamp}]
+            with self.assertRaises(PublicationError) as ctx:
+                guard_recent_untracked({"published":[]}, now, client)
+            self.assertEqual(ctx.exception.code,"meta_untracked_publication")
+        guard_recent_untracked({"published":[{"media_id":"123"}]}, now, client)
+
+    def test_old_external_post_does_not_block(self):
+        from fatovia.publisher import guard_recent_untracked
+        from unittest.mock import Mock
+        client = Mock()
+        client.recent.return_value = [{"id":"123","timestamp":"2026-11-29T12:00:00-03:00"}]
+        guard_recent_untracked({"published":[]}, datetime.fromisoformat("2026-11-30T08:00:00-03:00"), client)
+
+    def test_invalid_timestamp_fails_closed(self):
+        from fatovia.publisher import guard_recent_untracked
+        from unittest.mock import Mock
+        client = Mock()
+        client.recent.return_value = [{"id":"123"}]
+        with self.assertRaises(PublicationError):
+            guard_recent_untracked({"published":[]}, NOW, client)
