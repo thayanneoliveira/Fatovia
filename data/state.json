@@ -737,56 +737,6 @@
     },
     {
       "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
-      "caption": "Por que a taxa de desemprego não conta toda a história?\n\nNo período 2026-Q3, a PNAD Contínua registrou taxa de desocupação de 5,2% no Brasil.\n\nO acompanhamento do mercado de trabalho oferece informação para planejar e avaliar políticas de emprego e renda.\n\nA taxa trimestral não é mensal, não é uma contagem de pessoas e não prova o efeito de uma política específica.\n\nFonte oficial: https://sidra.ibge.gov.br/tabela/4099\nMetodologia: https://www.ibge.gov.br/estatisticas/sociais/trabalho/17270-pnad-continua.html\nAPI: https://apisidra.ibge.gov.br/values/t/4099/n1/all/v/4099/p/last%208\nID editorial: civic:emprego/5a8b1de4373262/premium-editorial-v1\n#FatoVia #Economia #Cidadania #PoliticasPublicas\n\nSalve este post para consultar os indicadores. Compartilhe com quem quer entender os números do mercado de trabalho.",
-      "cards": [
-        "docs/media/civic-emprego/5a8b1de4373262/premium-editorial-v1/01.jpg",
-        "docs/media/civic-emprego/5a8b1de4373262/premium-editorial-v1/02.jpg",
-        "docs/media/civic-emprego/5a8b1de4373262/premium-editorial-v1/03.jpg",
-        "docs/media/civic-emprego/5a8b1de4373262/premium-editorial-v1/04.jpg",
-        "docs/media/civic-emprego/5a8b1de4373262/premium-editorial-v1/05.jpg",
-        "docs/media/civic-emprego/5a8b1de4373262/premium-editorial-v1/06.jpg",
-        "docs/media/civic-emprego/5a8b1de4373262/premium-editorial-v1/07.jpg"
-      ],
-      "discovery_source_count": 0,
-      "editorial_score": 80,
-      "evidence": {
-        "checked_at": "2026-11-30T13:57:51.578197-03:00",
-        "claims": [
-          {
-            "basis": "official_series",
-            "field": "observation"
-          }
-        ],
-        "content_sha256": "e0dafe3c5c4c99391a8c4b35277326a59e6eea3675afa17961164a303207275c",
-        "kind": "official_series_observation",
-        "limitations": "Não comprova causalidade nem impacto individual.",
-        "record_date": "2026-09-01",
-        "schema": 1,
-        "source": "https://apisidra.ibge.gov.br/values/t/4099/n1/all/v/4099/p/last%208"
-      },
-      "explore_signal_count": 0,
-      "id": "civic:emprego",
-      "observation": {
-        "period": "2026-Q3",
-        "value": "5.2"
-      },
-      "public_url": "https://sidra.ibge.gov.br/tabela/4099",
-      "source_name": "IBGE",
-      "source_url": "https://apisidra.ibge.gov.br/values/t/4099/n1/all/v/4099/p/last%208",
-      "stage": "Observação oficial",
-      "stage_date": "2026-09-01",
-      "status": "ready",
-      "summary": "PNAD Contínua: taxa de desocupação nacional de 5,2% no período 2026-Q3, para pessoas de 14 anos ou mais na força de trabalho.",
-      "summary_hash": "5a8b1de4373262",
-      "template_revision": "premium-editorial-v1",
-      "title": "Desocupação e mercado de trabalho",
-      "topics": [
-        "economia"
-      ],
-      "version": "5a8b1de4373262"
-    },
-    {
-      "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
       "caption": "O que está previsto nesta proposta?\n\nPL 6011/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-11-30. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2660527\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660527\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2660527/6bdbbd402c158e/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
       "cards": [
         "docs/media/camara-2660527/6bdbbd402c158e/premium-editorial-v1/01.jpg",
@@ -1285,18 +1235,24 @@
         "economia"
       ],
       "version": "632b7973516afc"
+    },
+    {
+      "evidence_sha256": "e0dafe3c5c4c99391a8c4b35277326a59e6eea3675afa17961164a303207275c",
+      "format": "carousel",
+      "id": "civic:emprego",
+      "media_id": "17969042655212799",
+      "permalink": "https://www.instagram.com/p/DgYQA5QicMV/",
+      "published_at": "2026-11-30T17:21:30.754645-03:00",
+      "summary": "PNAD Contínua: taxa de desocupação nacional de 5,2% no período 2026-Q3, para pessoas de 14 anos ou mais na força de trabalho.",
+      "summary_hash": "5a8b1de4373262",
+      "title": "Desocupação e mercado de trabalho",
+      "topics": [
+        "economia"
+      ],
+      "version": "5a8b1de4373262"
     }
   ],
-  "publishing": {
-    "container_id": "18116009969156683",
-    "format": "carousel",
-    "id": "civic:emprego",
-    "protocol": 2,
-    "staged_at": "2026-11-30T17:20:35.014738-03:00",
-    "started_at": "2026-11-30T17:20:32.661049-03:00",
-    "status": "publish_pending",
-    "version": "5a8b1de4373262"
-  },
+  "publishing": null,
   "reel_pending": [],
   "replacement_request": {
     "authorization": "owner_requested_replacement_after_manual_deletion_2026-11-15",
