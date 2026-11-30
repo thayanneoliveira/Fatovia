@@ -1205,19 +1205,19 @@
       "version": "0df9252ed4b520"
     },
     {
-      "id": "reel:editorial-rare-earths-value-chain",
-      "version": "dcd64bbbc3fc9b",
+      "evidence_reference": "Windsor Instagram confirmation supplied by owner, 2026-11-29",
       "format": "reel",
-      "title": "O Brasil tem a riqueza. Mas quem ganha com ela?",
+      "id": "reel:editorial-rare-earths-value-chain",
+      "media_id": "18122951752753323",
+      "permalink": "https://www.instagram.com/reel/DgV7jr1g5ue/",
+      "publication_origin": "manual_owner",
+      "published_at": "2026-11-29T19:44:33-03:00",
       "summary": "Cadeia de valor de terras raras",
+      "title": "O Brasil tem a riqueza. Mas quem ganha com ela?",
       "topics": [
         "economia"
       ],
-      "media_id": "18122951752753323",
-      "permalink": "https://www.instagram.com/reel/DgV7jr1g5ue/",
-      "published_at": "2026-11-29T19:44:33-03:00",
-      "publication_origin": "manual_owner",
-      "evidence_reference": "Windsor Instagram confirmation supplied by owner, 2026-11-29",
+      "version": "dcd64bbbc3fc9b",
       "video_sha256": "8f809b3c7055f6c0da0056085558537f66121db61a6199f215fd8e7c1105f504"
     },
     {
@@ -1237,7 +1237,14 @@
       "version": "b523d110082ee1"
     }
   ],
-  "publishing": null,
+  "publishing": {
+    "format": "carousel",
+    "id": "civic:ipca",
+    "protocol": 2,
+    "started_at": "2026-11-30T08:20:28.518882-03:00",
+    "status": "checkpointed",
+    "version": "2e8099b1f9d01a"
+  },
   "reel_pending": [],
   "replacement_request": {
     "authorization": "owner_requested_replacement_after_manual_deletion_2026-11-15",
