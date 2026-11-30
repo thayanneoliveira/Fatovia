@@ -25,7 +25,7 @@ def ask(plan):
         "stream":False,"format":SCHEMA,"options":{"temperature":0,"seed":42,"num_ctx":8192,"num_predict":1600}}
     body=json.dumps(payload).encode()
     request=Request(ENDPOINT,data=body,headers={"Content-Type":"application/json"},method="POST")
-    with build_opener(ProxyHandler({})).open(request,timeout=240) as response:
+    with build_opener(ProxyHandler({})).open(request,timeout=600) as response:
         raw=response.read(2000001)
     if len(raw)>2000000: raise ValueError("oversize response")
     answer=json.loads(raw)
