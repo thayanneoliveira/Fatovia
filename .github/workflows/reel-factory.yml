@@ -1,5 +1,7 @@
 name: FatoVia | V6 factory isolated
 on:
+  pull_request:
+    branches: [main]
   push:
     branches: ['ops/manual-rare-earths-handoff-20261129', 'fix/rare-earths-story-lock-20261129', 'fix/reel-source-resilience-20261129', 'ops/editorial-reel-render-request-20261129', 'feature/reel-editorial-docket-20261129', 'feature/v6-reel-factory-20261127', 'fix/reel-factory-recovery-20261127', 'fix/gemini-free-tier-attestation-20261127', 'fix/gemini-mask-20261127', 'fix/reel-asr-recovery-20261128', 'feature/reel-narrative-independent-20261128', 'feature/adaptive-reels-20261128', 'fix/reel-preview-routing-20261128', 'fix/reel-editorial-captions-20261128', 'fix/reel-asr-numeric-20261128', main]
     paths: ['data/multiformat_experiment.json', 'data/reel_render_requests/20261129-story-revision.json', 'data/reel_locked_scripts.json', 'fatovia/multiformat.py', 'data/reel_render_requests/20261129-source-recovery.json', 'data/reel_render_requests/20261129-editorial.json', 'fatovia/reel_editorial.py', 'data/reel_editorial_docket.json', 'tests/test_reel_editorial.py', 'fatovia/reel_review_request.py', '.github/workflows/reel-factory.yml', 'fatovia/reel_factory.py', 'fatovia/reel_narrative.py', 'fatovia/reel_strategy.py', 'fatovia/reel_preview.py', 'fatovia/reel_mineral_art.py', 'fatovia/reel_art.py', 'data/reel_rare_earth_preview.json', 'tests/test_reel_strategy.py', 'data/reel_narratives.json', 'tests/test_reel_factory.py', 'tests/test_reel_narrative.py', 'fatovia/reel_render.py', 'fatovia/reel_alignment.py', 'tests/test_reel_alignment.py', 'fatovia/reel_numbers.py', 'tests/test_reel_numbers.py', 'fatovia/reel_captions.py', 'tests/test_reel_captions.py', 'fatovia/reel_release.py', 'fatovia/free_tier.py', 'data/gemini_free_tier.json']
@@ -36,6 +38,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -r requirements.txt
+      - name: Discover and rank fresh official documents independently
+        run: python -m fatovia.reel_research --out reel-draft
       - run: python -m fatovia.reel_factory --out reel-draft
       - name: Verify owner free tier evidence against masked key suffix
         id: cost
@@ -71,7 +75,7 @@ jobs:
         with:
           name: reel-v6-draft
           path: reel-draft/
-          if-no-files-found: ignore
+          if-no-files-found: error
           retention-days: 7
 
 # Fresh run after owner credential rotation, 2026-11-27.
