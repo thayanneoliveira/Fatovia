@@ -69,8 +69,11 @@ def main():
         args.out.mkdir(parents=True,exist_ok=True)
         save(args.out/"editorial_selection.json",{"revision":"editorial-docket-v1","checked_at":now_local().isoformat(),"decisions":audit})
     if not plan:
+        args.out.mkdir(parents=True,exist_ok=True)
+        save(args.out/"factory_status.json",{"status":"no_eligible_manuscript","publish_allowed":False,"checked_at":now_local().isoformat()})
         print("NO_SOURCE_APPROVED_REEL_MANUSCRIPT");return
     args.out.mkdir(parents=True,exist_ok=True)
+    save(args.out/"factory_status.json",{"status":"draft_selected","publish_allowed":False,"id":plan["id"],"version":plan["version"],"checked_at":now_local().isoformat()})
     save(args.out/"plan.json",plan)
     (args.out/"script.txt").write_text(plan["script"],encoding="utf-8")
     (args.out/"caption.txt").write_text(plan["caption"],encoding="utf-8")
