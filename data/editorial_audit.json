@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T01:16:59.568455-03:00",
+  "generated_at": "2026-11-30T13:58:36.909696-03:00",
   "limitations": "Independent rule-based check of the official source, approved template and bytes; not general factual or semantic review.",
   "policy": "documentary-template-v4-didactic",
   "reviews": [
@@ -13,7 +13,7 @@
         "cc945ab07f9da873da558bbbf03219579812f3541fda5af582171b850527cc7b",
         "a325327e5212d0dbf83a87e6339014779929c470d7086fa2dde3e7089514e5ef"
       ],
-      "checked_at": "2026-11-30T01:16:59.568455-03:00",
+      "checked_at": "2026-11-30T13:58:36.909696-03:00",
       "claim_matrix": {
         "document_id": "camara:2658959",
         "entries": [
@@ -274,7 +274,7 @@
         "098a8355aa3bd756f51eacb05feb4b03ba9ff298b2a4fde82d23e02fee25ce75",
         "06faa456a2a8407e2471698914819d4fbf9adc39dbcd24e24aa59c4185cdadd1"
       ],
-      "checked_at": "2026-11-30T01:16:59.568455-03:00",
+      "checked_at": "2026-11-30T13:58:36.909696-03:00",
       "claim_matrix": {
         "document_id": "camara:2659342",
         "entries": [
@@ -535,7 +535,7 @@
         "a5cc840d895564faae4acfd9e99cff461c73c1b5369934478527027e62fbd1fa",
         "6f349617723f0390e700640392447058efb71553fcad45e840c244ad0e81f263"
       ],
-      "checked_at": "2026-11-30T01:16:59.568455-03:00",
+      "checked_at": "2026-11-30T13:58:36.909696-03:00",
       "claim_matrix": {
         "document_id": "camara:2660442",
         "entries": [
@@ -796,7 +796,7 @@
         "690339a649c72618e7bff46eca55a9062e77698dc5b1ea1c51a0b840d883ac36",
         "0c21b244a355b235bfef0e5301e592c155e033a1e8bd22043e005f0030d00bd3"
       ],
-      "checked_at": "2026-11-30T01:16:59.568455-03:00",
+      "checked_at": "2026-11-30T13:58:36.909696-03:00",
       "claim_matrix": {
         "document_id": "camara:2660478",
         "entries": [
@@ -966,7 +966,7 @@
         "cbb4cf8cf8665963dd5f977c6df77ef8b8715e6acdad8ec258a393e4776ff3be",
         "0b3b428a8a94e5c2f9a16dd3ded25064447efa71b86850633c81b2341f372d40"
       ],
-      "checked_at": "2026-11-30T01:16:59.568455-03:00",
+      "checked_at": "2026-11-30T13:58:36.909696-03:00",
       "claim_matrix": {
         "document_id": "camara:2660488",
         "entries": [
@@ -1128,115 +1128,6 @@
     },
     {
       "card_sha256": [
-        "927df730074135825819845816de1e473db5b780552fb9e0d00bad0f8dc6d3b4",
-        "48ca1711587106c531b0cded6b1d9d4b19e911a9478b9bf311c1a82aa620bf24",
-        "deab4b4ceecf81fae19ae6c77e7560cd8aa1c4abaac552c01b33360848caa1a7",
-        "76db166f817d3b0dc9bf9c004505a1f22b91db1ef81443ad07dab8f63a837c60",
-        "484d3976e9c0940cd5d94bc03e133c811f200ef9d634cfef762451952e01ab1c",
-        "51f8a5360c8414b59b135c0c35b78fa88e3c84c3898a1af0f5a2d09ddb1c1096",
-        "a2eba319097b3c17a50f4b67b2db5c2ed1a8e0cc338b034207766b4b3ccd223d"
-      ],
-      "checked_at": "2026-11-30T01:16:59.568455-03:00",
-      "claim_matrix": {
-        "document_id": "civic:selic",
-        "entries": [
-          {
-            "evidence": {
-              "dataset": "https://dadosabertos.bcb.gov.br/dataset/432-taxa-de-juros---meta-selic-definida-pelo-copom",
-              "url": "https://www.bcb.gov.br/controleinflacao/historicotaxasjuros"
-            },
-            "limitation": "No causal attribution; fixed explanatory template.",
-            "location": "card_01",
-            "text": "Por que o empréstimo não custa a mesma coisa que a Selic? | A taxa de referência da economia e o preço do crédito ao consumidor não são a mesma coisa.",
-            "type": "controlled_explanation"
-          },
-          {
-            "evidence": {
-              "period": "2026-11-29",
-              "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados",
-              "value": "13.75"
-            },
-            "limitation": "No causal attribution; fixed explanatory template.",
-            "location": "card_02",
-            "text": "A taxa de referência | Em 2026-11-29, a série oficial do Banco Central registrou meta Selic de 13,75% ao ano.",
-            "type": "official_observation"
-          },
-          {
-            "evidence": {
-              "dataset": "https://dadosabertos.bcb.gov.br/dataset/432-taxa-de-juros---meta-selic-definida-pelo-copom",
-              "url": "https://www.bcb.gov.br/controleinflacao/historicotaxasjuros"
-            },
-            "limitation": "No causal attribution; fixed explanatory template.",
-            "location": "card_03",
-            "text": "Onde entra a política pública? | A meta Selic é definida pelo Copom e integra a condução da política monetária.",
-            "type": "controlled_explanation"
-          },
-          {
-            "evidence": {
-              "dataset": "https://dadosabertos.bcb.gov.br/dataset/432-taxa-de-juros---meta-selic-definida-pelo-copom",
-              "url": "https://www.bcb.gov.br/controleinflacao/historicotaxasjuros"
-            },
-            "limitation": "No causal attribution; fixed explanatory template.",
-            "location": "card_04",
-            "text": "E a prestação? | A taxa de um contrato também depende de fatores como risco, prazo e custos. A Selic não é a taxa cobrada de cada cliente.",
-            "type": "controlled_explanation"
-          },
-          {
-            "evidence": {
-              "dataset": "https://dadosabertos.bcb.gov.br/dataset/432-taxa-de-juros---meta-selic-definida-pelo-copom",
-              "url": "https://www.bcb.gov.br/controleinflacao/historicotaxasjuros"
-            },
-            "limitation": "No causal attribution; fixed explanatory template.",
-            "location": "card_05",
-            "text": "Compare antes de decidir | Acompanhe a taxa de referência e compare o custo efetivo total das ofertas de crédito.",
-            "type": "controlled_explanation"
-          },
-          {
-            "evidence": {
-              "dataset": "https://dadosabertos.bcb.gov.br/dataset/432-taxa-de-juros---meta-selic-definida-pelo-copom",
-              "url": "https://www.bcb.gov.br/controleinflacao/historicotaxasjuros"
-            },
-            "limitation": "No causal attribution; fixed explanatory template.",
-            "location": "card_06",
-            "text": "O que este dado não prova | A meta anual não informa o rendimento diário nem a taxa de um empréstimo específico.",
-            "type": "controlled_explanation"
-          },
-          {
-            "evidence": {
-              "dataset": "https://dadosabertos.bcb.gov.br/dataset/432-taxa-de-juros---meta-selic-definida-pelo-copom",
-              "url": "https://www.bcb.gov.br/controleinflacao/historicotaxasjuros"
-            },
-            "limitation": "No causal attribution; fixed explanatory template.",
-            "location": "card_07",
-            "text": "Confira a fonte | Banco Central | Selic e crédito\n\nSérie oficial na legenda.",
-            "type": "controlled_explanation"
-          },
-          {
-            "location": "caption",
-            "text": "Por que o empréstimo não custa a mesma coisa que a Selic?\n\nEm 2026-11-29, a série oficial do Banco Central registrou meta Selic de 13,75% ao ano.\n\nA meta Selic é definida pelo Copom e integra a condução da política monetária.\n\nA meta anual não informa o rendimento diário nem a taxa de um empréstimo específico.\n\nFonte oficial: https://dadosabertos.bcb.gov.br/dataset/432-taxa-de-juros---meta-selic-definida-pelo-copom\nMetodologia: https://www.bcb.gov.br/controleinflacao/historicotaxasjuros\nAPI: https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados\nID editorial: civic:selic/632b7973516afc/premium-editorial-v1\n#FatoVia #Economia #Cidadania #PoliticasPublicas\n\nSalve este post para consultar os indicadores. Compartilhe com quem sempre confunde a Selic com os juros do cartão.",
-            "type": "reconstructed_caption"
-          }
-        ],
-        "policy": "civic-series-v1",
-        "source_url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados",
-        "unverified_dimensions": [
-          "causality",
-          "individual_impact"
-        ],
-        "version": "632b7973516afc"
-      },
-      "claim_matrix_sha256": "cb81e4cba6f2251257af55ceabcb945f3360fbf173d5540605c2c70809472a94",
-      "closing_media_sha256": "a2eba319097b3c17a50f4b67b2db5c2ed1a8e0cc338b034207766b4b3ccd223d",
-      "content_sha256": "0a83ed6991ec21c69487eae8c14cdc586bfb700b409c9b22273b82b9af4c1223",
-      "decision": "approved_documentary_only",
-      "id": "civic:selic",
-      "issues": [],
-      "logo_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
-      "policy": "documentary-template-v4-didactic",
-      "version": "632b7973516afc"
-    },
-    {
-      "card_sha256": [
         "21f77cada7a5dd2bff993798802b75aaa6ec60274d5e551827b4a4ceab0e11f2",
         "0b7154af64d0cc66d85294d459218e24f0d797d04215cc7b9fce7b63e2cdc092",
         "f60a770afd09681e210f29a6f581686fbd99f4dd9f0d858fa5a2307ba315dff5",
@@ -1245,7 +1136,7 @@
         "382db042319ecfc9675ad70e2fe167f866ad3eeecaef19d33857b08a3fb72374",
         "57c2805d201cfd2841a2aae43ea93118b3b931a2bb5b5c9a1027d5d49499f38a"
       ],
-      "checked_at": "2026-11-30T01:16:59.568455-03:00",
+      "checked_at": "2026-11-30T13:58:36.909696-03:00",
       "claim_matrix": {
         "document_id": "camara:2660487",
         "entries": [
@@ -1407,112 +1298,282 @@
     },
     {
       "card_sha256": [
-        "f3ddb800115189e1f7b004606998b21738f01c7771f3dd89afd35e07e7be4d4f",
-        "399046695acdcb5fb1e21af5c4e0f2ec5d94e24cc73e3dea9f8955f477a6d32a",
-        "6b2ab4eb6e5e76d083026d9ae3e4a57db03a5b480870154d9b47b930c6486129",
-        "2855622c8ca7e8747e942b4bba6e58a335b0c030ed5622eb16a6c65109ff3daf",
-        "d3d7095621efae4403d4e898ab17ec00c786f517ab4a52c9bdb80260dfb8cfcf",
-        "8c213de8cf9ee4c25b9b029cb9d5285deadb5728450b9afb3f456f1a0e9e432f",
-        "e146bd79c666bdf71d13e039398f13f63d4c2245f2cbdfce696bdfb5a7bf3bb0"
+        "f82ebf33c5986c7b42c02ca1c456c5b005fa6a2c1060ff3c9d7ea3d0bca3b490",
+        "d37686cd5b3943add8631c9b7250abb5354cbebeb750258749ff4b8e8272baa9",
+        "da28e06ed351db36cf2d253d75a606d729aa01f836e80bf366a96c3b5c119c11",
+        "4f1afb752e7f21fa50fe79addc8c9a2995bf5bee9dc1c588f3f38b7ff3765221",
+        "c86deff0aab7e6aa0fabdd3b3343d41a300da03a75be84aa4ed0c8bc23cbf95f",
+        "60a1645bc7e22084e675eb4826d9ae20778f725e75738b16248903baae54324f",
+        "e9f67bf7868137ad45865f9763e7194a73a9e1c1a6b828edc4888174d30869d2"
       ],
-      "checked_at": "2026-11-30T01:16:59.568455-03:00",
+      "checked_at": "2026-11-30T13:58:36.909696-03:00",
       "claim_matrix": {
-        "document_id": "civic:ipca",
+        "document_id": "civic:emprego",
         "entries": [
           {
             "evidence": {
-              "dataset": "https://sidra.ibge.gov.br/tabela/1737",
-              "url": "https://www.ibge.gov.br/explica/inflacao.php"
+              "dataset": "https://sidra.ibge.gov.br/tabela/4099",
+              "url": "https://www.ibge.gov.br/estatisticas/sociais/trabalho/17270-pnad-continua.html"
             },
             "limitation": "No causal attribution; fixed explanatory template.",
             "location": "card_01",
-            "text": "Seu mercado subiu mais que a inflação? | O índice nacional e a cesta de compras de uma família não são a mesma coisa.",
+            "text": "Por que a taxa de desemprego não conta toda a história? | Um indicador do mercado de trabalho precisa ser lido junto com sua definição.",
             "type": "controlled_explanation"
           },
           {
             "evidence": {
-              "period": "2026-10",
-              "url": "https://apisidra.ibge.gov.br/values/t/1737/n1/all/v/63/p/last%2012",
-              "value": "0.14"
+              "period": "2026-Q3",
+              "url": "https://apisidra.ibge.gov.br/values/t/4099/n1/all/v/4099/p/last%208",
+              "value": "5.2"
             },
             "limitation": "No causal attribution; fixed explanatory template.",
             "location": "card_02",
-            "text": "O dado oficial | Em 2026-10, o IPCA nacional registrou variação mensal de 0,14%, segundo o IBGE.",
+            "text": "O dado oficial | No período 2026-Q3, a PNAD Contínua registrou taxa de desocupação de 5,2% no Brasil.",
             "type": "official_observation"
           },
           {
             "evidence": {
-              "dataset": "https://sidra.ibge.gov.br/tabela/1737",
-              "url": "https://www.ibge.gov.br/explica/inflacao.php"
+              "dataset": "https://sidra.ibge.gov.br/tabela/4099",
+              "url": "https://www.ibge.gov.br/estatisticas/sociais/trabalho/17270-pnad-continua.html"
             },
             "limitation": "No causal attribution; fixed explanatory template.",
             "location": "card_03",
-            "text": "Onde entra a política pública? | O IPCA é a referência do regime de metas de inflação. A política monetária busca a estabilidade de preços.",
+            "text": "Onde entra a política pública? | O acompanhamento do mercado de trabalho oferece informação para planejar e avaliar políticas de emprego e renda.",
             "type": "controlled_explanation"
           },
           {
             "evidence": {
-              "dataset": "https://sidra.ibge.gov.br/tabela/1737",
-              "url": "https://www.ibge.gov.br/explica/inflacao.php"
+              "dataset": "https://sidra.ibge.gov.br/tabela/4099",
+              "url": "https://www.ibge.gov.br/estatisticas/sociais/trabalho/17270-pnad-continua.html"
             },
             "limitation": "No causal attribution; fixed explanatory template.",
             "location": "card_04",
-            "text": "E o seu bolso? | Cada família compra uma combinação diferente de produtos e serviços. A variação de suas despesas pode ser diferente do índice.",
+            "text": "Quem entra nessa conta? | A taxa considera pessoas desocupadas em relação à força de trabalho, na população de 14 anos ou mais.",
             "type": "controlled_explanation"
           },
           {
             "evidence": {
-              "dataset": "https://sidra.ibge.gov.br/tabela/1737",
-              "url": "https://www.ibge.gov.br/explica/inflacao.php"
+              "dataset": "https://sidra.ibge.gov.br/tabela/4099",
+              "url": "https://www.ibge.gov.br/estatisticas/sociais/trabalho/17270-pnad-continua.html"
             },
             "limitation": "No causal attribution; fixed explanatory template.",
             "location": "card_05",
-            "text": "Como comparar | Compare períodos iguais. A taxa mensal não é o acumulado em doze meses.",
+            "text": "O que acompanhar | Observe também ocupação, participação e rendimento. Um indicador isolado não descreve todo o mercado.",
             "type": "controlled_explanation"
           },
           {
             "evidence": {
-              "dataset": "https://sidra.ibge.gov.br/tabela/1737",
-              "url": "https://www.ibge.gov.br/explica/inflacao.php"
+              "dataset": "https://sidra.ibge.gov.br/tabela/4099",
+              "url": "https://www.ibge.gov.br/estatisticas/sociais/trabalho/17270-pnad-continua.html"
             },
             "limitation": "No causal attribution; fixed explanatory template.",
             "location": "card_06",
-            "text": "O que este dado não prova | O IPCA sozinho não identifica a causa de cada aumento de preço nem o resultado de uma medida pública.",
+            "text": "O que este dado não prova | A taxa trimestral não é mensal, não é uma contagem de pessoas e não prova o efeito de uma política específica.",
             "type": "controlled_explanation"
           },
           {
             "evidence": {
-              "dataset": "https://sidra.ibge.gov.br/tabela/1737",
-              "url": "https://www.ibge.gov.br/explica/inflacao.php"
+              "dataset": "https://sidra.ibge.gov.br/tabela/4099",
+              "url": "https://www.ibge.gov.br/estatisticas/sociais/trabalho/17270-pnad-continua.html"
             },
             "limitation": "No causal attribution; fixed explanatory template.",
             "location": "card_07",
-            "text": "Confira a fonte | IBGE | Inflação e poder de compra\n\nSérie oficial na legenda.",
+            "text": "Confira a fonte | IBGE | Desocupação e mercado de trabalho\n\nSérie oficial na legenda.",
             "type": "controlled_explanation"
           },
           {
             "location": "caption",
-            "text": "Seu mercado subiu mais que a inflação?\n\nEm 2026-10, o IPCA nacional registrou variação mensal de 0,14%, segundo o IBGE.\n\nO IPCA é a referência do regime de metas de inflação. A política monetária busca a estabilidade de preços.\n\nO IPCA sozinho não identifica a causa de cada aumento de preço nem o resultado de uma medida pública.\n\nFonte oficial: https://sidra.ibge.gov.br/tabela/1737\nMetodologia: https://www.ibge.gov.br/explica/inflacao.php\nAPI: https://apisidra.ibge.gov.br/values/t/1737/n1/all/v/63/p/last%2012\nID editorial: civic:ipca/2e8099b1f9d01a/premium-editorial-v1\n#FatoVia #Economia #Cidadania #PoliticasPublicas\n\nSalve este post para consultar os indicadores. Compartilhe com quem compara o índice de inflação com o carrinho do mercado.",
+            "text": "Por que a taxa de desemprego não conta toda a história?\n\nNo período 2026-Q3, a PNAD Contínua registrou taxa de desocupação de 5,2% no Brasil.\n\nO acompanhamento do mercado de trabalho oferece informação para planejar e avaliar políticas de emprego e renda.\n\nA taxa trimestral não é mensal, não é uma contagem de pessoas e não prova o efeito de uma política específica.\n\nFonte oficial: https://sidra.ibge.gov.br/tabela/4099\nMetodologia: https://www.ibge.gov.br/estatisticas/sociais/trabalho/17270-pnad-continua.html\nAPI: https://apisidra.ibge.gov.br/values/t/4099/n1/all/v/4099/p/last%208\nID editorial: civic:emprego/5a8b1de4373262/premium-editorial-v1\n#FatoVia #Economia #Cidadania #PoliticasPublicas\n\nSalve este post para consultar os indicadores. Compartilhe com quem quer entender os números do mercado de trabalho.",
             "type": "reconstructed_caption"
           }
         ],
         "policy": "civic-series-v1",
-        "source_url": "https://apisidra.ibge.gov.br/values/t/1737/n1/all/v/63/p/last%2012",
+        "source_url": "https://apisidra.ibge.gov.br/values/t/4099/n1/all/v/4099/p/last%208",
         "unverified_dimensions": [
           "causality",
           "individual_impact"
         ],
-        "version": "2e8099b1f9d01a"
+        "version": "5a8b1de4373262"
       },
-      "claim_matrix_sha256": "03e533598216f4df12109ec7bbe2939d8ccd1551bf0e0f4b8af93764a059c91f",
-      "closing_media_sha256": "e146bd79c666bdf71d13e039398f13f63d4c2245f2cbdfce696bdfb5a7bf3bb0",
-      "content_sha256": "9d7040cea56949fcab10d3f4721043f113cb9ad88a079a43ae64d213b62e27a7",
+      "claim_matrix_sha256": "738410a7743ff8387f06b5f722e53b70d49364f0f57b20f25147475d7708f898",
+      "closing_media_sha256": "e9f67bf7868137ad45865f9763e7194a73a9e1c1a6b828edc4888174d30869d2",
+      "content_sha256": "e0dafe3c5c4c99391a8c4b35277326a59e6eea3675afa17961164a303207275c",
       "decision": "approved_documentary_only",
-      "id": "civic:ipca",
+      "id": "civic:emprego",
       "issues": [],
       "logo_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
       "policy": "documentary-template-v4-didactic",
-      "version": "2e8099b1f9d01a"
+      "version": "5a8b1de4373262"
+    },
+    {
+      "card_sha256": [
+        "a0632a8996af7b0c1f2ae150a4eea9e95312157fe98cc029915186fc0e1e97b7",
+        "f0127f159c3f05e3b77cb6e08d376cdf0a87010a3f9ad364745d5adc1cc833e9",
+        "b698d1668bf1aa51e23c9778ae87f9c8b8062094375b5b4bff80a1eac6dcaf62",
+        "69aef449825b44d49ac5355643747007bf4963d373ae2121a76765ad34d96c5c",
+        "dfa8b1a2a075d83bcafa6748ae09b895b3d2498567c787df37b0d616c8dea71f",
+        "07b52f2fe49505ccc172e3bb3f2e5386f78649f22322d0cd92e7f99ad46363fc",
+        "ab43d863ba64688847dbaac302db17f674396058f5240d0bf69d180b7004960c"
+      ],
+      "checked_at": "2026-11-30T13:58:36.909696-03:00",
+      "claim_matrix": {
+        "document_id": "camara:2660527",
+        "entries": [
+          {
+            "evidence": {
+              "end": 12,
+              "excerpt": "PL 6011/2026",
+              "field": "title",
+              "field_sha256": "639f7a70cdf307e47b6de303d04b6db76a195c300832b47514f8d18e4df10860",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660527"
+            },
+            "limitation": "Identifica a proposição, não sua aprovação.",
+            "location": "card_01",
+            "text": "PL 6011/2026",
+            "type": "document_identity"
+          },
+          {
+            "evidence": {
+              "end": 232,
+              "excerpt": "Institui o Agosto Vermelho, mês nacional de conscientização sobre a saúde do fígado e de prevenção das doenças hepáticas, e estabelece diretrizes para ações de informação, educação e mobilização social em todo o território nacional.",
+              "field": "summary",
+              "field_sha256": "07ba7869a818966f3e3aab9c406c649adab4acdb2d29fa6ff5369c6b8ee446c6",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660527"
+            },
+            "limitation": "Ementa oficial, não texto integral nem prova de impacto.",
+            "location": "card_02",
+            "text": "Institui o Agosto Vermelho, mês nacional de conscientização sobre a saúde do fígado e de prevenção das doenças hepáticas, e estabelece diretrizes para ações de informação, educação e mobilização social em todo o território nacional.",
+            "type": "attributed_excerpt"
+          },
+          {
+            "evidence": null,
+            "limitation": "Não acrescenta fatos externos.",
+            "location": "card_03",
+            "text": "A ementa resume o tema. Para conhecer condições, exceções e detalhes, consulte o texto integral.",
+            "type": "template_explanation"
+          },
+          {
+            "evidence": {
+              "end": 26,
+              "excerpt": "Apresentação de Proposição",
+              "field": "stage",
+              "field_sha256": "7ad4f3a2409e2196a7e3ccc89d81061c388c76f096e8a3e5181944076982a9b7",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660527"
+            },
+            "limitation": "Registro de tramitação na data de referência.",
+            "location": "card_04",
+            "text": "Apresentação de Proposição",
+            "type": "procedural_record"
+          },
+          {
+            "evidence": {
+              "end": 10,
+              "excerpt": "2026-11-30",
+              "field": "stage_date",
+              "field_sha256": "93ccb6595ee6df3e3429c854583fe1664be54a05a114761c1b74844faff4548c",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660527"
+            },
+            "limitation": "Data do andamento, não da vigência.",
+            "location": "card_04",
+            "text": "2026-11-30",
+            "type": "record_date"
+          },
+          {
+            "evidence": null,
+            "limitation": "Não atribui impacto, vigência ou financiamento.",
+            "location": "card_05",
+            "text": "A existência de um projeto não comprova aprovação, entrada em vigor, financiamento ou resultados.",
+            "type": "scope_limitation"
+          },
+          {
+            "evidence": null,
+            "limitation": "Questões para acompanhamento, não afirmações comprovadas.",
+            "location": "card_06",
+            "text": "Qual é o texto final?\n\nQuais órgãos respondem pela execução?\n\nHá custo previsto e indicadores de resultado?",
+            "type": "open_questions"
+          },
+          {
+            "evidence": {
+              "end": 12,
+              "excerpt": "PL 6011/2026",
+              "field": "title",
+              "field_sha256": "639f7a70cdf307e47b6de303d04b6db76a195c300832b47514f8d18e4df10860",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660527"
+            },
+            "limitation": "Referência documental.",
+            "location": "card_07",
+            "text": "PL 6011/2026",
+            "type": "source_reference"
+          },
+          {
+            "evidence": null,
+            "limitation": "Convite não factual.",
+            "location": "card_07",
+            "text": "Compartilhe com quem quer entender esta proposta antes de opinar.",
+            "type": "contextual_cta"
+          },
+          {
+            "evidence": null,
+            "limitation": "Convite não factual.",
+            "location": "caption",
+            "text": "Compartilhe com quem quer entender esta proposta antes de opinar.",
+            "type": "contextual_cta"
+          },
+          {
+            "evidence": {
+              "end": 12,
+              "excerpt": "PL 6011/2026",
+              "field": "title",
+              "field_sha256": "639f7a70cdf307e47b6de303d04b6db76a195c300832b47514f8d18e4df10860",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660527"
+            },
+            "limitation": "Identifica a proposição.",
+            "location": "caption",
+            "text": "PL 6011/2026",
+            "type": "document_identity"
+          },
+          {
+            "evidence": {
+              "end": 10,
+              "excerpt": "2026-11-30",
+              "field": "stage_date",
+              "field_sha256": "93ccb6595ee6df3e3429c854583fe1664be54a05a114761c1b74844faff4548c",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660527"
+            },
+            "limitation": "Data registrada na fonte.",
+            "location": "caption",
+            "text": "2026-11-30",
+            "type": "record_date"
+          }
+        ],
+        "limitation": "Mapeamento do modelo fixo; não valida narrativa livre, nem o conteúdo substantivo da ementa.",
+        "policy": "documentary-claims-v2-hooks",
+        "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660527",
+        "unverified_dimensions": [
+          "legal_effect",
+          "implementation",
+          "budget",
+          "causality",
+          "social_impact"
+        ],
+        "version": "6bdbbd402c158e"
+      },
+      "claim_matrix_sha256": "22e49e191593466376188bd2bee3167441e5b5b78bf1ea7455d7a629153317e7",
+      "closing_media_sha256": "ab43d863ba64688847dbaac302db17f674396058f5240d0bf69d180b7004960c",
+      "content_sha256": "c1d214ca237fc42bfbbc02326504964ef9fb44e815f530294bb8d3fe49821552",
+      "decision": "approved_documentary_only",
+      "id": "camara:2660527",
+      "issues": [],
+      "logo_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+      "policy": "documentary-template-v4-didactic",
+      "version": "6bdbbd402c158e"
     }
   ]
 }
