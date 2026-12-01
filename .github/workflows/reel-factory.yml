@@ -4,7 +4,7 @@ on:
     branches: [main]
   push:
     branches: ['ops/manual-rare-earths-handoff-20261129', 'fix/rare-earths-story-lock-20261129', 'fix/reel-source-resilience-20261129', 'ops/editorial-reel-render-request-20261129', 'feature/reel-editorial-docket-20261129', 'feature/v6-reel-factory-20261127', 'fix/reel-factory-recovery-20261127', 'fix/gemini-free-tier-attestation-20261127', 'fix/gemini-mask-20261127', 'fix/reel-asr-recovery-20261128', 'feature/reel-narrative-independent-20261128', 'feature/adaptive-reels-20261128', 'fix/reel-preview-routing-20261128', 'fix/reel-editorial-captions-20261128', 'fix/reel-asr-numeric-20261128', main]
-    paths: ['data/multiformat_experiment.json', 'data/reel_render_requests/20261129-story-revision.json', 'data/reel_locked_scripts.json', 'fatovia/multiformat.py', 'data/reel_render_requests/20261129-source-recovery.json', 'data/reel_render_requests/20261129-editorial.json', 'fatovia/reel_editorial.py', 'data/reel_editorial_docket.json', 'tests/test_reel_editorial.py', 'fatovia/reel_review_request.py', '.github/workflows/reel-factory.yml', 'fatovia/reel_factory.py', 'fatovia/reel_research.py', 'fatovia/reel_research_draft.py', 'fatovia/reel_documentary_review.py', 'tests/test_reel_documentary_review.py', 'tests/test_reel_research.py', 'tests/test_reel_research_draft.py', 'fatovia/reel_narrative.py', 'fatovia/reel_strategy.py', 'fatovia/reel_preview.py', 'fatovia/reel_mineral_art.py', 'fatovia/reel_art.py', 'data/reel_rare_earth_preview.json', 'tests/test_reel_strategy.py', 'data/reel_narratives.json', 'tests/test_reel_factory.py', 'tests/test_reel_narrative.py', 'fatovia/reel_render.py', 'fatovia/reel_alignment.py', 'tests/test_reel_alignment.py', 'fatovia/reel_numbers.py', 'tests/test_reel_numbers.py', 'fatovia/reel_captions.py', 'tests/test_reel_captions.py', 'fatovia/reel_release.py', 'fatovia/free_tier.py', 'data/gemini_free_tier.json']
+    paths: ['data/multiformat_experiment.json', 'data/reel_render_requests/20261129-story-revision.json', 'data/reel_locked_scripts.json', 'fatovia/multiformat.py', 'data/reel_render_requests/20261129-source-recovery.json', 'data/reel_render_requests/20261129-editorial.json', 'fatovia/reel_editorial.py', 'data/reel_editorial_docket.json', 'tests/test_reel_editorial.py', 'fatovia/reel_review_request.py', '.github/workflows/reel-factory.yml', 'fatovia/reel_factory.py', 'fatovia/reel_research.py', 'fatovia/reel_research_draft.py', 'fatovia/reel_documentary_review.py', 'fatovia/reel_editorial_readiness.py', 'tests/test_reel_editorial_readiness.py', 'data/reel_semantic_reviews.json', 'tests/test_reel_documentary_review.py', 'tests/test_reel_research.py', 'tests/test_reel_research_draft.py', 'fatovia/reel_narrative.py', 'fatovia/reel_strategy.py', 'fatovia/reel_preview.py', 'fatovia/reel_mineral_art.py', 'fatovia/reel_art.py', 'data/reel_rare_earth_preview.json', 'tests/test_reel_strategy.py', 'data/reel_narratives.json', 'tests/test_reel_factory.py', 'tests/test_reel_narrative.py', 'fatovia/reel_render.py', 'fatovia/reel_alignment.py', 'tests/test_reel_alignment.py', 'fatovia/reel_numbers.py', 'tests/test_reel_numbers.py', 'fatovia/reel_captions.py', 'tests/test_reel_captions.py', 'fatovia/reel_release.py', 'fatovia/free_tier.py', 'data/gemini_free_tier.json']
   schedule:
     - cron: '5 12 * * *'
   workflow_dispatch:
@@ -57,8 +57,10 @@ jobs:
           failures = []
           if research["status"] != "research_candidates_available" or not research["candidates"]:
               failures.append("No live eligible research candidates")
-          if factory["status"] not in ("draft_selected", "private_research_draft_selected") or not (root / "plan.json").is_file():
-              failures.append("No manuscript generated")
+          if factory["status"] == "no_eligible_manuscript" and not (root / "plan.json").is_file():
+              print("No eligible manuscript; editorial readiness is unproven")
+          elif factory["status"] not in ("draft_selected", "private_research_draft_selected") or not (root / "plan.json").is_file():
+              failures.append("Inconsistent factory output")
           else:
               plan = json.loads((root / "plan.json").read_text())
               assert plan.get("publish_allowed") is False
@@ -75,7 +77,7 @@ jobs:
           import json, hashlib
           from pathlib import Path
           root = Path("operational-preflight")
-          plan = json.loads((root/"plan.json").read_text())
+          plan = json.loads((root/"plan.json").read_text()) if (root/"plan.json").is_file() else {}
           if plan.get("scope") == "research_draft":
               review = json.loads((root/"pre_render_review.json").read_text())
               assert review == plan["pre_render_review"]
@@ -85,31 +87,19 @@ jobs:
               assert review["publish_allowed"] is False
               print("Documentary audit:", review["decision"], "checks:", review["checks"])
           PY
-      - name: Record editorial readiness without local AI runtime
-        run: |
-          python - <<'PY'
-          import json, hashlib
-          from pathlib import Path
-          root=Path("operational-preflight")
-          plan=json.loads((root/"plan.json").read_text())
-          assert plan["publish_allowed"] is False
-          assert plan["script_sha256"]==hashlib.sha256((root/"script.txt").read_bytes()).hexdigest()
-          status="pending_independent_semantic_review" if plan.get("scope")=="research_draft" else "pending_independent_editorial_and_media_review"
-          report={"status":status,"id":plan["id"],"version":plan["version"],
-                  "script_sha256":plan["script_sha256"],
-                  "caption_sha256":hashlib.sha256((root/"caption.txt").read_bytes()).hexdigest(),
-                  "publish_allowed":False,"runtime":"none",
-                  "documentary_audit":plan.get("pre_render_review",{}).get("decision","not_applicable")}
-          (root/"editorial_readiness.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
-          print("Editorial readiness:",status,"; publication prohibited")
-          PY
-      - name: Enforce independent semantic readiness (not a documentary test)
+      - name: Record independent editorial state without conflating it with technical health
+        id: editorial
+        run: python -m fatovia.reel_editorial_readiness --out operational-preflight
+      - name: Verify technical output and fail-closed editorial state separately
         run: |
           python - <<'PY'
           import json
           from pathlib import Path
           report=json.loads(Path("operational-preflight/editorial_readiness.json").read_text())
-          raise SystemExit("Editorial readiness pending: "+report["status"]+"; no Ollama dependency")
+          assert report["publish_allowed"] is False
+          assert report["render_allowed"] == (report["status"] == "semantic_approved")
+          assert report["status"] in ("pending_independent_semantic_review","semantic_rejected","semantic_approved","no_eligible_manuscript")
+          print("Technical preflight completed; editorial status:",report["status"],"; publication remains prohibited")
           PY
       - uses: actions/upload-artifact@v4
         if: always()
@@ -134,6 +124,9 @@ jobs:
       - name: Discover and rank fresh official documents independently
         run: python -m fatovia.reel_research --out reel-draft
       - run: python -m fatovia.reel_factory --out reel-draft
+      - name: Require bound independent review before private rendering
+        id: editorial
+        run: python -m fatovia.reel_editorial_readiness --out reel-draft
       - name: Verify owner free tier evidence against masked key suffix
         id: cost
         env:
@@ -142,13 +135,13 @@ jobs:
         run: python -m fatovia.free_tier
       - name: Restore audio cache
         id: audio_cache
-        if: hashFiles('reel-draft/script.txt') != ''
+        if: steps.editorial.outputs.render_allowed == 'true' && hashFiles('reel-draft/script.txt') != ''
         uses: actions/cache/restore@v4
         with:
           path: reel-audio-cache
           key: v6-algenib-${{ hashFiles('reel-draft/script.txt') }}
       - name: Render only when free-tier attestation is configured
-        if: hashFiles('reel-draft/plan.json') != '' && steps.cost.outputs.verified == 'true'
+        if: steps.editorial.outputs.render_allowed == 'true' && hashFiles('reel-draft/plan.json') != '' && steps.cost.outputs.verified == 'true'
         env:
           FATOVIA_GEMINI_FREE_TIER_VERIFIED: ${{ steps.cost.outputs.verified }}
           FATOVIA_GEMINI_API_KEY: ${{ secrets.FATOVIA_GEMINI_API_KEY }}
