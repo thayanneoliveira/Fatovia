@@ -156,3 +156,42 @@ class AdaptiveAuthorTests(unittest.TestCase):
         self.assertNotEqual(reel_fingerprint(item),reel_fingerprint(tampered))
         self.assertTrue(queue_matches({"id":"camara:123"},{},[]))
         self.assertNotEqual(plan_hash({**plan,"scene_intents":["changed"]*12}),plan_hash(plan))
+
+    def test_provider_failure_classes_are_redacted_and_bounded(self):
+        import json
+        from unittest.mock import Mock
+        cases=[
+            (429,b'{"error":{"message":"secret-provider-body"}}',"author_http_error",429,None),
+            (200,b'not-json-secret-provider-body',"provider_envelope_json_invalid",None,None),
+            (200,b'{"candidates":[]}',"provider_candidate_missing_or_ambiguous",None,None),
+            (200,b'{"candidates":[{"finishReason":"MAX_TOKENS"}]}',"incomplete_author_response",None,"MAX_TOKENS"),
+            (200,b'{"candidates":[{"finishReason":"STOP","content":{"parts":[{"text":"secret-invalid-json"}]}}]}',"manuscript_json_invalid",None,None),
+        ]
+        for status,body,code,http,finish in cases:
+            with self.subTest(code=code):
+                response=Mock(status_code=status)
+                response.iter_content.return_value=[body]
+                post=Mock(return_value=response)
+                result=aa.author([self.doc],self.now,self.attestation,self.env,
+                    lambda docs,key:aa.request_model(docs,key,post))
+                self.assertEqual(result["status"],"author_unavailable")
+                self.assertEqual(result["error_code"],code)
+                self.assertEqual(result.get("http_status"),http)
+                self.assertEqual(result.get("finish_reason"),finish)
+                self.assertEqual(result["api_calls"],1)
+                self.assertFalse(result["publish_allowed"])
+                self.assertNotIn("secret",json.dumps(result))
+                response.close.assert_called_once()
+                post.assert_called_once()
+    def test_provider_valid_json_and_hidden_thought(self):
+        import json
+        from unittest.mock import Mock
+        expected={"manuscripts":[self.raw],"rejected":[]}
+        response=Mock(status_code=200)
+        response.iter_content.return_value=[json.dumps({"candidates":[{"finishReason":"STOP","content":{"parts":[{"thought":True,"text":"not JSON"},{"text":json.dumps(expected)}]}}]}).encode()]
+        post=Mock(return_value=response)
+        result=aa.author([self.doc],self.now,self.attestation,self.env,
+            lambda docs,key:aa.request_model(docs,key,post))
+        self.assertEqual(result["status"],"contextual_manuscripts_available",result)
+        self.assertEqual(result["api_calls"],1)
+        self.assertFalse(result["publish_allowed"])
