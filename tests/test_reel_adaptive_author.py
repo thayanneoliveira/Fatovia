@@ -347,3 +347,11 @@ class AdaptiveAuthorTests(unittest.TestCase):
         from fatovia.reel_guided import segment
         with self.assertRaisesRegex(ValueError,"80 words; allowed"):
             segment([{"text":" ".join(["palavra"]*20)} for _ in range(4)])
+
+    def test_missing_perspectives_diagnostic(self):
+        raw=copy.deepcopy(self.raw)
+        for block in raw["blocks"]:
+            if block["role"]=="perspective":
+                block["role"]="consequence";block.pop("actor",None)
+        with self.assertRaisesRegex(ValueError,"found 0 perspective blocks"):
+            aa.dossier(raw,self.docs,self.now)

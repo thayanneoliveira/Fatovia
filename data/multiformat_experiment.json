@@ -329,7 +329,7 @@
     }
   ],
   "autonomy_contract": {
-    "revision": "2026-12-01.9",
+    "revision": "2026-12-01.10",
     "status": "partial_implementation_pending_end_to_end_validation",
     "no_minimum_count": true,
     "max_spend_brl": 0,
@@ -392,7 +392,7 @@
       "evidence_scheme": "numbered-source-spans-v1",
       "evidence_selection": "Author selects 1–4 exact source-span IDs per block; compiler resolves literal source spans; independent reviewer validates entailment and relevance. Context spans are not factual endorsement.",
       "counterpoint_mapping": "actor on each narrated perspective block; compiler derives view indices; plan integrity verifies exact derived mapping; independent reviewer checks applicability and actual perspectives",
-      "editorial_feedback": "Real proof 46695919057 rejected: unbound group attributions, bureaucratic hook. Narrate conditional consequences, not invented stakeholder positions. Exact source-bound rejection ledger; no old approval. Real proof 46745331826: alternate model response outside word budget; target 140–180 words in 5–6 blocks with diagnostic actual length, unchanged technical bounds."
+      "editorial_feedback": "Real proof 46695919057 rejected: unbound group attributions, bureaucratic hook. Narrate conditional consequences, not invented stakeholder positions. Exact source-bound rejection ledger; no old approval. Real proof 46745331826: alternate model response outside word budget; target 140–180 words in 5–6 blocks with diagnostic actual length, unchanged technical bounds. Proof 46759222707: 503 fallback yielded applicable counterpoint with insufficient distinct blocks; reduce prompt length, decide applicability first, require explicit 2–4 perspectives and report actual roles/count. No relaxation."
     },
     "carousel_narrative": {
       "revision": "guided-carousel-v2",
@@ -413,7 +413,7 @@
       "scope": "existing verified legislative and civic source adapters; no invented general-topic source",
       "activation": "enabled_after_ci only after private real proof; no public test",
       "backlog": "Prioritize unattempted; maximum 2 batches per source revision; archive rejected/invalid/72h unresolved, no blocking unrelated candidates",
-      "editorial_feedback": "Real proof 46743455418: 14 real JPEGs technically valid; both narratives independently rejected. Require narrated perspective when applicable, no invented group statements; accessible causal storytelling and useful visual; do not infer editorial quality from role labels. Revalidate on private real proof. Real proof 46745331664: one 7-card preview, other correctly blocked for unsupported attribution; civic narrative needs specific C context references, not all E1; no forced controversy or unsupported generalization."
+      "editorial_feedback": "Real proof 46743455418: 14 real JPEGs technically valid; both narratives independently rejected. Require narrated perspective when applicable, no invented group statements; accessible causal storytelling and useful visual; do not infer editorial quality from role labels. Revalidate on private real proof. Real proof 46745331664: one 7-card preview, other correctly blocked for unsupported attribution; civic narrative needs specific C context references, not all E1; no forced controversy or unsupported generalization. Proof 46759222746: one preview, second source silently omitted. Narrow defer reference-only legislative abstracts until context is available; prioritize self-contained sources; account for every requested outcome, preserve valid siblings. No minimum publication quota."
     }
   }
 }

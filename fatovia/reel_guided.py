@@ -143,7 +143,7 @@ def validate_counterpoint(counterpoint,blocks):
         elif actor not in (None,""):
             raise ValueError("counterpoint actor must belong to perspective block")
     if status=="applicable":
-        if not 2<=len(views)<=4:raise ValueError("applicable counterpoint requires distinct views")
+        if not 2<=len(views)<=4:raise ValueError("applicable counterpoint requires distinct views; found "+str(len(views))+" perspective blocks")
     elif status=="not_applicable":
         if views:raise ValueError("inconsistent not-applicable counterpoint")
     else:raise ValueError("counterpoint status")

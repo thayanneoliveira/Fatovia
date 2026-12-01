@@ -6,6 +6,7 @@ from .civic import collect
 from .evidence import verify_live
 from .free_tier import permitted
 from .carousel_author import generate
+from .editorial_source_scope import sufficient_for_author
 from .carousel_guided import source,bind
 from .carousel_clean_render import render
 def main():
@@ -16,7 +17,10 @@ def main():
     if not permitted(load("data/gemini_free_tier.json"),key,os.getenv("FREE_OVERRIDE","")):raise ValueError("free project attestation missing")
     state=load("data/state.json")
     already={(p["id"],p["version"]) for p in state.get("published",[])}
-    legislative=next((p for p in scan_camara(now) if (p["id"],p["version"]) not in already and not validate_candidate(p) and fresh_stage(p,now) and verify_live(p)),None)
+    # Prefer informative, self-contained abstracts instead of first API row.
+    eligible=[p for p in scan_camara(now) if (p["id"],p["version"]) not in already and not validate_candidate(p) and fresh_stage(p,now) and sufficient_for_author(p)]
+    eligible.sort(key=lambda p:(-min(len(p["summary"].split()),120),p["id"]))
+    legislative=next((p for p in eligible if verify_live(p)),None)
     civic,_=collect(now)
     civic=next((p for p in civic if (p["id"],p["version"]) not in already and verify_live(p)),None)
     # A published civic series can be used only as an isolated regression fixture if all fresh versions were used.
@@ -38,5 +42,5 @@ def main():
     report.update(status="private_previews_generated" if len(result)==2 else "incomplete_private_proof",items=result,rejected=rejected)
     save(root/"report.json",report)
     print(report)
-    if len(result)!=2:raise ValueError("two private previews required")
+    if len(result)!=2:raise ValueError("two private previews required; "+str(len(result))+" generated; outcomes: "+str(rejected))
 if __name__=="__main__":main()
