@@ -1,0 +1,25 @@
+# Mudança transversal 2026-12-01.2 — adaptive-chain-v1
+
+Status: implementação em branch isolada; testes, promoção, deploy e prova real ainda pendentes. Não é certificado de autonomia.
+
+Fonte canônica: data/multiformat_experiment.json → autonomy_contract.adaptive_narrative. Referências de qualidade: escala 5x2 e terras raras; sem fórmulas obrigatórias. R$0 adicional, Algenib/V6, até quatro carrosséis e um Reel por dia, sem mínimo, mesmas janelas.
+
+| Componente | Impacto implementado / justificativa | Evidência ainda necessária |
+|---|---|---|
+| Pesquisa | reel_research.py verifica política comum e fornece documentos oficiais completos no escopo da ementa, não íntegra do PL | Descoberta ao vivo e ampliação não legislativa |
+| Curadoria | reel_adaptive_author.py e reel_editorial.py verificam fontes, formatos de registros antigos e atuais, exclusões, seleção contextual | Prova do autor real e relevância |
+| Roteiro | Autor contextual; sem fallback de modelo fixo; dossier com versão, âncoras e intenções visuais | Manuscrito real de qualidade |
+| Revisão semântica | reel_editorial_readiness.py vincula revisão à versão, script, legenda, fontes e hash integral do plano, inclusive cenas | Supervisor independente real |
+| Render/áudio/legendas | reel_art.py usa ordem dos tipos de cena do plano; reel_render.py exige review antes do TTS e sela resultado; Algenib e alinhamento preservados | MP4 real e inspeção; descrição livre da cena ainda não é executada integralmente pelo motor procedural |
+| Revisão audiovisual | reel_release.py mantém seis revisões e integridade; selo adaptativo obrigatório, sem autoaprovação | Inspeção independente de MP4 real |
+| Carrosséis | Não aplicar roteiro de Reel aos cards. Renderer premium-editorial-v1 e auditoria mantidos; teste de isolamento adicionado | Homologação da qualidade de carrosséis existentes e readequação dos pendentes |
+| Entrega/hospedagem | Release exige reconstrução, revisão e selo do plano; filas e aprovações contêm mesmo selo; verificação pública de bytes mantida | Hospedagem real de novo Reel |
+| Publicação | multiformat.py inclui selo no fingerprint e verifica ledger; publisher.py já usa mf.allowed antes de criar mídia e enviar; checkpoints, conta, cotas e reconciliação preservados | Meta ID e permalink reais |
+| Watchdog | watchdog/src/index.mjs exige selo compatível para recuperar Reel; carrossel isolado; publicação continua dependente do publicador; CI em PR | Testes, deploy Cloudflare e recuperação real |
+| Métricas | Contrato de registro de media ID/permalink não muda; não contar CI, artefato ou revisão como publicação | Insights observados, sem inferir causalidade |
+| Supervisão | Atualizar instruções para exigir plan_sha256 e seguir matriz; versões antigas não são promovidas por conveniência | Execução autônoma e handoff verificado |
+| Governança/CI | adaptive_contract.py e testes integrados; CI Python e Node; revisão de impacto antes de merge | Resultados no SHA final, promoção e evidências de produção |
+
+Compatibilidade: registros de terras raras preservados, listas de fontes suplementares não são dossiês de Câmara. Histórico de rejeições preservado. Não converter registro reprovado em aprovado. Rejeição bloqueia somente seu conteúdo. Nenhuma revisão sintética é evidência operacional.
+
+Toda alteração futura deve atualizar a fonte canônica e esta matriz (ou justificar ausência de impacto por componente), testar produtores e consumidores, validar dados antigos e pendentes, verificar SHA/deploy e evidência ponta a ponta. Se o contrato não for cumprido, não declarar a autonomia homologada.
