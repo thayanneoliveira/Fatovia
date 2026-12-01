@@ -82,3 +82,7 @@ class GuidedCarouselTests(unittest.TestCase):
     def test_unbound_group_attribution_is_rejected(self):
         d=copy.deepcopy(self.draft);d["cards"][1]["body"]="Especialistas defendem que o custo do crédito vai cair."
         with self.assertRaisesRegex(ValueError,"unsupported group attribution"):g.validate(self.item,d)
+
+    def test_civic_mechanism_requires_controlled_context_reference(self):
+        d=copy.deepcopy(self.draft);d["cards"][2]["evidence_ids"]=["E1"]
+        with self.assertRaisesRegex(ValueError,"specific controlled context"):g.validate(self.item,d)

@@ -49,6 +49,8 @@ def validate(item,draft):
         ids=c.get("evidence_ids")
         if not isinstance(ids,list) or not 1<=len(ids)<=4 or any(not isinstance(k,str) or k not in evidence for k in ids) or len(set(ids))!=len(ids):raise ValueError("carousel evidence IDs")
         reject_unbound_attribution(c["headline"]+" "+c["body"],[evidence[k]["excerpt"] for k in ids])
+        if item["id"].startswith("civic:") and c["role"] in ("mechanism","policy","consequence","perspective") and not any(k.startswith("C") for k in ids):
+            raise ValueError("civic explanation must reference specific controlled context, not just observation")
         visual=c.get("visual")
         if not isinstance(visual,dict) or visual.get("kind") not in ("none","comparison","flow"):raise ValueError("carousel visual type")
         if visual["kind"]=="none":

@@ -342,3 +342,8 @@ class AdaptiveAuthorTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"unsupported group attribution"):
                 reject_unbound_attribution(text,["suspender pelo prazo de 12 meses"])
         reject_unbound_attribution("A pausa poderia aliviar o caixa dos estados, a depender das condições.",["suspender pelo prazo de 12 meses"])
+
+    def test_word_budget_reports_observed_length(self):
+        from fatovia.reel_guided import segment
+        with self.assertRaisesRegex(ValueError,"80 words; allowed"):
+            segment([{"text":" ".join(["palavra"]*20)} for _ in range(4)])
