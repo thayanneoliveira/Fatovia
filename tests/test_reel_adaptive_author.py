@@ -124,3 +124,35 @@ class AdaptiveAuthorTests(unittest.TestCase):
             report=json.loads((root/"adaptive_author_packet.json").read_text())
             self.assertEqual(report["documents"][0]["id"],self.doc["id"])
             self.assertEqual(json.loads((root/"adaptive_docket.json").read_text())["api_calls"],0)
+
+    def test_transversal_handoff_from_author_to_publisher(self):
+        from fatovia.adaptive_contract import plan_hash,review_seal,queue_matches,policy_check
+        from fatovia.reel_editorial_readiness import bindings, CRITERIA, REVISION, REVIEWER
+        from fatovia.engine import load
+        from fatovia.reel_art import scene_index
+        from fatovia.multiformat import reel_fingerprint
+        self.assertTrue(policy_check(load("data/multiformat_experiment.json")))
+        row=aa.dossier(self.raw,self.docs,self.now)
+        plan=ed.build(row,self.now)
+        with self.assertRaisesRegex(ValueError,"independent"):
+            review_seal(plan,[],self.now)
+        review={**bindings(plan),"revision":REVISION,"reviewer":REVIEWER,
+                "scope":"independent_pre_render","checked_at":self.now.isoformat(),
+                "decision":"approved","publish_allowed":False,
+                "criteria":{k:{"decision":"approved","quote":plan["hook"],
+                               "reason":"Synthetic fixture only; validates contract, not narrative quality."} for k in CRITERIA}}
+        seal=review_seal(plan,[review],self.now)
+        self.assertEqual(seal["plan_sha256"],plan_hash(plan))
+        self.assertEqual(scene_index(plan,0),__import__("fatovia.reel_art",fromlist=["SCENE_INDEX"]).SCENE_INDEX[plan["shots"][0]["kind"]])
+        item={k:plan[k] for k in ("id","version","script_sha256","caption","manuscript_origin","voice","visual_revision")}
+        item.update(adaptive_handoff=seal,source_urls=[self.doc["source_url"]],video_path="docs/media/reels/test.mp4")
+        approval={"adaptive_handoff":seal}
+        self.assertTrue(queue_matches(item,approval,[review]))
+        self.assertFalse(queue_matches(item,approval,[]))
+        self.assertFalse(queue_matches({**item,"caption":"changed"},approval,[review]))
+        self.assertFalse(queue_matches(item,approval,[{**review,"decision":"rejected"}]))
+        tampered={**item,"adaptive_handoff":{**seal,"plan_sha256":"f"*64}}
+        self.assertFalse(queue_matches(tampered,approval,[review]))
+        self.assertNotEqual(reel_fingerprint(item),reel_fingerprint(tampered))
+        self.assertTrue(queue_matches({"id":"camara:123"},{},[]))
+        self.assertNotEqual(plan_hash({**plan,"scene_intents":["changed"]*12}),plan_hash(plan))
