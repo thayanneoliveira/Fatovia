@@ -109,6 +109,14 @@ def dossier(raw, documents, now):
     build(row,now) # Existing V6 contract, including length, scene types, score and source allowlist.
     return row
 
+class AuthorResponseError(ValueError):
+    """Only controlled diagnostics; never provider bodies, URLs or secrets."""
+    def __init__(self, code, http_status=None, finish_reason=None):
+        super().__init__(code)
+        self.code=code
+        self.http_status=http_status
+        self.finish_reason=finish_reason
+
 def request_model(documents, key, post=requests.post):
     body={"systemInstruction":{"parts":[{"text":PROMPT}]},
           "contents":[{"role":"user","parts":[{"text":json.dumps({"documents":documents,"allowed_topics":sorted(TOPICS),"allowed_shots":sorted(GENERIC_SHOTS),"allowed_signals":sorted(SIGNALS)},ensure_ascii=False)}]}],
@@ -116,16 +124,30 @@ def request_model(documents, key, post=requests.post):
     response=post(ENDPOINT,headers={"x-goog-api-key":key,"Content-Type":"application/json"},
                   json=body,timeout=(10,180),allow_redirects=False,stream=True)
     try:
-        if response.status_code!=200: raise ValueError("author_http_"+str(response.status_code))
+        if response.status_code!=200:
+            raise AuthorResponseError("author_http_error",http_status=int(response.status_code))
         raw=bytearray()
         for chunk in response.iter_content(16384):
             raw.extend(chunk)
-            if len(raw)>MAX_RESPONSE:raise ValueError("author_response_limit")
-        data=json.loads(raw)
-        candidates=data["candidates"]
-        if len(candidates)!=1 or candidates[0].get("finishReason")!="STOP":raise ValueError("incomplete_author_response")
-        text="".join(x["text"] for x in candidates[0]["content"]["parts"] if "text" in x and not x.get("thought"))
-        return json.loads(text)
+            if len(raw)>MAX_RESPONSE:raise AuthorResponseError("author_response_limit")
+        try:data=json.loads(raw)
+        except (ValueError,UnicodeError):raise AuthorResponseError("provider_envelope_json_invalid") from None
+        if not isinstance(data,dict):raise AuthorResponseError("provider_envelope_shape_invalid")
+        candidates=data.get("candidates")
+        if not isinstance(candidates,list) or len(candidates)!=1 or not isinstance(candidates[0],dict):
+            raise AuthorResponseError("provider_candidate_missing_or_ambiguous")
+        candidate=candidates[0];finish=candidate.get("finishReason")
+        if finish!="STOP":
+            known={"MAX_TOKENS","SAFETY","RECITATION","LANGUAGE","OTHER","BLOCKLIST","PROHIBITED_CONTENT","SPII","MALFORMED_FUNCTION_CALL","UNEXPECTED_TOOL_CALL"}
+            raise AuthorResponseError("incomplete_author_response",finish_reason=finish if isinstance(finish,str) and finish in known else "UNKNOWN")
+        content=candidate.get("content")
+        parts=content.get("parts") if isinstance(content,dict) else None
+        if not isinstance(parts,list) or any(not isinstance(p,dict) for p in parts):
+            raise AuthorResponseError("provider_parts_invalid")
+        texts=[p["text"] for p in parts if not p.get("thought") and isinstance(p.get("text"),str)]
+        if not texts:raise AuthorResponseError("provider_text_missing")
+        try:return json.loads("".join(texts))
+        except (ValueError,UnicodeError):raise AuthorResponseError("manuscript_json_invalid") from None
     finally:
         response.close()
 
@@ -156,8 +178,13 @@ def author(documents, now, attestation, env=None, call=request_model):
             if isinstance(x,dict) and x.get("source_id") in by_id and valid_text(x.get("reason")):
                 result["rejected"].append({"source_id":x["source_id"],"reason":x["reason"]})
         result["status"]="contextual_manuscripts_available" if result["candidates"] else "no_eligible_contextual_manuscript"
+    except AuthorResponseError as exc:
+        result.update(status="author_unavailable",error_type=type(exc).__name__,error_code=exc.code)
+        if exc.http_status is not None:result["http_status"]=exc.http_status
+        if exc.finish_reason is not None:result["finish_reason"]=exc.finish_reason
     except (requests.RequestException,ValueError,KeyError,TypeError,AttributeError,OSError) as exc:
         result["status"]="author_unavailable";result["error_type"]=type(exc).__name__
+        result["error_code"]="transport_or_adapter_failure"
     return result
 
 def persisted_source_ids(candidates):
@@ -196,5 +223,6 @@ def main():
         result=author(docs,now,load("data/gemini_free_tier.json"))
     save(a.out/"adaptive_docket.json",result)
     print("Adaptive author:",result["status"],"; candidates:",len(result["candidates"]),"; API calls:",result["api_calls"])
+    if result.get("error_code"):print(json.dumps({k:result[k] for k in ("error_code","http_status","finish_reason","error_type") if k in result}))
 if __name__=="__main__":
     main()
