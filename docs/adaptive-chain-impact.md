@@ -23,3 +23,7 @@ Fonte canônica: data/multiformat_experiment.json → autonomy_contract.adaptive
 Compatibilidade: registros de terras raras preservados, listas de fontes suplementares não são dossiês de Câmara. Histórico de rejeições preservado. Não converter registro reprovado em aprovado. Rejeição bloqueia somente seu conteúdo. Nenhuma revisão sintética é evidência operacional.
 
 Toda alteração futura deve atualizar a fonte canônica e esta matriz (ou justificar ausência de impacto por componente), testar produtores e consumidores, validar dados antigos e pendentes, verificar SHA/deploy e evidência ponta a ponta. Se o contrato não for cumprido, não declarar a autonomia homologada.
+
+## Dependências compartilhadas (01/12)
+
+Incidente de integração: o teste de handoff importou reel_art → v5_legacy.visual_base → numpy, mas o ambiente comum instalava somente Pillow e requests. NumPy agora consta de requirements.txt (>=1.26,<3), utilizado por radar, auditoria editorial, inteligência, pesquisa, preflight, publicação, release, fábrica, prévia privada e CI multiformato. requirements-render.txt estende essa mesma base com faster-whisper e é consumido pelas duas rotas de renderização; preserva FFmpeg/fontes e o modelo ASR anterior. Auditoria isolada de biblioteca padrão e watchdog Node não precisam importar NumPy. Mudanças nos manifestos disparam CI de fábrica/multiformato; nenhum gatilho de publicação ou de preview aposentado foi liberado. Status: correção de dependência implementada em branch; resultado no SHA final e inferência/MP4/publicação reais ainda exigem evidência.
