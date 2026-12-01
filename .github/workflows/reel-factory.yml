@@ -155,10 +155,14 @@ jobs:
           from pathlib import Path
           root=Path("adaptive-live-proof")
           author=json.loads((root/"adaptive_docket.json").read_text())
-          assert author["api_calls"]==1 and author["status"]=="contextual_manuscripts_available",author["status"]
+          assert author["api_calls"] in (1,2) and author["status"]=="contextual_manuscripts_available", {k:author.get(k) for k in ("status","error_code","http_status","finish_reason","attempted_models")}
+          from fatovia.adaptive_contract import AUTHOR_MODELS
+          assert author["attempted_models"]==list(AUTHOR_MODELS[:author["api_calls"]])
+          if author["api_calls"]==2: assert author["primary_error"]["http_status"]==503
           assert author["publish_allowed"] is False
           plan=json.loads((root/"plan.json").read_text())
           assert plan["manuscript_origin"]=="adaptive-contextual-v1" and plan["publish_allowed"] is False
+          assert plan["author_model"]==author["model"]
           readiness=json.loads((root/"editorial_readiness.json").read_text())
           assert readiness["status"]=="pending_independent_semantic_review"
           assert readiness["render_allowed"] is False and readiness["publish_allowed"] is False
