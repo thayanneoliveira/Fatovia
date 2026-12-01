@@ -38,10 +38,10 @@ class AdaptiveAuthorTests(unittest.TestCase):
                     {"text":" ".join(beats[:2]),"role":"context","kind":"transition","anchors":[],"visual":"Pessoa decidindo como voltar de uma festa."},
                     {"text":" ".join(beats[2:4]),"role":"mechanism","kind":"documentary","anchors":[a],"visual":"Documento e volante, substâncias sem marcas comerciais."},
                     {"text":" ".join(beats[4:6]),"role":"mechanism","kind":"documentary","anchors":[b,c],"visual":"Texto da proposta e símbolos de proteção no trânsito."},
-                    {"text":"Para as vítimas de acidentes, penas maiores poderiam representar uma resposta jurídica mais rigorosa diante da condução com capacidade comprometida.","role":"perspective","kind":"hypothetical","anchors":[b,c],"visual":"Pessoa e família em contexto de proteção no trânsito."},
-                    {"text":"Para quem precisa usar medicamentos, critérios claros seriam importantes para distinguir o uso de um remédio da alteração efetiva da capacidade de conduzir.","role":"perspective","kind":"hypothetical","anchors":[a,c],"visual":"Motorista avaliando condições para dirigir, sem indicar diagnóstico."},
+                    {"text":"Para as vítimas de acidentes, penas maiores poderiam representar uma resposta jurídica mais rigorosa diante da condução com capacidade comprometida.","role":"perspective","actor":"Vítimas de acidentes","kind":"hypothetical","anchors":[b,c],"visual":"Pessoa e família em contexto de proteção no trânsito."},
+                    {"text":"Para quem precisa usar medicamentos, critérios claros seriam importantes para distinguir o uso de um remédio da alteração efetiva da capacidade de conduzir.","role":"perspective","actor":"Pessoas que utilizam medicamentos","kind":"hypothetical","anchors":[a,c],"visual":"Motorista avaliando condições para dirigir, sem indicar diagnóstico."},
                     {"text":" ".join(beats[10:]),"role":"reflection","kind":"transition","anchors":[],"visual":"Documento aberto para acompanhar o debate legislativo."}],
-                  "counterpoint":{"status":"applicable","reason":"A proposta permite contrastar proteção no trânsito e clareza dos critérios, como hipóteses.","views":[{"actor":"Vítimas de acidentes","block":3},{"actor":"Pessoas que utilizam medicamentos","block":4}]}}
+                  "counterpoint":{"status":"applicable","reason":"A proposta permite contrastar proteção no trânsito e clareza dos critérios, como hipóteses."}}
         # Provider outputs only numbered references, never copied citations.
         for i,block in enumerate(self.raw["blocks"]):
             block.pop("anchors")
@@ -263,20 +263,21 @@ class AdaptiveAuthorTests(unittest.TestCase):
 
     def test_contextual_counterpoint_required_and_no_false_equivalence(self):
         raw=copy.deepcopy(self.raw)
-        raw["counterpoint"]["views"].pop()
+        raw["blocks"][4]["role"]="consequence";raw["blocks"][4].pop("actor")
         with self.assertRaisesRegex(ValueError,"distinct views"):aa.dossier(raw,self.docs,self.now)
         raw=copy.deepcopy(self.raw)
         raw["counterpoint"]={"status":"insufficient_evidence","reason":"Não temos documentação suficiente para a segunda perspectiva.","views":[]}
         with self.assertRaisesRegex(ValueError,"needs more evidence"):aa.dossier(raw,self.docs,self.now)
         raw=copy.deepcopy(self.raw)
         raw["counterpoint"]={"status":"not_applicable","reason":"A pauta explica um procedimento e não uma controvérsia substantiva.","views":[]}
-        for i in (3,4):raw["blocks"][i]["role"]="consequence"
+        for i in (3,4):
+            raw["blocks"][i]["role"]="consequence";raw["blocks"][i].pop("actor")
         plan=ed.build(aa.dossier(raw,self.docs,self.now),self.now)
         self.assertEqual(plan["guided"]["counterpoint"]["status"],"not_applicable")
     def test_no_perspective_hidden_only_in_metadata(self):
         raw=copy.deepcopy(self.raw)
         raw["blocks"][3]["role"]="context"
-        with self.assertRaisesRegex(ValueError,"narrated and anchored"):aa.dossier(raw,self.docs,self.now)
+        with self.assertRaisesRegex(ValueError,"actor must belong"):aa.dossier(raw,self.docs,self.now)
         raw=copy.deepcopy(self.raw);raw["blocks"][3]["evidence_ids"]=[]
         with self.assertRaisesRegex(ValueError,"source anchor"):aa.dossier(raw,self.docs,self.now)
     def test_old_adaptive_schema_not_new_production_manuscript(self):
@@ -316,3 +317,21 @@ class AdaptiveAuthorTests(unittest.TestCase):
         packet=json.loads(post.call_args.kwargs["json"]["contents"][0]["parts"][0]["text"])
         self.assertEqual(packet["document"]["summary"],self.doc["summary"])
         self.assertTrue(all(s in self.doc["summary"] for s in packet["source_spans"].values()))
+
+    def test_counterpoint_index_is_compiled_not_authored(self):
+        from fatovia.adaptive_contract import plan_hash
+        plan=ed.build(aa.dossier(self.raw,self.docs,self.now),self.now)
+        expected=[{"actor":"Vítimas de acidentes","block":3},{"actor":"Pessoas que utilizam medicamentos","block":4}]
+        self.assertEqual(plan["guided"]["counterpoint"]["views"],expected)
+        # A stray one-based/invalid provider index never substitutes for the authored actor.
+        raw=copy.deepcopy(self.raw);raw["counterpoint"]["views"]=[{"actor":"invented","block":999}]
+        other=ed.build(aa.dossier(raw,self.docs,self.now),self.now)
+        self.assertEqual(other["guided"]["counterpoint"]["views"],expected)
+        tampered=copy.deepcopy(plan);tampered["guided"]["counterpoint"]["views"][0]["block"]=4
+        with self.assertRaises(ValueError):plan_hash(tampered)
+        raw=copy.deepcopy(self.raw);raw["blocks"][4]["actor"]=raw["blocks"][3]["actor"]
+        with self.assertRaisesRegex(ValueError,"duplicate counterpoint actor"):aa.dossier(raw,self.docs,self.now)
+        raw=copy.deepcopy(self.raw);raw["blocks"][4].pop("actor")
+        with self.assertRaisesRegex(ValueError,"actor required"):aa.dossier(raw,self.docs,self.now)
+        raw=copy.deepcopy(self.raw);raw["blocks"][0]["actor"]="not a perspective"
+        with self.assertRaisesRegex(ValueError,"actor must belong"):aa.dossier(raw,self.docs,self.now)

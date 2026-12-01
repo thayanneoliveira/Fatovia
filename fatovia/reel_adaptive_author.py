@@ -35,15 +35,16 @@ apresentá-lo, adie a pauta. Nunca invente fatos, números, efeitos ou o texto i
 Cada bloco tem text, role (context/mechanism/perspective/consequence/reflection),
 kind (documentary/interpretation/hypothetical/transition), evidence_ids (lista de 1 a 4 IDs do catálogo E1, E2 etc., obrigatória em TODOS os blocos), visual (descrição breve concreta). Use pelo menos dois
 trechos distintos da ementa para explicar o mecanismo. Não copie citações nem invente IDs. Nos blocos de transição, indique o trecho que fornece contexto; isso não significa que a fonte afirma a transição. Para hipótese, indique o trecho que fundamenta a condição. Pergunta, personagem e CTA são opcionais.
-No contraponto applicable, use blocos perspective distintos e indique seus índices (base zero) e
-atores; cada perspectiva deve estar no texto narrado, não apenas nos metadados. Em not_applicable
-ou insufficient_evidence, explique e use views vazio. Legenda complementar, sem links.
+No contraponto applicable, use pelo menos dois blocos perspective. Em cada bloco perspective,
+preencha actor com o nome do ator ou perspectiva distinta narrada naquele bloco; nos demais,
+use actor vazio. O código deriva os índices; NÃO produza lista views nem numeração de blocos.
+Cada perspectiva deve estar no texto narrado, não só nos metadados. Em not_applicable ou
+insufficient_evidence, explique e não inclua blocos perspective. Legenda complementar, sem links.
 Retorne exclusivamente JSON:
 {"manuscripts":[{"source_id":"ID recebido","title":"título","topic":"tema da lista","reason":"relevância",
 "matrix":"uma chave das matrizes","matrix_reason":"adequação","caption_context":"legenda",
-"blocks":[{"text":"narração original","role":"context","kind":"transition","evidence_ids":["E1"],"visual":"descrição concreta"}],
-"counterpoint":{"status":"applicable|not_applicable|insufficient_evidence","reason":"justificativa",
-"views":[{"actor":"ator ou perspectiva","block":0}]}}],
+"blocks":[{"text":"narração original","role":"context","kind":"transition","evidence_ids":["E1"],"visual":"descrição concreta","actor":""}],
+"counterpoint":{"status":"applicable|not_applicable|insufficient_evidence","reason":"justificativa"}}],
 "rejected":[{"source_id":"ID recebido","reason":"motivo específico"}]}.
 Somente um manuscrito ou zero. Nunca declare aprovação."""
 

@@ -115,31 +115,32 @@ def segment(blocks):
     return beats,evidence,shots,intents,mapping
 
 def validate_counterpoint(counterpoint,blocks):
+    """Compile the view index from authored blocks, not a second model-produced index."""
     if not isinstance(counterpoint,dict) or not clean(counterpoint.get("reason"),20,600):
         raise ValueError("counterpoint rationale required")
-    status=counterpoint.get("status"); views=counterpoint.get("views")
-    if not isinstance(views,list):raise ValueError("counterpoint views required")
+    status=counterpoint.get("status")
+    if status=="insufficient_evidence":
+        raise ValueError("relevant counterpoint needs more evidence; defer")
+    views=[]; actors=set()
+    for i,b in enumerate(blocks):
+        actor=b.get("actor")
+        if b["role"]=="perspective":
+            if b["kind"] not in ("documentary","interpretation","hypothetical") or not b["anchors"]:
+                raise ValueError("counterpoint must be narrated and anchored")
+            if not clean(actor,3,100):raise ValueError("counterpoint actor required in perspective block")
+            key=actor.casefold()
+            if key in actors:raise ValueError("duplicate counterpoint actor")
+            actors.add(key)
+            views.append({"actor":actor,"block":i})
+        elif actor not in (None,""):
+            raise ValueError("counterpoint actor must belong to perspective block")
     if status=="applicable":
         if not 2<=len(views)<=4:raise ValueError("applicable counterpoint requires distinct views")
-        actors=set();indices=set()
-        for view in views:
-            if not isinstance(view,dict) or not clean(view.get("actor"),3,100):raise ValueError("counterpoint actor")
-            i=view.get("block")
-            if type(i) is not int or not 0<=i<len(blocks) or i in indices:raise ValueError("counterpoint block identity")
-            b=blocks[i]
-            if b["role"]!="perspective" or b["kind"] not in ("documentary","interpretation","hypothetical") or not b["anchors"]:
-                raise ValueError("counterpoint must be narrated and anchored")
-            actor=view["actor"].casefold()
-            if actor in actors:raise ValueError("duplicate counterpoint actor")
-            actors.add(actor);indices.add(i)
-        if {i for i,b in enumerate(blocks) if b["role"]=="perspective"}!=indices:
-            raise ValueError("unmapped perspective")
     elif status=="not_applicable":
-        if views or any(b["role"]=="perspective" for b in blocks):raise ValueError("inconsistent not-applicable counterpoint")
-    elif status=="insufficient_evidence":
-        raise ValueError("relevant counterpoint needs more evidence; defer")
+        if views:raise ValueError("inconsistent not-applicable counterpoint")
     else:raise ValueError("counterpoint status")
-    return counterpoint
+    # Old or extraneous provider view indices are not authoritative.
+    return {"status":status,"reason":counterpoint["reason"],"views":views}
 
 def compile_manuscript(raw,document):
     if not isinstance(raw,dict) or raw.get("matrix") not in MATRICES:raise ValueError("choose one allowed narrative matrix")
@@ -182,6 +183,6 @@ def validate_plan(plan):
     blocks=g["blocks"]
     compiled=compile_manuscript({"source_id":plan["source"]["id"],"matrix":g["matrix"],"topic":plan["topic"],"title":plan["source"]["title"],"reason":plan["public_connection"],"matrix_reason":plan["approach_reason"],"caption_context":"Verificação mecânica do plano editorial.","blocks":blocks,"counterpoint":g["counterpoint"]},plan["source"])
     beats,evidence,shots,intents,mapping= (compiled["beats"],compiled["beat_evidence"],compiled["shot_kinds"],compiled["scene_intents"],compiled["guided"]["line_to_block"])
-    if plan["script"]!="\n".join(beats)+"\n" or plan["beat_evidence"]!=evidence or [s["kind"] for s in plan["shots"]]!=shots or g["line_to_block"]!=mapping or plan["scene_intents"]!=intents or g["blocks"]!=compiled["guided"]["blocks"]:
+    if plan["script"]!="\n".join(beats)+"\n" or plan["beat_evidence"]!=evidence or [s["kind"] for s in plan["shots"]]!=shots or g["line_to_block"]!=mapping or plan["scene_intents"]!=intents or g["blocks"]!=compiled["guided"]["blocks"] or g["counterpoint"]!=compiled["guided"]["counterpoint"]:
         raise ValueError("guided plan does not match authored blocks")
     return True

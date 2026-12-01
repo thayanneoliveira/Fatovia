@@ -167,6 +167,7 @@ jobs:
           assert plan["guided"]["revision"]=="guided-narrative-v1"
           assert plan["guided"]["evidence_scheme"]==author["evidence_scheme"]=="numbered-source-spans-v1"
           assert plan["guided"]["perspective_policy"]=="contextual-counterpoint-v1"
+          assert plan["guided"]["counterpoint"]["views"]==[{"actor":b["actor"],"block":i} for i,b in enumerate(plan["guided"]["blocks"]) if b["role"]=="perspective"]
           assert plan["source"]["id"]==author["selected_source_id"]
           assert " ".join(plan["script"].split())==" ".join(" ".join(b["text"].split()) for b in plan["guided"]["blocks"])
           readiness=json.loads((root/"editorial_readiness.json").read_text())
