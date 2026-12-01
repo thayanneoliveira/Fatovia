@@ -329,7 +329,7 @@
     }
   ],
   "autonomy_contract": {
-    "revision": "2026-12-01.3",
+    "revision": "2026-12-01.4",
     "status": "partial_implementation_pending_end_to_end_validation",
     "no_minimum_count": true,
     "max_spend_brl": 0,
@@ -340,9 +340,9 @@
     "stages": {
       "research": "fresh official sources and auditable ranking",
       "curation": "compare new themes and reject used or excluded identities",
-      "manuscript": "adaptive-contextual-v1; original oral story, context-derived theme, specific mechanism and consequences, independent of carousel copy; no rule-based template fallback",
+      "manuscript": "guided-narrative-v1; five matrices, contextual counterpoint, lossless V6 compiler",
       "render": "real MP4 Algenib V6 synchronized captions",
-      "review": "independent factual and final audiovisual evidence bound to exact media",
+      "review": "independent factual, contextual counterpoint and audiovisual reviews bound to plan and media",
       "carousel": "premium-editorial-v1 flexible card count",
       "delivery": "public byte integrity and durable queue",
       "publication": "reconciliation quota intervals deduplication",
@@ -365,20 +365,30 @@
         "terras raras"
       ],
       "reference_policy": "quality references only; never compulsory structures or repeat retired topics",
-      "approaches": "free contextual selection, combination or justified custom approach",
-      "questions": "optional, zero to two",
-      "technical_segmentation": "12 V6 alignment units, 90–250 words, actual rendered duration <=120s; not a narrative formula",
+      "approaches": "one of five guided matrices, original oral narrative, contextual counterpoint across all matrices; no false equivalence",
+      "questions": "optional, never forced",
+      "technical_segmentation": "model authors 4–8 flexible blocks, code compiles 12 units without changing words; 90–250 words; actual duration <=120s",
       "author": "Gemini 3.8 Flash primary; Gemini 3.5 Flash-Lite contingency only after explicit HTTP 503; same attested unbilled project; no paid fallback or automatic retries on quota or invalid response",
       "reviewer": "independent supervisor; author cannot approve",
       "source_scope": "complete official ementa and status; defer if full bill or other sources are necessary; non-legislative docket retains official-source gate",
-      "status": "cross_chain_implementation_pending_integration_and_live_proof",
+      "status": "guided_implementation_pending_real_proof",
       "cost_evidence": "owner-attested project from 2026-11-27, existing key suffix validation, official text free-tier pricing checked 2026-12-01; no billing change; actual model quota and charges unconfirmed; official Standard Free Tier prices for both models checked 2026-12-01 at https://ai.google.dev/gemini-api/docs/pricing",
-      "handoff_revision": "adaptive-chain-v1",
+      "handoff_revision": "adaptive-chain-v2",
       "author_models": [
         "gemini-3.8-flash",
         "gemini-3.5-flash-lite"
       ],
-      "max_author_calls": 2
+      "max_author_calls": 2,
+      "guided_revision": "guided-narrative-v1",
+      "perspective_policy": "contextual-counterpoint-v1",
+      "matrices": [
+        "perspectives",
+        "discovery",
+        "perception_reality",
+        "domino",
+        "investigation"
+      ],
+      "author_selection": "one verified source per invocation; rotates within top three by local date; no extra API calls"
     }
   }
 }
