@@ -12,6 +12,10 @@ CRITERIA = ("factual_accuracy", "neutrality", "specific_explanation",
             "narrative_quality", "balanced_questions", "source_context")
 DEFAULT_LEDGER = Path("data/reel_semantic_reviews.json")
 
+def criteria_for(plan):
+    from .adaptive_contract import adaptive
+    return CRITERIA+("contextual_counterpoint",) if adaptive(plan) else CRITERIA
+
 def digest(text):
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
@@ -46,6 +50,8 @@ def assess(plan, reviews=(), now=None):
     report = {"revision": REVISION, **bound, "technical_status": "draft_integrity_verified",
               "status": "pending_independent_semantic_review", "render_allowed": False,
               "publish_allowed": False, "checked_at": now.isoformat(), "reason": "no current matching independent review"}
+    required=criteria_for(plan)
+    report["required_criteria"]=list(required)
     matching = [row for row in reviews if all(row.get(k) == v for k,v in bound.items())]
     if not matching:
         return report
@@ -64,16 +70,23 @@ def assess(plan, reviews=(), now=None):
         if verdict not in ("approved","rejected"):
             raise ValueError("invalid review decision")
         criteria = row["criteria"]
-        if set(criteria) != set(CRITERIA):
+        if set(criteria) != set(required):
             raise ValueError("incomplete criteria")
-        for key in CRITERIA:
+        for key in required:
             item = criteria[key]
             quote = item["quote"]
             if not isinstance(quote, str) or len(quote.strip()) < 8 or not (quote in plan["script"] or quote in plan["caption"]):
                 raise ValueError("unbound review quotation: "+key)
             if not isinstance(item["reason"],str) or len(item["reason"].strip()) < 25 or item["decision"] not in ("approved","rejected"):
                 raise ValueError("invalid review evidence: "+key)
-        approved = all(criteria[k]["decision"] == "approved" for k in CRITERIA)
+        approved = all(criteria[k]["decision"] == "approved" for k in required)
+        if "contextual_counterpoint" in required:
+            item=criteria["contextual_counterpoint"]
+            expected=plan["guided"]["counterpoint"]
+            if item.get("applicability")!=expected["status"] or not isinstance(item.get("perspectives_checked"),list):
+                raise ValueError("counterpoint applicability not independently reviewed")
+            if item["decision"]=="approved" and set(item["perspectives_checked"])!={v["actor"] for v in expected["views"]}:
+                raise ValueError("counterpoint perspectives not independently reviewed")
         if approved != (verdict == "approved"):
             raise ValueError("inconsistent review decision")
         if verdict == "approved" and (now-timestamp).total_seconds() > 86400:
