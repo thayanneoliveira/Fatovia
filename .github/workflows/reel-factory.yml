@@ -183,6 +183,71 @@ jobs:
           path: adaptive-live-proof/
           if-no-files-found: warn
           retention-days: 7
+  private-reviewed-render-proof:
+    # Explicit branch-only proof. Uses a persisted independently approved docket;
+    # no new author call, upload to host, release, or publication.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/fix/autonomy-contract-20261130' && github.repository == 'thayanneoliveira/Fatovia' && contains(github.event.head_commit.message, '[reel-render-proof]')
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - name: Select approved canonical manuscript
+        run: |
+          python -m fatovia.reel_factory --out reel-render-proof
+          python -m fatovia.reel_editorial_readiness --out reel-render-proof
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("reel-render-proof")
+          r=json.loads((p/"editorial_readiness.json").read_text())
+          assert r["status"]=="semantic_approved" and r["render_allowed"] is True and r["publish_allowed"] is False
+          plan=json.loads((p/"plan.json").read_text())
+          assert plan["manuscript_origin"]=="adaptive-contextual-v1" and plan["publish_allowed"] is False
+          PY
+      - name: Verify existing free project
+        id: cost
+        env:
+          FREE_OVERRIDE: ${{ vars.FATOVIA_GEMINI_FREE_TIER_VERIFIED }}
+          FATOVIA_GEMINI_API_KEY: ${{ secrets.FATOVIA_GEMINI_API_KEY }}
+        run: python -m fatovia.free_tier
+      - name: Render Algenib V6 privately
+        env:
+          FATOVIA_GEMINI_FREE_TIER_VERIFIED: ${{ steps.cost.outputs.verified }}
+          FATOVIA_GEMINI_API_KEY: ${{ secrets.FATOVIA_GEMINI_API_KEY }}
+        run: |
+          test "$FATOVIA_GEMINI_FREE_TIER_VERIFIED" = true
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg fonts-lato
+          python -m pip install -r requirements-render.txt
+          python -m fatovia.reel_render --out reel-render-proof --cache reel-render-proof-audio-cache
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from fatovia.adaptive_contract import review_seal
+          from fatovia.reel_editorial_readiness import load_reviews
+          from fatovia.engine import now_local
+          p=Path("reel-render-proof")
+          plan=json.loads((p/"plan.json").read_text())
+          seal=review_seal(plan,load_reviews(),now_local())
+          assert list(p.glob("*.mp4")), "actual MP4 missing"
+          assert any(isinstance(v,dict) and v.get("adaptive_handoff")==seal for f in p.glob("*.json") for v in [json.loads(f.read_text())]), "bound render report missing"
+          print("Private real MP4 generated; independent final media review required; not authorized to publish.")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reel-reviewed-render-proof
+          path: reel-render-proof/
+          if-no-files-found: error
+          retention-days: 7
+
   draft:
     if: github.ref == 'refs/heads/main' && (github.event_name != 'push' || contains(github.event.head_commit.modified, 'data/reel_semantic_reviews.json') || contains(github.event.head_commit.added, 'data/reel_semantic_reviews.json'))
     needs: test
