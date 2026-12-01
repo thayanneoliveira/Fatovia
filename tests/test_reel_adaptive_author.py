@@ -31,13 +31,17 @@ class AdaptiveAuthorTests(unittest.TestCase):
                "O projeto é uma proposta; a ementa não permite afirmar que virou lei.",
                "Vale acompanhar os critérios do texto antes de tirar conclusões sobre a mudança."]
         self.raw={"source_id":self.doc["id"],"title":"Trânsito e capacidade de condução","topic":"seguranca",
-                  "reason":"O tema liga decisões cotidianas a consequências jurídicas.","public_connection":"Mudança proposta no Código de Trânsito.",
-                  "scores":{k:4 for k in ed.WEIGHTS},"approach":"history","approach_reason":"O contexto da alteração legal organiza a explicação.",
-                  "signals":{"history":4,"evidence":5},"beats":beats,"questions":[],
-                  "shot_kinds":sorted(ed.GENERIC_SHOTS),"scene_intents":["Cena específica número "+str(i)+" da história de trânsito." for i in range(12)],
+                  "reason":"O tema liga decisões cotidianas a consequências jurídicas.",
+                  "matrix":"investigation","matrix_reason":"A alteração legal organiza a explicação.",
                   "caption_context":"A proposta relaciona capacidade de condução e consequências jurídicas. Consulte a ementa e o texto integral antes de comparar as penas.",
-                  "beat_evidence":[{"line":i,"kind":"documentary" if i in (2,3,4,5,6) else "transition",
-                      "anchors":[a] if i in (2,3,6) else [b] if i==4 else [c] if i==5 else []} for i in range(12)]}
+                  "blocks":[
+                    {"text":" ".join(beats[:2]),"role":"context","kind":"transition","anchors":[],"visual":"Pessoa decidindo como voltar de uma festa."},
+                    {"text":" ".join(beats[2:4]),"role":"mechanism","kind":"documentary","anchors":[a],"visual":"Documento e volante, substâncias sem marcas comerciais."},
+                    {"text":" ".join(beats[4:6]),"role":"mechanism","kind":"documentary","anchors":[b,c],"visual":"Texto da proposta e símbolos de proteção no trânsito."},
+                    {"text":"Para as vítimas de acidentes, penas maiores poderiam representar uma resposta jurídica mais rigorosa diante da condução com capacidade comprometida.","role":"perspective","kind":"hypothetical","anchors":[b,c],"visual":"Pessoa e família em contexto de proteção no trânsito."},
+                    {"text":"Para quem precisa usar medicamentos, critérios claros seriam importantes para distinguir o uso de um remédio da alteração efetiva da capacidade de conduzir.","role":"perspective","kind":"hypothetical","anchors":[a,c],"visual":"Motorista avaliando condições para dirigir, sem indicar diagnóstico."},
+                    {"text":" ".join(beats[10:]),"role":"reflection","kind":"transition","anchors":[],"visual":"Documento aberto para acompanhar o debate legislativo."}],
+                  "counterpoint":{"status":"applicable","reason":"A proposta permite contrastar proteção no trânsito e clareza dos critérios, como hipóteses.","views":[{"actor":"Vítimas de acidentes","block":3},{"actor":"Pessoas que utilizam medicamentos","block":4}]}}
         self.key="AIza"+("x"*25)+"1234"
         self.attestation={"schema":1,"status":"verified_free_tier","project":"FatoVia-TTS","billing":"not_configured_as_shown",
                           "max_spend_brl":0,"model":TTS,"voice":VOICE,"key_suffix_sha256":hashlib.sha256(b"1234").hexdigest()}
@@ -49,20 +53,28 @@ class AdaptiveAuthorTests(unittest.TestCase):
         self.assertEqual(plan["source"]["id"],self.doc["id"])
         self.assertEqual(plan["source"]["summary"],self.doc["summary"])
         self.assertEqual(plan["questions"],[])
-        self.assertEqual(plan["approach"],"history")
+        self.assertEqual(plan["approach"],"investigation")
+        self.assertEqual(plan["guided"]["counterpoint"]["status"],"applicable")
+        self.assertEqual(" ".join(plan["script"].split())," ".join(" ".join(b["text"].split()) for b in self.raw["blocks"]))
         self.assertEqual(plan["manuscript_origin"],aa.REVISION)
         self.assertFalse(plan["publish_allowed"])
         self.assertEqual(len(plan["scene_intents"]),12)
     def test_exact_source_anchor_not_fabricated(self):
-        raw=copy.deepcopy(self.raw);raw["beat_evidence"][2]["anchors"]=["trecho que nunca existiu"]
+        raw=copy.deepcopy(self.raw);raw["blocks"][1]["anchors"]=["trecho que nunca existiu"]
         with self.assertRaisesRegex(ValueError,"anchor"):aa.dossier(raw,self.docs,self.now)
     def test_retired_template_is_rejected(self):
-        raw=copy.deepcopy(self.raw);raw["beats"][1]="Para entender o debate, vale começar pelo documento, não pela promessa."
+        raw=copy.deepcopy(self.raw);raw["blocks"][0]["text"]+=" Para entender o debate, vale começar pelo documento, não pela promessa."
         with self.assertRaisesRegex(ValueError,"retired template"):aa.dossier(raw,self.docs,self.now)
-    def test_custom_approach_and_no_mandatory_dilemma(self):
-        raw=copy.deepcopy(self.raw);raw["approach"]="observacao_cotidiana"
-        row=aa.dossier(raw,self.docs,self.now)
-        self.assertEqual(ed.build(row,self.now)["approach"],raw["approach"])
+    def test_only_five_matrices_and_no_mandatory_question(self):
+        raw=copy.deepcopy(self.raw);raw["matrix"]="observacao_cotidiana"
+        with self.assertRaisesRegex(ValueError,"matrix"):aa.dossier(raw,self.docs,self.now)
+        from fatovia.reel_guided import MATRICES
+        for matrix in MATRICES:
+            raw["matrix"]=matrix
+            row=aa.dossier(raw,self.docs,self.now)
+            plan=ed.build(row,self.now)
+            self.assertEqual(plan["approach"],matrix)
+            self.assertEqual(plan["questions"],[])
     def test_guard_never_sends_unattested_request(self):
         call=Mock(side_effect=AssertionError("must not call"))
         for env in ({}, {**self.env,"FREE_OVERRIDE":"false"},{**self.env,"FATOVIA_GEMINI_API_KEY":"other"}):
@@ -127,7 +139,7 @@ class AdaptiveAuthorTests(unittest.TestCase):
 
     def test_transversal_handoff_from_author_to_publisher(self):
         from fatovia.adaptive_contract import plan_hash,review_seal,queue_matches,policy_check
-        from fatovia.reel_editorial_readiness import bindings, CRITERIA, REVISION, REVIEWER
+        from fatovia.reel_editorial_readiness import bindings, criteria_for, REVISION, REVIEWER
         from fatovia.engine import load
         from fatovia.reel_art import scene_index
         from fatovia.multiformat import reel_fingerprint
@@ -140,7 +152,8 @@ class AdaptiveAuthorTests(unittest.TestCase):
                 "scope":"independent_pre_render","checked_at":self.now.isoformat(),
                 "decision":"approved","publish_allowed":False,
                 "criteria":{k:{"decision":"approved","quote":plan["hook"],
-                               "reason":"Synthetic fixture only; validates contract, not narrative quality."} for k in CRITERIA}}
+                               "reason":"Synthetic fixture only; validates contract, not narrative quality."} for k in criteria_for(plan)}}
+        review["criteria"]["contextual_counterpoint"].update(applicability="applicable",perspectives_checked=[v["actor"] for v in plan["guided"]["counterpoint"]["views"]])
         seal=review_seal(plan,[review],self.now)
         self.assertEqual(seal["plan_sha256"],plan_hash(plan))
         self.assertEqual(scene_index(plan,0),__import__("fatovia.reel_art",fromlist=["SCENE_INDEX"]).SCENE_INDEX[plan["shots"][0]["kind"]])
@@ -155,7 +168,7 @@ class AdaptiveAuthorTests(unittest.TestCase):
         self.assertFalse(queue_matches(tampered,approval,[review]))
         self.assertNotEqual(reel_fingerprint(item),reel_fingerprint(tampered))
         self.assertTrue(queue_matches({"id":"camara:123"},{},[]))
-        self.assertNotEqual(plan_hash({**plan,"scene_intents":["changed"]*12}),plan_hash(plan))
+        with self.assertRaises(ValueError):plan_hash({**plan,"scene_intents":["changed"]*12})
 
     def test_provider_failure_classes_are_redacted_and_bounded(self):
         import json
@@ -236,3 +249,36 @@ class AdaptiveAuthorTests(unittest.TestCase):
         self.assertNotIn("tools",post.call_args.kwargs["json"])
         with self.assertRaises(ValueError):aa.request_model([self.doc],self.key,post,model="unauthorized-model")
         self.assertEqual(post.call_count,1)
+
+    def test_contextual_counterpoint_required_and_no_false_equivalence(self):
+        raw=copy.deepcopy(self.raw)
+        raw["counterpoint"]["views"].pop()
+        with self.assertRaisesRegex(ValueError,"distinct views"):aa.dossier(raw,self.docs,self.now)
+        raw=copy.deepcopy(self.raw)
+        raw["counterpoint"]={"status":"insufficient_evidence","reason":"Não temos documentação suficiente para a segunda perspectiva.","views":[]}
+        with self.assertRaisesRegex(ValueError,"needs more evidence"):aa.dossier(raw,self.docs,self.now)
+        raw=copy.deepcopy(self.raw)
+        raw["counterpoint"]={"status":"not_applicable","reason":"A pauta explica um procedimento e não uma controvérsia substantiva.","views":[]}
+        for i in (3,4):raw["blocks"][i]["role"]="consequence"
+        plan=ed.build(aa.dossier(raw,self.docs,self.now),self.now)
+        self.assertEqual(plan["guided"]["counterpoint"]["status"],"not_applicable")
+    def test_no_perspective_hidden_only_in_metadata(self):
+        raw=copy.deepcopy(self.raw)
+        raw["blocks"][3]["role"]="context"
+        with self.assertRaisesRegex(ValueError,"narrated and anchored"):aa.dossier(raw,self.docs,self.now)
+        raw=copy.deepcopy(self.raw);raw["blocks"][3]["anchors"]=[]
+        with self.assertRaisesRegex(ValueError,"literal anchor"):aa.dossier(raw,self.docs,self.now)
+    def test_old_adaptive_schema_not_new_production_manuscript(self):
+        with self.assertRaisesRegex(ValueError,"matrix"):
+            aa.dossier({"source_id":self.doc["id"],"beats":["legacy"]*12},self.docs,self.now)
+    def test_independent_counterpoint_gate(self):
+        from fatovia.reel_editorial_readiness import bindings,criteria_for,assess,REVISION,REVIEWER
+        plan=ed.build(aa.dossier(self.raw,self.docs,self.now),self.now)
+        review={**bindings(plan),"revision":REVISION,"reviewer":REVIEWER,"scope":"independent_pre_render",
+                "checked_at":self.now.isoformat(),"decision":"approved","publish_allowed":False,
+                "criteria":{k:{"decision":"approved","quote":plan["hook"],"reason":"Synthetic fixture tests the review contract, not editorial quality."} for k in criteria_for(plan)}}
+        self.assertFalse(assess(plan,[review],self.now)["render_allowed"])
+        review["criteria"]["contextual_counterpoint"].update(applicability="applicable",perspectives_checked=[v["actor"] for v in plan["guided"]["counterpoint"]["views"]])
+        self.assertTrue(assess(plan,[review],self.now)["render_allowed"])
+        review["criteria"]["contextual_counterpoint"]["decision"]="rejected";review["decision"]="rejected"
+        self.assertFalse(assess(plan,[review],self.now)["render_allowed"])
