@@ -335,3 +335,10 @@ class AdaptiveAuthorTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"actor required"):aa.dossier(raw,self.docs,self.now)
         raw=copy.deepcopy(self.raw);raw["blocks"][0]["actor"]="not a perspective"
         with self.assertRaisesRegex(ValueError,"actor must belong"):aa.dossier(raw,self.docs,self.now)
+
+    def test_reject_actual_unbound_group_attribution(self):
+        from fatovia.reel_guided import reject_unbound_attribution
+        for text in ("Governistas argumentam que a pausa alivia o caixa dos estados.", "Gestores fiscais apontam que adiar pagamentos pode transferir o peso financeiro."):
+            with self.assertRaisesRegex(ValueError,"unsupported group attribution"):
+                reject_unbound_attribution(text,["suspender pelo prazo de 12 meses"])
+        reject_unbound_attribution("A pausa poderia aliviar o caixa dos estados, a depender das condições.",["suspender pelo prazo de 12 meses"])

@@ -102,6 +102,62 @@
           "reason": "A citação termina em uma expressão incompleta e elimina a condição central da proposta; a consulta independente da íntegra externa ainda não foi realizada."
         }
       }
+    },
+    {
+      "revision": "semantic-review-contract-v1",
+      "reviewer": "fatovia_supervisor",
+      "scope": "independent_pre_render",
+      "checked_at": "2026-12-01T21:05:58+00:00",
+      "publish_allowed": false,
+      "id": "reel:editorial-camara-2660269",
+      "version": "f9868609ddd428",
+      "plan_sha256": "8b40e499fd51c1cd8797f63610099e9dd5e6ab70e9db37125323284cd284b1db",
+      "script_sha256": "f800e10f1209445760a6bbc7aaa378ea46a979cf4139433b45cc78f6b74b5486",
+      "caption_sha256": "7e585066809dfb2367845f8bf5138a8a31594d76b06e729c564d761172010536",
+      "source_sha256": "79519448d12790c264a7962bf21a2c18a91b00b466782805106bb16275cc9c2a",
+      "decision": "rejected",
+      "criteria": {
+        "factual_accuracy": {
+          "decision": "rejected",
+          "quote": "Governistas argumentam que a pausa alivia o caixa dos estados,",
+          "reason": "A ementa não documenta declarações de governistas nem comprova disponibilidade para despesas essenciais."
+        },
+        "neutrality": {
+          "decision": "rejected",
+          "quote": "gestores fiscais apontam que adiar pagamentos pode transferir o peso financeiro",
+          "reason": "Atribuição a grupo sem evidência, embora o risco possa ser apresentado condicionalmente."
+        },
+        "specific_explanation": {
+          "decision": "approved",
+          "quote": "Projeto em estágio inicial de tramitação na Câmara propõe pausar por doze meses",
+          "reason": "O mecanismo de suspensão por doze meses no Propag consta expressamente na ementa."
+        },
+        "narrative_quality": {
+          "decision": "rejected",
+          "quote": "O Projeto de Lei Complementar 322 altera regras recentes",
+          "reason": "A abertura burocrática não conecta a proposta a uma situação cotidiana nem cria curiosidade."
+        },
+        "balanced_questions": {
+          "decision": "approved",
+          "quote": "Caso a proposta avance,",
+          "reason": "Não há pergunta obrigatória nem indução explícita à tomada de partido nesta frase."
+        },
+        "source_context": {
+          "decision": "approved",
+          "quote": "Projeto em estágio inicial de tramitação na Câmara",
+          "reason": "A legenda distingue proposta em tramitação de lei vigente."
+        },
+        "contextual_counterpoint": {
+          "decision": "rejected",
+          "quote": "Governistas argumentam que a pausa alivia o caixa dos estados,",
+          "reason": "Duas consequências possíveis foram convertidas em opiniões atribuídas a atores não documentados na ementa.",
+          "applicability": "applicable",
+          "perspectives_checked": [
+            "Governos Estaduais",
+            "Especialistas Fiscais"
+          ]
+        }
+      }
     }
   ]
 }

@@ -14,9 +14,15 @@ def main():
     report={"publish_allowed":False,"status":"awaiting_source","api_calls":0}
     save(root/"report.json",report)
     if not permitted(load("data/gemini_free_tier.json"),key,os.getenv("FREE_OVERRIDE","")):raise ValueError("free project attestation missing")
-    legislative=next((p for p in scan_camara(now) if not validate_candidate(p) and fresh_stage(p,now) and verify_live(p)),None)
+    state=load("data/state.json")
+    already={(p["id"],p["version"]) for p in state.get("published",[])}
+    legislative=next((p for p in scan_camara(now) if (p["id"],p["version"]) not in already and not validate_candidate(p) and fresh_stage(p,now) and verify_live(p)),None)
     civic,_=collect(now)
-    civic=next((p for p in civic if verify_live(p)),None)
+    civic=next((p for p in civic if (p["id"],p["version"]) not in already and verify_live(p)),None)
+    # A published civic series can be used only as an isolated regression fixture if all fresh versions were used.
+    if civic is None:
+        available,_=collect(now)
+        civic=next((p for p in available if verify_live(p)),None)
     if not legislative or not civic:raise ValueError("both verified source families required")
     items=[civic,legislative];save(root/"sources.json",{"items":items,"publish_allowed":False})
     report.update(status="provider_requested",api_calls=1);save(root/"report.json",report)

@@ -114,6 +114,13 @@ def segment(blocks):
     if " ".join(beats)!=" ".join(" ".join(w) for w in words):raise ValueError("compiler changed narrative")
     return beats,evidence,shots,intents,mapping
 
+# Exact previously rejected attribution patterns, not a general truth detector.
+# Abstract alone is not a source for group opinions. Independent reviewer remains mandatory.
+UNSUPPORTED_ATTRIBUTION=re.compile(r"\b(?:governistas|gestores fiscais|especialistas|economistas|críticos|opositores|defensores|governadores)\s+(?:argumentam|apontam|afirmam|defendem|alertam|sustentam|dizem|avaliam)\b",re.I)
+def reject_unbound_attribution(text,anchors):
+    for match in UNSUPPORTED_ATTRIBUTION.finditer(text):
+        if not any(match.group(0).casefold() in a.casefold() for a in anchors):
+            raise ValueError("unsupported group attribution; present conditional consequence instead")
 def validate_counterpoint(counterpoint,blocks):
     """Compile the view index from authored blocks, not a second model-produced index."""
     if not isinstance(counterpoint,dict) or not clean(counterpoint.get("reason"),20,600):
@@ -158,6 +165,7 @@ def compile_manuscript(raw,document):
             raise ValueError("source anchor not literal")
         if b["kind"] in ("documentary","interpretation","hypothetical") and not anchors:
             raise ValueError("grounded block requires literal anchor")
+        reject_unbound_attribution(b["text"],anchors)
     if not any(b["role"]=="mechanism" and b["kind"] in ("documentary","interpretation") for b in blocks):
         raise ValueError("specific documented mechanism required")
     if len({a for b in blocks if b["kind"] in ("documentary","interpretation") for a in b["anchors"]})<2:

@@ -4,7 +4,7 @@ Seven cards, versioned private narrative, independent semantic and exact JPEG ga
 import json,hashlib,copy,re
 from datetime import datetime
 from pathlib import Path
-from .reel_guided import source_spans
+from .reel_guided import source_spans,reject_unbound_attribution
 REVISION="guided-carousel-v2"
 REVIEW="carousel-semantic-v1"
 MATRICES=("cotidiano_politica","quebra_percepcao","perspectivas","descoberta","explicacao_legislativa")
@@ -48,6 +48,7 @@ def validate(item,draft):
         if not clean(c.get("label"),3,32,5) or not clean(c.get("headline"),8,90,15) or not clean(c.get("body"),0 if i==6 else 12,210,32):raise ValueError("carousel text budget")
         ids=c.get("evidence_ids")
         if not isinstance(ids,list) or not 1<=len(ids)<=4 or any(not isinstance(k,str) or k not in evidence for k in ids) or len(set(ids))!=len(ids):raise ValueError("carousel evidence IDs")
+        reject_unbound_attribution(c["headline"]+" "+c["body"],[evidence[k]["excerpt"] for k in ids])
         visual=c.get("visual")
         if not isinstance(visual,dict) or visual.get("kind") not in ("none","comparison","flow"):raise ValueError("carousel visual type")
         if visual["kind"]=="none":
@@ -60,7 +61,9 @@ def validate(item,draft):
     if len({c["headline"].casefold() for c in cards})!=7:raise ValueError("repeated headline")
     cp=draft.get("counterpoint")
     if not isinstance(cp,dict) or cp.get("status") not in ("applicable","not_applicable") or not clean(cp.get("reason"),20,450):raise ValueError("counterpoint insufficient or unjustified")
-    if cp["status"]=="applicable" and not any(c["role"] in ("perspective","limit") for c in cards[1:6]):raise ValueError("counterpoint not presented")
+    if cp["status"]=="applicable":
+        if not any(c["role"]=="perspective" for c in cards[1:6]):raise ValueError("counterpoint must be narrated, not merely a procedural limit")
+        if not any(c["role"] in ("mechanism","consequence","policy","perspective") for c in cards[1:6]):raise ValueError("counterpoint needs mechanism")
     for k in ("save_cta","share_cta"):
         if not clean(draft.get(k),12,115,19):raise ValueError("CTA budget")
     if not clean(draft.get("caption_context"),30,650,100):raise ValueError("complementary caption required")

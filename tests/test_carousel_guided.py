@@ -73,3 +73,12 @@ class GuidedCarouselTests(unittest.TestCase):
         self.assertGreaterEqual(pixels[0],20);self.assertGreaterEqual(pixels[1],20)
         self.assertLessEqual(pixels[2],380);self.assertLessEqual(pixels[3],190)
         with self.assertRaises(ValueError):renderer.text(d,"Um título deliberadamente longo",10,10,50,20,72,42,True,True)
+
+    def test_counterpoint_requires_actual_perspective_role(self):
+        d=copy.deepcopy(self.draft);d["counterpoint"]["status"]="applicable"
+        with self.assertRaisesRegex(ValueError,"counterpoint must be narrated"):g.validate(self.item,d)
+        d["cards"][4]["role"]="perspective"
+        self.assertEqual(g.validate(self.item,d),d)
+    def test_unbound_group_attribution_is_rejected(self):
+        d=copy.deepcopy(self.draft);d["cards"][1]["body"]="Especialistas defendem que o custo do crédito vai cair."
+        with self.assertRaisesRegex(ValueError,"unsupported group attribution"):g.validate(self.item,d)

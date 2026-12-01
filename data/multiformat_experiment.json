@@ -329,7 +329,7 @@
     }
   ],
   "autonomy_contract": {
-    "revision": "2026-12-01.7",
+    "revision": "2026-12-01.8",
     "status": "partial_implementation_pending_end_to_end_validation",
     "no_minimum_count": true,
     "max_spend_brl": 0,
@@ -391,7 +391,8 @@
       "author_selection": "one verified source per invocation; rotates within top three by local date; no extra API calls",
       "evidence_scheme": "numbered-source-spans-v1",
       "evidence_selection": "Author selects 1–4 exact source-span IDs per block; compiler resolves literal source spans; independent reviewer validates entailment and relevance. Context spans are not factual endorsement.",
-      "counterpoint_mapping": "actor on each narrated perspective block; compiler derives view indices; plan integrity verifies exact derived mapping; independent reviewer checks applicability and actual perspectives"
+      "counterpoint_mapping": "actor on each narrated perspective block; compiler derives view indices; plan integrity verifies exact derived mapping; independent reviewer checks applicability and actual perspectives",
+      "editorial_feedback": "Real proof 46695919057 rejected: unbound group attributions, bureaucratic hook. Narrate conditional consequences, not invented stakeholder positions. Exact source-bound rejection ledger; no old approval."
     },
     "carousel_narrative": {
       "revision": "guided-carousel-v2",
@@ -411,7 +412,8 @@
       "migration": "retain old production until CI, private real proof and independent visual review; migrate untransacted pending to backlog on activation; never reuse old approval",
       "scope": "existing verified legislative and civic source adapters; no invented general-topic source",
       "activation": "enabled_after_ci only after private real proof; no public test",
-      "backlog": "Prioritize unattempted; maximum 2 batches per source revision; archive rejected/invalid/72h unresolved, no blocking unrelated candidates"
+      "backlog": "Prioritize unattempted; maximum 2 batches per source revision; archive rejected/invalid/72h unresolved, no blocking unrelated candidates",
+      "editorial_feedback": "Real proof 46743455418: 14 real JPEGs technically valid; both narratives independently rejected. Require narrated perspective when applicable, no invented group statements; accessible causal storytelling and useful visual; do not infer editorial quality from role labels. Revalidate on private real proof."
     }
   }
 }
