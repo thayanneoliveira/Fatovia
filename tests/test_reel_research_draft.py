@@ -43,3 +43,20 @@ class ResearchDraftTests(unittest.TestCase):
         self.assertIsNotNone(plan)
         self.assertEqual(len(decisions),9)
         self.assertEqual(decisions[-1]["decision"],"private_draft_selected")
+
+    def test_pending_and_rejected_do_not_block_later_approved_candidate(self):
+        items=[from_camara({"id":n,"siglaTipo":"PL","numero":n,"ano":2026,"ementa":self.item["summary"]},
+            {"dataHora":"2026-11-30T00:00:00","descricaoTramitacao":"Apresentação"}) for n in (123,124,125)]
+        states={"camara:123":"pending_independent_semantic_review","camara:124":"semantic_rejected","camara:125":"semantic_approved"}
+        def semantic(plan,now):
+            status=states[plan["source"]["id"]]
+            return {"status":status,"render_allowed":status=="semantic_approved"}
+        plan,decisions=select({"candidates":[{"id":i["id"],"document":i} for i in items]},
+            self.now,live=lambda i:True,semantic=semantic)
+        self.assertEqual(plan["source"]["id"],"camara:125")
+        self.assertIn("semantic_rejected",[r["decision"] for r in decisions])
+    def test_pending_returns_private_draft_not_approval(self):
+        plan,decisions=select({"candidates":[{"id":self.item["id"],"document":self.item}]},self.now,
+            live=lambda i:True,semantic=lambda p,n:{"status":"pending_independent_semantic_review","render_allowed":False})
+        self.assertFalse(plan["publish_allowed"])
+        self.assertEqual(decisions[-1]["decision"],"pending_draft_selected_for_review")
