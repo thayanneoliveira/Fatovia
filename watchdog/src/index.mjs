@@ -32,6 +32,12 @@ export function decide(state,policy,runs,now,gate){
 }
 
 export const PRODUCTION_CAROUSEL_REVISION="premium-editorial-v1";
+export const ADAPTIVE_HANDOFF_REVISION="adaptive-chain-v1";
+export function adaptiveEligible(item,approval,policy){
+  if(!item.id?.startsWith("reel:editorial-camara-")&&item.manuscript_origin!=="adaptive-contextual-v1")return true;
+  const s=item.adaptive_handoff,a=approval.adaptive_handoff;
+  return policy.autonomy_contract?.adaptive_narrative?.handoff_revision===ADAPTIVE_HANDOFF_REVISION&&!!s&&!!a&&s.revision===ADAPTIVE_HANDOFF_REVISION&&["id","version","script_sha256"].every(k=>s[k]===item[k])&&["plan_sha256","review_sha256","caption_sha256","source_sha256"].every(k=>/^[a-f0-9]{64}$/.test(s[k]||""))&&Object.keys(s).length===Object.keys(a).length&&Object.keys(s).every(k=>s[k]===a[k]);
+}
 
 export function decideProduction(state,policy,runs,now,gate){
   const t=now.getTime(), local=new Date(t-10800000), day=local.toISOString().slice(0,10), h=local.getUTCHours(), m=local.getUTCMinutes();
@@ -70,7 +76,7 @@ export function decideProduction(state,policy,runs,now,gate){
     const exact=related.filter(a=>a.transaction.version===x.version);
     if(exact.length>=2||exact.some(a=>localDate(a.held_at)>=day))return false;
     if(fmt==="carousel")return x.template_revision===PRODUCTION_CAROUSEL_REVISION&&((ids||[]).includes(x.id)||(policy.criteria_authorization?.status==="enabled_after_ci"&&policy.criteria_authorization?.carousel===true&&/^(?:camara:\d+|civic:(?:selic|ipca|emprego|energia))$/.test(x.id)));
-    return (policy.approved_items||[]).some(p=>p.id===x.id&&p.version===x.version&&p.format==="reel")&&((ids||[]).includes(x.id)||(policy.v6_authorization?.status==="enabled_after_ci"&&policy.v6_authorization?.owner_profile_approved===true&&x.voice==="Algenib"&&x.visual_revision==="V6"));
+    return (policy.approved_items||[]).some(p=>p.id===x.id&&p.version===x.version&&p.format==="reel"&&adaptiveEligible(x,p,policy))&&((ids||[]).includes(x.id)||(policy.v6_authorization?.status==="enabled_after_ci"&&policy.v6_authorization?.owner_profile_approved===true&&x.voice==="Algenib"&&x.visual_revision==="V6"));
   });
   if(!eligible)return out("no_eligible_candidate");
   if(attempts.some(r=>["failure","timed_out","action_required","startup_failure"].includes(r.conclusion)))return out("failure_requires_diagnosis","attention");
