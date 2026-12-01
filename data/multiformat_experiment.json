@@ -329,7 +329,7 @@
     }
   ],
   "autonomy_contract": {
-    "revision": "2026-11-30.1",
+    "revision": "2026-12-01.1",
     "status": "partial_implementation_pending_end_to_end_validation",
     "no_minimum_count": true,
     "max_spend_brl": 0,
@@ -340,7 +340,7 @@
     "stages": {
       "research": "fresh official sources and auditable ranking",
       "curation": "compare new themes and reject used or excluded identities",
-      "manuscript": "original oral story independent of carousel queue",
+      "manuscript": "adaptive-contextual-v1; original oral story, context-derived theme, specific mechanism and consequences, independent of carousel copy; no rule-based template fallback",
       "render": "real MP4 Algenib V6 synchronized captions",
       "review": "independent factual and final audiovisual evidence bound to exact media",
       "carousel": "premium-editorial-v1 flexible card count",
@@ -357,6 +357,22 @@
       "host and queue verification",
       "Meta transaction reconciliation",
       "watchdog recovery"
-    ]
+    ],
+    "adaptive_narrative": {
+      "revision": "adaptive-contextual-v1",
+      "references": [
+        "escala 5x2",
+        "terras raras"
+      ],
+      "reference_policy": "quality references only; never compulsory structures or repeat retired topics",
+      "approaches": "free contextual selection, combination or justified custom approach",
+      "questions": "optional, zero to two",
+      "technical_segmentation": "12 V6 alignment units, 90–250 words, actual rendered duration <=120s; not a narrative formula",
+      "author": "gemini-3.8-flash text; same existing attested unbilled Gemini project, one bounded request per author invocation, no search tools or paid fallback",
+      "reviewer": "independent supervisor; author cannot approve",
+      "source_scope": "complete official ementa and status; defer if full bill or other sources are necessary; non-legislative docket retains official-source gate",
+      "status": "implemented_pending_live_author_and_media_validation",
+      "cost_evidence": "owner-attested project from 2026-11-27, existing key suffix validation, official text free-tier pricing checked 2026-12-01; no billing change; actual model quota and charges unconfirmed"
+    }
   }
 }
