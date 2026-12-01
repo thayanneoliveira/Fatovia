@@ -64,29 +64,25 @@ def main():
         from .reel_preview import preview_plan
         plan=preview_plan()
     else:
-        from .reel_editorial import select as select_editorial
-        plan,audit=select_editorial(load("data/state.json"),now_local(),excluded=(policy.get("owner_per_content_authorization") or {}).get("excluded_ids",[]))
-        args.out.mkdir(parents=True,exist_ok=True)
-        save(args.out/"editorial_selection.json",{"revision":"editorial-docket-v1","checked_at":now_local().isoformat(),"decisions":audit})
+        from .reel_editorial import select as select_editorial, load_docket
         from .reel_editorial_readiness import assess, load_reviews
         reviews=load_reviews()
         semantic=lambda candidate, now: assess(candidate,reviews,now)
-        static_pending=None
-        if plan:
-            readiness=semantic(plan,now_local())
-            if not readiness["render_allowed"]:
-                if readiness["status"]=="pending_independent_semantic_review": static_pending=plan
-                plan=None
-        if not plan and (args.out/"research.json").is_file():
-            from .reel_research_draft import select as select_research_draft
-            from .reel_documentary_review import review
-            state = load("data/state.json")
-            history = [item for key in ("published","reel_pending","withdrawn_publications") for item in state.get(key,[])]
-            plan, research_audit = select_research_draft(load(args.out/"research.json"), now_local(),
-                review=lambda candidate, now: review(candidate, now, history=history), semantic=semantic)
-            save(args.out/"research_draft_selection.json", {"decisions":research_audit,"publish_allowed":False})
-        if static_pending and (not plan or not semantic(plan,now_local())["render_allowed"]):
-            plan=static_pending
+        docket=load_docket()
+        if (args.out/"adaptive_docket.json").is_file():
+            generated=load(args.out/"adaptive_docket.json")
+            if generated.get("revision")!="adaptive-contextual-v1" or generated.get("publish_allowed") is not False:
+                raise ValueError("invalid adaptive author result")
+            # Persisted docket records are canonical; unreviewed fresh manuscripts
+            # are private artifacts until the independent supervisor commits them.
+            existing={r["id"] for r in docket["candidates"]}
+            docket={**docket,"candidates":docket["candidates"]+[r for r in generated["candidates"] if r["id"] not in existing]}
+        plan,audit=select_editorial(load("data/state.json"),now_local(),docket=docket,
+            excluded=(policy.get("owner_per_content_authorization") or {}).get("excluded_ids",[]),semantic=semantic)
+        args.out.mkdir(parents=True,exist_ok=True)
+        save(args.out/"editorial_selection.json",{"revision":"editorial-docket-v1","checked_at":now_local().isoformat(),"decisions":audit})
+        # No rule-based or carousel fallback. Absence of a contextual manuscript
+        # is a normal deferred state, not permission to generate generic copy.
     if not plan:
         args.out.mkdir(parents=True,exist_ok=True)
         save(args.out/"factory_status.json",{"status":"no_eligible_manuscript","publish_allowed":False,"checked_at":now_local().isoformat()})
