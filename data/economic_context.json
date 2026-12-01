@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T18:23:00.786710-03:00",
+  "generated_at": "2026-12-01T00:59:23.575409-03:00",
   "limitations": [
     "No causal attribution",
     "No comparison across unlike units or frequencies",
@@ -82,7 +82,7 @@
         "formato": "json"
       },
       "response_sha256": "d1320de0c1edc893b7aaaba1acd9604f72836672e292aff74140a008de24ca99",
-      "retrieved_at": "2026-11-29T18:23:00.786710-03:00",
+      "retrieved_at": "2026-12-01T00:59:23.575409-03:00",
       "series": "16122",
       "source_url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.16122/dados/ultimos/12",
       "status": "ok",
@@ -97,16 +97,6 @@
       "metadata": "https://dadosabertos.bcb.gov.br/dataset/432-taxa-de-juros---meta-selic-definida-pelo-copom",
       "name": "Meta Selic definida pelo Copom",
       "observations": [
-        {
-          "period": "2026-10-31",
-          "source_date": "2026-10-31",
-          "value": "13.75"
-        },
-        {
-          "period": "2026-11-01",
-          "source_date": "2026-11-01",
-          "value": "13.75"
-        },
         {
           "period": "2026-11-02",
           "source_date": "2026-11-02",
@@ -246,16 +236,26 @@
           "period": "2026-11-29",
           "source_date": "2026-11-29",
           "value": "13.75"
+        },
+        {
+          "period": "2026-11-30",
+          "source_date": "2026-11-30",
+          "value": "13.75"
+        },
+        {
+          "period": "2026-12-01",
+          "source_date": "2026-12-01",
+          "value": "13.75"
         }
       ],
       "publication_authorized": false,
       "query_params": {
-        "dataFinal": "29/11/2026",
-        "dataInicial": "31/10/2026",
+        "dataFinal": "01/12/2026",
+        "dataInicial": "02/11/2026",
         "formato": "json"
       },
-      "response_sha256": "104f75a6b48dba521ba7f2f74b2bed2364a7867fffb9b7b08c687cb69c50d51f",
-      "retrieved_at": "2026-11-29T18:23:00.786710-03:00",
+      "response_sha256": "49eea780a3c8d471d959eda8596b37c486b3c6839e016552f49ab46fe7309af6",
+      "retrieved_at": "2026-12-01T00:59:23.575409-03:00",
       "series": "432",
       "source_url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados",
       "status": "ok",

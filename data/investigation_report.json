@@ -39,19 +39,19 @@
     },
     {
       "decision": "research_only",
-      "dossier_sha256": "0c793afd833c28ca19aacea941b29aed3093d76b2a0cfe6bf192af5c2c461d92",
+      "dossier_sha256": "2b8b0ee5760799a0e5063a4866bba63ced23d901a3a33eb72e44281d26c6a263",
       "evidence": [
         {
           "frequency": "daily",
           "limitation": "Meta anualizada, não taxa efetiva de empréstimos nem rendimento diário.",
           "metric": "Meta Selic definida pelo Copom",
-          "period": "2026-11-29",
+          "period": "2026-12-01",
           "query_params": {
-            "dataFinal": "29/11/2026",
-            "dataInicial": "31/10/2026",
+            "dataFinal": "01/12/2026",
+            "dataInicial": "02/11/2026",
             "formato": "json"
           },
-          "response_sha256": "104f75a6b48dba521ba7f2f74b2bed2364a7867fffb9b7b08c687cb69c50d51f",
+          "response_sha256": "49eea780a3c8d471d959eda8596b37c486b3c6839e016552f49ab46fe7309af6",
           "source_url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados",
           "unit": "% a.a.",
           "value": "13.75"
@@ -107,122 +107,9 @@
         "Composição da força de trabalho",
         "Sem atribuição a uma política específica"
       ]
-    },
-    {
-      "decision": "research_only",
-      "dossier_sha256": "ec6c12c1756a34636d614a1f6f15486fbf4458c5b6941cb28db5734121eeea8e",
-      "evidence": [
-        {
-          "account_code": "DespesasExcetoIntraOrcamentarias",
-          "column": "DOTAÇÃO ATUALIZADA (e)",
-          "period_end": "2026-08-31",
-          "query_params": {
-            "an_exercicio": 2026,
-            "co_esfera": "U",
-            "co_tipo_demonstrativo": "RREO",
-            "id_ente": 1,
-            "no_anexo": "RREO-Anexo 01",
-            "nr_periodo": 4
-          },
-          "response_sha256": "e17522e1900a5584643d045b522974e34db3d98d09a35753d090f1369ea1d033",
-          "scope": "União, despesas exceto intra-orçamentárias",
-          "source_url": "https://apidatalake.tesouro.gov.br/ords/cdwhprd/siconfi/tt/rreo",
-          "stage": "dotacao_atualizada",
-          "unit": "BRL_reported",
-          "value": "4638074636340.88"
-        },
-        {
-          "account_code": "DespesasExcetoIntraOrcamentarias",
-          "column": "DESPESAS EMPENHADAS ATÉ O BIMESTRE (f)",
-          "period_end": "2026-08-31",
-          "query_params": {
-            "an_exercicio": 2026,
-            "co_esfera": "U",
-            "co_tipo_demonstrativo": "RREO",
-            "id_ente": 1,
-            "no_anexo": "RREO-Anexo 01",
-            "nr_periodo": 4
-          },
-          "response_sha256": "e17522e1900a5584643d045b522974e34db3d98d09a35753d090f1369ea1d033",
-          "scope": "União, despesas exceto intra-orçamentárias",
-          "source_url": "https://apidatalake.tesouro.gov.br/ords/cdwhprd/siconfi/tt/rreo",
-          "stage": "empenhado",
-          "unit": "BRL_reported",
-          "value": "3665034050426.48"
-        },
-        {
-          "account_code": "DespesasExcetoIntraOrcamentarias",
-          "column": "DESPESAS LIQUIDADAS ATÉ O BIMESTRE (h)",
-          "period_end": "2026-08-31",
-          "query_params": {
-            "an_exercicio": 2026,
-            "co_esfera": "U",
-            "co_tipo_demonstrativo": "RREO",
-            "id_ente": 1,
-            "no_anexo": "RREO-Anexo 01",
-            "nr_periodo": 4
-          },
-          "response_sha256": "e17522e1900a5584643d045b522974e34db3d98d09a35753d090f1369ea1d033",
-          "scope": "União, despesas exceto intra-orçamentárias",
-          "source_url": "https://apidatalake.tesouro.gov.br/ords/cdwhprd/siconfi/tt/rreo",
-          "stage": "liquidado",
-          "unit": "BRL_reported",
-          "value": "2928524270047.25"
-        },
-        {
-          "account_code": "DespesasExcetoIntraOrcamentarias",
-          "column": "DESPESAS PAGAS ATÉ O BIMESTRE (j)",
-          "period_end": "2026-08-31",
-          "query_params": {
-            "an_exercicio": 2026,
-            "co_esfera": "U",
-            "co_tipo_demonstrativo": "RREO",
-            "id_ente": 1,
-            "no_anexo": "RREO-Anexo 01",
-            "nr_periodo": 4
-          },
-          "response_sha256": "e17522e1900a5584643d045b522974e34db3d98d09a35753d090f1369ea1d033",
-          "scope": "União, despesas exceto intra-orçamentárias",
-          "source_url": "https://apidatalake.tesouro.gov.br/ords/cdwhprd/siconfi/tt/rreo",
-          "stage": "pago",
-          "unit": "BRL_reported",
-          "value": "2821965337713.47"
-        },
-        {
-          "account_code": "DespesasExcetoIntraOrcamentarias",
-          "formula": "100 * pago / dotacao_atualizada",
-          "inputs": {
-            "dotacao_atualizada": "4638074636340.88",
-            "pago": "2821965337713.47"
-          },
-          "metric": "pagamentos / dotação atualizada",
-          "period_end": "2026-08-31",
-          "query_params": {
-            "an_exercicio": 2026,
-            "co_esfera": "U",
-            "co_tipo_demonstrativo": "RREO",
-            "id_ente": 1,
-            "no_anexo": "RREO-Anexo 01",
-            "nr_periodo": 4
-          },
-          "response_sha256": "e17522e1900a5584643d045b522974e34db3d98d09a35753d090f1369ea1d033",
-          "scope": "União, despesas exceto intra-orçamentárias",
-          "source_url": "https://apidatalake.tesouro.gov.br/ords/cdwhprd/siconfi/tt/rreo",
-          "unit": "%",
-          "value": "60.84"
-        }
-      ],
-      "id": "execucao_orcamentaria",
-      "publication_authorized": false,
-      "question": "Qual a diferença entre dotação, empenho, liquidação e pagamento na União?",
-      "unresolved": [
-        "Não mede resultados sociais",
-        "Não agrega restos a pagar",
-        "Não permite concluir desempenho de um programa específico"
-      ]
     }
   ],
-  "generated_at": "2026-11-29T18:23:04.827374-03:00",
+  "generated_at": "2026-12-01T00:59:27.332048-03:00",
   "limitations": "Descriptive context; no cross-source causal conclusions. Dossiers require editorial review.",
   "publication_authorized": false
 }
