@@ -13,6 +13,7 @@ MATRICES={
     "investigation":"Pergunta ou observação relevante, contexto, evidências, limites e implicações.",
 }
 PERSPECTIVE_POLICY="contextual-counterpoint-v1"
+EVIDENCE_SCHEME="numbered-source-spans-v1"
 KINDS={"documentary","interpretation","hypothetical","transition"}
 ROLES={"context","mechanism","perspective","consequence","reflection"}
 SHOTS={
@@ -25,6 +26,38 @@ SHOTS={
 TOPICS=("economia","saude","educacao","seguranca","ambiente","tecnologia","infraestrutura")
 def clean(s,minimum=8,maximum=1500):
     return isinstance(s,str) and minimum<=len(s.strip())<=maximum and s==s.strip() and not re.search(r"[\r\n]",s)
+def source_spans(document):
+    """Stable, overlapping literal word spans; never synthesize source text."""
+    summary=document["summary"]
+    if not isinstance(summary,str) or not summary.strip():raise ValueError("empty source")
+    result={}
+    for line in summary.splitlines():
+        words=list(re.finditer(r"\S+",line))
+        start=0
+        while start<len(words):
+            end=min(start+18,len(words))
+            quote=line[words[start].start():words[end-1].end()]
+            if clean(quote,8,10000) and quote not in result.values():
+                result["E"+str(len(result)+1)]=quote
+            if end==len(words):break
+            start=end-5
+    return result
+
+def resolve_evidence(blocks,document):
+    catalog=source_spans(document)
+    if not isinstance(blocks,list):raise ValueError("guided blocks must be an array")
+    normalized=[]
+    for i,b in enumerate(blocks):
+        if not isinstance(b,dict):raise ValueError("guided block shape")
+        ids=b.get("evidence_ids")
+        if not isinstance(ids,list) or not ids or len(ids)>4 or any(not isinstance(k,str) or k not in catalog for k in ids) or len(set(ids))!=len(ids):
+            raise ValueError("source anchor IDs missing or invalid at block "+str(i))
+        anchors=[catalog[k] for k in ids]
+        if "anchors" in b and b["anchors"]!=anchors:
+            raise ValueError("source anchor does not match catalog at block "+str(i))
+        normalized.append({**b,"anchors":anchors})
+    return normalized
+
 def split_block(words,n):
     """Prefer sentence/punctuation boundaries; never add/delete/reorder words."""
     @lru_cache(None)
@@ -115,6 +148,7 @@ def compile_manuscript(raw,document):
         if not clean(raw.get(field)):raise ValueError("missing guided "+field)
     blocks=raw.get("blocks")
     if not isinstance(blocks,list) or not 4<=len(blocks)<=8:raise ValueError("guided blocks must number 4 to 8")
+    blocks=resolve_evidence(blocks,document)
     for b in blocks:
         if not isinstance(b,dict) or b.get("role") not in ROLES or b.get("kind") not in KINDS:raise ValueError("guided block role or kind")
         if not clean(b.get("text"),12) or not clean(b.get("visual"),12,350):raise ValueError("guided block text or visual")
@@ -137,17 +171,17 @@ def compile_manuscript(raw,document):
             "approach":raw["matrix"],"approach_reason":raw["matrix_reason"],"signals":{},
             "beats":beats,"questions":[],"shot_kinds":shots,"scene_intents":intents,
             "caption_context":raw["caption_context"],"beat_evidence":evidence,
-            "guided":{"revision":REVISION,"perspective_policy":PERSPECTIVE_POLICY,
+            "guided":{"revision":REVISION,"perspective_policy":PERSPECTIVE_POLICY,"evidence_scheme":EVIDENCE_SCHEME,
                       "matrix":raw["matrix"],"blocks":blocks,"counterpoint":counterpoint,
                       "line_to_block":mapping,"score_origin":"mechanical_routing_not_approval"}}
 
 def validate_plan(plan):
     g=plan.get("guided")
-    if not isinstance(g,dict) or g.get("revision")!=REVISION or g.get("perspective_policy")!=PERSPECTIVE_POLICY or g.get("matrix") not in MATRICES or plan.get("approach")!=g["matrix"]:
+    if not isinstance(g,dict) or g.get("revision")!=REVISION or g.get("perspective_policy")!=PERSPECTIVE_POLICY or g.get("evidence_scheme")!=EVIDENCE_SCHEME or g.get("matrix") not in MATRICES or plan.get("approach")!=g["matrix"]:
         raise ValueError("guided narrative contract missing")
     blocks=g["blocks"]
     compiled=compile_manuscript({"source_id":plan["source"]["id"],"matrix":g["matrix"],"topic":plan["topic"],"title":plan["source"]["title"],"reason":plan["public_connection"],"matrix_reason":plan["approach_reason"],"caption_context":"Verificação mecânica do plano editorial.","blocks":blocks,"counterpoint":g["counterpoint"]},plan["source"])
     beats,evidence,shots,intents,mapping= (compiled["beats"],compiled["beat_evidence"],compiled["shot_kinds"],compiled["scene_intents"],compiled["guided"]["line_to_block"])
-    if plan["script"]!="\n".join(beats)+"\n" or plan["beat_evidence"]!=evidence or [s["kind"] for s in plan["shots"]]!=shots or g["line_to_block"]!=mapping or plan["scene_intents"]!=intents:
+    if plan["script"]!="\n".join(beats)+"\n" or plan["beat_evidence"]!=evidence or [s["kind"] for s in plan["shots"]]!=shots or g["line_to_block"]!=mapping or plan["scene_intents"]!=intents or g["blocks"]!=compiled["guided"]["blocks"]:
         raise ValueError("guided plan does not match authored blocks")
     return True

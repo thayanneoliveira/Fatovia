@@ -42,6 +42,10 @@ class AdaptiveAuthorTests(unittest.TestCase):
                     {"text":"Para quem precisa usar medicamentos, critérios claros seriam importantes para distinguir o uso de um remédio da alteração efetiva da capacidade de conduzir.","role":"perspective","kind":"hypothetical","anchors":[a,c],"visual":"Motorista avaliando condições para dirigir, sem indicar diagnóstico."},
                     {"text":" ".join(beats[10:]),"role":"reflection","kind":"transition","anchors":[],"visual":"Documento aberto para acompanhar o debate legislativo."}],
                   "counterpoint":{"status":"applicable","reason":"A proposta permite contrastar proteção no trânsito e clareza dos critérios, como hipóteses.","views":[{"actor":"Vítimas de acidentes","block":3},{"actor":"Pessoas que utilizam medicamentos","block":4}]}}
+        # Provider outputs only numbered references, never copied citations.
+        for i,block in enumerate(self.raw["blocks"]):
+            block.pop("anchors")
+            block["evidence_ids"]=["E1"] if i in (0,1,5) else ["E2","E3"] if i in (2,3) else ["E1","E3"]
         self.key="AIza"+("x"*25)+"1234"
         self.attestation={"schema":1,"status":"verified_free_tier","project":"FatoVia-TTS","billing":"not_configured_as_shown",
                           "max_spend_brl":0,"model":TTS,"voice":VOICE,"key_suffix_sha256":hashlib.sha256(b"1234").hexdigest()}
@@ -60,7 +64,7 @@ class AdaptiveAuthorTests(unittest.TestCase):
         self.assertFalse(plan["publish_allowed"])
         self.assertEqual(len(plan["scene_intents"]),12)
     def test_exact_source_anchor_not_fabricated(self):
-        raw=copy.deepcopy(self.raw);raw["blocks"][1]["anchors"]=["trecho que nunca existiu"]
+        raw=copy.deepcopy(self.raw);raw["blocks"][1]["evidence_ids"]=["E999"]
         with self.assertRaisesRegex(ValueError,"anchor"):aa.dossier(raw,self.docs,self.now)
     def test_retired_template_is_rejected(self):
         raw=copy.deepcopy(self.raw);raw["blocks"][0]["text"]+=" Para entender o debate, vale começar pelo documento, não pela promessa."
@@ -135,7 +139,14 @@ class AdaptiveAuthorTests(unittest.TestCase):
                 aa.main()
             report=json.loads((root/"adaptive_author_packet.json").read_text())
             self.assertEqual(report["documents"][0]["id"],self.doc["id"])
-            self.assertEqual(json.loads((root/"adaptive_docket.json").read_text())["api_calls"],0)
+            result=json.loads((root/"adaptive_docket.json").read_text())
+            self.assertEqual(result["api_calls"],0)
+            self.assertEqual(result["guided_revision"],aa.GUIDED_REVISION)
+            self.assertEqual(result["evidence_scheme"],aa.EVIDENCE_SCHEME)
+            from fatovia import reel_factory
+            with patch("sys.argv",["reel_factory","--out",tmp]),patch.object(reel_factory,"now_local",return_value=self.now):
+                reel_factory.main()
+            self.assertFalse(json.loads((root/"factory_status.json").read_text())["publish_allowed"])
 
     def test_transversal_handoff_from_author_to_publisher(self):
         from fatovia.adaptive_contract import plan_hash,review_seal,queue_matches,policy_check
@@ -266,8 +277,8 @@ class AdaptiveAuthorTests(unittest.TestCase):
         raw=copy.deepcopy(self.raw)
         raw["blocks"][3]["role"]="context"
         with self.assertRaisesRegex(ValueError,"narrated and anchored"):aa.dossier(raw,self.docs,self.now)
-        raw=copy.deepcopy(self.raw);raw["blocks"][3]["anchors"]=[]
-        with self.assertRaisesRegex(ValueError,"literal anchor"):aa.dossier(raw,self.docs,self.now)
+        raw=copy.deepcopy(self.raw);raw["blocks"][3]["evidence_ids"]=[]
+        with self.assertRaisesRegex(ValueError,"source anchor"):aa.dossier(raw,self.docs,self.now)
     def test_old_adaptive_schema_not_new_production_manuscript(self):
         with self.assertRaisesRegex(ValueError,"matrix"):
             aa.dossier({"source_id":self.doc["id"],"beats":["legacy"]*12},self.docs,self.now)
@@ -282,3 +293,26 @@ class AdaptiveAuthorTests(unittest.TestCase):
         self.assertTrue(assess(plan,[review],self.now)["render_allowed"])
         review["criteria"]["contextual_counterpoint"]["decision"]="rejected";review["decision"]="rejected"
         self.assertFalse(assess(plan,[review],self.now)["render_allowed"])
+
+    def test_numbered_spans_exact_and_no_fabricated_anchors(self):
+        from fatovia.reel_guided import source_spans
+        spans=source_spans(self.doc)
+        self.assertGreaterEqual(len(spans),3)
+        self.assertTrue(all(s in self.doc["summary"] for s in spans.values()))
+        plan=ed.build(aa.dossier(self.raw,self.docs,self.now),self.now)
+        for block in plan["guided"]["blocks"]:
+            self.assertEqual(block["anchors"],[spans[k] for k in block["evidence_ids"]])
+        raw=copy.deepcopy(self.raw);raw["blocks"][1]["anchors"]=["invented"]
+        with self.assertRaisesRegex(ValueError,"source anchor"):aa.dossier(raw,self.docs,self.now)
+        raw=copy.deepcopy(self.raw);raw["blocks"][1]["evidence_ids"]=[]
+        with self.assertRaisesRegex(ValueError,"source anchor"):aa.dossier(raw,self.docs,self.now)
+    def test_numbered_spans_sent_with_complete_document(self):
+        import json
+        response=Mock(status_code=200)
+        response.iter_content.return_value=[json.dumps({"candidates":[{"finishReason":"STOP","content":{"parts":[{"text":json.dumps({"manuscripts":[self.raw],"rejected":[]})}]}}]}).encode()]
+        post=Mock(return_value=response)
+        result=aa.author([self.doc],self.now,self.attestation,self.env,lambda docs,key:aa.request_model(docs,key,post))
+        self.assertEqual(result["status"],"contextual_manuscripts_available",result)
+        packet=json.loads(post.call_args.kwargs["json"]["contents"][0]["parts"][0]["text"])
+        self.assertEqual(packet["document"]["summary"],self.doc["summary"])
+        self.assertTrue(all(s in self.doc["summary"] for s in packet["source_spans"].values()))

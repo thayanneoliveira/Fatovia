@@ -329,7 +329,7 @@
     }
   ],
   "autonomy_contract": {
-    "revision": "2026-12-01.4",
+    "revision": "2026-12-01.5",
     "status": "partial_implementation_pending_end_to_end_validation",
     "no_minimum_count": true,
     "max_spend_brl": 0,
@@ -388,7 +388,9 @@
         "domino",
         "investigation"
       ],
-      "author_selection": "one verified source per invocation; rotates within top three by local date; no extra API calls"
+      "author_selection": "one verified source per invocation; rotates within top three by local date; no extra API calls",
+      "evidence_scheme": "numbered-source-spans-v1",
+      "evidence_selection": "Author selects 1–4 exact source-span IDs per block; compiler resolves literal source spans; independent reviewer validates entailment and relevance. Context spans are not factual endorsement."
     }
   }
 }

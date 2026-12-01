@@ -58,7 +58,7 @@ def select(state,now,check=approved,live=verify_live,reviewer=narrative_for,excl
 def main():
     ap=argparse.ArgumentParser();ap.add_argument("--out",type=Path,required=True);ap.add_argument("--preview",action="store_true");args=ap.parse_args()
     policy=load("data/multiformat_experiment.json")
-    from .adaptive_contract import policy_check, AUTHOR_MODELS, AUTHOR_MAX_CALLS, GUIDED_REVISION
+    from .adaptive_contract import policy_check, AUTHOR_MODELS, AUTHOR_MAX_CALLS, GUIDED_REVISION, EVIDENCE_SCHEME
     policy_check(policy)
     if args.preview:
         if "reel:editorial-rare-earths-value-chain" in (policy.get("owner_per_content_authorization") or {}).get("excluded_ids",[]):
@@ -73,7 +73,7 @@ def main():
         docket=load_docket()
         if (args.out/"adaptive_docket.json").is_file():
             generated=load(args.out/"adaptive_docket.json")
-            if generated.get("revision")!="adaptive-contextual-v1" or generated.get("guided_revision")!=GUIDED_REVISION or generated.get("publish_allowed") is not False:
+            if generated.get("revision")!="adaptive-contextual-v1" or generated.get("guided_revision")!=GUIDED_REVISION or generated.get("evidence_scheme")!=EVIDENCE_SCHEME or generated.get("publish_allowed") is not False:
                 raise ValueError("invalid adaptive author result")
             if generated.get("api_calls") not in range(AUTHOR_MAX_CALLS+1):
                 raise ValueError("adaptive author call budget invalid")
@@ -84,7 +84,7 @@ def main():
                     raise ValueError("adaptive failover without 503")
                 if generated.get("model")!=generated["attempted_models"][-1]:
                     raise ValueError("adaptive generating model mismatch")
-            if len(generated["candidates"])>1 or any(r.get("guided",{}).get("revision")!=GUIDED_REVISION or r.get("research_support",{}).get("document",{}).get("id")!=generated.get("selected_source_id") for r in generated["candidates"]):
+            if len(generated["candidates"])>1 or any(r.get("guided",{}).get("revision")!=GUIDED_REVISION or r.get("guided",{}).get("evidence_scheme")!=EVIDENCE_SCHEME or r.get("research_support",{}).get("document",{}).get("id")!=generated.get("selected_source_id") for r in generated["candidates"]):
                 raise ValueError("guided selected source or manuscript contract mismatch")
             if any(r.get("research_support",{}).get("author_model")!=generated.get("model") for r in generated["candidates"]):
                 raise ValueError("adaptive dossier model provenance mismatch")

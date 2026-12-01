@@ -58,6 +58,7 @@ jobs:
           packet=json.loads((root/"adaptive_author_packet.json").read_text())
           author=json.loads((root/"adaptive_docket.json").read_text())
           assert author["api_calls"]==0 and author["publish_allowed"] is False
+          assert author["guided_revision"]==packet["guided_revision"] and author["evidence_scheme"]==packet["evidence_scheme"]=="numbered-source-spans-v1"
           assert packet["revision"]=="adaptive-contextual-v1" and packet["guided_revision"]=="guided-narrative-v1" and packet["documents"]
           assert all(d["summary"] for d in packet["documents"])
           print("Verified complete official abstracts for author:",len(packet["documents"]),"; model not executed in PR")
@@ -155,7 +156,7 @@ jobs:
           from pathlib import Path
           root=Path("adaptive-live-proof")
           author=json.loads((root/"adaptive_docket.json").read_text())
-          assert author["api_calls"] in (1,2) and author["status"]=="contextual_manuscripts_available", {k:author.get(k) for k in ("status","error_code","http_status","finish_reason","attempted_models")}
+          assert author["api_calls"] in (1,2) and author["status"]=="contextual_manuscripts_available", {k:author.get(k) for k in ("status","error_code","http_status","finish_reason","attempted_models","rejected")}
           from fatovia.adaptive_contract import AUTHOR_MODELS
           assert author["attempted_models"]==list(AUTHOR_MODELS[:author["api_calls"]])
           if author["api_calls"]==2: assert author["primary_error"]["http_status"]==503
@@ -164,6 +165,7 @@ jobs:
           assert plan["manuscript_origin"]=="adaptive-contextual-v1" and plan["publish_allowed"] is False
           assert plan["author_model"]==author["model"]
           assert plan["guided"]["revision"]=="guided-narrative-v1"
+          assert plan["guided"]["evidence_scheme"]==author["evidence_scheme"]=="numbered-source-spans-v1"
           assert plan["guided"]["perspective_policy"]=="contextual-counterpoint-v1"
           assert plan["source"]["id"]==author["selected_source_id"]
           assert " ".join(plan["script"].split())==" ".join(" ".join(b["text"].split()) for b in plan["guided"]["blocks"])
