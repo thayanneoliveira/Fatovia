@@ -58,7 +58,7 @@ def select(state,now,check=approved,live=verify_live,reviewer=narrative_for,excl
 def main():
     ap=argparse.ArgumentParser();ap.add_argument("--out",type=Path,required=True);ap.add_argument("--preview",action="store_true");args=ap.parse_args()
     policy=load("data/multiformat_experiment.json")
-    from .adaptive_contract import policy_check
+    from .adaptive_contract import policy_check, AUTHOR_MODELS, AUTHOR_MAX_CALLS
     policy_check(policy)
     if args.preview:
         if "reel:editorial-rare-earths-value-chain" in (policy.get("owner_per_content_authorization") or {}).get("excluded_ids",[]):
@@ -75,6 +75,17 @@ def main():
             generated=load(args.out/"adaptive_docket.json")
             if generated.get("revision")!="adaptive-contextual-v1" or generated.get("publish_allowed") is not False:
                 raise ValueError("invalid adaptive author result")
+            if generated.get("api_calls") not in range(AUTHOR_MAX_CALLS+1):
+                raise ValueError("adaptive author call budget invalid")
+            if generated.get("api_calls",0)>0:
+                if generated.get("attempted_models")!=list(AUTHOR_MODELS[:generated["api_calls"]]):
+                    raise ValueError("adaptive author attempt sequence invalid")
+                if generated["api_calls"]==2 and generated.get("primary_error",{}).get("http_status")!=503:
+                    raise ValueError("adaptive failover without 503")
+                if generated.get("model")!=generated["attempted_models"][-1]:
+                    raise ValueError("adaptive generating model mismatch")
+            if any(r.get("research_support",{}).get("author_model")!=generated.get("model") for r in generated["candidates"]):
+                raise ValueError("adaptive dossier model provenance mismatch")
             # Persisted docket records are canonical; unreviewed fresh manuscripts
             # are private artifacts until the independent supervisor commits them.
             existing={r["id"] for r in docket["candidates"]}
