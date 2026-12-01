@@ -467,60 +467,6 @@
     },
     {
       "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
-      "caption": "O que está previsto nesta proposta?\n\nPL 5999/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-11-27. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2660478\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660478\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2660478/4241ddbd1ad89e/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
-      "cards": [
-        "docs/media/camara-2660478/4241ddbd1ad89e/premium-editorial-v1/01.jpg",
-        "docs/media/camara-2660478/4241ddbd1ad89e/premium-editorial-v1/02.jpg",
-        "docs/media/camara-2660478/4241ddbd1ad89e/premium-editorial-v1/03.jpg",
-        "docs/media/camara-2660478/4241ddbd1ad89e/premium-editorial-v1/04.jpg",
-        "docs/media/camara-2660478/4241ddbd1ad89e/premium-editorial-v1/05.jpg",
-        "docs/media/camara-2660478/4241ddbd1ad89e/premium-editorial-v1/06.jpg",
-        "docs/media/camara-2660478/4241ddbd1ad89e/premium-editorial-v1/07.jpg"
-      ],
-      "discovery_source_count": 0,
-      "editorial_score": 72,
-      "evidence": {
-        "checked_at": "2026-11-28T10:16:59.210590-03:00",
-        "claims": [
-          {
-            "basis": "identificacao_da_proposicao",
-            "field": "title"
-          },
-          {
-            "basis": "ementa_oficial_atribuida",
-            "field": "summary"
-          },
-          {
-            "basis": "registro_de_tramitacao",
-            "field": "stage"
-          }
-        ],
-        "content_sha256": "8716177927fe5c1af4176404b9dcc3826e8d3f29b11c7aca6fd0c601ed604aa1",
-        "kind": "official_document_attribution",
-        "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
-        "record_date": "2026-11-27",
-        "schema": 1,
-        "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660478"
-      },
-      "explore_signal_count": 0,
-      "id": "camara:2660478",
-      "public_url": "https://www.camara.leg.br/propostas-legislativas/2660478",
-      "source_name": "Câmara dos Deputados",
-      "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660478",
-      "stage": "Apresentação de Proposição",
-      "stage_date": "2026-11-27",
-      "status": "ready",
-      "summary": "Altera a Lei nº 14.113, de 25 de dezembro de 2020, que regulamenta o Fundeb, para incluir a implementação do ensino de história e cultura afro-brasileira e indígena entre as condicionalidades da complementação da União na modalidade VAAR.",
-      "summary_hash": "db1004db17090f",
-      "template_revision": "premium-editorial-v1",
-      "title": "PL 5999/2026",
-      "topics": [
-        "educacao"
-      ],
-      "version": "4241ddbd1ad89e"
-    },
-    {
-      "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
       "caption": "O que está previsto nesta proposta?\n\nPL 6006/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-11-27. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2660488\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660488\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2660488/42517694849646/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
       "cards": [
         "docs/media/camara-2660488/42517694849646/premium-editorial-v1/01.jpg",
@@ -1242,18 +1188,24 @@
         "seguranca"
       ],
       "version": "61123c2d60c463"
+    },
+    {
+      "evidence_sha256": "8716177927fe5c1af4176404b9dcc3826e8d3f29b11c7aca6fd0c601ed604aa1",
+      "format": "carousel",
+      "id": "camara:2660478",
+      "media_id": "17919693150493186",
+      "permalink": "https://www.instagram.com/p/Dga03cymeGX/",
+      "published_at": "2026-12-01T17:22:03.300220-03:00",
+      "summary": "Altera a Lei nº 14.113, de 25 de dezembro de 2020, que regulamenta o Fundeb, para incluir a implementação do ensino de história e cultura afro-brasileira e indígena entre as condicionalidades da complementação da União na modalidade VAAR.",
+      "summary_hash": "db1004db17090f",
+      "title": "PL 5999/2026",
+      "topics": [
+        "educacao"
+      ],
+      "version": "4241ddbd1ad89e"
     }
   ],
-  "publishing": {
-    "container_id": "18116181917156683",
-    "format": "carousel",
-    "id": "camara:2660478",
-    "protocol": 2,
-    "staged_at": "2026-12-01T17:20:30.555948-03:00",
-    "started_at": "2026-12-01T17:20:27.561474-03:00",
-    "status": "publish_pending",
-    "version": "4241ddbd1ad89e"
-  },
+  "publishing": null,
   "reel_pending": [],
   "replacement_request": {
     "authorization": "owner_requested_replacement_after_manual_deletion_2026-11-15",
