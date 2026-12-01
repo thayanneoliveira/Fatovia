@@ -49,7 +49,7 @@ def score(row):
 def trusted_url(url):
     p=urlsplit(url)
     h=p.hostname or ""
-    return p.scheme=="https" and not p.username and not p.password and p.port in (None,443) and (h.endswith(".gov.br") or h=="gov.br" or h in {"www2.camara.leg.br","legis.senado.gov.br","www.iea.org","www.ilo.org","www.oecd.org","www.worldbank.org","www.imf.org","www.who.int","www.bcb.gov.br","www.ibge.gov.br"})
+    return p.scheme=="https" and not p.username and not p.password and p.port in (None,443) and ((h=="dadosabertos.camara.leg.br" and re.fullmatch(r"/api/v2/proposicoes/[0-9]+",p.path) is not None and not p.query and not p.fragment) or h.endswith(".gov.br") or h=="gov.br" or h in {"www2.camara.leg.br","legis.senado.gov.br","www.iea.org","www.ilo.org","www.oecd.org","www.worldbank.org","www.imf.org","www.who.int","www.bcb.gov.br","www.ibge.gov.br"})
 # Explicit same-law mirrors, not arbitrary search results or substitute claims.
 LAW_URL="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15506.htm"
 LAW_MIRRORS=("https://www2.camara.leg.br/legin/fed/lei/2026/lei-15506-16-setembro-2026-799928-publicacaooriginal-181356-pl.html","https://legis.senado.gov.br/norma/43923839")
