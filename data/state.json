@@ -1283,7 +1283,14 @@
       "version": "33af64345d590f"
     }
   ],
-  "publishing": null,
+  "publishing": {
+    "format": "carousel",
+    "id": "camara:2660442",
+    "protocol": 2,
+    "started_at": "2026-12-01T11:25:26.821701-03:00",
+    "status": "checkpointed",
+    "version": "61123c2d60c463"
+  },
   "reel_pending": [],
   "replacement_request": {
     "authorization": "owner_requested_replacement_after_manual_deletion_2026-11-15",
