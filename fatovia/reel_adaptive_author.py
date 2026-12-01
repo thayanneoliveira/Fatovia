@@ -160,12 +160,33 @@ def author(documents, now, attestation, env=None, call=request_model):
         result["status"]="author_unavailable";result["error_type"]=type(exc).__name__
     return result
 
+def persisted_source_ids(candidates):
+    """Read both legacy supplemental-source lists and adaptive document dossiers."""
+    excluded=set()
+    for row in candidates:
+        if not isinstance(row,dict):
+            raise ValueError("invalid persisted editorial candidate")
+        support=row.get("research_support")
+        if row.get("manuscript_origin")==REVISION:
+            if not isinstance(support,dict) or not isinstance(support.get("document"),dict):
+                raise ValueError("adaptive dossier missing document")
+            document=support["document"]
+            if not source_ok(document):
+                raise ValueError("adaptive dossier source identity invalid")
+            excluded.add(document["id"])
+        elif isinstance(support,dict):
+            document=support.get("document")
+            if isinstance(document,dict) and source_ok(document):
+                excluded.add(document["id"])
+        # Legacy lists are supplemental citations, not a Câmara document identity.
+    return excluded
+
 def main():
     p=argparse.ArgumentParser();p.add_argument("--out",type=Path,required=True);p.add_argument("--packet-only",action="store_true");a=p.parse_args()
     now=now_local()
     existing=load_docket()["candidates"]
     # Do not continually request new scripts for already persisted dossiers, including rejected ones.
-    excluded={r.get("research_support",{}).get("document",{}).get("id") for r in existing}
+    excluded=persisted_source_ids(existing)
     docs=packet(load(a.out/"research.json"),now,excluded=excluded)
     save(a.out/"adaptive_author_packet.json",{"revision":REVISION,"documents":docs,"publish_allowed":False})
     if a.packet_only:
