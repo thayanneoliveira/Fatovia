@@ -47,6 +47,11 @@ def release(bundle,review,stage,now=None,source_check=verify_live,editorial_chec
     if not mf.owner_authorized({"id":ident,"version":ver,"format":"reel","voice":"Algenib","visual_revision":"V6","script_sha256":plan["script_sha256"]},policy):raise ValueError("publisher not authorized")
     if state.get("publishing"):raise ValueError("active transaction; defer Reel only")
     if any(x.get("id") in (ident,item["id"]) for k in ("published","reel_pending","withdrawn_publications") for x in state.get(k,[])):raise ValueError("already used source")
+    if adaptive(plan):
+        from .reel_research import source_ids
+        aliases=source_ids(item)
+        if any(aliases & source_ids(x) for k in ("published","reel_pending","withdrawn_publications") for x in state.get(k,[])):
+            raise ValueError("already used source alias")
     path=Path("docs/media/reels")/(ident.replace(":","-")+"-"+ver+".mp4")
     if stage not in ("host","queue"):raise ValueError("stage")
     if stage=="host":
