@@ -12,6 +12,8 @@ ROLES=("hook","context","mechanism","policy","consequence","perspective","limit"
 CRITERIA=("factual_accuracy","neutrality","continuity","clarity","one_idea_per_card","contextual_counterpoint","visual_relevance","closing")
 DRAFTS=Path("data/carousel_guided_drafts.json")
 REVIEWS=Path("data/carousel_semantic_reviews.json")
+MEDIA_REVIEWS=Path("data/carousel_visual_reviews.json")
+VISUAL_CONTRACT="carousel-visual-v1"
 def sha(x):
     return hashlib.sha256(json.dumps(x,ensure_ascii=False,sort_keys=True,separators=(",",":")).encode()).hexdigest()
 def read(path,key):
@@ -108,3 +110,27 @@ def matrix(item,d):
     validate(item,d)
     evidence=catalog(item)
     return {"policy":REVISION,"document_id":item["id"],"version":item["version"],"draft_sha256":sha(d),"entries":[{"location":"card_%02d"%i,"text":c["headline"]+" | "+c["body"],"visual":c["visual"],"evidence":[evidence[k] for k in c["evidence_ids"]]} for i,c in enumerate(d["cards"],1)],"caption":caption(item,d),"limitation":"Literal source binding is not entailment; independent semantic review required."}
+
+def media_assessment(item,hashes,now,reviews=None):
+    """Independent review of actual card bytes, not a claim that reconstruction proves quality."""
+    binding={**bind(item,item["guided_carousel"]),"card_sha256":hashes}
+    rows=[r for r in (read(MEDIA_REVIEWS,"reviews") if reviews is None else reviews) if all(r.get(k)==v for k,v in binding.items())]
+    if not rows:return "pending_independent_visual_review"
+    try:
+        if len(rows)!=1:raise ValueError("ambiguous visual review")
+        r=rows[0]
+        if r.get("reviewer")!="fatovia_supervisor" or r.get("contract")!=VISUAL_CONTRACT or r.get("publish_allowed") is not False:raise ValueError("visual reviewer")
+        stamp=datetime.fromisoformat(r["checked_at"])
+        if stamp.tzinfo is None or stamp>now:raise ValueError("timestamp")
+        checks=r["cards"]
+        if len(hashes)!=7 or len(checks)!=7:raise ValueError("visual cards")
+        for i,(x,h) in enumerate(zip(checks,hashes),1):
+            if x.get("card")!=i or x.get("sha256")!=h or not clean(x.get("reason"),25,650):raise ValueError("visual card evidence")
+            if any(type(x.get(k)) is not bool for k in ("complete_text","legible","no_overlap","explanatory_visual")):raise ValueError("visual criteria")
+        ok=all(x[k] for x in checks for k in ("complete_text","legible","no_overlap","explanatory_visual"))
+        if r.get("decision")!=("approved" if ok else "rejected"):raise ValueError("visual decision")
+        return "visual_approved" if ok else "visual_rejected"
+    except (ValueError,KeyError,TypeError,AttributeError):return "invalid_independent_visual_review"
+
+def attempted(item,jobs):
+    return sum(any(sha(d)==sha(source(item)) for d in j.get("documents",[])) for j in jobs)

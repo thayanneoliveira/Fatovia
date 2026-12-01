@@ -64,7 +64,7 @@ def review(item,now,source_check=verify_live):
     if not source_check(item):
         issues.append("source_unavailable_or_changed")
         return row
-    from .carousel_guided import REVISION as GUIDED, assessment
+    from .carousel_guided import REVISION as GUIDED, assessment, media_assessment
     guided=item.get("template_revision")==GUIDED
     if guided:
         try:semantic=assessment(item,item["guided_carousel"],now)
@@ -85,6 +85,13 @@ def review(item,now,source_check=verify_live):
             issues.append("caption_differs_from_template")
         if actual!=expected:
             issues.append("cards_differ_from_template")
+        if not issues and guided:
+            visual=media_assessment(item,actual,now)
+            if visual!="visual_approved":
+                row.update(decision="pending_visual_review" if visual=="pending_independent_visual_review" else "rejected",semantic_status="semantic_approved",visual_status=visual,content_sha256=fingerprint(item),card_sha256=actual)
+                issues.append(visual)
+                return row
+            row["visual_status"]="visual_approved"
         if not issues:
             row.update(decision="approved_documentary_only",content_sha256=fingerprint(item),card_sha256=actual,
                        claim_matrix=matrix,claim_matrix_sha256=digest(matrix))
@@ -109,8 +116,8 @@ def approved(item,now,report=None):
             return False
         row=rows[0]
         checked=datetime.fromisoformat(row["checked_at"])
-        from .carousel_guided import REVISION as GUIDED, assessment
-        if item.get("template_revision")==GUIDED and (row.get("semantic_status")!="semantic_approved" or assessment(item,item["guided_carousel"],now)!="semantic_approved"):return False
+        from .carousel_guided import REVISION as GUIDED, assessment, media_assessment
+        if item.get("template_revision")==GUIDED and (row.get("semantic_status")!="semantic_approved" or assessment(item,item["guided_carousel"],now)!="semantic_approved" or row.get("visual_status")!="visual_approved" or media_assessment(item,inspect_files(item),now)!="visual_approved"):return False
         return (row["decision"]=="approved_documentary_only" and row.get("policy")==POLICY
                 and not row.get("issues") and checked<=now
                 and row["content_sha256"]==fingerprint(item) and row["card_sha256"]==inspect_files(item)

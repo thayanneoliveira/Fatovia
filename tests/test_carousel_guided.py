@@ -54,3 +54,13 @@ class GuidedCarouselTests(unittest.TestCase):
     def test_visual_no_clip(self):
         d=copy.deepcopy(self.draft);d["cards"][1]["visual"]={"kind":"comparison","labels":["Índice nacional","Cesta familiar"],"purpose":"Comparação conceitual sem inventar dados."}
         with tempfile.TemporaryDirectory() as t:renderer.render({**self.item,"guided_carousel":d},t)
+
+    def test_visual_review_binds_all_jpeg_hashes(self):
+        hashes=["a"*64]*7
+        item={**self.item,"guided_carousel":self.draft}
+        self.assertEqual(g.media_assessment(item,hashes,self.now,[]),"pending_independent_visual_review")
+        review={**g.bind(item,self.draft),"card_sha256":hashes,"reviewer":"fatovia_supervisor","contract":g.VISUAL_CONTRACT,"checked_at":self.now.isoformat(),"publish_allowed":False,"decision":"approved","cards":[{"card":i,"sha256":h,"complete_text":True,"legible":True,"no_overlap":True,"explanatory_visual":True,"reason":"Synthetic test only, not actual editorial approval."} for i,h in enumerate(hashes,1)]}
+        self.assertEqual(g.media_assessment(item,hashes,self.now,[review]),"visual_approved")
+        self.assertEqual(g.media_assessment(item,["b"*64]+hashes[1:],self.now,[review]),"pending_independent_visual_review")
+        review["cards"][0]["complete_text"]=False;review["decision"]="rejected"
+        self.assertEqual(g.media_assessment(item,hashes,self.now,[review]),"visual_rejected")

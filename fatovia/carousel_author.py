@@ -4,7 +4,7 @@ from pathlib import Path
 from .engine import load,save,now_local,fresh_stage,validate_candidate
 from .evidence import verify_live
 from .free_tier import permitted
-from .carousel_guided import REVISION,DRAFTS,REVIEWS,source,catalog,sha,validate,assessment,read,enabled,MATRICES
+from .carousel_guided import REVISION,DRAFTS,REVIEWS,source,catalog,sha,validate,assessment,read,enabled,MATRICES,attempted
 from .reel_adaptive_author import request_model,FALLBACK_MODEL
 JOBS=Path("data/carousel_author_jobs.json")
 PROMPT="""Você é roteirista de carrosséis FatoVia, não auditor. Escreva em português brasileiro acessível. A referência homologada sobre chuva começa com duas ruas, explica a infiltração, mostra a consequência e só então liga a decisão pública, alternativa, limite e conclusão. Não repita a chuva ou a ordem rigidamente. Escolha uma matriz por pauta. Cada card acrescenta uma ideia necessária ao anterior; não force pergunta final. Sete cards, títulos completos até 90 caracteres/15 palavras, corpo até 210 caracteres/32 palavras (último pode ser vazio), label até 32 caracteres/5 palavras. Gancho concreto, mecanismo inteligível, relação com política pública, limites e contraponto quando pertinente. Não atribua posições sem documento; hipótese explícita, proposta não é lei. Não copie ementa em pedaços. Use apenas IDs de evidência recebidos, 1–4 em cada card. Diagramas opcionais: none com labels [], comparison ou flow com exatamente dois rótulos curtos e purpose que explica por que ajudam. Nunca desenhe gráfico inventado, não use arte ornamental. Dois CTAs contextualizados, curtos, sensíveis ao tema. Legenda complementar, não repetir os cards. Se a ementa não permite explicar, rejeite a pauta. Retorne JSON {"drafts":[{"id":"id","version":"version","matrix":"matriz","matrix_reason":"justificativa","cards":[{"role":"hook|context|mechanism|policy|consequence|perspective|limit|reflection|closing","label":"rótulo","headline":"título","body":"texto","evidence_ids":["E1"],"visual":{"kind":"none","labels":[]}}],"counterpoint":{"status":"applicable|not_applicable","reason":"justificativa"},"save_cta":"texto","share_cta":"texto","caption_context":"texto"}],"rejected":[{"id":"id","reason":"motivo"}]}. Cada pauta no máximo uma vez. Não declare aprovação."""
@@ -13,11 +13,16 @@ def reserve(state,now,run_id,rows,drafts,reviews,live=verify_live):
     if any(r["day"]==day for r in rows):return None
     published={(x["id"],x["version"]) for x in state.get("published",[])}
     selected=[]
-    for p in state.get("carousel_guided_backlog",[])+state.get("pending",[]):
+    pool=state.get("carousel_guided_backlog",[])+state.get("pending",[])
+    for p in sorted(pool,key=lambda p:attempted(p,rows)):
+        if attempted(p,rows)>=2:continue
         if (p["id"],p["version"]) in published or validate_candidate(p) or not fresh_stage(p,now):continue
         if any(x["id"]==p["id"] for x in selected):continue
         matching=[d for d in drafts if d.get("source_sha256")==sha(source(p))]
-        if matching and assessment(p,matching[-1],now,reviews)!="semantic_rejected":continue
+        if matching:
+            try:
+                if assessment(p,matching[-1],now,reviews)!="semantic_rejected":continue
+            except (ValueError,KeyError,TypeError):continue
         if not live(p):continue
         selected.append(p)
         if len(selected)==4:break

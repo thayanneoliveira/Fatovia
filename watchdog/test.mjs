@@ -608,3 +608,13 @@ test("adaptive factory refuses divergent author budgets and still avoids repeat 
   assert.equal(factoryDecision(factoryState,{...policy,autonomy_contract:{adaptive_narrative:{...policy.autonomy_contract.adaptive_narrative,max_author_calls:3}}},[],factoryNow,"true").reason,"invalid_adaptive_author_budget");
   assert.equal(factoryDecision(factoryState,policy,[{event:"schedule",status:"completed",created_at:"2026-11-27T12:05:00Z",conclusion:"failure"}],factoryNow,"true").reason,"factory_attempt_already_recorded");
 });
+
+test("guided carousel activation rejects old revision and leaves reels independent",()=>{
+ const policy={...prodPolicy,autonomy_contract:{carousel_narrative:{status:"enabled_after_ci"}}};
+ assert.equal(decideProduction(prodState,policy,[],new Date("2026-11-28T11:25:00Z"),"true").reason,"no_eligible_candidate");
+ const guided={...prodState,pending:[{...prodState.pending[0],template_revision:"guided-carousel-v2"}]};
+ assert.equal(decideProduction(guided,policy,[],new Date("2026-11-28T11:25:00Z"),"true").action,"dispatch");
+ assert.equal(decideProduction(prodState,policy,[],new Date("2026-11-28T17:25:00Z"),"true").action,"dispatch");
+ const python=readFileSync(new URL("../fatovia/carousel_guided.py",import.meta.url),"utf8");
+ assert.equal("guided-carousel-v2",python.match(/^REVISION="([^"]+)"/m)?.[1]);
+});

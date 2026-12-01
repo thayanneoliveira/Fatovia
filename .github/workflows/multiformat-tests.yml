@@ -4,7 +4,7 @@ on:
     branches: [main]
     paths: ['requirements*.txt', 'fatovia/**', 'tests/**', 'data/multiformat_experiment.json', '.github/workflows/multiformat-tests.yml']
   push:
-    branches: ['feature/civic-premium-autonomy-20261128', 'feature/carousel-premium-20261128', 'fix/reel-release-bridge-20261127', 'fix/autonomy-chain-20261127', 'feature/multiformat-publication', 'fix/pilot-transition-20261119', 'feature/multiformat-incident-closure-20261121', 'feature/v6-algenib-publisher-20261127']
+    branches: ['fix/autonomy-contract-20261130', 'feature/civic-premium-autonomy-20261128', 'feature/carousel-premium-20261128', 'fix/reel-release-bridge-20261127', 'fix/autonomy-chain-20261127', 'feature/multiformat-publication', 'fix/pilot-transition-20261119', 'feature/multiformat-incident-closure-20261121', 'feature/v6-algenib-publisher-20261127']
   workflow_dispatch:
 permissions:
   contents: read
@@ -34,3 +34,30 @@ jobs:
       - name: Validar fontes cívicas reais sem publicar
         if: github.ref == 'refs/heads/feature/civic-premium-autonomy-20261128'
         run: python -m fatovia.civic_smoke
+
+  carousel-live-proof:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/fix/autonomy-contract-20261130' && contains(github.event.head_commit.message, '[carousel-live-proof]')
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - name: Generate and render private real carousel manuscripts
+        env:
+          FATOVIA_GEMINI_API_KEY: ${{ secrets.FATOVIA_GEMINI_API_KEY }}
+          FREE_OVERRIDE: ${{ vars.FATOVIA_GEMINI_FREE_TIER_VERIFIED }}
+        run: python -m fatovia.carousel_live_proof
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: guided-carousel-live-proof
+          path: carousel-live-proof/
+          retention-days: 7

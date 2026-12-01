@@ -46,7 +46,7 @@ def main():
 
     errors = []
     diagnostics = {}
-    from .carousel_guided import enabled, REVISION as GUIDED, select
+    from .carousel_guided import enabled, REVISION as GUIDED, select, read, DRAFTS, REVIEWS, assessment, source, sha, attempted
     guided=enabled(load("data/multiformat_experiment.json"))
     # Do not remove a candidate matching an unresolved publication transaction.
     tx = state.get("publishing") or {}
@@ -59,12 +59,26 @@ def main():
     if guided:
         backlog=state.setdefault("carousel_guided_backlog",[])
         def remember(p):
-            if not any((x["id"],x["version"])==(p["id"],p["version"]) for x in backlog):backlog.append(copy.deepcopy(p))
+            if not any((x["id"],x["version"])==(p["id"],p["version"]) for x in backlog):
+                row=copy.deepcopy(p);row["guided_queued_at"]=now.isoformat();backlog.append(row)
         for p in list(state["pending"]):
             if (p["id"],p["version"])!=(tx.get("id"),tx.get("version")) and p.get("template_revision")!=GUIDED:
                 remember(p);state["pending"].remove(p)
         published={(p["id"],p["version"]) for p in state.get("published",[])}
         backlog[:]=[p for p in backlog if (p["id"],p["version"]) not in published and not validate_candidate(p) and fresh_stage(p,now)]
+        from .carousel_author import JOBS
+        jobs=load(JOBS)["jobs"] if JOBS.is_file() else []
+        drafts=read(DRAFTS,"drafts");reviews=read(REVIEWS,"reviews")
+        archive=state.setdefault("carousel_guided_archive",[])
+        for p in list(backlog):
+            matching=[d for d in drafts if d.get("source_sha256")==sha(source(p))]
+            try:
+                verdict=assessment(p,matching[-1],now,reviews) if matching else "no_manuscript"
+                age=now-datetime.fromisoformat(p.get("guided_queued_at",now.isoformat()))
+                if (attempted(p,jobs)>=2 and verdict in ("semantic_rejected","no_manuscript","invalid_independent_review")) or (age>timedelta(hours=72) and verdict!="semantic_approved"):
+                    archive.append({"item":p,"reason":verdict,"archived_at":now.isoformat()});backlog.remove(p)
+            except (ValueError,KeyError,TypeError):
+                archive.append({"item":p,"reason":"invalid_draft","archived_at":now.isoformat()});backlog.remove(p)
         for p in list(backlog):
             if len(state["pending"])>=8:break
             try:
@@ -73,7 +87,8 @@ def main():
                 item=copy.deepcopy(p);item["guided_carousel"]=draft
                 render(item);seal(item,now);item["status"]="ready"
                 state["pending"].append(item);backlog.remove(p)
-            except Exception as exc:errors.append(f"Guided migration {p[chr(105)+chr(100)]}: {type(exc).__name__}")
+            except Exception as exc:errors.append("Guided migration "+p["id"]+": "+type(exc).__name__)
+                archive.append({"item":p,"reason":"render_or_source_error_"+type(exc).__name__,"archived_at":now.isoformat()});backlog.remove(p)
     from .brand import approved_logo
     logo_sha=load("data/multiformat_experiment.json")["approved_logo"]["sha256"] if approved_logo() is not None else None
     for index,item in enumerate(state["pending"]):
@@ -111,7 +126,9 @@ def main():
     # Limite de armazenamento e de produção: não acumular imagens sem controle.
     slots = max(0, 8 - len(state.get("pending", [])))
     if guided:
-        selection_state["pending"]=selection_state.get("pending",[])+backlog
+        selection_state["pending"]=selection_state.get("pending",[])+backlog+[x["item"] for x in archive]
+        diagnostics["guided_backlog"]=len(backlog)
+        diagnostics["guided_archived"]=len(archive)
         slots=max(0,8-len(state.get("pending",[]))-len(backlog))
     # Reserve at most one open slot for a new official-data story, without displacing active media.
     from .engine import eligible

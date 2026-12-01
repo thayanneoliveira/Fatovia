@@ -147,6 +147,10 @@ def isolate_rejected(state, now, report):
         if len(rows)!=1 or rows[0].get("decision")!="rejected" or not rows[0].get("issues"):
             continue
         row=rows[0]
+        from .carousel_guided import REVISION as GUIDED
+        if item.get("template_revision")==GUIDED:
+            from .evidence import fingerprint
+            if row.get("content_sha256")!=fingerprint(item):continue
         try:
             checked=datetime.fromisoformat(row["checked_at"])
             if not 0 <= (now-checked).total_seconds() <= 86400:
