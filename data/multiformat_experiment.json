@@ -329,7 +329,7 @@
     }
   ],
   "autonomy_contract": {
-    "revision": "2026-12-01.1",
+    "revision": "2026-12-01.2",
     "status": "partial_implementation_pending_end_to_end_validation",
     "no_minimum_count": true,
     "max_spend_brl": 0,
@@ -371,8 +371,9 @@
       "author": "gemini-3.8-flash text; same existing attested unbilled Gemini project, one bounded request per author invocation, no search tools or paid fallback",
       "reviewer": "independent supervisor; author cannot approve",
       "source_scope": "complete official ementa and status; defer if full bill or other sources are necessary; non-legislative docket retains official-source gate",
-      "status": "implemented_pending_live_author_and_media_validation",
-      "cost_evidence": "owner-attested project from 2026-11-27, existing key suffix validation, official text free-tier pricing checked 2026-12-01; no billing change; actual model quota and charges unconfirmed"
+      "status": "cross_chain_implementation_pending_integration_and_live_proof",
+      "cost_evidence": "owner-attested project from 2026-11-27, existing key suffix validation, official text free-tier pricing checked 2026-12-01; no billing change; actual model quota and charges unconfirmed",
+      "handoff_revision": "adaptive-chain-v1"
     }
   }
 }
