@@ -146,8 +146,8 @@ def validate_plan(plan):
     if not isinstance(g,dict) or g.get("revision")!=REVISION or g.get("perspective_policy")!=PERSPECTIVE_POLICY or g.get("matrix") not in MATRICES or plan.get("approach")!=g["matrix"]:
         raise ValueError("guided narrative contract missing")
     blocks=g["blocks"]
-    validate_counterpoint(g["counterpoint"],blocks)
-    beats,evidence,shots,intents,mapping=segment(blocks)
-    if plan["script"]!="\n".join(beats)+"\n" or plan["beat_evidence"]!=evidence or [s["kind"] for s in plan["shots"]]!=shots or g["line_to_block"]!=mapping:
+    compiled=compile_manuscript({"source_id":plan["source"]["id"],"matrix":g["matrix"],"topic":plan["topic"],"title":plan["source"]["title"],"reason":plan["public_connection"],"matrix_reason":plan["approach_reason"],"caption_context":"Verificação mecânica do plano editorial.","blocks":blocks,"counterpoint":g["counterpoint"]},plan["source"])
+    beats,evidence,shots,intents,mapping= (compiled["beats"],compiled["beat_evidence"],compiled["shot_kinds"],compiled["scene_intents"],compiled["guided"]["line_to_block"])
+    if plan["script"]!="\n".join(beats)+"\n" or plan["beat_evidence"]!=evidence or [s["kind"] for s in plan["shots"]]!=shots or g["line_to_block"]!=mapping or plan["scene_intents"]!=intents:
         raise ValueError("guided plan does not match authored blocks")
     return True
