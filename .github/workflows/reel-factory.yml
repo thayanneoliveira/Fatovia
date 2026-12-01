@@ -3,7 +3,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: ['ops/manual-rare-earths-handoff-20261129', 'fix/rare-earths-story-lock-20261129', 'fix/reel-source-resilience-20261129', 'ops/editorial-reel-render-request-20261129', 'feature/reel-editorial-docket-20261129', 'feature/v6-reel-factory-20261127', 'fix/reel-factory-recovery-20261127', 'fix/gemini-free-tier-attestation-20261127', 'fix/gemini-mask-20261127', 'fix/reel-asr-recovery-20261128', 'feature/reel-narrative-independent-20261128', 'feature/adaptive-reels-20261128', 'fix/reel-preview-routing-20261128', 'fix/reel-editorial-captions-20261128', 'fix/reel-asr-numeric-20261128', main]
+    branches: ['ops/manual-rare-earths-handoff-20261129', 'fix/rare-earths-story-lock-20261129', 'fix/reel-source-resilience-20261129', 'ops/editorial-reel-render-request-20261129', 'feature/reel-editorial-docket-20261129', 'feature/v6-reel-factory-20261127', 'fix/reel-factory-recovery-20261127', 'fix/gemini-free-tier-attestation-20261127', 'fix/gemini-mask-20261127', 'fix/reel-asr-recovery-20261128', 'feature/reel-narrative-independent-20261128', 'feature/adaptive-reels-20261128', 'fix/reel-preview-routing-20261128', 'fix/reel-editorial-captions-20261128', 'fix/reel-asr-numeric-20261128', 'fix/autonomy-contract-20261130', main]
     paths: ['data/multiformat_experiment.json', 'data/reel_render_requests/20261129-story-revision.json', 'data/reel_locked_scripts.json', 'fatovia/multiformat.py', 'data/reel_render_requests/20261129-source-recovery.json', 'data/reel_render_requests/20261129-editorial.json', 'fatovia/reel_editorial.py', 'data/reel_editorial_docket.json', 'tests/test_reel_editorial.py', 'fatovia/reel_review_request.py', '.github/workflows/reel-factory.yml', 'fatovia/reel_factory.py', 'fatovia/reel_research.py', 'fatovia/reel_adaptive_author.py', 'tests/test_reel_adaptive_author.py', 'fatovia/reel_research_draft.py', 'fatovia/reel_documentary_review.py', 'fatovia/reel_editorial_readiness.py', 'tests/test_reel_editorial_readiness.py', 'data/reel_semantic_reviews.json', 'tests/test_reel_documentary_review.py', 'tests/test_reel_research.py', 'tests/test_reel_research_draft.py', 'fatovia/reel_narrative.py', 'fatovia/reel_strategy.py', 'fatovia/reel_preview.py', 'fatovia/reel_mineral_art.py', 'fatovia/reel_art.py', 'data/reel_rare_earth_preview.json', 'tests/test_reel_strategy.py', 'data/reel_narratives.json', 'tests/test_reel_factory.py', 'tests/test_reel_narrative.py', 'fatovia/reel_render.py', 'fatovia/reel_alignment.py', 'tests/test_reel_alignment.py', 'fatovia/reel_numbers.py', 'tests/test_reel_numbers.py', 'fatovia/reel_captions.py', 'tests/test_reel_captions.py', 'fatovia/reel_release.py', 'fatovia/free_tier.py', 'data/gemini_free_tier.json']
   schedule:
     - cron: '5 12 * * *'
@@ -114,6 +114,60 @@ jobs:
           name: operational-preflight
           path: operational-preflight/
           if-no-files-found: error
+          retention-days: 7
+  adaptive-author-live-proof:
+    # Explicit one-time branch-only proof using the same existing project attestation.
+    # Never executes on pull_request, fork, main, or a normal push.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/fix/autonomy-contract-20261130' && github.repository == 'thayanneoliveira/Fatovia' && contains(github.event.head_commit.message, '[adaptive-live-proof]')
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - name: Verify existing project attestation
+        id: cost
+        env:
+          FREE_OVERRIDE: ${{ vars.FATOVIA_GEMINI_FREE_TIER_VERIFIED }}
+          FATOVIA_GEMINI_API_KEY: ${{ secrets.FATOVIA_GEMINI_API_KEY }}
+        run: python -m fatovia.free_tier
+      - name: Execute isolated adaptive author with live official research
+        env:
+          FATOVIA_GEMINI_FREE_TIER_VERIFIED: ${{ steps.cost.outputs.verified }}
+          FATOVIA_GEMINI_API_KEY: ${{ secrets.FATOVIA_GEMINI_API_KEY }}
+          FREE_OVERRIDE: ${{ vars.FATOVIA_GEMINI_FREE_TIER_VERIFIED }}
+        run: |
+          python -m fatovia.reel_research --out adaptive-live-proof
+          python -m fatovia.reel_adaptive_author --out adaptive-live-proof
+          python -m fatovia.reel_factory --out adaptive-live-proof
+          python -m fatovia.reel_editorial_readiness --out adaptive-live-proof
+      - name: Require actual contextual draft and no publication permission
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root=Path("adaptive-live-proof")
+          author=json.loads((root/"adaptive_docket.json").read_text())
+          assert author["api_calls"]==1 and author["status"]=="contextual_manuscripts_available",author["status"]
+          assert author["publish_allowed"] is False
+          plan=json.loads((root/"plan.json").read_text())
+          assert plan["manuscript_origin"]=="adaptive-contextual-v1" and plan["publish_allowed"] is False
+          readiness=json.loads((root/"editorial_readiness.json").read_text())
+          assert readiness["status"]=="pending_independent_semantic_review"
+          assert readiness["render_allowed"] is False and readiness["publish_allowed"] is False
+          print("Real contextual manuscript produced; independent review pending; no render or publication")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: adaptive-live-proof
+          path: adaptive-live-proof/
+          if-no-files-found: warn
           retention-days: 7
   draft:
     if: github.ref == 'refs/heads/main' && (github.event_name != 'push' || contains(github.event.head_commit.modified, 'data/reel_semantic_reviews.json') || contains(github.event.head_commit.added, 'data/reel_semantic_reviews.json'))
