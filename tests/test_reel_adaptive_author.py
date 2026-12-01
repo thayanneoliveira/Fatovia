@@ -1,0 +1,99 @@
+import copy
+import hashlib
+import unittest
+from datetime import datetime, timezone
+from unittest.mock import Mock
+from fatovia.engine import from_camara
+from fatovia import reel_adaptive_author as aa
+from fatovia import reel_editorial as ed
+from fatovia.narration import MODEL as TTS, VOICE
+
+class AdaptiveAuthorTests(unittest.TestCase):
+    def setUp(self):
+        self.now=datetime.fromisoformat("2026-12-01T08:00:00-03:00")
+        self.doc=from_camara({"id":2660560,"siglaTipo":"PL","numero":4668,"ano":2020,
+            "ementa":"Altera o Código de Trânsito Brasileiro para dispor sobre a direção de veículos sob a influência de álcool ou de substância psicoativa ou medicamento que comprometa a capacidade de condução e para elevar as penas do homicídio e da lesão corporal praticados na direção de veículo automotor, quando o condutor estiver com capacidade psicomotora alterada."},
+            {"dataHora":"2026-11-27T00:00:00","descricaoTramitacao":"Apresentação de Proposição"})
+        self.docs={self.doc["id"]:self.doc}
+        a="direção de veículos sob a influência de álcool ou de substância psicoativa ou medicamento que comprometa a capacidade de condução"
+        b="elevar as penas do homicídio e da lesão corporal praticados na direção de veículo automotor"
+        c="quando o condutor estiver com capacidade psicomotora alterada"
+        beats=["Imagine sair de uma festa e decidir quem vai dirigir na volta.",
+               "O problema não se limita à quantidade de álcool que alguém consumiu.",
+               "Uma proposta na Câmara trata de substâncias que comprometem a capacidade de conduzir.",
+               "O texto menciona álcool, substâncias psicoativas e também medicamentos que comprometam essa capacidade.",
+               "E propõe elevar as penas em situações de homicídio ou lesão corporal no trânsito.",
+               "A condição descrita envolve a capacidade psicomotora alterada do condutor.",
+               "Isso não significa que todo medicamento prejudique a direção.",
+               "Imagine dois motoristas diante da mesma decisão de voltar para casa.",
+               "Um deles percebe que não está em condições de assumir o volante.",
+               "A decisão de não dirigir pode ser tomada antes de qualquer acidente.",
+               "O projeto é uma proposta; a ementa não permite afirmar que virou lei.",
+               "Vale acompanhar os critérios do texto antes de tirar conclusões sobre a mudança."]
+        self.raw={"source_id":self.doc["id"],"title":"Trânsito e capacidade de condução","topic":"seguranca",
+                  "reason":"O tema liga decisões cotidianas a consequências jurídicas.","public_connection":"Mudança proposta no Código de Trânsito.",
+                  "scores":{k:4 for k in ed.WEIGHTS},"approach":"history","approach_reason":"O contexto da alteração legal organiza a explicação.",
+                  "signals":{"history":4,"evidence":5},"beats":beats,"questions":[],
+                  "shot_kinds":sorted(ed.GENERIC_SHOTS),"scene_intents":["Cena específica número "+str(i)+" da história de trânsito." for i in range(12)],
+                  "caption_context":"A proposta relaciona capacidade de condução e consequências jurídicas. Consulte a ementa e o texto integral antes de comparar as penas.",
+                  "beat_evidence":[{"line":i,"kind":"documentary" if i in (2,3,4,5,6) else "transition",
+                      "anchors":[a] if i in (2,3,6) else [b] if i==4 else [c] if i==5 else []} for i in range(12)]}
+        self.key="AIza"+("x"*25)+"1234"
+        self.attestation={"schema":1,"status":"verified_free_tier","project":"FatoVia-TTS","billing":"not_configured_as_shown",
+                          "max_spend_brl":0,"model":TTS,"voice":VOICE,"key_suffix_sha256":hashlib.sha256(b"1234").hexdigest()}
+        self.env={"FATOVIA_GEMINI_API_KEY":self.key,"FATOVIA_GEMINI_FREE_TIER_VERIFIED":"true"}
+    def test_context_not_source_category_no_forced_question(self):
+        row=aa.dossier(self.raw,self.docs,self.now)
+        plan=ed.build(row,self.now)
+        self.assertEqual(plan["topic"],"seguranca")
+        self.assertEqual(plan["source"]["id"],self.doc["id"])
+        self.assertEqual(plan["source"]["summary"],self.doc["summary"])
+        self.assertEqual(plan["questions"],[])
+        self.assertEqual(plan["approach"],"history")
+        self.assertEqual(plan["manuscript_origin"],aa.REVISION)
+        self.assertFalse(plan["publish_allowed"])
+        self.assertEqual(len(plan["scene_intents"]),12)
+    def test_exact_source_anchor_not_fabricated(self):
+        raw=copy.deepcopy(self.raw);raw["beat_evidence"][2]["anchors"]=["trecho que nunca existiu"]
+        with self.assertRaisesRegex(ValueError,"anchor"):aa.dossier(raw,self.docs,self.now)
+    def test_retired_template_is_rejected(self):
+        raw=copy.deepcopy(self.raw);raw["beats"][1]="Para entender o debate, vale começar pelo documento, não pela promessa."
+        with self.assertRaisesRegex(ValueError,"retired template"):aa.dossier(raw,self.docs,self.now)
+    def test_custom_approach_and_no_mandatory_dilemma(self):
+        raw=copy.deepcopy(self.raw);raw["approach"]="observacao_cotidiana"
+        row=aa.dossier(raw,self.docs,self.now)
+        self.assertEqual(ed.build(row,self.now)["approach"],raw["approach"])
+    def test_guard_never_sends_unattested_request(self):
+        call=Mock(side_effect=AssertionError("must not call"))
+        for env in ({}, {**self.env,"FREE_OVERRIDE":"false"},{**self.env,"FATOVIA_GEMINI_API_KEY":"other"}):
+            result=aa.author([self.doc],self.now,self.attestation,env,call)
+            self.assertEqual(result["api_calls"],0)
+            self.assertFalse(result["publish_allowed"])
+        call.assert_not_called()
+    def test_one_call_produces_private_dossier_not_approval(self):
+        call=Mock(return_value={"manuscripts":[self.raw],"rejected":[]})
+        result=aa.author([self.doc],self.now,self.attestation,self.env,call)
+        self.assertEqual(result["status"],"contextual_manuscripts_available",result)
+        self.assertEqual(result["api_calls"],1)
+        self.assertFalse(result["publish_allowed"])
+        self.assertEqual(len(result["candidates"]),1)
+        call.assert_called_once()
+    def test_unavailable_no_template_no_retry(self):
+        call=Mock(side_effect=ValueError("HTTP 429"))
+        result=aa.author([self.doc],self.now,self.attestation,self.env,call)
+        self.assertEqual(result["status"],"author_unavailable")
+        self.assertEqual(result["candidates"],[])
+        call.assert_called_once()
+    def test_persisted_dossier_source_is_rechecked(self):
+        row=aa.dossier(self.raw,self.docs,self.now)
+        from unittest.mock import patch
+        source=row["sources"][0]
+        with patch("fatovia.evidence.verify_live",return_value=True):
+            self.assertTrue(ed.live_valid(ed.verify_source(source),source))
+        with patch("fatovia.evidence.verify_live",return_value=False):
+            self.assertFalse(ed.live_valid(ed.verify_source(source),source))
+    def test_complete_packet_not_truncated(self):
+        report={"candidates":[{"document":self.doc}]}
+        docs=aa.packet(report,self.now,live=lambda d:True)
+        self.assertEqual(docs[0]["summary"],self.doc["summary"])
+        self.assertEqual(aa.packet(report,self.now,live=lambda d:True,excluded={self.doc["id"]}),[])
