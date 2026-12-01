@@ -195,3 +195,44 @@ class AdaptiveAuthorTests(unittest.TestCase):
         self.assertEqual(result["status"],"contextual_manuscripts_available",result)
         self.assertEqual(result["api_calls"],1)
         self.assertFalse(result["publish_allowed"])
+
+    def test_only_explicit_503_enables_one_free_alternative(self):
+        from unittest.mock import Mock
+        call=Mock(side_effect=[aa.AuthorResponseError("author_http_error",503),{"manuscripts":[self.raw],"rejected":[]}])
+        result=aa.author([self.doc],self.now,self.attestation,self.env,call)
+        self.assertEqual(result["status"],"contextual_manuscripts_available",result)
+        self.assertEqual(result["api_calls"],2)
+        self.assertEqual(result["attempted_models"],[aa.MODEL,aa.FALLBACK_MODEL])
+        self.assertEqual(result["model"],aa.FALLBACK_MODEL)
+        call.assert_called_with([self.doc],self.key,model=aa.FALLBACK_MODEL)
+        plan=ed.build(result["candidates"][0],self.now)
+        self.assertEqual(plan["author_model"],aa.FALLBACK_MODEL)
+        self.assertFalse(plan["publish_allowed"])
+    def test_two_503s_defer_without_retry_loop(self):
+        from unittest.mock import Mock
+        call=Mock(side_effect=aa.AuthorResponseError("author_http_error",503))
+        result=aa.author([self.doc],self.now,self.attestation,self.env,call)
+        self.assertEqual(result["api_calls"],2)
+        self.assertEqual(call.call_count,2)
+        self.assertEqual(result["http_status"],503)
+        self.assertEqual(result["candidates"],[])
+        self.assertFalse(result["publish_allowed"])
+    def test_fallback_does_not_trigger_on_auth_quota_or_bad_response(self):
+        from unittest.mock import Mock
+        for code in (400,401,403,429,500,504):
+            call=Mock(side_effect=aa.AuthorResponseError("author_http_error",code))
+            result=aa.author([self.doc],self.now,self.attestation,self.env,call)
+            self.assertEqual(result["api_calls"],1)
+            self.assertEqual(call.call_count,1)
+            self.assertEqual(result["http_status"],code)
+    def test_fallback_uses_exact_allowed_endpoint(self):
+        import json
+        from unittest.mock import Mock
+        response=Mock(status_code=200)
+        response.iter_content.return_value=[json.dumps({"candidates":[{"finishReason":"STOP","content":{"parts":[{"text":'{"manuscripts":[],"rejected":[]}'}]}}]}).encode()]
+        post=Mock(return_value=response)
+        aa.request_model([self.doc],self.key,post,model=aa.FALLBACK_MODEL)
+        self.assertTrue(post.call_args.args[0].endswith("/"+aa.FALLBACK_MODEL+":generateContent"))
+        self.assertNotIn("tools",post.call_args.kwargs["json"])
+        with self.assertRaises(ValueError):aa.request_model([self.doc],self.key,post,model="unauthorized-model")
+        self.assertEqual(post.call_count,1)
