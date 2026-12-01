@@ -53,5 +53,5 @@ def queue_matches(item,approval,reviews):
     if any(seal.get(k)!=item.get(k) for k in ("id","version","script_sha256")):return False
     if seal.get("caption_sha256")!=hashlib.sha256(item["caption"].encode()).hexdigest():return False
     if any(not isinstance(seal.get(k),str) or len(seal[k])!=64 for k in ("plan_sha256","source_sha256","review_sha256")):return False
-    records=[r for r in reviews if all(r.get(k)==seal.get(k) for k in ("id","version","script_sha256","caption_sha256","source_sha256"))]
+    records=[r for r in reviews if all(r.get(k)==seal.get(k) for k in ("id","version","script_sha256","caption_sha256","source_sha256","plan_sha256"))]
     return len(records)==1 and records[0].get("decision")=="approved" and records[0].get("publish_allowed") is False and sha(records[0])==seal["review_sha256"]
