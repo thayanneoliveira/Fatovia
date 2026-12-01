@@ -12,7 +12,7 @@ from .free_tier import permitted
 from .reel_editorial import build, GENERIC_SHOTS, TOPICS, WEIGHTS, load_docket
 from .reel_strategy import SIGNALS
 
-REVISION = "adaptive-contextual-v1"
+from .adaptive_contract import REVISION, policy_check
 MODEL = "gemini-3.8-flash"
 ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/" + MODEL + ":generateContent"
 MAX_CANDIDATES = 3
@@ -184,6 +184,7 @@ def persisted_source_ids(candidates):
 def main():
     p=argparse.ArgumentParser();p.add_argument("--out",type=Path,required=True);p.add_argument("--packet-only",action="store_true");a=p.parse_args()
     now=now_local()
+    policy_check(load("data/multiformat_experiment.json"))
     existing=load_docket()["candidates"]
     # Do not continually request new scripts for already persisted dossiers, including rejected ones.
     excluded=persisted_source_ids(existing)
