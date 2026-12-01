@@ -80,8 +80,9 @@ def draft(item, now):
         "Fonte oficial: "+item["public_url"], "ID editorial: "+plan["id"]+"/"+plan["version"], "#FatoVia #PoliticasPublicas"])
     return plan
 
-def select(report, now, live=verify_live, maximum=None, review=None):
+def select(report, now, live=verify_live, maximum=None, review=None, semantic=None):
     decisions=[]
+    pending=None
     for row in report.get("candidates",[])[:maximum]:
         item=row.get("document",{})
         try:
@@ -94,8 +95,18 @@ def select(report, now, live=verify_live, maximum=None, review=None):
                 if result["decision"] != "documentary_checks_passed":
                     continue
                 plan["pre_render_review"] = result
+            if semantic is not None:
+                readiness=semantic(plan,now)
+                decisions.append({"id":item["id"],"decision":readiness["status"],"publish_allowed":False})
+                if readiness["status"] in ("semantic_rejected","invalid_independent_review"):
+                    continue
+                if not readiness["render_allowed"]:
+                    if pending is None: pending=plan
+                    continue
             decisions.append({"id":item["id"],"decision":"private_draft_selected","publish_allowed":False})
             return plan,decisions
         except (ValueError,TypeError,KeyError,AttributeError) as exc:
             decisions.append({"id":row.get("id"),"decision":"ineligible","reason":str(exc)})
-    return None,decisions
+    if pending is not None:
+        decisions.append({"id":pending["source"]["id"],"decision":"pending_draft_selected_for_review","publish_allowed":False})
+    return pending,decisions
