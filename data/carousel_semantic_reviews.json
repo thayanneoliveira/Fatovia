@@ -1,0 +1,201 @@
+{
+  "revision": "guided-carousel-v2",
+  "reviews": [
+    {
+      "id": "civic:selic",
+      "version": "632b7973516afc",
+      "draft_sha256": "db94a97a8661e28f09ae7ee478eac6dd5598504ce278040d3fd311dff963ebed",
+      "source_sha256": "d36c2d1bfc0d2ffb5f4f0fd9e59fedfda025081e777e98a846a534788fe96727",
+      "reviewer": "fatovia_supervisor",
+      "contract": "carousel-semantic-v1",
+      "checked_at": "2026-12-01T21:05:58+00:00",
+      "publish_allowed": false,
+      "decision": "rejected",
+      "criteria": {
+        "factual_accuracy": {
+          "decision": "rejected",
+          "quote": "Compreender a diferença protege o consumidor e garante escolhas financeiras mais conscientes",
+          "reason": "Garantia de resultado comportamental não sustentada."
+        },
+        "neutrality": {
+          "decision": "approved",
+          "quote": "A taxa Selic e o seu empréstimo não são a mesma coisa",
+          "reason": "Explica diferença entre taxas sem apoiar partidos ou instituições."
+        },
+        "continuity": {
+          "decision": "rejected",
+          "quote": "Como o Banco Central atua na taxa de referência",
+          "reason": "Volta ao conceito já apresentado sem construir novo elo causal concreto."
+        },
+        "clarity": {
+          "decision": "rejected",
+          "quote": "A definição da meta integra a estratégia macroeconômica",
+          "reason": "Jargão impede compreensão por pessoa que desconhece política monetária."
+        },
+        "one_idea_per_card": {
+          "decision": "approved",
+          "quote": "O que a meta Selic não consegue informar",
+          "reason": "Card de limite concentra uma ideia central."
+        },
+        "contextual_counterpoint": {
+          "decision": "rejected",
+          "quote": "A importância de pesquisar antes de decidir",
+          "reason": "Dica prática não é contraponto; classificação applicable não sustentada pelo texto.",
+          "applicability": "applicable"
+        },
+        "visual_relevance": {
+          "decision": "rejected",
+          "quote": "Por que a prestação do banco muda tanto",
+          "reason": "Uma comparação visual poderia explicar taxa de referência versus custo do contrato; nenhum diagrama foi usado."
+        },
+        "closing": {
+          "decision": "rejected",
+          "quote": "Consulte sempre as fontes oficiais",
+          "reason": "Fecho genérico sem síntese concreta; promete benefício não comprovado."
+        }
+      },
+      "cards": [
+        {
+          "card": 1,
+          "decision": "rejected",
+          "quote": "A taxa Selic e o seu empréstimo não são a mesma coisa",
+          "reason": "Generalização sobre o entendimento do público sem evidência; gancho pouco concreto."
+        },
+        {
+          "card": 2,
+          "decision": "approved",
+          "quote": "O papel oficial da meta Selic na economia",
+          "reason": "Diferencia corretamente meta monetária e preço de crédito individual."
+        },
+        {
+          "card": 3,
+          "decision": "approved",
+          "quote": "Por que a prestação do banco muda tanto",
+          "reason": "Explica fatores de custo da operação sem determinar juros individuais."
+        },
+        {
+          "card": 4,
+          "decision": "rejected",
+          "quote": "Como o Banco Central atua na taxa de referência",
+          "reason": "Estratégia macroeconômica e expectativas gerais são jargões sem mecanismo acessível."
+        },
+        {
+          "card": 5,
+          "decision": "approved",
+          "quote": "O que a meta Selic não consegue informar",
+          "reason": "Distingue taxa anual de custo individual e rendimento diário."
+        },
+        {
+          "card": 6,
+          "decision": "rejected",
+          "quote": "A importância de pesquisar antes de decidir",
+          "reason": "Recomendação de comparar crédito não é perspectiva nem contraponto."
+        },
+        {
+          "card": 7,
+          "decision": "rejected",
+          "quote": "Consulte sempre as fontes oficiais",
+          "reason": "Conclusão genérica, afirma garantia de escolhas conscientes sem fundamento."
+        }
+      ]
+    },
+    {
+      "id": "camara:2660956",
+      "version": "b5fcd74c2736e2",
+      "draft_sha256": "88878ff827228e05d21ee01f529b94cd36ab761b2e9a42c4cd4131a4c5b2d849",
+      "source_sha256": "5b912ac1ef47b8ce13549c2af2aff1e1534b35252c2e8079809ed469e9c6c25b",
+      "reviewer": "fatovia_supervisor",
+      "contract": "carousel-semantic-v1",
+      "checked_at": "2026-12-01T21:05:58+00:00",
+      "publish_allowed": false,
+      "decision": "rejected",
+      "criteria": {
+        "factual_accuracy": {
+          "decision": "rejected",
+          "quote": "hospitais condenem o atendimento",
+          "reason": "Paráfrase incorreta; o documento veda condicionar assistência à presença de acompanhante."
+        },
+        "neutrality": {
+          "decision": "approved",
+          "quote": "Proibição de transferir tarefas para cuidadores",
+          "reason": "Expõe conteúdo proposto sem apoio partidário explícito."
+        },
+        "continuity": {
+          "decision": "rejected",
+          "quote": "Estabelecimentos de saúde sob novas regras",
+          "reason": "Lista medidas sucessivas, mas não explica implicação concreta na situação do paciente."
+        },
+        "clarity": {
+          "decision": "rejected",
+          "quote": "caráter não compulsório",
+          "reason": "Termo jurídico precisa ser traduzido para acompanhamento voluntário."
+        },
+        "one_idea_per_card": {
+          "decision": "approved",
+          "quote": "O acompanhamento não pode ser obrigatório",
+          "reason": "O card apresenta um núcleo informativo único."
+        },
+        "contextual_counterpoint": {
+          "decision": "rejected",
+          "quote": "O texto é uma proposta em andamento",
+          "reason": "Card de tramitação não discute a tensão declarada nos metadados.",
+          "applicability": "applicable"
+        },
+        "visual_relevance": {
+          "decision": "rejected",
+          "quote": "Proibição de transferir tarefas para cuidadores",
+          "reason": "Comparação visual entre acompanhar e cuidar poderia tornar o mecanismo claro; nenhum diagrama foi usado."
+        },
+        "closing": {
+          "decision": "rejected",
+          "quote": "Fique por dentro das novidades legislativas",
+          "reason": "Fechamento não sintetiza a autonomia do paciente e o dever da equipe."
+        }
+      },
+      "cards": [
+        {
+          "card": 1,
+          "decision": "rejected",
+          "quote": "Projeto na Câmara quer garantir acompanhante livre",
+          "reason": "Começa por anúncio legislativo em vez de dúvida concreta do paciente."
+        },
+        {
+          "card": 2,
+          "decision": "rejected",
+          "quote": "O acompanhamento não pode ser obrigatório",
+          "reason": "Caráter não compulsório repete linguagem técnica sem tradução acessível."
+        },
+        {
+          "card": 3,
+          "decision": "rejected",
+          "quote": "Veto ao condicionamento da assistência médica",
+          "reason": "Verbo condenem altera o sentido de condicionar assistência."
+        },
+        {
+          "card": 4,
+          "decision": "approved",
+          "quote": "Proibição de transferir tarefas para cuidadores",
+          "reason": "Explica vedação à transferência indevida de responsabilidades assistenciais."
+        },
+        {
+          "card": 5,
+          "decision": "approved",
+          "quote": "Estabelecimentos de saúde sob novas regras",
+          "reason": "Menciona medidas previstas na ementa, sem inventar sanções específicas."
+        },
+        {
+          "card": 6,
+          "decision": "rejected",
+          "quote": "O texto é uma proposta em andamento",
+          "reason": "Antes de virar lei presume aprovação futura não demonstrada."
+        },
+        {
+          "card": 7,
+          "decision": "rejected",
+          "quote": "Fique por dentro das novidades legislativas",
+          "reason": "Fecho genérico sem síntese do direito discutido."
+        }
+      ]
+    }
+  ]
+}

@@ -32,6 +32,13 @@ export function decide(state,policy,runs,now,gate){
 }
 
 export const PRODUCTION_CAROUSEL_REVISION="premium-editorial-v1";
+export const GUIDED_CAROUSEL_REVISION="guided-carousel-v2";
+export const ADAPTIVE_HANDOFF_REVISION="adaptive-chain-v2";
+export function adaptiveEligible(item,approval,policy){
+  if(!item.id?.startsWith("reel:editorial-camara-")&&item.manuscript_origin!=="adaptive-contextual-v1")return true;
+  const s=item.adaptive_handoff,a=approval.adaptive_handoff;
+  return policy.autonomy_contract?.adaptive_narrative?.handoff_revision===ADAPTIVE_HANDOFF_REVISION&&!!s&&!!a&&s.revision===ADAPTIVE_HANDOFF_REVISION&&s.guided_revision==="guided-narrative-v1"&&s.evidence_scheme==="numbered-source-spans-v1"&&policy.autonomy_contract?.adaptive_narrative?.evidence_scheme==="numbered-source-spans-v1"&&policy.autonomy_contract?.adaptive_narrative?.guided_revision==="guided-narrative-v1"&&policy.autonomy_contract?.adaptive_narrative?.perspective_policy==="contextual-counterpoint-v1"&&["id","version","script_sha256"].every(k=>s[k]===item[k])&&["plan_sha256","review_sha256","caption_sha256","source_sha256"].every(k=>/^[a-f0-9]{64}$/.test(s[k]||""))&&Object.keys(s).length===Object.keys(a).length&&Object.keys(s).every(k=>s[k]===a[k]);
+}
 
 export function decideProduction(state,policy,runs,now,gate){
   const t=now.getTime(), local=new Date(t-10800000), day=local.toISOString().slice(0,10), h=local.getUTCHours(), m=local.getUTCMinutes();
@@ -69,8 +76,8 @@ export function decideProduction(state,policy,runs,now,gate){
     if(related.some(a=>a.kind==="uncertain"))return false;
     const exact=related.filter(a=>a.transaction.version===x.version);
     if(exact.length>=2||exact.some(a=>localDate(a.held_at)>=day))return false;
-    if(fmt==="carousel")return x.template_revision===PRODUCTION_CAROUSEL_REVISION&&((ids||[]).includes(x.id)||(policy.criteria_authorization?.status==="enabled_after_ci"&&policy.criteria_authorization?.carousel===true&&/^(?:camara:\d+|civic:(?:selic|ipca|emprego|energia))$/.test(x.id)));
-    return (policy.approved_items||[]).some(p=>p.id===x.id&&p.version===x.version&&p.format==="reel")&&((ids||[]).includes(x.id)||(policy.v6_authorization?.status==="enabled_after_ci"&&policy.v6_authorization?.owner_profile_approved===true&&x.voice==="Algenib"&&x.visual_revision==="V6"));
+    if(fmt==="carousel")return x.template_revision===(policy.autonomy_contract?.carousel_narrative?.status==="enabled_after_ci"?GUIDED_CAROUSEL_REVISION:PRODUCTION_CAROUSEL_REVISION)&&((ids||[]).includes(x.id)||(policy.criteria_authorization?.status==="enabled_after_ci"&&policy.criteria_authorization?.carousel===true&&/^(?:camara:\d+|civic:(?:selic|ipca|emprego|energia))$/.test(x.id)));
+    return (policy.approved_items||[]).some(p=>p.id===x.id&&p.version===x.version&&p.format==="reel"&&adaptiveEligible(x,p,policy))&&((ids||[]).includes(x.id)||(policy.v6_authorization?.status==="enabled_after_ci"&&policy.v6_authorization?.owner_profile_approved===true&&x.voice==="Algenib"&&x.visual_revision==="V6"));
   });
   if(!eligible)return out("no_eligible_candidate");
   if(attempts.some(r=>["failure","timed_out","action_required","startup_failure"].includes(r.conclusion)))return out("failure_requires_diagnosis","attention");
@@ -122,6 +129,8 @@ export function factoryDecision(state,policy,runs,now,freeTier){
   if(!(h===9&&m>=20||h===10))return out("outside_factory_recovery_window");
   if(policy.status!=="approved"||policy.max_spend_brl!==0||policy.v6_authorization?.status!=="enabled_after_ci"||policy.v6_authorization?.owner_profile_approved!==true||policy.v6_authorization?.max_spend_brl!==0)return out("factory_policy_not_approved","attention");
   if(!Array.isArray(state.reel_pending)||!Array.isArray(state.published)||!Array.isArray(runs))return out("invalid_factory_snapshot","attention");
+  const narrative=policy.autonomy_contract?.adaptive_narrative;
+  if(narrative&&(narrative.evidence_scheme!=="numbered-source-spans-v1"||narrative.guided_revision!=="guided-narrative-v1"||narrative.perspective_policy!=="contextual-counterpoint-v1"||JSON.stringify(narrative.matrices)!==JSON.stringify(["perspectives","discovery","perception_reality","domino","investigation"])||narrative.max_author_calls!==2||JSON.stringify(narrative.author_models)!==JSON.stringify(["gemini-3.8-flash","gemini-3.5-flash-lite"])))return out("invalid_adaptive_author_budget","attention");
   if(state.reel_pending.some(x=>x.status==="ready"))return out("reel_already_queued");
   if(state.published.some(x=>x.format==="reel"&&Number.isFinite(Date.parse(x.published_at))&&new Date(Date.parse(x.published_at)-10800000).toISOString().slice(0,10)===day))return out("reel_already_published");
   if((state.blackout_dates||[]).includes(day))return out("blackout");

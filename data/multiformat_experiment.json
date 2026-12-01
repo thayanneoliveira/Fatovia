@@ -319,10 +319,103 @@
       "id": "reel:editorial-rare-earths-value-chain",
       "run_id": 46313412606,
       "artifact_id": 15331001240,
-      "disposition": "owner_manual_publication_pending_confirmation",
+      "disposition": "owner_reported_manual_publication_excluded_from_automation",
       "confirmed_published": false,
       "date": "2026-11-29",
-      "reason": "Owner assumed manual publication; cancel extraordinary release and exclude all automatic revisions."
+      "reason": "Owner assumed manual publication; cancel extraordinary release and exclude all automatic revisions.",
+      "owner_reported_published": true,
+      "owner_reported_at": "2026-11-30",
+      "confirmation_scope": "Owner reported publication; Meta media ID not independently reconciled."
     }
-  ]
+  ],
+  "autonomy_contract": {
+    "revision": "2026-12-01.11",
+    "status": "partial_implementation_pending_end_to_end_validation",
+    "no_minimum_count": true,
+    "max_spend_brl": 0,
+    "daily_caps": {
+      "carousel": 4,
+      "reel": 1
+    },
+    "stages": {
+      "research": "fresh official sources and auditable ranking",
+      "curation": "compare new themes and reject used or excluded identities",
+      "manuscript": "guided-narrative-v1; five matrices, contextual counterpoint, lossless V6 compiler",
+      "render": "real MP4 Algenib V6 synchronized captions",
+      "review": "independent factual, contextual counterpoint and audiovisual reviews bound to plan and media",
+      "carousel": "guided-carousel-v2, seven continuous concise cards, optional explanatory diagrams; independent semantic and byte review",
+      "delivery": "public byte integrity and durable queue",
+      "publication": "reconciliation quota intervals deduplication",
+      "watchdog": "bounded recovery without bypassing gates",
+      "governance": "single versioned policy; no stage self-approves"
+    },
+    "validation_required": [
+      "live discovery",
+      "new manuscript generation",
+      "actual MP4 render",
+      "independent factual and audiovisual review",
+      "host and queue verification",
+      "Meta transaction reconciliation",
+      "watchdog recovery"
+    ],
+    "adaptive_narrative": {
+      "revision": "adaptive-contextual-v1",
+      "references": [
+        "escala 5x2",
+        "terras raras"
+      ],
+      "reference_policy": "quality references only; never compulsory structures or repeat retired topics",
+      "approaches": "one of five guided matrices, original oral narrative, contextual counterpoint across all matrices; no false equivalence",
+      "questions": "optional, never forced",
+      "technical_segmentation": "model authors 4–8 flexible blocks, code compiles 12 units without changing words; 90–250 words; actual duration <=120s",
+      "author": "Gemini 3.8 Flash primary; Gemini 3.5 Flash-Lite contingency only after explicit HTTP 503; same attested unbilled project; no paid fallback or automatic retries on quota or invalid response",
+      "reviewer": "independent supervisor; author cannot approve",
+      "source_scope": "complete official ementa and status; defer if full bill or other sources are necessary; non-legislative docket retains official-source gate",
+      "status": "guided_implementation_pending_real_proof",
+      "cost_evidence": "owner-attested project from 2026-11-27, existing key suffix validation, official text free-tier pricing checked 2026-12-01; no billing change; actual model quota and charges unconfirmed; official Standard Free Tier prices for both models checked 2026-12-01 at https://ai.google.dev/gemini-api/docs/pricing",
+      "handoff_revision": "adaptive-chain-v2",
+      "author_models": [
+        "gemini-3.8-flash",
+        "gemini-3.5-flash-lite"
+      ],
+      "max_author_calls": 2,
+      "guided_revision": "guided-narrative-v1",
+      "perspective_policy": "contextual-counterpoint-v1",
+      "matrices": [
+        "perspectives",
+        "discovery",
+        "perception_reality",
+        "domino",
+        "investigation"
+      ],
+      "author_selection": "one verified source per invocation; rotates within top three by local date; no extra API calls",
+      "evidence_scheme": "numbered-source-spans-v1",
+      "evidence_selection": "Author selects 1–4 exact source-span IDs per block; compiler resolves literal source spans; independent reviewer validates entailment and relevance. Context spans are not factual endorsement.",
+      "counterpoint_mapping": "actor on each narrated perspective block; compiler derives view indices; plan integrity verifies exact derived mapping; independent reviewer checks applicability and actual perspectives",
+      "editorial_feedback": "Real proof 46695919057 rejected: unbound group attributions, bureaucratic hook. Narrate conditional consequences, not invented stakeholder positions. Exact source-bound rejection ledger; no old approval. Real proof 46745331826: alternate model response outside word budget; target 140–180 words in 5–6 blocks with diagnostic actual length, unchanged technical bounds. Proof 46759222707: 503 fallback yielded applicable counterpoint with insufficient distinct blocks; reduce prompt length, decide applicability first, require explicit 2–4 perspectives and report actual roles/count. No relaxation.",
+      "author_transport": "compact responseJsonSchema; before / paired perspectives / after; canonical compiler derives roles and applicability, preserves all words; independent reviewer checks applicability and substance"
+    },
+    "carousel_narrative": {
+      "revision": "guided-carousel-v2",
+      "status": "shadow_validation",
+      "matrices": [
+        "cotidiano_politica",
+        "quebra_percepcao",
+        "perspectivas",
+        "descoberta",
+        "explicacao_legislativa"
+      ],
+      "reference": "owner-approved 2026-12-01 urban drainage seven-card prototype",
+      "max_spend_brl": 0,
+      "max_author_calls_per_day": 1,
+      "max_drafts_per_call": 4,
+      "review": "carousel-semantic-v1 and carousel-visual-v1: independent supervisor, seven semantic card verdicts, eight criteria, exact source/draft hash; seven actual JPEG checks and exact byte hashes",
+      "migration": "retain old production until CI, private real proof and independent visual review; migrate untransacted pending to backlog on activation; never reuse old approval",
+      "scope": "existing verified legislative and civic source adapters; no invented general-topic source",
+      "activation": "enabled_after_ci only after private real proof; no public test",
+      "backlog": "Prioritize unattempted; maximum 2 batches per source revision; archive rejected/invalid/72h unresolved, no blocking unrelated candidates",
+      "editorial_feedback": "Real proof 46743455418: 14 real JPEGs technically valid; both narratives independently rejected. Require narrated perspective when applicable, no invented group statements; accessible causal storytelling and useful visual; do not infer editorial quality from role labels. Revalidate on private real proof. Real proof 46745331664: one 7-card preview, other correctly blocked for unsupported attribution; civic narrative needs specific C context references, not all E1; no forced controversy or unsupported generalization. Proof 46759222746: one preview, second source silently omitted. Narrow defer reference-only legislative abstracts until context is available; prioritize self-contained sources; account for every requested outcome, preserve valid siblings. No minimum publication quota.",
+      "author_transport": "compact responseJsonSchema; 7 cards exactly, local source accounting, ambiguous outcomes rejected; no new calls"
+    }
+  }
 }

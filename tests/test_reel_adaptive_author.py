@@ -1,0 +1,376 @@
+import copy
+import hashlib
+import unittest
+from datetime import datetime, timezone
+from unittest.mock import Mock
+from fatovia.engine import from_camara
+from fatovia import reel_adaptive_author as aa
+from fatovia import reel_editorial as ed
+from fatovia.narration import MODEL as TTS, VOICE
+
+class AdaptiveAuthorTests(unittest.TestCase):
+    def setUp(self):
+        self.now=datetime.fromisoformat("2026-12-01T08:00:00-03:00")
+        self.doc=from_camara({"id":2660560,"siglaTipo":"PL","numero":4668,"ano":2020,
+            "ementa":"Altera o Código de Trânsito Brasileiro para dispor sobre a direção de veículos sob a influência de álcool ou de substância psicoativa ou medicamento que comprometa a capacidade de condução e para elevar as penas do homicídio e da lesão corporal praticados na direção de veículo automotor, quando o condutor estiver com capacidade psicomotora alterada."},
+            {"dataHora":"2026-11-27T00:00:00","descricaoTramitacao":"Apresentação de Proposição"})
+        self.docs={self.doc["id"]:self.doc}
+        a="direção de veículos sob a influência de álcool ou de substância psicoativa ou medicamento que comprometa a capacidade de condução"
+        b="elevar as penas do homicídio e da lesão corporal praticados na direção de veículo automotor"
+        c="quando o condutor estiver com capacidade psicomotora alterada"
+        beats=["Imagine sair de uma festa e decidir quem vai dirigir na volta.",
+               "O problema não se limita à quantidade de álcool que alguém consumiu.",
+               "Uma proposta na Câmara trata de substâncias que comprometem a capacidade de conduzir.",
+               "O texto menciona álcool, substâncias psicoativas e também medicamentos que comprometam essa capacidade.",
+               "E propõe elevar as penas em situações de homicídio ou lesão corporal no trânsito.",
+               "A condição descrita envolve a capacidade psicomotora alterada do condutor.",
+               "Isso não significa que todo medicamento prejudique a direção.",
+               "Imagine dois motoristas diante da mesma decisão de voltar para casa.",
+               "Um deles percebe que não está em condições de assumir o volante.",
+               "A decisão de não dirigir pode ser tomada antes de qualquer acidente.",
+               "O projeto é uma proposta; a ementa não permite afirmar que virou lei.",
+               "Vale acompanhar os critérios do texto antes de tirar conclusões sobre a mudança."]
+        self.raw={"source_id":self.doc["id"],"title":"Trânsito e capacidade de condução","topic":"seguranca",
+                  "reason":"O tema liga decisões cotidianas a consequências jurídicas.",
+                  "matrix":"investigation","matrix_reason":"A alteração legal organiza a explicação.",
+                  "caption_context":"A proposta relaciona capacidade de condução e consequências jurídicas. Consulte a ementa e o texto integral antes de comparar as penas.",
+                  "blocks":[
+                    {"text":" ".join(beats[:2]),"role":"context","kind":"transition","anchors":[],"visual":"Pessoa decidindo como voltar de uma festa."},
+                    {"text":" ".join(beats[2:4]),"role":"mechanism","kind":"documentary","anchors":[a],"visual":"Documento e volante, substâncias sem marcas comerciais."},
+                    {"text":" ".join(beats[4:6]),"role":"mechanism","kind":"documentary","anchors":[b,c],"visual":"Texto da proposta e símbolos de proteção no trânsito."},
+                    {"text":"Para as vítimas de acidentes, penas maiores poderiam representar uma resposta jurídica mais rigorosa diante da condução com capacidade comprometida.","role":"perspective","actor":"Vítimas de acidentes","kind":"hypothetical","anchors":[b,c],"visual":"Pessoa e família em contexto de proteção no trânsito."},
+                    {"text":"Para quem precisa usar medicamentos, critérios claros seriam importantes para distinguir o uso de um remédio da alteração efetiva da capacidade de conduzir.","role":"perspective","actor":"Pessoas que utilizam medicamentos","kind":"hypothetical","anchors":[a,c],"visual":"Motorista avaliando condições para dirigir, sem indicar diagnóstico."},
+                    {"text":" ".join(beats[10:]),"role":"reflection","kind":"transition","anchors":[],"visual":"Documento aberto para acompanhar o debate legislativo."}],
+                  "counterpoint":{"status":"applicable","reason":"A proposta permite contrastar proteção no trânsito e clareza dos critérios, como hipóteses."}}
+        # Provider outputs only numbered references, never copied citations.
+        for i,block in enumerate(self.raw["blocks"]):
+            block.pop("anchors")
+            block["evidence_ids"]=["E1"] if i in (0,1,5) else ["E2","E3"] if i in (2,3) else ["E1","E3"]
+        self.key="AIza"+("x"*25)+"1234"
+        self.attestation={"schema":1,"status":"verified_free_tier","project":"FatoVia-TTS","billing":"not_configured_as_shown",
+                          "max_spend_brl":0,"model":TTS,"voice":VOICE,"key_suffix_sha256":hashlib.sha256(b"1234").hexdigest()}
+        self.env={"FATOVIA_GEMINI_API_KEY":self.key,"FATOVIA_GEMINI_FREE_TIER_VERIFIED":"true"}
+    def test_context_not_source_category_no_forced_question(self):
+        row=aa.dossier(self.raw,self.docs,self.now)
+        plan=ed.build(row,self.now)
+        self.assertEqual(plan["topic"],"seguranca")
+        self.assertEqual(plan["source"]["id"],self.doc["id"])
+        self.assertEqual(plan["source"]["summary"],self.doc["summary"])
+        self.assertEqual(plan["questions"],[])
+        self.assertEqual(plan["approach"],"investigation")
+        self.assertEqual(plan["guided"]["counterpoint"]["status"],"applicable")
+        self.assertEqual(" ".join(plan["script"].split())," ".join(" ".join(b["text"].split()) for b in self.raw["blocks"]))
+        self.assertEqual(plan["manuscript_origin"],aa.REVISION)
+        self.assertFalse(plan["publish_allowed"])
+        self.assertEqual(len(plan["scene_intents"]),12)
+    def test_exact_source_anchor_not_fabricated(self):
+        raw=copy.deepcopy(self.raw);raw["blocks"][1]["evidence_ids"]=["E999"]
+        with self.assertRaisesRegex(ValueError,"anchor"):aa.dossier(raw,self.docs,self.now)
+    def test_retired_template_is_rejected(self):
+        raw=copy.deepcopy(self.raw);raw["blocks"][0]["text"]+=" Para entender o debate, vale começar pelo documento, não pela promessa."
+        with self.assertRaisesRegex(ValueError,"retired template"):aa.dossier(raw,self.docs,self.now)
+    def test_only_five_matrices_and_no_mandatory_question(self):
+        raw=copy.deepcopy(self.raw);raw["matrix"]="observacao_cotidiana"
+        with self.assertRaisesRegex(ValueError,"matrix"):aa.dossier(raw,self.docs,self.now)
+        from fatovia.reel_guided import MATRICES
+        for matrix in MATRICES:
+            raw["matrix"]=matrix
+            row=aa.dossier(raw,self.docs,self.now)
+            plan=ed.build(row,self.now)
+            self.assertEqual(plan["approach"],matrix)
+            self.assertEqual(plan["questions"],[])
+    def test_guard_never_sends_unattested_request(self):
+        call=Mock(side_effect=AssertionError("must not call"))
+        for env in ({}, {**self.env,"FREE_OVERRIDE":"false"},{**self.env,"FATOVIA_GEMINI_API_KEY":"other"}):
+            result=aa.author([self.doc],self.now,self.attestation,env,call)
+            self.assertEqual(result["api_calls"],0)
+            self.assertFalse(result["publish_allowed"])
+        call.assert_not_called()
+    def test_one_call_produces_private_dossier_not_approval(self):
+        call=Mock(return_value={"manuscripts":[self.raw],"rejected":[]})
+        result=aa.author([self.doc],self.now,self.attestation,self.env,call)
+        self.assertEqual(result["status"],"contextual_manuscripts_available",result)
+        self.assertEqual(result["api_calls"],1)
+        self.assertFalse(result["publish_allowed"])
+        self.assertEqual(len(result["candidates"]),1)
+        call.assert_called_once()
+    def test_unavailable_no_template_no_retry(self):
+        call=Mock(side_effect=ValueError("HTTP 429"))
+        result=aa.author([self.doc],self.now,self.attestation,self.env,call)
+        self.assertEqual(result["status"],"author_unavailable")
+        self.assertEqual(result["candidates"],[])
+        call.assert_called_once()
+    def test_persisted_dossier_source_is_rechecked(self):
+        row=aa.dossier(self.raw,self.docs,self.now)
+        from unittest.mock import patch
+        source=row["sources"][0]
+        with patch("fatovia.evidence.verify_live",return_value=True):
+            self.assertTrue(ed.live_valid(ed.verify_source(source),source))
+        with patch("fatovia.evidence.verify_live",return_value=False):
+            self.assertFalse(ed.live_valid(ed.verify_source(source),source))
+    def test_complete_packet_not_truncated(self):
+        report={"candidates":[{"document":self.doc}]}
+        docs=aa.packet(report,self.now,live=lambda d:True)
+        self.assertEqual(docs[0]["summary"],self.doc["summary"])
+        self.assertEqual(aa.packet(report,self.now,live=lambda d:True,excluded={self.doc["id"]}),[])
+
+    def test_real_legacy_docket_support_list(self):
+        candidates=ed.load_docket()["candidates"]
+        legacy=[r for r in candidates if r["id"]=="rare-earths-value-chain"]
+        self.assertEqual(len(legacy),1)
+        self.assertIsInstance(legacy[0]["research_support"],list)
+        self.assertEqual(aa.persisted_source_ids(legacy),set())
+        row=aa.dossier(self.raw,self.docs,self.now)
+        self.assertEqual(aa.persisted_source_ids(legacy+[row]),{self.doc["id"]})
+    def test_malformed_adaptive_dossier_is_not_ignored(self):
+        for support in ([],None,{},{"document":{"id":self.doc["id"]}}):
+            with self.assertRaises(ValueError):
+                aa.persisted_source_ids([{"manuscript_origin":aa.REVISION,"research_support":support}])
+    def test_packet_only_cli_with_real_legacy_docket(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            (root/"research.json").write_text(json.dumps({"candidates":[{"document":self.doc}]}),encoding="utf-8")
+            original=aa.packet
+            with patch.object(aa,"now_local",return_value=self.now), patch.object(aa,"packet",wraps=lambda report,now,excluded: original(report,now,live=lambda d:True,excluded=excluded)), patch.object(aa,"author",side_effect=AssertionError("packet-only must not invoke model")), patch("sys.argv",["reel_adaptive_author","--out",tmp,"--packet-only"]):
+                aa.main()
+            report=json.loads((root/"adaptive_author_packet.json").read_text())
+            self.assertEqual(report["documents"][0]["id"],self.doc["id"])
+            result=json.loads((root/"adaptive_docket.json").read_text())
+            self.assertEqual(result["api_calls"],0)
+            self.assertEqual(result["guided_revision"],aa.GUIDED_REVISION)
+            self.assertEqual(result["evidence_scheme"],aa.EVIDENCE_SCHEME)
+            from fatovia import reel_factory
+            with patch("sys.argv",["reel_factory","--out",tmp]),patch.object(reel_factory,"now_local",return_value=self.now):
+                reel_factory.main()
+            self.assertFalse(json.loads((root/"factory_status.json").read_text())["publish_allowed"])
+
+    def test_transversal_handoff_from_author_to_publisher(self):
+        from fatovia.adaptive_contract import plan_hash,review_seal,queue_matches,policy_check
+        from fatovia.reel_editorial_readiness import bindings, criteria_for, REVISION, REVIEWER
+        from fatovia.engine import load
+        from fatovia.reel_art import scene_index
+        from fatovia.multiformat import reel_fingerprint
+        self.assertTrue(policy_check(load("data/multiformat_experiment.json")))
+        row=aa.dossier(self.raw,self.docs,self.now)
+        plan=ed.build(row,self.now)
+        with self.assertRaisesRegex(ValueError,"independent"):
+            review_seal(plan,[],self.now)
+        review={**bindings(plan),"revision":REVISION,"reviewer":REVIEWER,
+                "scope":"independent_pre_render","checked_at":self.now.isoformat(),
+                "decision":"approved","publish_allowed":False,
+                "criteria":{k:{"decision":"approved","quote":plan["hook"],
+                               "reason":"Synthetic fixture only; validates contract, not narrative quality."} for k in criteria_for(plan)}}
+        review["criteria"]["contextual_counterpoint"].update(applicability="applicable",perspectives_checked=[v["actor"] for v in plan["guided"]["counterpoint"]["views"]])
+        seal=review_seal(plan,[review],self.now)
+        self.assertEqual(seal["plan_sha256"],plan_hash(plan))
+        self.assertEqual(scene_index(plan,0),__import__("fatovia.reel_art",fromlist=["SCENE_INDEX"]).SCENE_INDEX[plan["shots"][0]["kind"]])
+        item={k:plan[k] for k in ("id","version","script_sha256","caption","manuscript_origin","voice","visual_revision")}
+        item.update(adaptive_handoff=seal,source_urls=[self.doc["source_url"]],video_path="docs/media/reels/test.mp4")
+        approval={"adaptive_handoff":seal}
+        self.assertTrue(queue_matches(item,approval,[review]))
+        self.assertFalse(queue_matches(item,approval,[]))
+        self.assertFalse(queue_matches({**item,"caption":"changed"},approval,[review]))
+        self.assertFalse(queue_matches(item,approval,[{**review,"decision":"rejected"}]))
+        tampered={**item,"adaptive_handoff":{**seal,"plan_sha256":"f"*64}}
+        self.assertFalse(queue_matches(tampered,approval,[review]))
+        self.assertNotEqual(reel_fingerprint(item),reel_fingerprint(tampered))
+        self.assertTrue(queue_matches({"id":"camara:123"},{},[]))
+        with self.assertRaises(ValueError):plan_hash({**plan,"scene_intents":["changed"]*12})
+
+    def test_provider_failure_classes_are_redacted_and_bounded(self):
+        import json
+        from unittest.mock import Mock
+        cases=[
+            (429,b'{"error":{"message":"secret-provider-body"}}',"author_http_error",429,None),
+            (200,b'not-json-secret-provider-body',"provider_envelope_json_invalid",None,None),
+            (200,b'{"candidates":[]}',"provider_candidate_missing_or_ambiguous",None,None),
+            (200,b'{"candidates":[{"finishReason":"MAX_TOKENS"}]}',"incomplete_author_response",None,"MAX_TOKENS"),
+            (200,b'{"candidates":[{"finishReason":"STOP","content":{"parts":[{"text":"secret-invalid-json"}]}}]}',"manuscript_json_invalid",None,None),
+        ]
+        for status,body,code,http,finish in cases:
+            with self.subTest(code=code):
+                response=Mock(status_code=status)
+                response.iter_content.return_value=[body]
+                post=Mock(return_value=response)
+                result=aa.author([self.doc],self.now,self.attestation,self.env,
+                    lambda docs,key:aa.request_model(docs,key,post))
+                self.assertEqual(result["status"],"author_unavailable")
+                self.assertEqual(result["error_code"],code)
+                self.assertEqual(result.get("http_status"),http)
+                self.assertEqual(result.get("finish_reason"),finish)
+                self.assertEqual(result["api_calls"],1)
+                self.assertFalse(result["publish_allowed"])
+                self.assertNotIn("secret",json.dumps(result))
+                response.close.assert_called_once()
+                post.assert_called_once()
+    def test_provider_valid_json_and_hidden_thought(self):
+        import json
+        from unittest.mock import Mock
+        expected={"manuscripts":[self.raw],"rejected":[]}
+        response=Mock(status_code=200)
+        response.iter_content.return_value=[json.dumps({"candidates":[{"finishReason":"STOP","content":{"parts":[{"thought":True,"text":"not JSON"},{"text":json.dumps(expected)}]}}]}).encode()]
+        post=Mock(return_value=response)
+        result=aa.author([self.doc],self.now,self.attestation,self.env,
+            lambda docs,key:aa.request_model(docs,key,post))
+        self.assertEqual(result["status"],"contextual_manuscripts_available",result)
+        self.assertEqual(result["api_calls"],1)
+        self.assertFalse(result["publish_allowed"])
+
+    def test_only_explicit_503_enables_one_free_alternative(self):
+        from unittest.mock import Mock
+        call=Mock(side_effect=[aa.AuthorResponseError("author_http_error",503),{"manuscripts":[self.raw],"rejected":[]}])
+        result=aa.author([self.doc],self.now,self.attestation,self.env,call)
+        self.assertEqual(result["status"],"contextual_manuscripts_available",result)
+        self.assertEqual(result["api_calls"],2)
+        self.assertEqual(result["attempted_models"],[aa.MODEL,aa.FALLBACK_MODEL])
+        self.assertEqual(result["model"],aa.FALLBACK_MODEL)
+        call.assert_called_with([self.doc],self.key,model=aa.FALLBACK_MODEL)
+        plan=ed.build(result["candidates"][0],self.now)
+        self.assertEqual(plan["author_model"],aa.FALLBACK_MODEL)
+        self.assertFalse(plan["publish_allowed"])
+    def test_two_503s_defer_without_retry_loop(self):
+        from unittest.mock import Mock
+        call=Mock(side_effect=aa.AuthorResponseError("author_http_error",503))
+        result=aa.author([self.doc],self.now,self.attestation,self.env,call)
+        self.assertEqual(result["api_calls"],2)
+        self.assertEqual(call.call_count,2)
+        self.assertEqual(result["http_status"],503)
+        self.assertEqual(result["candidates"],[])
+        self.assertFalse(result["publish_allowed"])
+    def test_fallback_does_not_trigger_on_auth_quota_or_bad_response(self):
+        from unittest.mock import Mock
+        for code in (400,401,403,429,500,504):
+            call=Mock(side_effect=aa.AuthorResponseError("author_http_error",code))
+            result=aa.author([self.doc],self.now,self.attestation,self.env,call)
+            self.assertEqual(result["api_calls"],1)
+            self.assertEqual(call.call_count,1)
+            self.assertEqual(result["http_status"],code)
+    def test_fallback_uses_exact_allowed_endpoint(self):
+        import json
+        from unittest.mock import Mock
+        response=Mock(status_code=200)
+        response.iter_content.return_value=[json.dumps({"candidates":[{"finishReason":"STOP","content":{"parts":[{"text":'{"manuscripts":[],"rejected":[]}'}]}}]}).encode()]
+        post=Mock(return_value=response)
+        aa.request_model([self.doc],self.key,post,model=aa.FALLBACK_MODEL)
+        self.assertTrue(post.call_args.args[0].endswith("/"+aa.FALLBACK_MODEL+":generateContent"))
+        self.assertNotIn("tools",post.call_args.kwargs["json"])
+        with self.assertRaises(ValueError):aa.request_model([self.doc],self.key,post,model="unauthorized-model")
+        self.assertEqual(post.call_count,1)
+
+    def test_contextual_counterpoint_required_and_no_false_equivalence(self):
+        raw=copy.deepcopy(self.raw)
+        raw["blocks"][4]["role"]="consequence";raw["blocks"][4].pop("actor")
+        with self.assertRaisesRegex(ValueError,"distinct views"):aa.dossier(raw,self.docs,self.now)
+        raw=copy.deepcopy(self.raw)
+        raw["counterpoint"]={"status":"insufficient_evidence","reason":"Não temos documentação suficiente para a segunda perspectiva.","views":[]}
+        with self.assertRaisesRegex(ValueError,"needs more evidence"):aa.dossier(raw,self.docs,self.now)
+        raw=copy.deepcopy(self.raw)
+        raw["counterpoint"]={"status":"not_applicable","reason":"A pauta explica um procedimento e não uma controvérsia substantiva.","views":[]}
+        for i in (3,4):
+            raw["blocks"][i]["role"]="consequence";raw["blocks"][i].pop("actor")
+        plan=ed.build(aa.dossier(raw,self.docs,self.now),self.now)
+        self.assertEqual(plan["guided"]["counterpoint"]["status"],"not_applicable")
+    def test_no_perspective_hidden_only_in_metadata(self):
+        raw=copy.deepcopy(self.raw)
+        raw["blocks"][3]["role"]="context"
+        with self.assertRaisesRegex(ValueError,"actor must belong"):aa.dossier(raw,self.docs,self.now)
+        raw=copy.deepcopy(self.raw);raw["blocks"][3]["evidence_ids"]=[]
+        with self.assertRaisesRegex(ValueError,"source anchor"):aa.dossier(raw,self.docs,self.now)
+    def test_old_adaptive_schema_not_new_production_manuscript(self):
+        with self.assertRaisesRegex(ValueError,"matrix"):
+            aa.dossier({"source_id":self.doc["id"],"beats":["legacy"]*12},self.docs,self.now)
+    def test_independent_counterpoint_gate(self):
+        from fatovia.reel_editorial_readiness import bindings,criteria_for,assess,REVISION,REVIEWER
+        plan=ed.build(aa.dossier(self.raw,self.docs,self.now),self.now)
+        review={**bindings(plan),"revision":REVISION,"reviewer":REVIEWER,"scope":"independent_pre_render",
+                "checked_at":self.now.isoformat(),"decision":"approved","publish_allowed":False,
+                "criteria":{k:{"decision":"approved","quote":plan["hook"],"reason":"Synthetic fixture tests the review contract, not editorial quality."} for k in criteria_for(plan)}}
+        self.assertFalse(assess(plan,[review],self.now)["render_allowed"])
+        review["criteria"]["contextual_counterpoint"].update(applicability="applicable",perspectives_checked=[v["actor"] for v in plan["guided"]["counterpoint"]["views"]])
+        self.assertTrue(assess(plan,[review],self.now)["render_allowed"])
+        review["criteria"]["contextual_counterpoint"]["decision"]="rejected";review["decision"]="rejected"
+        self.assertFalse(assess(plan,[review],self.now)["render_allowed"])
+
+    def test_numbered_spans_exact_and_no_fabricated_anchors(self):
+        from fatovia.reel_guided import source_spans
+        spans=source_spans(self.doc)
+        self.assertGreaterEqual(len(spans),3)
+        self.assertTrue(all(s in self.doc["summary"] for s in spans.values()))
+        plan=ed.build(aa.dossier(self.raw,self.docs,self.now),self.now)
+        for block in plan["guided"]["blocks"]:
+            self.assertEqual(block["anchors"],[spans[k] for k in block["evidence_ids"]])
+        raw=copy.deepcopy(self.raw);raw["blocks"][1]["anchors"]=["invented"]
+        with self.assertRaisesRegex(ValueError,"source anchor"):aa.dossier(raw,self.docs,self.now)
+        raw=copy.deepcopy(self.raw);raw["blocks"][1]["evidence_ids"]=[]
+        with self.assertRaisesRegex(ValueError,"source anchor"):aa.dossier(raw,self.docs,self.now)
+    def test_numbered_spans_sent_with_complete_document(self):
+        import json
+        response=Mock(status_code=200)
+        response.iter_content.return_value=[json.dumps({"candidates":[{"finishReason":"STOP","content":{"parts":[{"text":json.dumps({"manuscripts":[self.raw],"rejected":[]})}]}}]}).encode()]
+        post=Mock(return_value=response)
+        result=aa.author([self.doc],self.now,self.attestation,self.env,lambda docs,key:aa.request_model(docs,key,post))
+        self.assertEqual(result["status"],"contextual_manuscripts_available",result)
+        packet=json.loads(post.call_args.kwargs["json"]["contents"][0]["parts"][0]["text"])
+        self.assertEqual(packet["document"]["summary"],self.doc["summary"])
+        self.assertTrue(all(s in self.doc["summary"] for s in packet["source_spans"].values()))
+
+    def test_counterpoint_index_is_compiled_not_authored(self):
+        from fatovia.adaptive_contract import plan_hash
+        plan=ed.build(aa.dossier(self.raw,self.docs,self.now),self.now)
+        expected=[{"actor":"Vítimas de acidentes","block":3},{"actor":"Pessoas que utilizam medicamentos","block":4}]
+        self.assertEqual(plan["guided"]["counterpoint"]["views"],expected)
+        # A stray one-based/invalid provider index never substitutes for the authored actor.
+        raw=copy.deepcopy(self.raw);raw["counterpoint"]["views"]=[{"actor":"invented","block":999}]
+        other=ed.build(aa.dossier(raw,self.docs,self.now),self.now)
+        self.assertEqual(other["guided"]["counterpoint"]["views"],expected)
+        tampered=copy.deepcopy(plan);tampered["guided"]["counterpoint"]["views"][0]["block"]=4
+        with self.assertRaises(ValueError):plan_hash(tampered)
+        raw=copy.deepcopy(self.raw);raw["blocks"][4]["actor"]=raw["blocks"][3]["actor"]
+        with self.assertRaisesRegex(ValueError,"duplicate counterpoint actor"):aa.dossier(raw,self.docs,self.now)
+        raw=copy.deepcopy(self.raw);raw["blocks"][4].pop("actor")
+        with self.assertRaisesRegex(ValueError,"actor required"):aa.dossier(raw,self.docs,self.now)
+        raw=copy.deepcopy(self.raw);raw["blocks"][0]["actor"]="not a perspective"
+        with self.assertRaisesRegex(ValueError,"actor must belong"):aa.dossier(raw,self.docs,self.now)
+
+    def test_reject_actual_unbound_group_attribution(self):
+        from fatovia.reel_guided import reject_unbound_attribution
+        for text in ("Governistas argumentam que a pausa alivia o caixa dos estados.", "Gestores fiscais apontam que adiar pagamentos pode transferir o peso financeiro."):
+            with self.assertRaisesRegex(ValueError,"unsupported group attribution"):
+                reject_unbound_attribution(text,["suspender pelo prazo de 12 meses"])
+        reject_unbound_attribution("A pausa poderia aliviar o caixa dos estados, a depender das condições.",["suspender pelo prazo de 12 meses"])
+
+    def test_word_budget_reports_observed_length(self):
+        from fatovia.reel_guided import segment
+        with self.assertRaisesRegex(ValueError,"80 words; allowed"):
+            segment([{"text":" ".join(["palavra"]*20)} for _ in range(4)])
+
+    def test_missing_perspectives_diagnostic(self):
+        raw=copy.deepcopy(self.raw)
+        for block in raw["blocks"]:
+            if block["role"]=="perspective":
+                block["role"]="consequence";block.pop("actor",None)
+        with self.assertRaisesRegex(ValueError,"found 0 perspective blocks"):
+            aa.dossier(raw,self.docs,self.now)
+
+    def test_compact_paired_transport_preserves_all_words_and_order(self):
+        raw=copy.deepcopy(self.raw);blocks=raw.pop("blocks");cp=raw.pop("counterpoint")
+        raw.update(before=blocks[:3],perspectives=[{k:v for k,v in x.items() if k!="role"} for x in blocks[3:5]],after=blocks[5:],counterpoint_reason=cp["reason"])
+        plan=ed.build(aa.dossier(raw,self.docs,self.now),self.now)
+        original=ed.build(aa.dossier(self.raw,self.docs,self.now),self.now)
+        self.assertEqual(plan,original)
+        raw["perspectives"].pop()
+        with self.assertRaisesRegex(ValueError,"paired perspectives required"):aa.dossier(raw,self.docs,self.now)
+    def test_schema_is_sent_without_extra_provider_calls(self):
+        import json
+        from fatovia.author_schema import reel_schema
+        response=Mock(status_code=200)
+        response.iter_content.return_value=[json.dumps({"candidates":[{"finishReason":"STOP","content":{"parts":[{"text":json.dumps({"manuscripts":[self.raw],"rejected":[]})}]}}]}).encode()]
+        post=Mock(return_value=response)
+        result=aa.author([self.doc],self.now,self.attestation,self.env,lambda docs,key:aa.request_model(docs,key,post))
+        self.assertEqual(result["status"],"contextual_manuscripts_available")
+        self.assertEqual(post.call_count,1)
+        self.assertEqual(post.call_args.kwargs["json"]["generationConfig"]["responseJsonSchema"],reel_schema())

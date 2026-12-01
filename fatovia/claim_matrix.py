@@ -13,6 +13,9 @@ def digest(value):
     return hashlib.sha256(json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(",",":")).encode()).hexdigest()
 
 def build(item):
+    if item.get("guided_carousel") is not None:
+        from .carousel_guided import matrix
+        return matrix(item,item["guided_carousel"])
     if str(item.get("id","")).startswith("civic:"):
         from .civic import matrix
         return matrix(item)

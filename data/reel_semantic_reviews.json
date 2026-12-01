@@ -1,0 +1,163 @@
+{
+  "revision": "semantic-review-contract-v1",
+  "reviews": [
+    {
+      "id": "reel:camara-2660024",
+      "version": "5e73bc38c1ee0b",
+      "script_sha256": "fd45349fee07e5929bf8028250e2f4a6c42c0d6319c5075a363bcc3e916419ed",
+      "caption_sha256": "3f5b5538993793d8b5c80cfa504e7d1229ecf62f95c82922868a13ed74715125",
+      "source_sha256": "3a28736db9619d42f5838873071047a1c3ee9836cacef438c16191728afd8507",
+      "revision": "semantic-review-contract-v1",
+      "reviewer": "fatovia_supervisor",
+      "scope": "independent_pre_render",
+      "checked_at": "2026-12-01T11:14:00+00:00",
+      "decision": "rejected",
+      "publish_allowed": false,
+      "review_provenance": {
+        "run_id": 46633375413,
+        "artifact_id": 15481460958,
+        "artifact_sha256": "8aa69df8aa81c1c9306d1c3107095b5bc9f67e194718817291bf2bc1ae78c007",
+        "method": "interactive independent inspection of rule-generated manuscript by supervising assistant; source snapshot and runner documentary evidence checked; live source inaccessible to independent browser"
+      },
+      "criteria": {
+        "factual_accuracy": {
+          "decision": "rejected",
+          "quote": "Um trecho da ementa diz:",
+          "reason": "A citação corresponde ao snapshot, mas termina no meio da identificação de um tributo e omite a medida tributária efetiva; a consulta externa independente à fonte integral também não foi concluída."
+        },
+        "neutrality": {
+          "decision": "approved",
+          "quote": "A ementa não comprova aprovação, vigência ou resultados.",
+          "reason": "O texto evita atribuir intenções partidárias e não apresenta a proposição como resultado já confirmado; aprovação restrita ao aspecto de neutralidade textual."
+        },
+        "specific_explanation": {
+          "decision": "rejected",
+          "quote": "Não basta conhecer o objetivo: é preciso entender as regras de implementação.",
+          "reason": "O roteiro não informa a elevação do crédito presumido nem o diferimento propostos para operações de resíduos sólidos, apesar de ambos constarem no snapshot."
+        },
+        "narrative_quality": {
+          "decision": "rejected",
+          "quote": "O número do projeto permite acompanhar o texto e suas mudanças na fonte oficial.",
+          "reason": "A narrativa usa frases burocráticas intercambiáveis entre projetos e não desenvolve mecanismo, consequências possíveis ou ligação concreta com o cotidiano."
+        },
+        "balanced_questions": {
+          "decision": "rejected",
+          "quote": "Quem poderia ficar de fora da medida?",
+          "reason": "As perguntas são abertas e não partidárias, porém genéricas; não relacionam os agentes, condições e incentivos previstos especificamente neste projeto."
+        },
+        "source_context": {
+          "decision": "rejected",
+          "quote": "O documento, sozinho, não diz se a medida ainda está em discussão ou já entrou em vigor.",
+          "reason": "O snapshot registra apresentação em 25/11/2026 e descreve o objeto tributário específico; o roteiro não usa esse contexto disponível e a fonte integral não pôde ser consultada independentemente."
+        }
+      }
+    },
+    {
+      "id": "reel:camara-2660560",
+      "version": "01e81ecb183f84",
+      "script_sha256": "e711e3cf3d827f04814f3f20478fd041dc74b83175de7e2135344951382faa21",
+      "caption_sha256": "7e06a35f98b2e2ecfbe40341adf0bcce427d630b46d21f573e2760c2caf870d9",
+      "source_sha256": "99fb6d81e5f2375bcd244b8137332b56f9dd3b92380365f640abc9b6489bac23",
+      "revision": "semantic-review-contract-v1",
+      "reviewer": "fatovia_supervisor",
+      "scope": "independent_pre_render",
+      "checked_at": "2026-12-01T11:19:37.621Z",
+      "decision": "rejected",
+      "publish_allowed": false,
+      "review_provenance": {
+        "run_id": 46634643098,
+        "artifact_id": 15480167817,
+        "artifact_sha256": "2a2865b788f6df10f93c367a156ed591c2ce58bad2f196081b9d180df5517765",
+        "method": "interactive independent inspection of downloaded artifact and source snapshot; not a scheduled supervisor run; live external source not independently verified"
+      },
+      "criteria": {
+        "factual_accuracy": {
+          "decision": "rejected",
+          "quote": "O que muda entre uma promessa de atendimento e o acesso real?",
+          "reason": "A abertura sugere uma pauta de acesso a atendimento, mas o texto-fonte do artefato trata de condução de veículos sob influência de substâncias e aumento de penas."
+        },
+        "neutrality": {
+          "decision": "approved",
+          "quote": "A ementa não comprova aprovação, vigência ou resultados.",
+          "reason": "Não há afirmação partidária nem atribuição de intenção política no roteiro; esta aprovação limita-se à neutralidade textual."
+        },
+        "specific_explanation": {
+          "decision": "rejected",
+          "quote": "Esse texto descreve o objeto da proposição, não demonstra seus resultados.",
+          "reason": "O roteiro não descreve a alteração pretendida nem as circunstâncias em que as penas de homicídio e lesão corporal seriam elevadas, embora constem do snapshot."
+        },
+        "narrative_quality": {
+          "decision": "rejected",
+          "quote": "O número do projeto permite acompanhar o texto e suas mudanças na fonte oficial.",
+          "reason": "Frase burocrática intercambiável entre proposições, sem mecanismo, contexto cotidiano ou progressão narrativa específica."
+        },
+        "balanced_questions": {
+          "decision": "rejected",
+          "quote": "Como seria garantido o acesso ao atendimento?",
+          "reason": "A pergunta não corresponde à matéria legislativa sobre trânsito e capacidade de condução; não promove reflexão pertinente sobre o objeto."
+        },
+        "source_context": {
+          "decision": "rejected",
+          "quote": "para dispor sobre a direção de veículos sob a",
+          "reason": "A citação termina em uma expressão incompleta e elimina a condição central da proposta; a consulta independente da íntegra externa ainda não foi realizada."
+        }
+      }
+    },
+    {
+      "revision": "semantic-review-contract-v1",
+      "reviewer": "fatovia_supervisor",
+      "scope": "independent_pre_render",
+      "checked_at": "2026-12-01T21:05:58+00:00",
+      "publish_allowed": false,
+      "id": "reel:editorial-camara-2660269",
+      "version": "f9868609ddd428",
+      "plan_sha256": "8b40e499fd51c1cd8797f63610099e9dd5e6ab70e9db37125323284cd284b1db",
+      "script_sha256": "f800e10f1209445760a6bbc7aaa378ea46a979cf4139433b45cc78f6b74b5486",
+      "caption_sha256": "7e585066809dfb2367845f8bf5138a8a31594d76b06e729c564d761172010536",
+      "source_sha256": "79519448d12790c264a7962bf21a2c18a91b00b466782805106bb16275cc9c2a",
+      "decision": "rejected",
+      "criteria": {
+        "factual_accuracy": {
+          "decision": "rejected",
+          "quote": "Governistas argumentam que a pausa alivia o caixa dos estados,",
+          "reason": "A ementa não documenta declarações de governistas nem comprova disponibilidade para despesas essenciais."
+        },
+        "neutrality": {
+          "decision": "rejected",
+          "quote": "gestores fiscais apontam que adiar pagamentos pode transferir o peso financeiro",
+          "reason": "Atribuição a grupo sem evidência, embora o risco possa ser apresentado condicionalmente."
+        },
+        "specific_explanation": {
+          "decision": "approved",
+          "quote": "Projeto em estágio inicial de tramitação na Câmara propõe pausar por doze meses",
+          "reason": "O mecanismo de suspensão por doze meses no Propag consta expressamente na ementa."
+        },
+        "narrative_quality": {
+          "decision": "rejected",
+          "quote": "O Projeto de Lei Complementar 322 altera regras recentes",
+          "reason": "A abertura burocrática não conecta a proposta a uma situação cotidiana nem cria curiosidade."
+        },
+        "balanced_questions": {
+          "decision": "approved",
+          "quote": "Caso a proposta avance,",
+          "reason": "Não há pergunta obrigatória nem indução explícita à tomada de partido nesta frase."
+        },
+        "source_context": {
+          "decision": "approved",
+          "quote": "Projeto em estágio inicial de tramitação na Câmara",
+          "reason": "A legenda distingue proposta em tramitação de lei vigente."
+        },
+        "contextual_counterpoint": {
+          "decision": "rejected",
+          "quote": "Governistas argumentam que a pausa alivia o caixa dos estados,",
+          "reason": "Duas consequências possíveis foram convertidas em opiniões atribuídas a atores não documentados na ementa.",
+          "applicability": "applicable",
+          "perspectives_checked": [
+            "Governos Estaduais",
+            "Especialistas Fiscais"
+          ]
+        }
+      }
+    }
+  ]
+}

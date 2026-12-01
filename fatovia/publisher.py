@@ -95,7 +95,8 @@ def marker(item):
     base=f'ID editorial: {item["id"]}/{item["version"]}'
     from .premium_carousel import REVISION as PREMIUM
     revision=item.get("template_revision")
-    return base+"/"+revision if revision in ("didactic-v4",PREMIUM) else base
+    from .carousel_guided import REVISION as GUIDED
+    return base+"/"+revision if revision in ("didactic-v4",PREMIUM,GUIDED) else base
 
 
 def choose_due(state, now, approval_check=None, pilot_window=False):
@@ -146,6 +147,10 @@ def isolate_rejected(state, now, report):
         if len(rows)!=1 or rows[0].get("decision")!="rejected" or not rows[0].get("issues"):
             continue
         row=rows[0]
+        from .carousel_guided import REVISION as GUIDED
+        if item.get("template_revision")==GUIDED:
+            from .evidence import fingerprint
+            if row.get("content_sha256")!=fingerprint(item):continue
         try:
             checked=datetime.fromisoformat(row["checked_at"])
             if not 0 <= (now-checked).total_seconds() <= 86400:

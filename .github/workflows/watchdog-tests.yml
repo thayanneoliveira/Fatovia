@@ -1,8 +1,11 @@
 name: FatoVia | Watchdog tests
 on:
+  pull_request:
+    branches: [main]
+    paths: ['watchdog/**', 'fatovia/adaptive_contract.py', 'data/multiformat_experiment.json', 'fatovia/multiformat.py', '.github/workflows/watchdog-tests.yml']
   push:
     branches: [main, fix/publish-transaction-recovery-20261129, fix/watchdog-premium-carousel-20261129, fix/autonomy-chain-20261127, fix/reel-factory-recovery-20261127, fix/gemini-free-tier-attestation-20261127]
-    paths: ["watchdog/**", ".github/workflows/watchdog-tests.yml", "fatovia/premium_carousel.py", "fatovia/multiformat.py"]
+    paths: ["watchdog/**", ".github/workflows/watchdog-tests.yml", "fatovia/premium_carousel.py", "fatovia/multiformat.py", "fatovia/adaptive_contract.py", "data/multiformat_experiment.json"]
   workflow_dispatch:
 permissions:
   contents: read

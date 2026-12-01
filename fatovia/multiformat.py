@@ -116,6 +116,8 @@ def reel_qualified(item):
             (item.get("voice"),item.get("visual_revision")) in (("Santa-R-1.0","V5"),("Algenib","V6")))
 def reel_fingerprint(item):
     keys=("id","version","caption","video_path","voice","visual_revision","source_urls","script_sha256")
+    from .adaptive_contract import adaptive
+    if adaptive(item):keys+=("manuscript_origin","adaptive_handoff")
     return hashlib.sha256(json.dumps({k:item[k] for k in keys},sort_keys=True,ensure_ascii=False,separators=(",",":")).encode()).hexdigest()
 def owner_authorized(item, policy):
     """Owner's per-content scope is necessary, never sufficient, for publication."""
@@ -169,7 +171,9 @@ def allowed(state,item,now,policy=None):
             # Independent auditor reconstructs actual final card with approved logo, checks live evidence,
             # then binds both the source-content seal and exact rendered bytes.
             from .premium_carousel import REVISION as PREMIUM
-            if item.get("template_revision")!=PREMIUM or not approved(item,now):return False
+            from .carousel_guided import REVISION as GUIDED, enabled
+            allowed_revision=GUIDED if enabled(p) else PREMIUM
+            if item.get("template_revision")!=allowed_revision or not approved(item,now):return False
             report=json.loads(Path("data/editorial_audit.json").read_text(encoding="utf-8"))
             reviews=[r for r in report["reviews"] if (r["id"],r["version"])==(item["id"],item["version"])]
             return len(reviews)==1 and reviews[0].get("logo_sha256")==logo["sha256"] and reviews[0].get("closing_media_sha256")==inspect_files(item)[-1]
@@ -202,6 +206,11 @@ def allowed(state,item,now,policy=None):
         rows=[r for r in p["approved_items"] if (r["id"],r["version"],r["format"])==(item["id"],item["version"],fmt)]
         if len(rows)!=1:return False
         r=rows[0]
+        from .adaptive_contract import adaptive, queue_matches, policy_check
+        if adaptive(item):
+            from .reel_editorial_readiness import load_reviews
+            policy_check(p)
+            if not queue_matches(item,r,load_reviews()):return False
         checked=datetime.fromisoformat(r["checked_at"])
         if not checked<=now or r["logo_sha256"]!=logo["sha256"] or r["closing_review"]!="approved":return False
         if not reel_qualified(item) or not item.get("source_urls") or not valid_hash(item.get("script_sha256")):return False

@@ -1,0 +1,141 @@
+"""FatoVia clean, continuous carousel contract. Author does not approve.
+Seven cards, versioned private narrative, independent semantic and exact JPEG gates.
+"""
+import json,hashlib,copy,re
+from datetime import datetime
+from pathlib import Path
+from .reel_guided import source_spans,reject_unbound_attribution
+REVISION="guided-carousel-v2"
+REVIEW="carousel-semantic-v1"
+MATRICES=("cotidiano_politica","quebra_percepcao","perspectivas","descoberta","explicacao_legislativa")
+ROLES=("hook","context","mechanism","policy","consequence","perspective","limit","reflection","closing")
+CRITERIA=("factual_accuracy","neutrality","continuity","clarity","one_idea_per_card","contextual_counterpoint","visual_relevance","closing")
+DRAFTS=Path("data/carousel_guided_drafts.json")
+REVIEWS=Path("data/carousel_semantic_reviews.json")
+MEDIA_REVIEWS=Path("data/carousel_visual_reviews.json")
+VISUAL_CONTRACT="carousel-visual-v1"
+def sha(x):
+    return hashlib.sha256(json.dumps(x,ensure_ascii=False,sort_keys=True,separators=(",",":")).encode()).hexdigest()
+def read(path,key):
+    if not Path(path).is_file():return []
+    d=json.loads(Path(path).read_text(encoding="utf-8"))
+    if d.get("revision")!=REVISION or not isinstance(d.get(key),list):raise ValueError("invalid carousel ledger")
+    return d[key]
+def enabled(policy):
+    return policy.get("autonomy_contract",{}).get("carousel_narrative",{}).get("status")=="enabled_after_ci"
+def source(item):
+    d={k:item.get(k) for k in ("id","version","title","summary","stage","stage_date","source_url","public_url","observation")}
+    return d
+def catalog(item):
+    d={k:{"excerpt":v,"url":item["source_url"]} for k,v in source_spans(item).items()}
+    if str(item["id"]).startswith("civic:"):
+        from .civic import cards,METHODS,key
+        for i,(head,body,_) in enumerate(cards(item),1):
+            d["C"+str(i)]={"excerpt":head+" | "+body,"url":METHODS[key(item)],"kind":"controlled_explanation"}
+    else:
+        d["S1"]={"excerpt":item["title"]+" | "+item["stage_date"]+" | "+item["stage"],"url":item["source_url"],"kind":"procedural_record"}
+    return d
+def clean(x,lo,hi,words=None):
+    return isinstance(x,str) and lo<=len(x)<=hi and x==x.strip() and not re.search(r"[\r\n]",x) and (words is None or len(x.split())<=words)
+def validate(item,draft):
+    if not isinstance(draft,dict) or draft.get("revision")!=REVISION or draft.get("source_sha256")!=sha(source(item)) or draft.get("id")!=item["id"] or draft.get("version")!=item["version"] or draft.get("publish_allowed") is not False:raise ValueError("carousel source or revision mismatch")
+    if draft.get("matrix") not in MATRICES or not clean(draft.get("matrix_reason"),12,300):raise ValueError("carousel matrix")
+    cards=draft.get("cards"); evidence=catalog(item)
+    if not isinstance(cards,list) or len(cards)!=7:raise ValueError("seven cards required")
+    for i,c in enumerate(cards):
+        if not isinstance(c,dict) or c.get("role") not in ROLES:raise ValueError("carousel role")
+        if (i==0)!=(c["role"]=="hook") or (i==6)!=(c["role"]=="closing"):raise ValueError("carousel opening/closing")
+        if not clean(c.get("label"),3,32,5) or not clean(c.get("headline"),8,90,15) or not clean(c.get("body"),0 if i==6 else 12,210,32):raise ValueError("carousel text budget")
+        ids=c.get("evidence_ids")
+        if not isinstance(ids,list) or not 1<=len(ids)<=4 or any(not isinstance(k,str) or k not in evidence for k in ids) or len(set(ids))!=len(ids):raise ValueError("carousel evidence IDs")
+        reject_unbound_attribution(c["headline"]+" "+c["body"],[evidence[k]["excerpt"] for k in ids])
+        if item["id"].startswith("civic:") and c["role"] in ("mechanism","policy","consequence","perspective") and not any(k.startswith("C") for k in ids):
+            raise ValueError("civic explanation must reference specific controlled context, not just observation")
+        visual=c.get("visual")
+        if not isinstance(visual,dict) or visual.get("kind") not in ("none","comparison","flow"):raise ValueError("carousel visual type")
+        if visual["kind"]=="none":
+            if visual.get("labels",[])!=[]:raise ValueError("unnecessary visual labels")
+        else:
+            labels=visual.get("labels")
+            if not isinstance(labels,list) or len(labels)!=2 or any(not clean(v,2,32,5) for v in labels) or labels[0]==labels[1]:raise ValueError("carousel visual labels")
+            if not clean(visual.get("purpose"),12,180):raise ValueError("carousel visual purpose")
+    if not any(c["role"] in ("mechanism","policy") for c in cards[1:6]):raise ValueError("specific mechanism missing")
+    if len({c["headline"].casefold() for c in cards})!=7:raise ValueError("repeated headline")
+    cp=draft.get("counterpoint")
+    if not isinstance(cp,dict) or cp.get("status") not in ("applicable","not_applicable") or not clean(cp.get("reason"),20,450):raise ValueError("counterpoint insufficient or unjustified")
+    if cp["status"]=="applicable":
+        if not any(c["role"]=="perspective" for c in cards[1:6]):raise ValueError("counterpoint must be narrated, not merely a procedural limit")
+        if not any(c["role"] in ("mechanism","consequence","policy","perspective") for c in cards[1:6]):raise ValueError("counterpoint needs mechanism")
+    for k in ("save_cta","share_cta"):
+        if not clean(draft.get(k),12,115,19):raise ValueError("CTA budget")
+    if not clean(draft.get("caption_context"),30,650,100):raise ValueError("complementary caption required")
+    return draft
+def bind(item,draft):
+    validate(item,draft)
+    return {"id":item["id"],"version":item["version"],"draft_sha256":sha(draft),"source_sha256":sha(source(item))}
+def assessment(item,draft,now,reviews=None):
+    binding=bind(item,draft)
+    rows=[r for r in (read(REVIEWS,"reviews") if reviews is None else reviews) if all(r.get(k)==v for k,v in binding.items())]
+    if not rows:return "pending_independent_semantic_review"
+    try:
+        if len(rows)!=1:raise ValueError("ambiguous review")
+        r=rows[0]
+        if r.get("reviewer")!="fatovia_supervisor" or r.get("contract")!=REVIEW or r.get("publish_allowed") is not False:raise ValueError("reviewer")
+        checked=datetime.fromisoformat(r["checked_at"])
+        if checked.tzinfo is None or checked>now:raise ValueError("timestamp")
+        criteria=r["criteria"]; checks=r["cards"]
+        if set(criteria)!=set(CRITERIA) or len(checks)!=7:raise ValueError("criteria or cards")
+        corpus=" ".join(c["headline"]+" "+c["body"] for c in draft["cards"])+" "+draft["caption_context"]+" "+draft["save_cta"]+" "+draft["share_cta"]
+        def valid(x,text):
+            return x.get("decision") in ("approved","rejected") and clean(x.get("quote"),8,220) and x["quote"] in text and clean(x.get("reason"),25,650)
+        if any(not valid(x,corpus) for x in criteria.values()):raise ValueError("criterion evidence")
+        for i,(card,check) in enumerate(zip(draft["cards"],checks),1):
+            if check.get("card")!=i or not valid(check,card["headline"]+" "+card["body"]):raise ValueError("card evidence")
+        if criteria["contextual_counterpoint"].get("applicability")!=draft["counterpoint"]["status"]:raise ValueError("counterpoint review")
+        ok=all(x["decision"]=="approved" for x in list(criteria.values())+checks)
+        if r["decision"]!=("approved" if ok else "rejected"):raise ValueError("inconsistent verdict")
+        return "semantic_approved" if ok else "semantic_rejected"
+    except (ValueError,KeyError,TypeError,AttributeError):return "invalid_independent_review"
+def select(item,now,drafts=None,reviews=None):
+    rows=[d for d in (read(DRAFTS,"drafts") if drafts is None else drafts) if d.get("id")==item["id"] and d.get("version")==item["version"] and d.get("source_sha256")==sha(source(item))]
+    for d in reversed(rows):
+        try:
+            if assessment(item,d,now,reviews)=="semantic_approved":return d
+        except (ValueError,KeyError,TypeError):continue
+    return None
+def caption(item,d):
+    civic=item["id"].startswith("civic:")
+    context="Fonte oficial: "+item["public_url"]+"\nAPI: "+item["source_url"]
+    if civic:
+        from .civic import METHODS,key
+        context+="\nMetodologia: "+METHODS[key(item)]
+    else:context+="\n"+item["title"]+" | Registro de "+item["stage_date"]+". Proposta não equivale a lei vigente."
+    return d["cards"][0]["headline"]+"\n\n"+d["caption_context"]+"\n\n"+d["save_cta"]+" "+d["share_cta"]+"\n\n"+context+"\nID editorial: "+item["id"]+"/"+item["version"]+"/"+REVISION+"\n#FatoVia #Cidadania #PoliticasPublicas"
+def matrix(item,d):
+    validate(item,d)
+    evidence=catalog(item)
+    return {"policy":REVISION,"document_id":item["id"],"version":item["version"],"draft_sha256":sha(d),"entries":[{"location":"card_%02d"%i,"text":c["headline"]+" | "+c["body"],"visual":c["visual"],"evidence":[evidence[k] for k in c["evidence_ids"]]} for i,c in enumerate(d["cards"],1)],"caption":caption(item,d),"limitation":"Literal source binding is not entailment; independent semantic review required."}
+
+def media_assessment(item,hashes,now,reviews=None):
+    """Independent review of actual card bytes, not a claim that reconstruction proves quality."""
+    binding={**bind(item,item["guided_carousel"]),"card_sha256":hashes}
+    rows=[r for r in (read(MEDIA_REVIEWS,"reviews") if reviews is None else reviews) if all(r.get(k)==v for k,v in binding.items())]
+    if not rows:return "pending_independent_visual_review"
+    try:
+        if len(rows)!=1:raise ValueError("ambiguous visual review")
+        r=rows[0]
+        if r.get("reviewer")!="fatovia_supervisor" or r.get("contract")!=VISUAL_CONTRACT or r.get("publish_allowed") is not False:raise ValueError("visual reviewer")
+        stamp=datetime.fromisoformat(r["checked_at"])
+        if stamp.tzinfo is None or stamp>now:raise ValueError("timestamp")
+        checks=r["cards"]
+        if len(hashes)!=7 or len(checks)!=7:raise ValueError("visual cards")
+        for i,(x,h) in enumerate(zip(checks,hashes),1):
+            if x.get("card")!=i or x.get("sha256")!=h or not clean(x.get("reason"),25,650):raise ValueError("visual card evidence")
+            if any(type(x.get(k)) is not bool for k in ("complete_text","legible","no_overlap","explanatory_visual")):raise ValueError("visual criteria")
+        ok=all(x[k] for x in checks for k in ("complete_text","legible","no_overlap","explanatory_visual"))
+        if r.get("decision")!=("approved" if ok else "rejected"):raise ValueError("visual decision")
+        return "visual_approved" if ok else "visual_rejected"
+    except (ValueError,KeyError,TypeError,AttributeError):return "invalid_independent_visual_review"
+
+def attempted(item,jobs):
+    return sum(any(sha(d)==sha(source(item)) for d in j.get("documents",[])) for j in jobs)
