@@ -22,6 +22,14 @@ def release(bundle,review,stage,now=None,source_check=verify_live,editorial_chec
     policy=load("data/multiformat_experiment.json")
     if plan.get("id") in (policy.get("owner_per_content_authorization") or {}).get("excluded_ids",[]):raise ValueError("manual-only or excluded reel")
     reconstruct(plan,now)
+    from .adaptive_contract import adaptive, review_seal, policy_check
+    from .reel_editorial_readiness import load_reviews
+    handoff=None
+    if adaptive(plan):
+        policy_check(policy)
+        handoff=review_seal(plan,load_reviews(),now)
+        if report.get("adaptive_handoff")!=handoff:
+            raise ValueError("adaptive render provenance mismatch")
     item=plan["source"]
     file=bundle/"reel.mp4";digest=sha(file);state=load("data/state.json")
     if not (review.get("reviewer") and review.get("scope")=="independent_final_media" and all(review.get(k)=="approved" for k in REVIEWS)
@@ -48,6 +56,7 @@ def release(bundle,review,stage,now=None,source_check=verify_live,editorial_chec
         return {"status":"host_staged","path":str(path),"sha256":digest}
     if not mf.safe_file(path,"docs/media/reels") or sha(path)!=digest:raise ValueError("not hosted locally")
     ready={"id":ident,"version":ver,"format":"reel","status":"ready","caption":plan["caption"],"voice":"Algenib","visual_revision":"V6","source_urls":[s["url"] for s in plan["sources"]],"script_sha256":plan["script_sha256"],"video_sha256":digest,"video_path":str(path),"topics":item["topics"],"title":plan["hook"],"editorial_score":item.get("editorial_score",0)}
+    if handoff:ready.update(manuscript_origin=plan["manuscript_origin"],adaptive_handoff=handoff)
     if not mf.reel_qualified(ready) or not mf.owner_authorized(ready,policy):raise ValueError("publisher not authorized")
     with requests.get(mf.reel_url(ready),stream=True,timeout=(8,45),allow_redirects=False) as response:
         if response.status_code!=200 or "video/mp4" not in response.headers.get("content-type","").lower():raise ValueError("public MP4 absent")
@@ -58,6 +67,7 @@ def release(bundle,review,stage,now=None,source_check=verify_live,editorial_chec
             h.update(block)
         if n!=file.stat().st_size or h.hexdigest()!=digest:raise ValueError("public bytes mismatch")
     row={"id":ident,"version":ver,"format":"reel","checked_at":review["checked_at"],"logo_sha256":review["logo_sha256"],"video_sha256":digest,"closing_media_sha256":digest,"content_sha256":mf.reel_fingerprint(ready),**{k:review[k] for k in REVIEWS}}
+    if handoff:row["adaptive_handoff"]=handoff
     if any(x.get("id")==ident for x in policy["approved_items"]):raise ValueError("existing approval")
     policy["approved_items"].append(row);state.setdefault("reel_pending",[]).append(ready)
     save("data/multiformat_experiment.json",policy);save("data/state.json",state)
