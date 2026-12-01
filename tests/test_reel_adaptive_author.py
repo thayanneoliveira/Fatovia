@@ -97,3 +97,30 @@ class AdaptiveAuthorTests(unittest.TestCase):
         docs=aa.packet(report,self.now,live=lambda d:True)
         self.assertEqual(docs[0]["summary"],self.doc["summary"])
         self.assertEqual(aa.packet(report,self.now,live=lambda d:True,excluded={self.doc["id"]}),[])
+
+    def test_real_legacy_docket_support_list(self):
+        candidates=ed.load_docket()["candidates"]
+        legacy=[r for r in candidates if r["id"]=="rare-earths-value-chain"]
+        self.assertEqual(len(legacy),1)
+        self.assertIsInstance(legacy[0]["research_support"],list)
+        self.assertEqual(aa.persisted_source_ids(legacy),set())
+        row=aa.dossier(self.raw,self.docs,self.now)
+        self.assertEqual(aa.persisted_source_ids(legacy+[row]),{self.doc["id"]})
+    def test_malformed_adaptive_dossier_is_not_ignored(self):
+        for support in ([],None,{},{"document":{"id":self.doc["id"]}}):
+            with self.assertRaises(ValueError):
+                aa.persisted_source_ids([{"manuscript_origin":aa.REVISION,"research_support":support}])
+    def test_packet_only_cli_with_real_legacy_docket(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            (root/"research.json").write_text(json.dumps({"candidates":[{"document":self.doc}]}),encoding="utf-8")
+            original=aa.packet
+            with patch.object(aa,"now_local",return_value=self.now), patch.object(aa,"packet",wraps=lambda report,now,excluded: original(report,now,live=lambda d:True,excluded=excluded)), patch.object(aa,"author",side_effect=AssertionError("packet-only must not invoke model")), patch("sys.argv",["reel_adaptive_author","--out",tmp,"--packet-only"]):
+                aa.main()
+            report=json.loads((root/"adaptive_author_packet.json").read_text())
+            self.assertEqual(report["documents"][0]["id"],self.doc["id"])
+            self.assertEqual(json.loads((root/"adaptive_docket.json").read_text())["api_calls"],0)
