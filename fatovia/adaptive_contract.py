@@ -6,6 +6,8 @@ from pathlib import Path
 REVISION="adaptive-contextual-v1"
 CONTRACT="adaptive-chain-v1"
 PREFIX="reel:editorial-camara-"
+AUTHOR_MODELS=("gemini-3.8-flash","gemini-3.5-flash-lite")
+AUTHOR_MAX_CALLS=2
 
 def sha(value):
     return hashlib.sha256(json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(",",":")).encode()).hexdigest()
@@ -16,6 +18,7 @@ def adaptive(item):
 def policy_check(policy):
     p=policy["autonomy_contract"]
     if (p["adaptive_narrative"]["revision"]!=REVISION or p["adaptive_narrative"]["handoff_revision"]!=CONTRACT
+        or p["adaptive_narrative"].get("author_models")!=list(AUTHOR_MODELS) or p["adaptive_narrative"].get("max_author_calls")!=AUTHOR_MAX_CALLS
         or p["max_spend_brl"]!=0 or p["daily_caps"]!={"carousel":4,"reel":1} or p["no_minimum_count"] is not True):
         raise ValueError("adaptive chain policy mismatch")
     return True
@@ -25,6 +28,7 @@ def plan_hash(plan):
         raise ValueError("not an adaptive manuscript")
     if plan.get("scope")!="editorial_draft" or plan.get("voice")!="Algenib" or plan.get("visual_revision")!="V6":
         raise ValueError("adaptive scope or audiovisual contract")
+    if plan.get("author_model") not in AUTHOR_MODELS:raise ValueError("unrecognized adaptive author model")
     shots=plan["shots"]; intents=plan["scene_intents"]; evidence=plan["beat_evidence"]
     if len(shots)!=12 or len(intents)!=12 or len(evidence)!=12 or [x["line"] for x in shots]!=list(range(12)):
         raise ValueError("adaptive scene alignment")
