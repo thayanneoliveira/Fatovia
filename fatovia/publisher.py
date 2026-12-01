@@ -95,7 +95,8 @@ def marker(item):
     base=f'ID editorial: {item["id"]}/{item["version"]}'
     from .premium_carousel import REVISION as PREMIUM
     revision=item.get("template_revision")
-    return base+"/"+revision if revision in ("didactic-v4",PREMIUM) else base
+    from .carousel_guided import REVISION as GUIDED
+    return base+"/"+revision if revision in ("didactic-v4",PREMIUM,GUIDED) else base
 
 
 def choose_due(state, now, approval_check=None, pilot_window=False):

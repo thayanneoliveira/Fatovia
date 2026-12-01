@@ -20,6 +20,8 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - run: python -m compileall -q fatovia
       - run: python -m unittest discover -s tests -v
+      - name: Render seven-card clean private proof
+        run: python -m unittest discover -s tests -p test_carousel_guided.py -v
       - name: Renderizar prévias premium com marca aprovada
         if: github.ref == 'refs/heads/feature/carousel-premium-20261128'
         run: python -m fatovia.premium_preview

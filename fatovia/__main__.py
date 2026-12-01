@@ -46,6 +46,8 @@ def main():
 
     errors = []
     diagnostics = {}
+    from .carousel_guided import enabled, REVISION as GUIDED, select
+    guided=enabled(load("data/multiformat_experiment.json"))
     # Do not remove a candidate matching an unresolved publication transaction.
     tx = state.get("publishing") or {}
     old_pending = state.get("pending", [])
@@ -53,12 +55,31 @@ def main():
         (p.get("id"),p.get("version")) == (tx.get("id"),tx.get("version"))
         or (not validate_candidate(p) and fresh_stage(p,now) and sealed(p,now))]
     diagnostics["expired_or_unsealed_removed"] = len(old_pending)-len(state["pending"])
+    # Move old pending to an unpublished backlog; do not overwrite a transaction or publication history.
+    if guided:
+        backlog=state.setdefault("carousel_guided_backlog",[])
+        def remember(p):
+            if not any((x["id"],x["version"])==(p["id"],p["version"]) for x in backlog):backlog.append(copy.deepcopy(p))
+        for p in list(state["pending"]):
+            if (p["id"],p["version"])!=(tx.get("id"),tx.get("version")) and p.get("template_revision")!=GUIDED:
+                remember(p);state["pending"].remove(p)
+        published={(p["id"],p["version"]) for p in state.get("published",[])}
+        backlog[:]=[p for p in backlog if (p["id"],p["version"]) not in published and not validate_candidate(p) and fresh_stage(p,now)]
+        for p in list(backlog):
+            if len(state["pending"])>=8:break
+            try:
+                draft=select(p,now)
+                if not draft or not verify_live(p):continue
+                item=copy.deepcopy(p);item["guided_carousel"]=draft
+                render(item);seal(item,now);item["status"]="ready"
+                state["pending"].append(item);backlog.remove(p)
+            except Exception as exc:errors.append(f"Guided migration {p[chr(105)+chr(100)]}: {type(exc).__name__}")
     from .brand import approved_logo
     logo_sha=load("data/multiformat_experiment.json")["approved_logo"]["sha256"] if approved_logo() is not None else None
     for index,item in enumerate(state["pending"]):
         if (item.get("id"),item.get("version")) == (tx.get("id"),tx.get("version")):
             continue
-        if item.get("template_revision") != PREMIUM or (logo_sha and item.get("brand_sha256")!=logo_sha):
+        if item.get("template_revision") != (GUIDED if guided else PREMIUM) or (logo_sha and item.get("brand_sha256")!=logo_sha):
             try:
                 if not verify_live(item):
                     errors.append(f"Fonte mudou ou indisponível: {item['id']}")
@@ -89,6 +110,9 @@ def main():
     candidates.extend(civic_candidates)
     # Limite de armazenamento e de produção: não acumular imagens sem controle.
     slots = max(0, 8 - len(state.get("pending", [])))
+    if guided:
+        selection_state["pending"]=selection_state.get("pending",[])+backlog
+        slots=max(0,8-len(state.get("pending",[]))-len(backlog))
     # Reserve at most one open slot for a new official-data story, without displacing active media.
     from .engine import eligible
     # A monthly/quarterly observation is not a stale legislative procedure.
@@ -108,6 +132,9 @@ def main():
     staged = 0
     for item in chosen:
         try:
+            if guided:
+                remember(item)
+                continue
             render(item,premium=True)
             seal(item, now)
             item["status"] = "ready"
@@ -123,7 +150,7 @@ def main():
     catalog = []
     for item in state.get("pending", [])[:8]:
         cards = item.get("cards", [])
-        if item.get("status") != "ready" or item.get("template_revision") != PREMIUM or len(cards) != 7:
+        if item.get("status") != "ready" or item.get("template_revision") != (GUIDED if guided else PREMIUM) or len(cards) != 7:
             continue
         paths = [Path(path) for path in cards]
         try:

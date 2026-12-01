@@ -75,7 +75,7 @@ export function decideProduction(state,policy,runs,now,gate){
     if(related.some(a=>a.kind==="uncertain"))return false;
     const exact=related.filter(a=>a.transaction.version===x.version);
     if(exact.length>=2||exact.some(a=>localDate(a.held_at)>=day))return false;
-    if(fmt==="carousel")return x.template_revision===PRODUCTION_CAROUSEL_REVISION&&((ids||[]).includes(x.id)||(policy.criteria_authorization?.status==="enabled_after_ci"&&policy.criteria_authorization?.carousel===true&&/^(?:camara:\d+|civic:(?:selic|ipca|emprego|energia))$/.test(x.id)));
+    if(fmt==="carousel")return x.template_revision===(policy.autonomy_contract?.carousel_narrative?.status==="enabled_after_ci"?"guided-carousel-v2":PRODUCTION_CAROUSEL_REVISION)&&((ids||[]).includes(x.id)||(policy.criteria_authorization?.status==="enabled_after_ci"&&policy.criteria_authorization?.carousel===true&&/^(?:camara:\d+|civic:(?:selic|ipca|emprego|energia))$/.test(x.id)));
     return (policy.approved_items||[]).some(p=>p.id===x.id&&p.version===x.version&&p.format==="reel"&&adaptiveEligible(x,p,policy))&&((ids||[]).includes(x.id)||(policy.v6_authorization?.status==="enabled_after_ci"&&policy.v6_authorization?.owner_profile_approved===true&&x.voice==="Algenib"&&x.visual_revision==="V6"));
   });
   if(!eligible)return out("no_eligible_candidate");

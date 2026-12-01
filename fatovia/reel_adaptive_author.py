@@ -117,11 +117,11 @@ class AuthorResponseError(ValueError):
         self.http_status=http_status
         self.finish_reason=finish_reason
 
-def request_model(documents, key, post=requests.post, *, model=MODEL):
+def request_model(documents, key, post=requests.post, *, model=MODEL, prompt=None, payload=None, max_tokens=4096):
     if model not in AUTHOR_MODELS:raise ValueError("unauthorized author model")
-    body={"systemInstruction":{"parts":[{"text":PROMPT}]},
-          "contents":[{"role":"user","parts":[{"text":json.dumps({"document":documents[0],"source_spans":source_spans(documents[0]),"allowed_topics":sorted(TOPICS),"matrices":MATRICES},ensure_ascii=False)}]}],
-          "generationConfig":{"responseMimeType":"application/json","temperature":0.5,"maxOutputTokens":4096}}
+    body={"systemInstruction":{"parts":[{"text":PROMPT if prompt is None else prompt}]},
+          "contents":[{"role":"user","parts":[{"text":json.dumps({"document":documents[0],"source_spans":source_spans(documents[0]),"allowed_topics":sorted(TOPICS),"matrices":MATRICES} if payload is None else payload,ensure_ascii=False)}]}],
+          "generationConfig":{"responseMimeType":"application/json","temperature":0.5,"maxOutputTokens":max_tokens}}
     response=post(ENDPOINT+model+":generateContent",headers={"x-goog-api-key":key,"Content-Type":"application/json"},
                   json=body,timeout=(10,180),allow_redirects=False,stream=True)
     try:

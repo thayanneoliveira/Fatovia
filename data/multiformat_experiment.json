@@ -329,7 +329,7 @@
     }
   ],
   "autonomy_contract": {
-    "revision": "2026-12-01.6",
+    "revision": "2026-12-01.7",
     "status": "partial_implementation_pending_end_to_end_validation",
     "no_minimum_count": true,
     "max_spend_brl": 0,
@@ -343,7 +343,7 @@
       "manuscript": "guided-narrative-v1; five matrices, contextual counterpoint, lossless V6 compiler",
       "render": "real MP4 Algenib V6 synchronized captions",
       "review": "independent factual, contextual counterpoint and audiovisual reviews bound to plan and media",
-      "carousel": "premium-editorial-v1 flexible card count",
+      "carousel": "guided-carousel-v2, seven continuous concise cards, optional explanatory diagrams; independent semantic and byte review",
       "delivery": "public byte integrity and durable queue",
       "publication": "reconciliation quota intervals deduplication",
       "watchdog": "bounded recovery without bypassing gates",
@@ -392,6 +392,25 @@
       "evidence_scheme": "numbered-source-spans-v1",
       "evidence_selection": "Author selects 1–4 exact source-span IDs per block; compiler resolves literal source spans; independent reviewer validates entailment and relevance. Context spans are not factual endorsement.",
       "counterpoint_mapping": "actor on each narrated perspective block; compiler derives view indices; plan integrity verifies exact derived mapping; independent reviewer checks applicability and actual perspectives"
+    },
+    "carousel_narrative": {
+      "revision": "guided-carousel-v2",
+      "status": "shadow_validation",
+      "matrices": [
+        "cotidiano_politica",
+        "quebra_percepcao",
+        "perspectivas",
+        "descoberta",
+        "explicacao_legislativa"
+      ],
+      "reference": "owner-approved 2026-12-01 urban drainage seven-card prototype",
+      "max_spend_brl": 0,
+      "max_author_calls_per_day": 1,
+      "max_drafts_per_call": 4,
+      "review": "carousel-semantic-v1; independent supervisor, seven card verdicts, eight criteria; exact source and draft hash",
+      "migration": "retain old production until CI, private real proof and independent visual review; migrate untransacted pending to backlog on activation; never reuse old approval",
+      "scope": "existing verified legislative and civic source adapters; no invented general-topic source",
+      "activation": "enabled_after_ci only after private real proof; no public test"
     }
   }
 }

@@ -1,0 +1,61 @@
+"""Bounded carousel author. Daily reservation committed BEFORE provider use."""
+import argparse,os,json
+from pathlib import Path
+from .engine import load,save,now_local,fresh_stage,validate_candidate
+from .evidence import verify_live
+from .free_tier import permitted
+from .carousel_guided import REVISION,DRAFTS,REVIEWS,source,catalog,sha,validate,assessment,read,enabled,MATRICES
+from .reel_adaptive_author import request_model,FALLBACK_MODEL
+JOBS=Path("data/carousel_author_jobs.json")
+PROMPT="""Você é roteirista de carrosséis FatoVia, não auditor. Escreva em português brasileiro acessível. A referência homologada sobre chuva começa com duas ruas, explica a infiltração, mostra a consequência e só então liga a decisão pública, alternativa, limite e conclusão. Não repita a chuva ou a ordem rigidamente. Escolha uma matriz por pauta. Cada card acrescenta uma ideia necessária ao anterior; não force pergunta final. Sete cards, títulos completos até 90 caracteres/15 palavras, corpo até 210 caracteres/32 palavras (último pode ser vazio), label até 32 caracteres/5 palavras. Gancho concreto, mecanismo inteligível, relação com política pública, limites e contraponto quando pertinente. Não atribua posições sem documento; hipótese explícita, proposta não é lei. Não copie ementa em pedaços. Use apenas IDs de evidência recebidos, 1–4 em cada card. Diagramas opcionais: none com labels [], comparison ou flow com exatamente dois rótulos curtos e purpose que explica por que ajudam. Nunca desenhe gráfico inventado, não use arte ornamental. Dois CTAs contextualizados, curtos, sensíveis ao tema. Legenda complementar, não repetir os cards. Se a ementa não permite explicar, rejeite a pauta. Retorne JSON {"drafts":[{"id":"id","version":"version","matrix":"matriz","matrix_reason":"justificativa","cards":[{"role":"hook|context|mechanism|policy|consequence|perspective|limit|reflection|closing","label":"rótulo","headline":"título","body":"texto","evidence_ids":["E1"],"visual":{"kind":"none","labels":[]}}],"counterpoint":{"status":"applicable|not_applicable","reason":"justificativa"},"save_cta":"texto","share_cta":"texto","caption_context":"texto"}],"rejected":[{"id":"id","reason":"motivo"}]}. Cada pauta no máximo uma vez. Não declare aprovação."""
+def reserve(state,now,run_id,rows,drafts,reviews,live=verify_live):
+    day=now.date().isoformat()
+    if any(r["day"]==day for r in rows):return None
+    published={(x["id"],x["version"]) for x in state.get("published",[])}
+    selected=[]
+    for p in state.get("carousel_guided_backlog",[])+state.get("pending",[]):
+        if (p["id"],p["version"]) in published or validate_candidate(p) or not fresh_stage(p,now):continue
+        if any(x["id"]==p["id"] for x in selected):continue
+        matching=[d for d in drafts if d.get("source_sha256")==sha(source(p))]
+        if matching and assessment(p,matching[-1],now,reviews)!="semantic_rejected":continue
+        if not live(p):continue
+        selected.append(p)
+        if len(selected)==4:break
+    if not selected:return None
+    return {"day":day,"run_id":run_id,"model":FALLBACK_MODEL,"max_calls":1,"documents":[source(p) for p in selected],"items":selected,"status":"reserved","publish_allowed":False}
+def generate(job,key,call=request_model):
+    items=job["items"];payload={"matrices":MATRICES,"documents":[{"document":source(p),"evidence":catalog(p)} for p in items]}
+    out=call([],key,model=FALLBACK_MODEL,prompt=PROMPT,payload=payload,max_tokens=8192)
+    if not isinstance(out,dict) or not isinstance(out.get("drafts"),list) or len(out["drafts"])>len(items):raise ValueError("invalid carousel response")
+    by={(p["id"],p["version"]):p for p in items};drafts=[];rejected=[]
+    for raw in out["drafts"]:
+        try:
+            item=by.pop((raw["id"],raw["version"]))
+            d={**raw,"revision":REVISION,"source_sha256":sha(source(item)),"publish_allowed":False,"author":"gemini_carousel_author","model":FALLBACK_MODEL}
+            drafts.append(validate(item,d))
+        except (ValueError,KeyError,TypeError,AttributeError) as exc:rejected.append({"id":raw.get("id") if isinstance(raw,dict) else None,"reason":str(exc)})
+    return drafts,rejected
+def main():
+    p=argparse.ArgumentParser();p.add_argument("stage",choices=("reserve","produce"));a=p.parse_args();now=now_local()
+    run_id=os.environ["GITHUB_RUN_ID"]
+    policy=load("data/multiformat_experiment.json")
+    if not enabled(policy) or os.getenv("GITHUB_RUN_ATTEMPT","1")!="1":return
+    key=os.getenv("FATOVIA_GEMINI_API_KEY","").strip()
+    if not permitted(load("data/gemini_free_tier.json"),key,os.getenv("FREE_OVERRIDE","")):return
+    rows=load(JOBS)["jobs"] if JOBS.is_file() else []
+    drafts=read(DRAFTS,"drafts");reviews=read(REVIEWS,"reviews")
+    if a.stage=="reserve":
+        job=reserve(load("data/state.json"),now,run_id,rows,drafts,reviews)
+        if job:rows.append(job);save(JOBS,{"jobs":rows})
+        return
+    jobs=[r for r in rows if r["run_id"]==run_id and r["status"]=="reserved" and r["day"]==now.date().isoformat()]
+    if len(jobs)!=1:return
+    job=jobs[0]
+    try:
+        result,rejected=generate(job,key);drafts.extend(result)
+        job.update(status="completed",draft_count=len(result),rejected=rejected)
+        save(DRAFTS,{"revision":REVISION,"drafts":drafts})
+    except Exception as exc:job.update(status="failed",error_type=type(exc).__name__)
+    save(JOBS,{"jobs":rows})
+    print(json.dumps({"status":job["status"],"draft_count":job.get("draft_count",0),"rejected":job.get("rejected",[]),"publish_allowed":False},ensure_ascii=False))
+if __name__=="__main__":main()

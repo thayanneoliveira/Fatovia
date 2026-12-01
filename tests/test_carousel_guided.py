@@ -1,0 +1,56 @@
+import copy,tempfile,unittest
+from pathlib import Path
+from datetime import datetime,timezone
+from PIL import Image
+from fatovia import carousel_guided as g
+from fatovia import carousel_clean_render as renderer
+from fatovia import carousel_author as author
+from fatovia.civic import make
+from fatovia.evidence import fingerprint
+class GuidedCarouselTests(unittest.TestCase):
+    def setUp(self):
+        self.now=datetime(2026,12,1,13,tzinfo=timezone.utc)
+        self.item=make("ipca",{"period":"2026-10","value":"0.14"})
+        heads=["Seu mercado subiu mais que a inflação?","O índice é uma média.","A cesta varia de família para família.","O que a política monetária busca?","Compare períodos iguais.","O índice não explica cada aumento.","Entenda o número antes de comparar."]
+        bodies=["O índice nacional e sua cesta de compras podem variar de formas diferentes.","O IPCA mede a variação de uma cesta de bens e serviços.","Cada família compra uma combinação diferente de produtos e serviços.","O IPCA é referência do regime de metas de inflação.","A taxa mensal não é o acumulado em doze meses.","O IPCA sozinho não identifica a causa de cada aumento de preço.",""]
+        roles=["hook","context","mechanism","policy","consequence","limit","closing"]
+        self.draft={"revision":g.REVISION,"id":self.item["id"],"version":self.item["version"],"source_sha256":g.sha(g.source(self.item)),"publish_allowed":False,"matrix":"quebra_percepcao","matrix_reason":"Parte do cotidiano e explica diferenças entre indicador e despesa.","cards":[{"role":role,"label":"ENTENDA","headline":head,"body":body,"evidence_ids":["C"+str(i+1)],"visual":{"kind":"none","labels":[]}} for i,(role,head,body) in enumerate(zip(roles,heads,bodies))],"counterpoint":{"status":"not_applicable","reason":"Explica definição e limites de indicador sem atribuir controvérsia."},"save_cta":"Salve para comparar os indicadores.","share_cta":"Compartilhe com quem compara os preços no mercado.","caption_context":"O indicador é uma referência nacional; as despesas de cada família dependem da composição de sua cesta."}
+    def review(self,draft):
+        quote=draft["cards"][0]["headline"]
+        verdict=lambda q:{"quote":q,"reason":"Exemplo de revisão em teste, não aprovação editorial real.","decision":"approved"}
+        return {**g.bind(self.item,draft),"reviewer":"fatovia_supervisor","contract":g.REVIEW,"checked_at":self.now.isoformat(),"publish_allowed":False,"decision":"approved","criteria":{k:{**verdict(quote),**({"applicability":draft["counterpoint"]["status"]} if k=="contextual_counterpoint" else {})} for k in g.CRITERIA},"cards":[{"card":i,**verdict(c["headline"])} for i,c in enumerate(draft["cards"],1)]}
+    def test_render_all_seven_and_binding(self):
+        item={**self.item,"guided_carousel":self.draft}
+        self.assertEqual(g.assessment(self.item,self.draft,self.now,[]),"pending_independent_semantic_review")
+        with tempfile.TemporaryDirectory() as t:
+            renderer.render(item,t)
+            self.assertEqual(len(item["cards"]),7)
+            for p in item["cards"]:
+                with Image.open(p) as im:self.assertEqual(im.size,(1080,1350))
+        before=fingerprint(item);item["guided_carousel"]=copy.deepcopy(self.draft);item["guided_carousel"]["cards"][1]["body"]="Alteração sem revisão."
+        self.assertNotEqual(before,fingerprint(item))
+    def test_review_exact_and_rejection(self):
+        review=self.review(self.draft)
+        self.assertEqual(g.assessment(self.item,self.draft,self.now,[review]),"semantic_approved")
+        other=copy.deepcopy(self.draft);other["cards"][1]["body"]="Uma narrativa diferente com a mesma fonte."
+        self.assertEqual(g.assessment(self.item,other,self.now,[review]),"pending_independent_semantic_review")
+        review["criteria"]["continuity"]["decision"]="rejected";review["decision"]="rejected"
+        self.assertEqual(g.assessment(self.item,self.draft,self.now,[review]),"semantic_rejected")
+        self.assertIsNone(g.select(self.item,self.now,[self.draft],[review]))
+    def test_budgets_and_evidence(self):
+        for k,v in [("headline","X"*91),("body","texto "*33),("evidence_ids",["FAKE"])]:
+            d=copy.deepcopy(self.draft);d["cards"][1][k]=v
+            with self.assertRaises(ValueError):g.validate(self.item,d)
+        d=copy.deepcopy(self.draft);d["cards"].pop()
+        with self.assertRaises(ValueError):g.validate(self.item,d)
+    def test_author_reservation_single_daily_call(self):
+        state={"pending":[self.item],"published":[]}
+        job=author.reserve(state,self.now,"123",[],[],[],live=lambda p:True)
+        self.assertEqual(job["max_calls"],1)
+        self.assertIsNone(author.reserve(state,self.now,"124",[job],[],[],live=lambda p:True))
+        result,rejected=author.generate(job,"fake",call=lambda *a,**kw:{"drafts":[self.draft]})
+        self.assertEqual(len(result),1);self.assertFalse(rejected)
+        self.assertFalse(result[0]["publish_allowed"])
+    def test_visual_no_clip(self):
+        d=copy.deepcopy(self.draft);d["cards"][1]["visual"]={"kind":"comparison","labels":["Índice nacional","Cesta familiar"],"purpose":"Comparação conceitual sem inventar dados."}
+        with tempfile.TemporaryDirectory() as t:renderer.render({**self.item,"guided_carousel":d},t)
