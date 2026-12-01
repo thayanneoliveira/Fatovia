@@ -159,7 +159,7 @@ def build(row,now):
     if not 50<=len(caption)<=2200:raise ValueError("caption length")
     plan={"schema":1,"id":ident,"version":version,"scope":"editorial_draft","publish_allowed":False,"editorial_revision":REVISION,"dossier_sha256":dossier_hash,"relevance_score":score(row),"narrative_revision":"oral-story-v1","approach":row["approach"],"approach_reason":row["approach_reason"],"topic":row["topic"],"seed":seed,"hook":row["beats"][0],"questions":row["questions"],"source":{"id":"editorial:"+row["id"],"title":row["title"],"topics":[row["topic"]],"editorial_score":score(row)},"sources":row["sources"],"claim_sources":row["claim_sources"],"public_connection":row["public_connection"],"script":script,"script_sha256":hash_text(script),"caption":caption,"art_profile":row["art_profile"],"shots":[{"kind":k,"line":i,"art_seed":hash_text(seed+str(i)+k)[:16]} for i,k in enumerate(row["shot_kinds"])],"voice":"Algenib","visual_revision":"V6","status":"draft_requires_independent_review"}
     if row.get("manuscript_origin")=="adaptive-contextual-v1":
-        plan.update(manuscript_origin=row["manuscript_origin"],author=row["author"],source={**row["research_support"]["document"],"editorial_score":score(row)},beat_evidence=row["beat_evidence"],scene_intents=row["scene_intents"])
+        plan.update(manuscript_origin=row["manuscript_origin"],author=row["author"],source={**row["research_support"]["document"],"topics":[row["topic"]],"editorial_score":score(row)},beat_evidence=row["beat_evidence"],scene_intents=row["scene_intents"])
     return plan
 def select(state,now,excluded=(),docket=None,check=verify_source,semantic=None):
     d=load_docket() if docket is None else docket
