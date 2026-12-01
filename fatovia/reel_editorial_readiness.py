@@ -17,7 +17,8 @@ def digest(text):
 
 def bindings(plan):
     source = {k: plan.get(k) for k in ("source", "sources", "claim_sources")}
-    return {"id": plan["id"], "version": plan["version"],
+    from .adaptive_contract import adaptive, plan_hash
+    return {**({"plan_sha256":plan_hash(plan)} if adaptive(plan) else {}), "id": plan["id"], "version": plan["version"],
             "script_sha256": digest(plan["script"]), "caption_sha256": digest(plan["caption"]),
             "source_sha256": digest(json.dumps(source, ensure_ascii=False, sort_keys=True, separators=(",", ":")))}
 
