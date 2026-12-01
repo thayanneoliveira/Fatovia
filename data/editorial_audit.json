@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T13:58:36.909696-03:00",
+  "generated_at": "2026-12-01T04:45:45.571501-03:00",
   "limitations": "Independent rule-based check of the official source, approved template and bytes; not general factual or semantic review.",
   "policy": "documentary-template-v4-didactic",
   "reviews": [
@@ -13,7 +13,7 @@
         "cc945ab07f9da873da558bbbf03219579812f3541fda5af582171b850527cc7b",
         "a325327e5212d0dbf83a87e6339014779929c470d7086fa2dde3e7089514e5ef"
       ],
-      "checked_at": "2026-11-30T13:58:36.909696-03:00",
+      "checked_at": "2026-12-01T04:45:45.571501-03:00",
       "claim_matrix": {
         "document_id": "camara:2658959",
         "entries": [
@@ -266,267 +266,6 @@
     },
     {
       "card_sha256": [
-        "ce4eb15d9b2ba0c95eac10cd71d3c2226a0c021d2480ec3cb8534a6301c872ca",
-        "dcebb6fd50f564a1d0ee4c90d9bd24fc45eb9da610ec712474a9e58df2872408",
-        "fd56297659a69359adb298f3d8a1f3e673c49ccffeaaa56d9583fc05099e70e7",
-        "b855883149e51d0e3d4cd6fe77f6faea2434a42add89d13001b0011af3e97f54",
-        "14d037ec963224589787473bcc7aab9843e5d3d354604766ecb73b0e50c90324",
-        "098a8355aa3bd756f51eacb05feb4b03ba9ff298b2a4fde82d23e02fee25ce75",
-        "06faa456a2a8407e2471698914819d4fbf9adc39dbcd24e24aa59c4185cdadd1"
-      ],
-      "checked_at": "2026-11-30T13:58:36.909696-03:00",
-      "claim_matrix": {
-        "document_id": "camara:2659342",
-        "entries": [
-          {
-            "evidence": {
-              "end": 50,
-              "excerpt": "Política Nacional de Arborização Urbana",
-              "field": "summary",
-              "field_sha256": "dc6e2711a7777ecbb4db3dc9fba613512edb344c4a080cb6747a97f666f314d9",
-              "start": 11,
-              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2659342"
-            },
-            "limitation": "Paráfrase, explicação geral ou cenário condicional; âncora não comprova impacto.",
-            "location": "card_01",
-            "text": "Árvores e fios elétricos: quem organiza essa convivência? | O projeto propõe instituir uma Política Nacional de Arborização Urbana.",
-            "type": "reviewed_question"
-          },
-          {
-            "evidence": {
-              "end": 179,
-              "excerpt": "redes de distribuição de energia elétrica",
-              "field": "summary",
-              "field_sha256": "dc6e2711a7777ecbb4db3dc9fba613512edb344c4a080cb6747a97f666f314d9",
-              "start": 138,
-              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2659342"
-            },
-            "limitation": "Paráfrase, explicação geral ou cenário condicional; âncora não comprova impacto.",
-            "location": "card_01",
-            "text": "Árvores e fios elétricos: quem organiza essa convivência? | O projeto propõe instituir uma Política Nacional de Arborização Urbana.",
-            "type": "reviewed_question"
-          },
-          {
-            "evidence": {
-              "end": 50,
-              "excerpt": "Política Nacional de Arborização Urbana",
-              "field": "summary",
-              "field_sha256": "dc6e2711a7777ecbb4db3dc9fba613512edb344c4a080cb6747a97f666f314d9",
-              "start": 11,
-              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2659342"
-            },
-            "limitation": "Paráfrase, explicação geral ou cenário condicional; âncora não comprova impacto.",
-            "location": "card_02",
-            "text": "O que está sendo proposto? | Instituir uma Política Nacional de Arborização Urbana e estabelecer diretrizes de convivência segura com redes de distribuição elétrica.",
-            "type": "reviewed_proposal"
-          },
-          {
-            "evidence": {
-              "end": 179,
-              "excerpt": "redes de distribuição de energia elétrica",
-              "field": "summary",
-              "field_sha256": "dc6e2711a7777ecbb4db3dc9fba613512edb344c4a080cb6747a97f666f314d9",
-              "start": 138,
-              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2659342"
-            },
-            "limitation": "Paráfrase, explicação geral ou cenário condicional; âncora não comprova impacto.",
-            "location": "card_02",
-            "text": "O que está sendo proposto? | Instituir uma Política Nacional de Arborização Urbana e estabelecer diretrizes de convivência segura com redes de distribuição elétrica.",
-            "type": "reviewed_proposal"
-          },
-          {
-            "evidence": {
-              "end": 50,
-              "excerpt": "Política Nacional de Arborização Urbana",
-              "field": "summary",
-              "field_sha256": "dc6e2711a7777ecbb4db3dc9fba613512edb344c4a080cb6747a97f666f314d9",
-              "start": 11,
-              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2659342"
-            },
-            "limitation": "Paráfrase, explicação geral ou cenário condicional; âncora não comprova impacto.",
-            "location": "card_03",
-            "text": "Onde entra a política? | A proposta também prevê a criação de um Sistema Nacional de Informações sobre Arborização Urbana.",
-            "type": "reviewed_mechanism"
-          },
-          {
-            "evidence": {
-              "end": 179,
-              "excerpt": "redes de distribuição de energia elétrica",
-              "field": "summary",
-              "field_sha256": "dc6e2711a7777ecbb4db3dc9fba613512edb344c4a080cb6747a97f666f314d9",
-              "start": 138,
-              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2659342"
-            },
-            "limitation": "Paráfrase, explicação geral ou cenário condicional; âncora não comprova impacto.",
-            "location": "card_03",
-            "text": "Onde entra a política? | A proposta também prevê a criação de um Sistema Nacional de Informações sobre Arborização Urbana.",
-            "type": "reviewed_mechanism"
-          },
-          {
-            "evidence": {
-              "end": 50,
-              "excerpt": "Política Nacional de Arborização Urbana",
-              "field": "summary",
-              "field_sha256": "dc6e2711a7777ecbb4db3dc9fba613512edb344c4a080cb6747a97f666f314d9",
-              "start": 11,
-              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2659342"
-            },
-            "limitation": "Paráfrase, explicação geral ou cenário condicional; âncora não comprova impacto.",
-            "location": "card_04",
-            "text": "O que pode mudar? | Se aprovada e implementada, a política pode oferecer diretrizes comuns de planejamento. Isso não comprova redução de interrupções.",
-            "type": "reviewed_conditional"
-          },
-          {
-            "evidence": {
-              "end": 179,
-              "excerpt": "redes de distribuição de energia elétrica",
-              "field": "summary",
-              "field_sha256": "dc6e2711a7777ecbb4db3dc9fba613512edb344c4a080cb6747a97f666f314d9",
-              "start": 138,
-              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2659342"
-            },
-            "limitation": "Paráfrase, explicação geral ou cenário condicional; âncora não comprova impacto.",
-            "location": "card_04",
-            "text": "O que pode mudar? | Se aprovada e implementada, a política pode oferecer diretrizes comuns de planejamento. Isso não comprova redução de interrupções.",
-            "type": "reviewed_conditional"
-          },
-          {
-            "evidence": {
-              "end": 50,
-              "excerpt": "Política Nacional de Arborização Urbana",
-              "field": "summary",
-              "field_sha256": "dc6e2711a7777ecbb4db3dc9fba613512edb344c4a080cb6747a97f666f314d9",
-              "start": 11,
-              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2659342"
-            },
-            "limitation": "Paráfrase, explicação geral ou cenário condicional; âncora não comprova impacto.",
-            "location": "card_05",
-            "text": "O que acompanhar? | Como seriam distribuídas as responsabilidades? Quais dados seriam coletados e como acompanhar a execução?",
-            "type": "reviewed_questions"
-          },
-          {
-            "evidence": {
-              "end": 179,
-              "excerpt": "redes de distribuição de energia elétrica",
-              "field": "summary",
-              "field_sha256": "dc6e2711a7777ecbb4db3dc9fba613512edb344c4a080cb6747a97f666f314d9",
-              "start": 138,
-              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2659342"
-            },
-            "limitation": "Paráfrase, explicação geral ou cenário condicional; âncora não comprova impacto.",
-            "location": "card_05",
-            "text": "O que acompanhar? | Como seriam distribuídas as responsabilidades? Quais dados seriam coletados e como acompanhar a execução?",
-            "type": "reviewed_questions"
-          },
-          {
-            "evidence": {
-              "end": 26,
-              "excerpt": "Apresentação de Proposição",
-              "field": "stage",
-              "field_sha256": "7ad4f3a2409e2196a7e3ccc89d81061c388c76f096e8a3e5181944076982a9b7",
-              "start": 0,
-              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2659342"
-            },
-            "limitation": "Registro de tramitação.",
-            "location": "card_06",
-            "text": "Apresentação de Proposição",
-            "type": "procedural_record"
-          },
-          {
-            "evidence": {
-              "end": 10,
-              "excerpt": "2026-11-24",
-              "field": "stage_date",
-              "field_sha256": "5d949350d8beeebceee172c92b737c60235842fd18da6c1228a5270c50b97353",
-              "start": 0,
-              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2659342"
-            },
-            "limitation": "Não comprova vigência.",
-            "location": "card_06",
-            "text": "2026-11-24",
-            "type": "record_date"
-          },
-          {
-            "evidence": {
-              "end": 12,
-              "excerpt": "PL 5960/2026",
-              "field": "title",
-              "field_sha256": "4a6f59c4c5fd775f7f580a770ec668118ecfb9a1b4e21dbd8ebacfd04e13a5e6",
-              "start": 0,
-              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2659342"
-            },
-            "limitation": "Fonte para leitura integral.",
-            "location": "card_07",
-            "text": "PL 5960/2026",
-            "type": "source_reference"
-          },
-          {
-            "evidence": {
-              "end": 50,
-              "excerpt": "Política Nacional de Arborização Urbana",
-              "field": "summary",
-              "field_sha256": "dc6e2711a7777ecbb4db3dc9fba613512edb344c4a080cb6747a97f666f314d9",
-              "start": 11,
-              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2659342"
-            },
-            "limitation": "Paráfrase revisada.",
-            "location": "caption",
-            "text": "Instituir uma Política Nacional de Arborização Urbana e estabelecer diretrizes de convivência segura com redes de distribuição elétrica.",
-            "type": "reviewed_proposal"
-          },
-          {
-            "evidence": {
-              "end": 179,
-              "excerpt": "redes de distribuição de energia elétrica",
-              "field": "summary",
-              "field_sha256": "dc6e2711a7777ecbb4db3dc9fba613512edb344c4a080cb6747a97f666f314d9",
-              "start": 138,
-              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2659342"
-            },
-            "limitation": "Impacto potencial.",
-            "location": "caption",
-            "text": "Se aprovada e implementada, a política pode oferecer diretrizes comuns de planejamento. Isso não comprova redução de interrupções.",
-            "type": "reviewed_conditional"
-          },
-          {
-            "evidence": null,
-            "limitation": "Convite não factual; não comprova vigência ou impacto.",
-            "location": "card_07",
-            "text": "Compartilhe com quem sempre repara nas árvores e nos fios da rua.",
-            "type": "contextual_cta"
-          },
-          {
-            "evidence": null,
-            "limitation": "Convite não factual.",
-            "location": "caption",
-            "text": "Compartilhe com quem sempre repara nas árvores e nos fios da rua.",
-            "type": "contextual_cta"
-          }
-        ],
-        "limitation": "Revisão editorial de narrativa controlada; não verifica impacto real ou texto integral.",
-        "policy": "didactic-v4",
-        "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2659342",
-        "unverified_dimensions": [
-          "legal_effect",
-          "implementation",
-          "budget",
-          "causality",
-          "social_impact"
-        ],
-        "version": "32c9b9359dcd43"
-      },
-      "claim_matrix_sha256": "96798d6803698d3ed8b7ab00bc0a7b45d7b331e25a3973e67accf05004deeced",
-      "closing_media_sha256": "06faa456a2a8407e2471698914819d4fbf9adc39dbcd24e24aa59c4185cdadd1",
-      "content_sha256": "ef4571611c4823bc9e6997b0cb46f820b665495f3207b06eb06e85e736c8b322",
-      "decision": "approved_documentary_only",
-      "id": "camara:2659342",
-      "issues": [],
-      "logo_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
-      "policy": "documentary-template-v4-didactic",
-      "version": "32c9b9359dcd43"
-    },
-    {
-      "card_sha256": [
         "bfd99e5555a8f9705024a721e65276d93ad4a447c1f1613dadf48696b9805e93",
         "0eb0a35fa53299a9e01fafdec253a78e145f0f98bc5d1e3b37b48d1d15344be9",
         "01410091897b123a88dbc7fce874ec57d427975f39b1c052b321a46b937cf8a7",
@@ -535,7 +274,7 @@
         "a5cc840d895564faae4acfd9e99cff461c73c1b5369934478527027e62fbd1fa",
         "6f349617723f0390e700640392447058efb71553fcad45e840c244ad0e81f263"
       ],
-      "checked_at": "2026-11-30T13:58:36.909696-03:00",
+      "checked_at": "2026-12-01T04:45:45.571501-03:00",
       "claim_matrix": {
         "document_id": "camara:2660442",
         "entries": [
@@ -796,7 +535,7 @@
         "690339a649c72618e7bff46eca55a9062e77698dc5b1ea1c51a0b840d883ac36",
         "0c21b244a355b235bfef0e5301e592c155e033a1e8bd22043e005f0030d00bd3"
       ],
-      "checked_at": "2026-11-30T13:58:36.909696-03:00",
+      "checked_at": "2026-12-01T04:45:45.571501-03:00",
       "claim_matrix": {
         "document_id": "camara:2660478",
         "entries": [
@@ -966,7 +705,7 @@
         "cbb4cf8cf8665963dd5f977c6df77ef8b8715e6acdad8ec258a393e4776ff3be",
         "0b3b428a8a94e5c2f9a16dd3ded25064447efa71b86850633c81b2341f372d40"
       ],
-      "checked_at": "2026-11-30T13:58:36.909696-03:00",
+      "checked_at": "2026-12-01T04:45:45.571501-03:00",
       "claim_matrix": {
         "document_id": "camara:2660488",
         "entries": [
@@ -1136,7 +875,7 @@
         "382db042319ecfc9675ad70e2fe167f866ad3eeecaef19d33857b08a3fb72374",
         "57c2805d201cfd2841a2aae43ea93118b3b931a2bb5b5c9a1027d5d49499f38a"
       ],
-      "checked_at": "2026-11-30T13:58:36.909696-03:00",
+      "checked_at": "2026-12-01T04:45:45.571501-03:00",
       "claim_matrix": {
         "document_id": "camara:2660487",
         "entries": [
@@ -1298,115 +1037,6 @@
     },
     {
       "card_sha256": [
-        "f82ebf33c5986c7b42c02ca1c456c5b005fa6a2c1060ff3c9d7ea3d0bca3b490",
-        "d37686cd5b3943add8631c9b7250abb5354cbebeb750258749ff4b8e8272baa9",
-        "da28e06ed351db36cf2d253d75a606d729aa01f836e80bf366a96c3b5c119c11",
-        "4f1afb752e7f21fa50fe79addc8c9a2995bf5bee9dc1c588f3f38b7ff3765221",
-        "c86deff0aab7e6aa0fabdd3b3343d41a300da03a75be84aa4ed0c8bc23cbf95f",
-        "60a1645bc7e22084e675eb4826d9ae20778f725e75738b16248903baae54324f",
-        "e9f67bf7868137ad45865f9763e7194a73a9e1c1a6b828edc4888174d30869d2"
-      ],
-      "checked_at": "2026-11-30T13:58:36.909696-03:00",
-      "claim_matrix": {
-        "document_id": "civic:emprego",
-        "entries": [
-          {
-            "evidence": {
-              "dataset": "https://sidra.ibge.gov.br/tabela/4099",
-              "url": "https://www.ibge.gov.br/estatisticas/sociais/trabalho/17270-pnad-continua.html"
-            },
-            "limitation": "No causal attribution; fixed explanatory template.",
-            "location": "card_01",
-            "text": "Por que a taxa de desemprego não conta toda a história? | Um indicador do mercado de trabalho precisa ser lido junto com sua definição.",
-            "type": "controlled_explanation"
-          },
-          {
-            "evidence": {
-              "period": "2026-Q3",
-              "url": "https://apisidra.ibge.gov.br/values/t/4099/n1/all/v/4099/p/last%208",
-              "value": "5.2"
-            },
-            "limitation": "No causal attribution; fixed explanatory template.",
-            "location": "card_02",
-            "text": "O dado oficial | No período 2026-Q3, a PNAD Contínua registrou taxa de desocupação de 5,2% no Brasil.",
-            "type": "official_observation"
-          },
-          {
-            "evidence": {
-              "dataset": "https://sidra.ibge.gov.br/tabela/4099",
-              "url": "https://www.ibge.gov.br/estatisticas/sociais/trabalho/17270-pnad-continua.html"
-            },
-            "limitation": "No causal attribution; fixed explanatory template.",
-            "location": "card_03",
-            "text": "Onde entra a política pública? | O acompanhamento do mercado de trabalho oferece informação para planejar e avaliar políticas de emprego e renda.",
-            "type": "controlled_explanation"
-          },
-          {
-            "evidence": {
-              "dataset": "https://sidra.ibge.gov.br/tabela/4099",
-              "url": "https://www.ibge.gov.br/estatisticas/sociais/trabalho/17270-pnad-continua.html"
-            },
-            "limitation": "No causal attribution; fixed explanatory template.",
-            "location": "card_04",
-            "text": "Quem entra nessa conta? | A taxa considera pessoas desocupadas em relação à força de trabalho, na população de 14 anos ou mais.",
-            "type": "controlled_explanation"
-          },
-          {
-            "evidence": {
-              "dataset": "https://sidra.ibge.gov.br/tabela/4099",
-              "url": "https://www.ibge.gov.br/estatisticas/sociais/trabalho/17270-pnad-continua.html"
-            },
-            "limitation": "No causal attribution; fixed explanatory template.",
-            "location": "card_05",
-            "text": "O que acompanhar | Observe também ocupação, participação e rendimento. Um indicador isolado não descreve todo o mercado.",
-            "type": "controlled_explanation"
-          },
-          {
-            "evidence": {
-              "dataset": "https://sidra.ibge.gov.br/tabela/4099",
-              "url": "https://www.ibge.gov.br/estatisticas/sociais/trabalho/17270-pnad-continua.html"
-            },
-            "limitation": "No causal attribution; fixed explanatory template.",
-            "location": "card_06",
-            "text": "O que este dado não prova | A taxa trimestral não é mensal, não é uma contagem de pessoas e não prova o efeito de uma política específica.",
-            "type": "controlled_explanation"
-          },
-          {
-            "evidence": {
-              "dataset": "https://sidra.ibge.gov.br/tabela/4099",
-              "url": "https://www.ibge.gov.br/estatisticas/sociais/trabalho/17270-pnad-continua.html"
-            },
-            "limitation": "No causal attribution; fixed explanatory template.",
-            "location": "card_07",
-            "text": "Confira a fonte | IBGE | Desocupação e mercado de trabalho\n\nSérie oficial na legenda.",
-            "type": "controlled_explanation"
-          },
-          {
-            "location": "caption",
-            "text": "Por que a taxa de desemprego não conta toda a história?\n\nNo período 2026-Q3, a PNAD Contínua registrou taxa de desocupação de 5,2% no Brasil.\n\nO acompanhamento do mercado de trabalho oferece informação para planejar e avaliar políticas de emprego e renda.\n\nA taxa trimestral não é mensal, não é uma contagem de pessoas e não prova o efeito de uma política específica.\n\nFonte oficial: https://sidra.ibge.gov.br/tabela/4099\nMetodologia: https://www.ibge.gov.br/estatisticas/sociais/trabalho/17270-pnad-continua.html\nAPI: https://apisidra.ibge.gov.br/values/t/4099/n1/all/v/4099/p/last%208\nID editorial: civic:emprego/5a8b1de4373262/premium-editorial-v1\n#FatoVia #Economia #Cidadania #PoliticasPublicas\n\nSalve este post para consultar os indicadores. Compartilhe com quem quer entender os números do mercado de trabalho.",
-            "type": "reconstructed_caption"
-          }
-        ],
-        "policy": "civic-series-v1",
-        "source_url": "https://apisidra.ibge.gov.br/values/t/4099/n1/all/v/4099/p/last%208",
-        "unverified_dimensions": [
-          "causality",
-          "individual_impact"
-        ],
-        "version": "5a8b1de4373262"
-      },
-      "claim_matrix_sha256": "738410a7743ff8387f06b5f722e53b70d49364f0f57b20f25147475d7708f898",
-      "closing_media_sha256": "e9f67bf7868137ad45865f9763e7194a73a9e1c1a6b828edc4888174d30869d2",
-      "content_sha256": "e0dafe3c5c4c99391a8c4b35277326a59e6eea3675afa17961164a303207275c",
-      "decision": "approved_documentary_only",
-      "id": "civic:emprego",
-      "issues": [],
-      "logo_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
-      "policy": "documentary-template-v4-didactic",
-      "version": "5a8b1de4373262"
-    },
-    {
-      "card_sha256": [
         "a0632a8996af7b0c1f2ae150a4eea9e95312157fe98cc029915186fc0e1e97b7",
         "f0127f159c3f05e3b77cb6e08d376cdf0a87010a3f9ad364745d5adc1cc833e9",
         "b698d1668bf1aa51e23c9778ae87f9c8b8062094375b5b4bff80a1eac6dcaf62",
@@ -1415,7 +1045,7 @@
         "07b52f2fe49505ccc172e3bb3f2e5386f78649f22322d0cd92e7f99ad46363fc",
         "ab43d863ba64688847dbaac302db17f674396058f5240d0bf69d180b7004960c"
       ],
-      "checked_at": "2026-11-30T13:58:36.909696-03:00",
+      "checked_at": "2026-12-01T04:45:45.571501-03:00",
       "claim_matrix": {
         "document_id": "camara:2660527",
         "entries": [
@@ -1574,6 +1204,346 @@
       "logo_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
       "policy": "documentary-template-v4-didactic",
       "version": "6bdbbd402c158e"
+    },
+    {
+      "card_sha256": [
+        "3058b97c3d2b3110cffad18845f9e66c8d6e0de42bdc3d3963045cbd7cca4dde",
+        "0995e9fd97d4b9ecd2732be0330b2423e14455f623548a3543493f1e64bfbfb9",
+        "77188c2050bc9af0c9e9f7f082d7d50bb2fd199d50be14f73100af016c8b0712",
+        "b0c7a32ba4888d80f27dbfe604ff344841939a9c25636d5521b7d3bd8ee2451a",
+        "601a4265aa0241133fdbe974ccafd6fe34c4e02796778f80b251ed04a8cb99d8",
+        "98168b80ec304a45892adebb935599cb0ddbd9a766cd8c5784906af39517c1bf",
+        "0d9f2eab83d0ca0978bff4d8ae95b07526e776f43999e295c7c9997a70525469"
+      ],
+      "checked_at": "2026-12-01T04:45:45.571501-03:00",
+      "claim_matrix": {
+        "document_id": "camara:2660725",
+        "entries": [
+          {
+            "evidence": {
+              "end": 12,
+              "excerpt": "PL 6022/2026",
+              "field": "title",
+              "field_sha256": "360cd384a0e79d89d135686e76e3f3ae7b190c01d9cdf8fee696af07a51ea58c",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660725"
+            },
+            "limitation": "Identifica a proposição, não sua aprovação.",
+            "location": "card_01",
+            "text": "PL 6022/2026",
+            "type": "document_identity"
+          },
+          {
+            "evidence": {
+              "end": 313,
+              "excerpt": "Altera a Lei nº 12.007, de 29 de julho de 2009, para assegurar aos consumidores de serviços públicos ou privados, inclusive de abastecimento de água, esgotamento sanitário, distribuição de energia elétrica e serviços de valor adicionado, o acesso eletrônico a comprovantes individualizados de quitação de faturas.",
+              "field": "summary",
+              "field_sha256": "746386028c52d30174d9c334d9325c3c869ac3abd3c87689656406845bd4b7ad",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660725"
+            },
+            "limitation": "Ementa oficial, não texto integral nem prova de impacto.",
+            "location": "card_02",
+            "text": "Altera a Lei nº 12.007, de 29 de julho de 2009, para assegurar aos consumidores de serviços públicos ou privados, inclusive de abastecimento de água, esgotamento sanitário, distribuição de energia elétrica e serviços de valor adicionado, o acesso eletrônico a comprovantes individualizados de quitação de faturas.",
+            "type": "attributed_excerpt"
+          },
+          {
+            "evidence": null,
+            "limitation": "Não acrescenta fatos externos.",
+            "location": "card_03",
+            "text": "A ementa resume o tema. Para conhecer condições, exceções e detalhes, consulte o texto integral.",
+            "type": "template_explanation"
+          },
+          {
+            "evidence": {
+              "end": 26,
+              "excerpt": "Apresentação de Proposição",
+              "field": "stage",
+              "field_sha256": "7ad4f3a2409e2196a7e3ccc89d81061c388c76f096e8a3e5181944076982a9b7",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660725"
+            },
+            "limitation": "Registro de tramitação na data de referência.",
+            "location": "card_04",
+            "text": "Apresentação de Proposição",
+            "type": "procedural_record"
+          },
+          {
+            "evidence": {
+              "end": 10,
+              "excerpt": "2026-11-30",
+              "field": "stage_date",
+              "field_sha256": "93ccb6595ee6df3e3429c854583fe1664be54a05a114761c1b74844faff4548c",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660725"
+            },
+            "limitation": "Data do andamento, não da vigência.",
+            "location": "card_04",
+            "text": "2026-11-30",
+            "type": "record_date"
+          },
+          {
+            "evidence": null,
+            "limitation": "Não atribui impacto, vigência ou financiamento.",
+            "location": "card_05",
+            "text": "A existência de um projeto não comprova aprovação, entrada em vigor, financiamento ou resultados.",
+            "type": "scope_limitation"
+          },
+          {
+            "evidence": null,
+            "limitation": "Questões para acompanhamento, não afirmações comprovadas.",
+            "location": "card_06",
+            "text": "Qual é o texto final?\n\nQuais órgãos respondem pela execução?\n\nHá custo previsto e indicadores de resultado?",
+            "type": "open_questions"
+          },
+          {
+            "evidence": {
+              "end": 12,
+              "excerpt": "PL 6022/2026",
+              "field": "title",
+              "field_sha256": "360cd384a0e79d89d135686e76e3f3ae7b190c01d9cdf8fee696af07a51ea58c",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660725"
+            },
+            "limitation": "Referência documental.",
+            "location": "card_07",
+            "text": "PL 6022/2026",
+            "type": "source_reference"
+          },
+          {
+            "evidence": null,
+            "limitation": "Convite não factual.",
+            "location": "card_07",
+            "text": "Compartilhe com quem quer entender esta proposta antes de opinar.",
+            "type": "contextual_cta"
+          },
+          {
+            "evidence": null,
+            "limitation": "Convite não factual.",
+            "location": "caption",
+            "text": "Compartilhe com quem quer entender esta proposta antes de opinar.",
+            "type": "contextual_cta"
+          },
+          {
+            "evidence": {
+              "end": 12,
+              "excerpt": "PL 6022/2026",
+              "field": "title",
+              "field_sha256": "360cd384a0e79d89d135686e76e3f3ae7b190c01d9cdf8fee696af07a51ea58c",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660725"
+            },
+            "limitation": "Identifica a proposição.",
+            "location": "caption",
+            "text": "PL 6022/2026",
+            "type": "document_identity"
+          },
+          {
+            "evidence": {
+              "end": 10,
+              "excerpt": "2026-11-30",
+              "field": "stage_date",
+              "field_sha256": "93ccb6595ee6df3e3429c854583fe1664be54a05a114761c1b74844faff4548c",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660725"
+            },
+            "limitation": "Data registrada na fonte.",
+            "location": "caption",
+            "text": "2026-11-30",
+            "type": "record_date"
+          }
+        ],
+        "limitation": "Mapeamento do modelo fixo; não valida narrativa livre, nem o conteúdo substantivo da ementa.",
+        "policy": "documentary-claims-v2-hooks",
+        "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660725",
+        "unverified_dimensions": [
+          "legal_effect",
+          "implementation",
+          "budget",
+          "causality",
+          "social_impact"
+        ],
+        "version": "33af64345d590f"
+      },
+      "claim_matrix_sha256": "06a50b4a92fab6afeedfb99518cca04ecf3e0c5d5e3f28f8c78bbf57be1c495f",
+      "closing_media_sha256": "0d9f2eab83d0ca0978bff4d8ae95b07526e776f43999e295c7c9997a70525469",
+      "content_sha256": "8aae6fea74f1869cfe0ea2272abbdef4f439bd550cbca099c5eeb1ceee34dcc4",
+      "decision": "approved_documentary_only",
+      "id": "camara:2660725",
+      "issues": [],
+      "logo_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+      "policy": "documentary-template-v4-didactic",
+      "version": "33af64345d590f"
+    },
+    {
+      "card_sha256": [
+        "32bd45c256f89fbb8e3283caea9d0cec96ac66d3ecea220d0d7ecfd765ad0352",
+        "69b71d76145dd201f9f06350b4c44622dc5e7eddea2916cc61e1def58afc3116",
+        "5a270de5236dcd5eaeb46772480e81c888b618eb1be6b4180e1d4b440afacf60",
+        "1e90fce469a74f3457b8fad86ccb09bf3889d24b96eb57e5191b47286a5aa048",
+        "7380393243ad06cd2f29ffff32c8bf903f1acdad66a85676119e6f2f2cf24e41",
+        "dea64481f8a4c7e7c123a2e6b8eea8a1854bbe4e882dd7b84cf007c83204a58e",
+        "8fed942b4e2e50542773f3977c2c4863813a45969047186c427991aa5182cf5f"
+      ],
+      "checked_at": "2026-12-01T04:45:45.571501-03:00",
+      "claim_matrix": {
+        "document_id": "camara:2660535",
+        "entries": [
+          {
+            "evidence": {
+              "end": 12,
+              "excerpt": "PL 6014/2026",
+              "field": "title",
+              "field_sha256": "e5a760965779ce00847837cd59dbccb016f46262b1e7af56846f8949cdfd99c5",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660535"
+            },
+            "limitation": "Identifica a proposição, não sua aprovação.",
+            "location": "card_01",
+            "text": "PL 6014/2026",
+            "type": "document_identity"
+          },
+          {
+            "evidence": {
+              "end": 182,
+              "excerpt": "Dispõe sobre a comunicação ao titular, a reemissão sem custo e a responsabilidade das operadoras de cartões de benefício em caso de incidente de segurança que exponha dados pessoais.",
+              "field": "summary",
+              "field_sha256": "a60f9eb1cbf0cde2cd284654ac2a88084daaefe793c61e372c729ec5d7b9ab0c",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660535"
+            },
+            "limitation": "Ementa oficial, não texto integral nem prova de impacto.",
+            "location": "card_02",
+            "text": "Dispõe sobre a comunicação ao titular, a reemissão sem custo e a responsabilidade das operadoras de cartões de benefício em caso de incidente de segurança que exponha dados pessoais.",
+            "type": "attributed_excerpt"
+          },
+          {
+            "evidence": null,
+            "limitation": "Não acrescenta fatos externos.",
+            "location": "card_03",
+            "text": "A ementa resume o tema. Para conhecer condições, exceções e detalhes, consulte o texto integral.",
+            "type": "template_explanation"
+          },
+          {
+            "evidence": {
+              "end": 26,
+              "excerpt": "Apresentação de Proposição",
+              "field": "stage",
+              "field_sha256": "7ad4f3a2409e2196a7e3ccc89d81061c388c76f096e8a3e5181944076982a9b7",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660535"
+            },
+            "limitation": "Registro de tramitação na data de referência.",
+            "location": "card_04",
+            "text": "Apresentação de Proposição",
+            "type": "procedural_record"
+          },
+          {
+            "evidence": {
+              "end": 10,
+              "excerpt": "2026-11-30",
+              "field": "stage_date",
+              "field_sha256": "93ccb6595ee6df3e3429c854583fe1664be54a05a114761c1b74844faff4548c",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660535"
+            },
+            "limitation": "Data do andamento, não da vigência.",
+            "location": "card_04",
+            "text": "2026-11-30",
+            "type": "record_date"
+          },
+          {
+            "evidence": null,
+            "limitation": "Não atribui impacto, vigência ou financiamento.",
+            "location": "card_05",
+            "text": "A existência de um projeto não comprova aprovação, entrada em vigor, financiamento ou resultados.",
+            "type": "scope_limitation"
+          },
+          {
+            "evidence": null,
+            "limitation": "Questões para acompanhamento, não afirmações comprovadas.",
+            "location": "card_06",
+            "text": "Qual é o texto final?\n\nQuais órgãos respondem pela execução?\n\nHá custo previsto e indicadores de resultado?",
+            "type": "open_questions"
+          },
+          {
+            "evidence": {
+              "end": 12,
+              "excerpt": "PL 6014/2026",
+              "field": "title",
+              "field_sha256": "e5a760965779ce00847837cd59dbccb016f46262b1e7af56846f8949cdfd99c5",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660535"
+            },
+            "limitation": "Referência documental.",
+            "location": "card_07",
+            "text": "PL 6014/2026",
+            "type": "source_reference"
+          },
+          {
+            "evidence": null,
+            "limitation": "Convite não factual.",
+            "location": "card_07",
+            "text": "Compartilhe com quem quer entender esta proposta antes de opinar.",
+            "type": "contextual_cta"
+          },
+          {
+            "evidence": null,
+            "limitation": "Convite não factual.",
+            "location": "caption",
+            "text": "Compartilhe com quem quer entender esta proposta antes de opinar.",
+            "type": "contextual_cta"
+          },
+          {
+            "evidence": {
+              "end": 12,
+              "excerpt": "PL 6014/2026",
+              "field": "title",
+              "field_sha256": "e5a760965779ce00847837cd59dbccb016f46262b1e7af56846f8949cdfd99c5",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660535"
+            },
+            "limitation": "Identifica a proposição.",
+            "location": "caption",
+            "text": "PL 6014/2026",
+            "type": "document_identity"
+          },
+          {
+            "evidence": {
+              "end": 10,
+              "excerpt": "2026-11-30",
+              "field": "stage_date",
+              "field_sha256": "93ccb6595ee6df3e3429c854583fe1664be54a05a114761c1b74844faff4548c",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660535"
+            },
+            "limitation": "Data registrada na fonte.",
+            "location": "caption",
+            "text": "2026-11-30",
+            "type": "record_date"
+          }
+        ],
+        "limitation": "Mapeamento do modelo fixo; não valida narrativa livre, nem o conteúdo substantivo da ementa.",
+        "policy": "documentary-claims-v2-hooks",
+        "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660535",
+        "unverified_dimensions": [
+          "legal_effect",
+          "implementation",
+          "budget",
+          "causality",
+          "social_impact"
+        ],
+        "version": "b9e7b129ed5e57"
+      },
+      "claim_matrix_sha256": "e9317774a6a26f1094e280f4a3662f1f9a5635ebe27a5679d7a78de4b1d887a6",
+      "closing_media_sha256": "8fed942b4e2e50542773f3977c2c4863813a45969047186c427991aa5182cf5f",
+      "content_sha256": "91b4cced848a72e6b112f312842c9ea0a29fe519a135f7bbc565033eb00148ef",
+      "decision": "approved_documentary_only",
+      "id": "camara:2660535",
+      "issues": [],
+      "logo_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+      "policy": "documentary-template-v4-didactic",
+      "version": "b9e7b129ed5e57"
     }
   ]
 }
