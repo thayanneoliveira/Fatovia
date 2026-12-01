@@ -1,0 +1,153 @@
+"""Guided narrative compiler: editorial blocks -> V6 alignment units.
+Never writes narration, invents arguments, or approves a manuscript.
+"""
+import re
+from functools import lru_cache
+
+REVISION="guided-narrative-v1"
+MATRICES={
+    "perspectives":"Problema concreto, perspectivas relevantes e consequências; comparar sem tomar partido.",
+    "discovery":"Partir de algo familiar, revelar a conexão, explicar mecanismo e importância.",
+    "perception_reality":"Contrastar percepção e evidência; explicar a diferença sem falsa equivalência.",
+    "domino":"Explicar a cadeia causal, condições e possíveis consequências para os atores.",
+    "investigation":"Pergunta ou observação relevante, contexto, evidências, limites e implicações.",
+}
+PERSPECTIVE_POLICY="contextual-counterpoint-v1"
+KINDS={"documentary","interpretation","hypothetical","transition"}
+ROLES={"context","mechanism","perspective","consequence","reflection"}
+SHOTS={
+    "context":("human_hook","context_detail","street"),
+    "mechanism":("document","document_detail","mechanism","mechanism_detail"),
+    "perspective":("people","comparison","tradeoff"),
+    "consequence":("mechanism_detail","tradeoff","people"),
+    "reflection":("reflection","context_detail","people"),
+}
+TOPICS=("economia","saude","educacao","seguranca","ambiente","tecnologia","infraestrutura")
+def clean(s,minimum=8,maximum=1500):
+    return isinstance(s,str) and minimum<=len(s.strip())<=maximum and s==s.strip() and not re.search(r"[\r\n]",s)
+def split_block(words,n):
+    """Prefer sentence/punctuation boundaries; never add/delete/reorder words."""
+    @lru_cache(None)
+    def solve(start,left):
+        if not left:return (0,()) if start==len(words) else None
+        best=None
+        for end in range(start+4,min(start+45,len(words))+1):
+            remain=len(words)-end
+            if not 4*(left-1)<=remain<=45*(left-1):continue
+            tail=solve(end,left-1)
+            if tail is None:continue
+            penalty=0 if end==len(words) or words[end-1].endswith((".","!","?")) else 2 if words[end-1].endswith((",",";",":")) else 9
+            cost=tail[0]+penalty+abs((end-start)-len(words)/n)/10
+            candidate=(cost,(end,)+tail[1])
+            if best is None or candidate<best:best=candidate
+        return best
+    solved=solve(0,n)
+    if solved is None:return None
+    out=[];start=0
+    for end in solved[1]:out.append(" ".join(words[start:end]));start=end
+    return solved[0],out
+
+def segment(blocks):
+    words=[b["text"].split() for b in blocks]
+    if not 90<=sum(map(len,words))<=250:raise ValueError("guided narrative word budget")
+    options=[]
+    for group in words:
+        row={}
+        for n in range(1,min(12,len(group)//4)+1):
+            result=split_block(group,n)
+            if result is not None:row[n]=result
+        options.append(row)
+    @lru_cache(None)
+    def allocate(i,left):
+        if i==len(options):return (0,()) if left==0 else None
+        best=None
+        for n,(cost,_) in options[i].items():
+            if n>left:continue
+            tail=allocate(i+1,left-n)
+            if tail is None:continue
+            candidate=(cost+tail[0],(n,)+tail[1])
+            if best is None or candidate<best:best=candidate
+        return best
+    allocation=allocate(0,12)
+    if allocation is None:raise ValueError("guided narrative cannot align without changing text")
+    beats=[];evidence=[];shots=[];intents=[];mapping=[]
+    for i,(block,n) in enumerate(zip(blocks,allocation[1])):
+        kinds=SHOTS[block["role"]]
+        for j,text in enumerate(options[i][n][1]):
+            line=len(beats);beats.append(text);mapping.append(i)
+            evidence.append({"line":line,"kind":block["kind"],"anchors":block["anchors"]})
+            shots.append(kinds[j%len(kinds)])
+            intents.append(block["visual"]+" | unidade "+str(j+1)+" do bloco "+str(i+1))
+    if " ".join(beats)!=" ".join(" ".join(w) for w in words):raise ValueError("compiler changed narrative")
+    return beats,evidence,shots,intents,mapping
+
+def validate_counterpoint(counterpoint,blocks):
+    if not isinstance(counterpoint,dict) or not clean(counterpoint.get("reason"),20,600):
+        raise ValueError("counterpoint rationale required")
+    status=counterpoint.get("status"); views=counterpoint.get("views")
+    if not isinstance(views,list):raise ValueError("counterpoint views required")
+    if status=="applicable":
+        if not 2<=len(views)<=4:raise ValueError("applicable counterpoint requires distinct views")
+        actors=set();indices=set()
+        for view in views:
+            if not isinstance(view,dict) or not clean(view.get("actor"),3,100):raise ValueError("counterpoint actor")
+            i=view.get("block")
+            if type(i) is not int or not 0<=i<len(blocks) or i in indices:raise ValueError("counterpoint block identity")
+            b=blocks[i]
+            if b["role"]!="perspective" or b["kind"] not in ("documentary","interpretation","hypothetical") or not b["anchors"]:
+                raise ValueError("counterpoint must be narrated and anchored")
+            actor=view["actor"].casefold()
+            if actor in actors:raise ValueError("duplicate counterpoint actor")
+            actors.add(actor);indices.add(i)
+        if {i for i,b in enumerate(blocks) if b["role"]=="perspective"}!=indices:
+            raise ValueError("unmapped perspective")
+    elif status=="not_applicable":
+        if views or any(b["role"]=="perspective" for b in blocks):raise ValueError("inconsistent not-applicable counterpoint")
+    elif status=="insufficient_evidence":
+        raise ValueError("relevant counterpoint needs more evidence; defer")
+    else:raise ValueError("counterpoint status")
+    return counterpoint
+
+def compile_manuscript(raw,document):
+    if not isinstance(raw,dict) or raw.get("matrix") not in MATRICES:raise ValueError("choose one allowed narrative matrix")
+    if raw.get("topic") not in TOPICS:raise ValueError("choose one allowed topic by actual subject")
+    for field in ("title","reason","matrix_reason","caption_context"):
+        if not clean(raw.get(field)):raise ValueError("missing guided "+field)
+    blocks=raw.get("blocks")
+    if not isinstance(blocks,list) or not 4<=len(blocks)<=8:raise ValueError("guided blocks must number 4 to 8")
+    for b in blocks:
+        if not isinstance(b,dict) or b.get("role") not in ROLES or b.get("kind") not in KINDS:raise ValueError("guided block role or kind")
+        if not clean(b.get("text"),12) or not clean(b.get("visual"),12,350):raise ValueError("guided block text or visual")
+        anchors=b.get("anchors")
+        if not isinstance(anchors,list) or any(not clean(a,8,10000) or a not in document["summary"] for a in anchors):
+            raise ValueError("source anchor not literal")
+        if b["kind"] in ("documentary","interpretation","hypothetical") and not anchors:
+            raise ValueError("grounded block requires literal anchor")
+    if not any(b["role"]=="mechanism" and b["kind"] in ("documentary","interpretation") for b in blocks):
+        raise ValueError("specific documented mechanism required")
+    if len({a for b in blocks if b["kind"] in ("documentary","interpretation") for a in b["anchors"]})<2:
+        raise ValueError("insufficient mechanism evidence")
+    counterpoint=validate_counterpoint(raw.get("counterpoint"),blocks)
+    beats,evidence,shots,intents,mapping=segment(blocks)
+    # Scores are conservative mechanical routing inputs, never quality or engagement claims.
+    # Independent editorial review is mandatory regardless of this routing score.
+    scores={"reflection":4,"daily_life":4,"curiosity":4,"timeliness":4,"sharing":3}
+    return {"source_id":raw["source_id"],"title":raw["title"],"topic":raw["topic"],
+            "reason":raw["reason"],"public_connection":raw["reason"],"scores":scores,
+            "approach":raw["matrix"],"approach_reason":raw["matrix_reason"],"signals":{},
+            "beats":beats,"questions":[],"shot_kinds":shots,"scene_intents":intents,
+            "caption_context":raw["caption_context"],"beat_evidence":evidence,
+            "guided":{"revision":REVISION,"perspective_policy":PERSPECTIVE_POLICY,
+                      "matrix":raw["matrix"],"blocks":blocks,"counterpoint":counterpoint,
+                      "line_to_block":mapping,"score_origin":"mechanical_routing_not_approval"}}
+
+def validate_plan(plan):
+    g=plan.get("guided")
+    if not isinstance(g,dict) or g.get("revision")!=REVISION or g.get("perspective_policy")!=PERSPECTIVE_POLICY or g.get("matrix") not in MATRICES or plan.get("approach")!=g["matrix"]:
+        raise ValueError("guided narrative contract missing")
+    blocks=g["blocks"]
+    validate_counterpoint(g["counterpoint"],blocks)
+    beats,evidence,shots,intents,mapping=segment(blocks)
+    if plan["script"]!="\n".join(beats)+"\n" or plan["beat_evidence"]!=evidence or [s["kind"] for s in plan["shots"]]!=shots or g["line_to_block"]!=mapping:
+        raise ValueError("guided plan does not match authored blocks")
+    return True
