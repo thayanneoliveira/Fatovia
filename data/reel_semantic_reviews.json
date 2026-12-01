@@ -51,6 +51,57 @@
           "reason": "O snapshot registra apresentação em 25/11/2026 e descreve o objeto tributário específico; o roteiro não usa esse contexto disponível e a fonte integral não pôde ser consultada independentemente."
         }
       }
+    },
+    {
+      "id": "reel:camara-2660560",
+      "version": "01e81ecb183f84",
+      "script_sha256": "e711e3cf3d827f04814f3f20478fd041dc74b83175de7e2135344951382faa21",
+      "caption_sha256": "7e06a35f98b2e2ecfbe40341adf0bcce427d630b46d21f573e2760c2caf870d9",
+      "source_sha256": "99fb6d81e5f2375bcd244b8137332b56f9dd3b92380365f640abc9b6489bac23",
+      "revision": "semantic-review-contract-v1",
+      "reviewer": "fatovia_supervisor",
+      "scope": "independent_pre_render",
+      "checked_at": "2026-12-01T11:19:37.621Z",
+      "decision": "rejected",
+      "publish_allowed": false,
+      "review_provenance": {
+        "run_id": 46634643098,
+        "artifact_id": 15480167817,
+        "artifact_sha256": "2a2865b788f6df10f93c367a156ed591c2ce58bad2f196081b9d180df5517765",
+        "method": "interactive independent inspection of downloaded artifact and source snapshot; not a scheduled supervisor run; live external source not independently verified"
+      },
+      "criteria": {
+        "factual_accuracy": {
+          "decision": "rejected",
+          "quote": "O que muda entre uma promessa de atendimento e o acesso real?",
+          "reason": "A abertura sugere uma pauta de acesso a atendimento, mas o texto-fonte do artefato trata de condução de veículos sob influência de substâncias e aumento de penas."
+        },
+        "neutrality": {
+          "decision": "approved",
+          "quote": "A ementa não comprova aprovação, vigência ou resultados.",
+          "reason": "Não há afirmação partidária nem atribuição de intenção política no roteiro; esta aprovação limita-se à neutralidade textual."
+        },
+        "specific_explanation": {
+          "decision": "rejected",
+          "quote": "Esse texto descreve o objeto da proposição, não demonstra seus resultados.",
+          "reason": "O roteiro não descreve a alteração pretendida nem as circunstâncias em que as penas de homicídio e lesão corporal seriam elevadas, embora constem do snapshot."
+        },
+        "narrative_quality": {
+          "decision": "rejected",
+          "quote": "O número do projeto permite acompanhar o texto e suas mudanças na fonte oficial.",
+          "reason": "Frase burocrática intercambiável entre proposições, sem mecanismo, contexto cotidiano ou progressão narrativa específica."
+        },
+        "balanced_questions": {
+          "decision": "rejected",
+          "quote": "Como seria garantido o acesso ao atendimento?",
+          "reason": "A pergunta não corresponde à matéria legislativa sobre trânsito e capacidade de condução; não promove reflexão pertinente sobre o objeto."
+        },
+        "source_context": {
+          "decision": "rejected",
+          "quote": "para dispor sobre a direção de veículos sob a",
+          "reason": "A citação termina em uma expressão incompleta e elimina a condição central da proposta; a consulta independente da íntegra externa ainda não foi realizada."
+        }
+      }
     }
   ]
 }
