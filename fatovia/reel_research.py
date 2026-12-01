@@ -61,6 +61,8 @@ def main():
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     now = now_local()
+    from .adaptive_contract import policy_check
+    policy_check(load("data/multiformat_experiment.json"))
     try:
         report = discover(load("data/state.json"), load("data/multiformat_experiment.json"), now)
     except Exception as exc:
