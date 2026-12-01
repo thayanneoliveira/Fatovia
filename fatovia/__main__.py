@@ -99,7 +99,8 @@ def main():
                 item=copy.deepcopy(p);item["guided_carousel"]=draft
                 render(item);seal(item,now);item["status"]="ready";item["guided_rendered_at"]=now.isoformat()
                 state["pending"].append(item);backlog.remove(p)
-            except Exception as exc:errors.append("Guided migration "+p["id"]+": "+type(exc).__name__)
+            except Exception as exc:
+                errors.append("Guided migration "+p["id"]+": "+type(exc).__name__)
                 archive.append({"item":p,"reason":"render_or_source_error_"+type(exc).__name__,"archived_at":now.isoformat()});backlog.remove(p)
     from .brand import approved_logo
     logo_sha=load("data/multiformat_experiment.json")["approved_logo"]["sha256"] if approved_logo() is not None else None
