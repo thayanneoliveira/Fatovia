@@ -1,4 +1,4 @@
-"""Adaptive contextual author. One bounded Gemini text request; never approves or publishes."""
+"""Adaptive contextual author. Bounded Gemini text generation; never approves or publishes."""
 import argparse
 import hashlib
 import json
@@ -12,9 +12,9 @@ from .free_tier import permitted
 from .reel_editorial import build, GENERIC_SHOTS, TOPICS, WEIGHTS, load_docket
 from .reel_strategy import SIGNALS
 
-from .adaptive_contract import REVISION, policy_check
-MODEL = "gemini-3.8-flash"
-ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/" + MODEL + ":generateContent"
+from .adaptive_contract import REVISION, policy_check, AUTHOR_MODELS, AUTHOR_MAX_CALLS
+MODEL, FALLBACK_MODEL = AUTHOR_MODELS
+ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/"
 MAX_CANDIDATES = 3
 MAX_RESPONSE = 300000
 AUTHOR = "gemini_contextual_author"
@@ -63,7 +63,8 @@ def packet(report, now, live=verify_live, excluded=()):
 def valid_text(x, minimum=8, maximum=1500):
     return isinstance(x,str) and minimum<=len(x.strip())<=maximum and x==x.strip()
 
-def dossier(raw, documents, now):
+def dossier(raw, documents, now, model=MODEL):
+    if model not in AUTHOR_MODELS:raise ValueError("unauthorized author model")
     """Mechanical evidence/shape validation only; no semantic approval."""
     if not isinstance(raw,dict): raise ValueError("manuscript shape")
     doc=documents.get(raw.get("source_id"))
@@ -105,7 +106,7 @@ def dossier(raw, documents, now):
                creative_override=True,
                sources=[{"name":"Câmara dos Deputados","url":doc["source_url"],"anchors":list(dict.fromkeys(anchors)),"document":doc}],
                claim_sources=[{"lines":factual,"sources":["Câmara dos Deputados"]}],
-               research_support={"document":doc,"scope":"complete_official_abstract_and_status_not_full_bill","author_model":MODEL})
+               research_support={"document":doc,"scope":"complete_official_abstract_and_status_not_full_bill","author_model":model})
     build(row,now) # Existing V6 contract, including length, scene types, score and source allowlist.
     return row
 
@@ -117,11 +118,12 @@ class AuthorResponseError(ValueError):
         self.http_status=http_status
         self.finish_reason=finish_reason
 
-def request_model(documents, key, post=requests.post):
+def request_model(documents, key, post=requests.post, *, model=MODEL):
+    if model not in AUTHOR_MODELS:raise ValueError("unauthorized author model")
     body={"systemInstruction":{"parts":[{"text":PROMPT}]},
           "contents":[{"role":"user","parts":[{"text":json.dumps({"documents":documents,"allowed_topics":sorted(TOPICS),"allowed_shots":sorted(GENERIC_SHOTS),"allowed_signals":sorted(SIGNALS)},ensure_ascii=False)}]}],
           "generationConfig":{"responseMimeType":"application/json","temperature":0.5,"maxOutputTokens":10000}}
-    response=post(ENDPOINT,headers={"x-goog-api-key":key,"Content-Type":"application/json"},
+    response=post(ENDPOINT+model+":generateContent",headers={"x-goog-api-key":key,"Content-Type":"application/json"},
                   json=body,timeout=(10,180),allow_redirects=False,stream=True)
     try:
         if response.status_code!=200:
@@ -159,17 +161,27 @@ def author(documents, now, attestation, env=None, call=request_model):
     key=env.get("FATOVIA_GEMINI_API_KEY","").strip()
     if env.get("FATOVIA_GEMINI_FREE_TIER_VERIFIED")!="true" or not permitted(attestation,key,env.get("FREE_OVERRIDE","")):
         result["status"]="free_project_attestation_missing";return result
-    # Same owner-attested unbilled project and same verified key; no tools, grounding, paid fallback or retries.
+    # Same attested project/key; only explicit 503 can trigger one alternate free model.
     result["api_calls"]=1
+    result["attempted_models"]=[MODEL]
     try:
-        response=call(documents,key)
+        try:
+            response=call(documents,key)
+        except AuthorResponseError as first:
+            if first.http_status!=503:raise
+            result["primary_error"]={"error_code":first.code,"http_status":503}
+            if AUTHOR_MAX_CALLS!=2:raise
+            result["api_calls"]=2
+            result["model"]=FALLBACK_MODEL
+            result["attempted_models"].append(FALLBACK_MODEL)
+            response=call(documents,key,model=FALLBACK_MODEL)
         if not isinstance(response,dict) or not isinstance(response.get("manuscripts"),list) or not isinstance(response.get("rejected"),list):
             raise ValueError("author_response_shape")
         if len(response["manuscripts"])>MAX_CANDIDATES:raise ValueError("too_many_manuscripts")
         by_id={d["id"]:d for d in documents}; seen=set()
         for raw in response["manuscripts"]:
             try:
-                row=dossier(raw,by_id,now)
+                row=dossier(raw,by_id,now,model=result["model"])
                 if row["id"] in seen:raise ValueError("duplicate manuscript identity")
                 seen.add(row["id"]);result["candidates"].append(row)
             except (KeyError,TypeError,ValueError,AttributeError) as exc:
@@ -223,6 +235,7 @@ def main():
         result=author(docs,now,load("data/gemini_free_tier.json"))
     save(a.out/"adaptive_docket.json",result)
     print("Adaptive author:",result["status"],"; candidates:",len(result["candidates"]),"; API calls:",result["api_calls"])
+    if result.get("attempted_models"):print(json.dumps({"attempted_models":result["attempted_models"],"primary_error":result.get("primary_error")}))
     if result.get("error_code"):print(json.dumps({k:result[k] for k in ("error_code","http_status","finish_reason","error_type") if k in result}))
 if __name__=="__main__":
     main()
