@@ -82,7 +82,10 @@ def main():
                     archive.append({"item":p,"reason":semantic+"/"+visual,"archived_at":now.isoformat()});state["pending"].remove(p)
             except Exception as exc:
                 archive.append({"item":p,"reason":"invalid_pending_"+type(exc).__name__,"archived_at":now.isoformat()});state["pending"].remove(p)
+        from .editorial_source_scope import sufficient_for_author
         for p in list(backlog):
+            if not sufficient_for_author(p):
+                archive.append({"item":p,"reason":"reference_only_source_requires_context","archived_at":now.isoformat()});backlog.remove(p);continue
             matching=[d for d in drafts if d.get("source_sha256")==sha(source(p))]
             try:
                 verdict=assessment(p,matching[-1],now,reviews) if matching else "no_manuscript"

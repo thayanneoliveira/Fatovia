@@ -355,3 +355,22 @@ class AdaptiveAuthorTests(unittest.TestCase):
                 block["role"]="consequence";block.pop("actor",None)
         with self.assertRaisesRegex(ValueError,"found 0 perspective blocks"):
             aa.dossier(raw,self.docs,self.now)
+
+    def test_compact_paired_transport_preserves_all_words_and_order(self):
+        raw=copy.deepcopy(self.raw);blocks=raw.pop("blocks");cp=raw.pop("counterpoint")
+        raw.update(before=blocks[:3],perspectives=[{k:v for k,v in x.items() if k!="role"} for x in blocks[3:5]],after=blocks[5:],counterpoint_reason=cp["reason"])
+        plan=ed.build(aa.dossier(raw,self.docs,self.now),self.now)
+        original=ed.build(aa.dossier(self.raw,self.docs,self.now),self.now)
+        self.assertEqual(plan,original)
+        raw["perspectives"].pop()
+        with self.assertRaisesRegex(ValueError,"paired perspectives required"):aa.dossier(raw,self.docs,self.now)
+    def test_schema_is_sent_without_extra_provider_calls(self):
+        import json
+        from fatovia.author_schema import reel_schema
+        response=Mock(status_code=200)
+        response.iter_content.return_value=[json.dumps({"candidates":[{"finishReason":"STOP","content":{"parts":[{"text":json.dumps({"manuscripts":[self.raw],"rejected":[]})}]}}]}).encode()]
+        post=Mock(return_value=response)
+        result=aa.author([self.doc],self.now,self.attestation,self.env,lambda docs,key:aa.request_model(docs,key,post))
+        self.assertEqual(result["status"],"contextual_manuscripts_available")
+        self.assertEqual(post.call_count,1)
+        self.assertEqual(post.call_args.kwargs["json"]["generationConfig"]["responseJsonSchema"],reel_schema())

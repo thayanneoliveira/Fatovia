@@ -53,3 +53,7 @@ Run push 46693624840: 305 testes Python aprovados, PR/preflight e watchdog verde
 ## Prova privada audiovisual revisada — 2026-12-01.8
 
 Job `private-reviewed-render-proof`, acionado explicitamente por `[reel-render-proof]` na branch de homologação. Só aceita dossier canônico persistido, plano adaptativo e aprovação semântica independente válida. Sem nova chamada de autoria; TTS Algenib somente com atestação gratuita; exige MP4 real e relatório com selo de handoff; upload privado, sem hospedagem, fila, release ou Meta. Revisão final dos bytes continua obrigatória. Não confundir com run main elegível ao release; prova branch não pode ser publicada.
+
+## Revisão .11: autoria estruturada
+
+Após .10 verde (321 Python/42 Node), transporte compacto via generationConfig.responseMimeType + responseJsonSchema na mesma API e modelos. Autor escreve seções before/perspectives/after; compilador conserva palavras e ordem e deriva papel e aplicabilidade, exige 0 ou 2–4 perspectivas, continua a validar razão, evidência, atores, segmentação e revisão independente. Sem mudança do plano canônico, do selo ou da autorização. Carrosséis usam esquema compacto com sete cards e validação local; conflito de resultados veta somente aquele item. Referências isoladas fora do backlog ativo. Não declarar qualidade sem prova real. Docs: https://ai.google.dev/gemini-api/docs/structured-output .

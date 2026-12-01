@@ -100,3 +100,17 @@ class GuidedCarouselTests(unittest.TestCase):
         self.assertFalse(sufficient_for_author({"id":"camara:2660963","summary":"Susta os efeitos da Portaria nº 214, de 12 de novembro de 2026, do Instituto Brasileiro do Meio Ambiente e dos Recursos Naturais Renováveis – Ibama."}))
         self.assertTrue(sufficient_for_author({"id":"camara:2660954","summary":"Institui a Lei Infância sem Dívida, estabelece mecanismos de proteção patrimonial e financeira de crianças e adolescentes."}))
         self.assertTrue(sufficient_for_author(self.item))
+
+    def test_carousel_schema_and_duplicate_outcomes(self):
+        from fatovia.author_schema import carousel_schema
+        schema=carousel_schema()
+        self.assertEqual(schema["properties"]["drafts"]["items"]["properties"]["cards"]["minItems"],7)
+        self.assertEqual(schema["properties"]["drafts"]["items"]["properties"]["cards"]["maxItems"],7)
+        from unittest.mock import Mock
+        call=Mock(return_value={"drafts":[self.draft],"rejected":[]})
+        result,rejected=author.generate({"items":[self.item]},"fake",call=call)
+        self.assertEqual(len(result),1);self.assertFalse(rejected)
+        self.assertEqual(call.call_args.kwargs["schema"],schema)
+        call=Mock(return_value={"drafts":[self.draft],"rejected":[{"id":self.item["id"],"reason":"contradictory"}]})
+        result,rejected=author.generate({"items":[self.item]},"fake",call=call)
+        self.assertFalse(result);self.assertEqual(rejected[0]["reason"],"ambiguous duplicate provider outcome")
