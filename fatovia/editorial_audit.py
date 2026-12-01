@@ -70,7 +70,7 @@ def review(item,now,source_check=verify_live):
         try:semantic=assessment(item,item["guided_carousel"],now)
         except (ValueError,KeyError,TypeError):semantic="invalid_independent_review"
         if semantic!="semantic_approved":
-            row.update(decision="pending_semantic_review" if semantic=="pending_independent_semantic_review" else "rejected",semantic_status=semantic)
+            row.update(decision="pending_semantic_review" if semantic=="pending_independent_semantic_review" else "rejected",semantic_status=semantic,content_sha256=fingerprint(item))
             issues.append(semantic)
             return row
     try:
@@ -157,7 +157,7 @@ def main():
     state=load("data/state.json")
     rows=[review(item,now) for item in state.get("pending",[])[:8]]
     report={"policy":POLICY,"generated_at":now.isoformat(),"reviews":rows,
-            "limitations":"Independent rule-based check of the official source, approved template and bytes; not general factual or semantic review."}
+            "limitations":"Legacy templates receive documentary-only review. Guided-carousel-v2 additionally requires independently bound semantic and actual visual review; mechanical reconstruction is not semantic approval."}
     save(REPORT,report)
     print(json.dumps({"reviewed":len(rows),"approved":sum(r["decision"]=="approved_documentary_only" for r in rows),
                       "rejected":sum(r["decision"]=="rejected" for r in rows),

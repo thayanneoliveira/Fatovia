@@ -407,10 +407,11 @@
       "max_spend_brl": 0,
       "max_author_calls_per_day": 1,
       "max_drafts_per_call": 4,
-      "review": "carousel-semantic-v1; independent supervisor, seven card verdicts, eight criteria; exact source and draft hash",
+      "review": "carousel-semantic-v1 and carousel-visual-v1: independent supervisor, seven semantic card verdicts, eight criteria, exact source/draft hash; seven actual JPEG checks and exact byte hashes",
       "migration": "retain old production until CI, private real proof and independent visual review; migrate untransacted pending to backlog on activation; never reuse old approval",
       "scope": "existing verified legislative and civic source adapters; no invented general-topic source",
-      "activation": "enabled_after_ci only after private real proof; no public test"
+      "activation": "enabled_after_ci only after private real proof; no public test",
+      "backlog": "Prioritize unattempted; maximum 2 batches per source revision; archive rejected/invalid/72h unresolved, no blocking unrelated candidates"
     }
   }
 }

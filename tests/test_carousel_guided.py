@@ -64,3 +64,12 @@ class GuidedCarouselTests(unittest.TestCase):
         self.assertEqual(g.media_assessment(item,["b"*64]+hashes[1:],self.now,[review]),"pending_independent_visual_review")
         review["cards"][0]["complete_text"]=False;review["decision"]="rejected"
         self.assertEqual(g.media_assessment(item,hashes,self.now,[review]),"visual_rejected")
+
+    def test_serif_negative_bearing_and_overflow(self):
+        from PIL import ImageDraw
+        im=Image.new("RGB",(400,220),"black");d=ImageDraw.Draw(im)
+        self.assertLessEqual(renderer.text(d,"Já está valendo?",20,20,360,170,72,42,True,True),190)
+        pixels=im.getbbox()
+        self.assertGreaterEqual(pixels[0],20);self.assertGreaterEqual(pixels[1],20)
+        self.assertLessEqual(pixels[2],380);self.assertLessEqual(pixels[3],190)
+        with self.assertRaises(ValueError):renderer.text(d,"Um título deliberadamente longo",10,10,50,20,72,42,True,True)

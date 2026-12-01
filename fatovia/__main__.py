@@ -70,6 +70,18 @@ def main():
         jobs=load(JOBS)["jobs"] if JOBS.is_file() else []
         drafts=read(DRAFTS,"drafts");reviews=read(REVIEWS,"reviews")
         archive=state.setdefault("carousel_guided_archive",[])
+        from .carousel_guided import media_assessment
+        from .editorial_audit import inspect_files
+        for p in list(state["pending"]):
+            if (p["id"],p["version"])==(tx.get("id"),tx.get("version")) or p.get("template_revision")!=GUIDED:continue
+            try:
+                semantic=assessment(p,p["guided_carousel"],now,reviews)
+                visual=media_assessment(p,inspect_files(p),now)
+                age=now-datetime.fromisoformat(p.get("guided_rendered_at",now.isoformat()))
+                if semantic in ("semantic_rejected","invalid_independent_review") or visual in ("visual_rejected","invalid_independent_visual_review") or (age>timedelta(hours=72) and (semantic!="semantic_approved" or visual!="visual_approved")):
+                    archive.append({"item":p,"reason":semantic+"/"+visual,"archived_at":now.isoformat()});state["pending"].remove(p)
+            except Exception as exc:
+                archive.append({"item":p,"reason":"invalid_pending_"+type(exc).__name__,"archived_at":now.isoformat()});state["pending"].remove(p)
         for p in list(backlog):
             matching=[d for d in drafts if d.get("source_sha256")==sha(source(p))]
             try:
@@ -85,7 +97,7 @@ def main():
                 draft=select(p,now)
                 if not draft or not verify_live(p):continue
                 item=copy.deepcopy(p);item["guided_carousel"]=draft
-                render(item);seal(item,now);item["status"]="ready"
+                render(item);seal(item,now);item["status"]="ready";item["guided_rendered_at"]=now.isoformat()
                 state["pending"].append(item);backlog.remove(p)
             except Exception as exc:errors.append("Guided migration "+p["id"]+": "+type(exc).__name__)
                 archive.append({"item":p,"reason":"render_or_source_error_"+type(exc).__name__,"archived_at":now.isoformat()});backlog.remove(p)

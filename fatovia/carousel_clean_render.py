@@ -10,11 +10,15 @@ def text(d,s,x,y,w,h,hi,lo,bold=False,serif=False,color=CREAM):
         f=font(size,serif,bold)
         try:rows=lines(d,s,f,w)
         except ValueError:continue
-        step=int(size*1.32)
-        bounds=[d.textbbox((x,y+i*step),row,font=f) for i,row in enumerate(rows)]
-        if all(a>=x and b>=y and c<=x+w and e<=y+h for a,b,c,e in bounds):
-            for i,row in enumerate(rows):d.text((x,y+i*step),row,font=f,fill=color)
-            return y+len(rows)*step
+        # Serif glyphs may have negative left bearings (e.g. J and italic shapes).
+        # Position the actual ink box, not the nominal baseline, inside the safe area.
+        bounds=[d.textbbox((0,0),row,font=f) for row in rows]
+        step=max(int(size*1.32),max((e-b for a,b,c,e in bounds),default=0)+8)
+        height=(len(rows)-1)*step+max((e-b for a,b,c,e in bounds),default=0)
+        if height<=h and all(c-a<=w for a,b,c,e in bounds):
+            for i,(row,(a,b,c,e)) in enumerate(zip(rows,bounds)):
+                d.text((x-a,y+i*step-b),row,font=f,fill=color)
+            return y+height
     raise ValueError("clean_card_text_does_not_fit")
 def diagram(d,v,y):
     if v["kind"]=="none":return y
