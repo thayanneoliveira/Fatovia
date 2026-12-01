@@ -9,7 +9,7 @@ import requests
 from .engine import load, save, now_local, validate_candidate, fresh_stage
 from .evidence import source_ok, verify_live
 from .free_tier import permitted
-from .reel_editorial import build, GENERIC_SHOTS, TOPICS, WEIGHTS
+from .reel_editorial import build, GENERIC_SHOTS, TOPICS, WEIGHTS, load_docket
 from .reel_strategy import SIGNALS
 
 REVISION = "adaptive-contextual-v1"
@@ -50,11 +50,11 @@ Retorne exclusivamente JSON: {"manuscripts":[{"source_id":"ID fornecido","title"
 Use sinais e notas de 0 a 5 como heurística editorial, não como previsão de desempenho.
 Liste somente roteiros realmente sustentados, inclusive zero. Nunca declare revisão ou autorização de publicação."""
 
-def packet(report, now, live=verify_live):
+def packet(report, now, live=verify_live, excluded=()):
     rows=[]
     for row in report.get("candidates",[]):
         item=row.get("document",{})
-        if not source_ok(item) or validate_candidate(item) or not fresh_stage(item,now) or not live(item):
+        if item.get("id") in excluded or not source_ok(item) or validate_candidate(item) or not fresh_stage(item,now) or not live(item):
             continue
         rows.append({k:item[k] for k in ("id","version","title","summary","stage","stage_date","source_url","public_url","topics")})
         if len(rows)==MAX_CANDIDATES: break
@@ -69,7 +69,7 @@ def dossier(raw, documents, now):
     doc=documents.get(raw.get("source_id"))
     if doc is None: raise ValueError("unrequested source")
     for k in ("title","reason","public_connection","approach","approach_reason","caption_context"):
-        if not valid_text(raw.get(k)): raise ValueError("missing "+k)
+        if not valid_text(raw.get(k),2 if k=="approach" else 8): raise ValueError("missing "+k)
     if raw["topic"] not in TOPICS: raise ValueError("invalid theme")
     if re.search(r"https?://",raw["caption_context"]): raise ValueError("unverified link")
     beats=raw["beats"]; evidence=raw["beat_evidence"]; scenes=raw["scene_intents"]
@@ -163,7 +163,10 @@ def author(documents, now, attestation, env=None, call=request_model):
 def main():
     p=argparse.ArgumentParser();p.add_argument("--out",type=Path,required=True);p.add_argument("--packet-only",action="store_true");a=p.parse_args()
     now=now_local()
-    docs=packet(load(a.out/"research.json"),now)
+    existing=load_docket()["candidates"]
+    # Do not continually request new scripts for already persisted dossiers, including rejected ones.
+    excluded={r.get("research_support",{}).get("document",{}).get("id") for r in existing}
+    docs=packet(load(a.out/"research.json"),now,excluded=excluded)
     save(a.out/"adaptive_author_packet.json",{"revision":REVISION,"documents":docs,"publish_allowed":False})
     if a.packet_only:
         result={"revision":REVISION,"status":"awaiting_contextual_author","candidates":[],"rejected":[],"publish_allowed":False,"api_calls":0}
