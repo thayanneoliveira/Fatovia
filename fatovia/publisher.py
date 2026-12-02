@@ -95,7 +95,8 @@ def marker(item):
     base=f'ID editorial: {item["id"]}/{item["version"]}'
     from .premium_carousel import REVISION as PREMIUM
     revision=item.get("template_revision")
-    return base+"/"+revision if revision in ("didactic-v4",PREMIUM) else base
+    from .carousel_guided import REVISION as GUIDED
+    return base+"/"+revision if revision in ("didactic-v4",PREMIUM,GUIDED) else base
 
 
 def choose_due(state, now, approval_check=None, pilot_window=False):
@@ -224,7 +225,9 @@ def prepare(state, now, cfg):
         target=os.getenv("FATOVIA_EXACT_REEL_TARGET","")
         if target:
             candidates=[p for p in candidates if p["id"]==target and mf.kind(p)=="reel"]
-        candidates.sort(key=lambda p:(-p.get("editorial_score",0),p["id"]))
+        # Prefer fully reviewed guided content without changing slot or format quotas.
+        from .carousel_guided import REVISION as GUIDED
+        candidates.sort(key=lambda p:(0 if p.get("template_revision")==GUIDED else 1,-p.get("editorial_score",0),p["id"]))
         if not candidates:return {"action":"idle","reason":"Nenhuma midia multiformato com marca, evidencia, revisao e cota validadas","isolated":isolated}
         item=candidates[0]
         state["publishing"]={"id":item["id"],"version":item["version"],"format":mf.kind(item),"started_at":now.isoformat(),"status":"checkpointed","protocol":2}

@@ -9,6 +9,8 @@ from urllib.parse import urlparse
 def projection(item):
     result={k:item.get(k) for k in ("id","version","title","summary","stage","stage_date","source_url","public_url","caption","cards")}
     if str(item.get("id","")).startswith("civic:"):result["observation"]=item.get("observation")
+    if item.get("guided_carousel") is not None:
+        result.update(guided_carousel=item["guided_carousel"],template_revision=item.get("template_revision"))
     return result
 
 
