@@ -48,6 +48,7 @@
           "version": "b5fcd74c2736e2"
         }
       ],
+      "draft_count": 0,
       "items": [
         {
           "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
@@ -270,8 +271,26 @@
       "max_calls": 1,
       "model": "gemini-3.5-flash-lite",
       "publish_allowed": false,
+      "rejected": [
+        {
+          "id": "camara:2660487",
+          "reason": "carousel opening/closing"
+        },
+        {
+          "id": "camara:2660527",
+          "reason": "carousel opening/closing"
+        },
+        {
+          "id": "camara:2660535",
+          "reason": "carousel opening/closing"
+        },
+        {
+          "id": "camara:2660956",
+          "reason": "carousel opening/closing"
+        }
+      ],
       "run_id": "46861076638",
-      "status": "reserved"
+      "status": "completed"
     }
   ]
 }
