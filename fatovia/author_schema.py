@@ -34,3 +34,13 @@ def carousel_schema():
     draft=obj(id=string(),version=string(),matrix=string(C),matrix_reason=string(),cards=arr(card,7,7),counterpoint=obj(status=string(("applicable","not_applicable")),reason=string()),save_cta=string(),share_cta=string(),caption_context=string())
     # Keep schemas small: per-source accounting and distinct IDs are local checks.
     return obj(drafts=arr(draft),rejected=arr(obj(id=string(),reason=string())))
+
+def canonical_carousel(raw):
+    """Opening/closing are position-derived; preserve all authored words, visuals and evidence.
+    The independent reviewer still decides whether the opening and ending actually work.
+    """
+    if not isinstance(raw,dict):raise ValueError("carousel transport shape")
+    cards=raw.get("cards")
+    if not isinstance(cards,list) or len(cards)!=7 or any(not isinstance(c,dict) for c in cards):
+        raise ValueError("seven cards required")
+    return {**raw,"cards":[{**c,"role":"hook" if i==0 else "closing" if i==6 else c.get("role")} for i,c in enumerate(cards)]}

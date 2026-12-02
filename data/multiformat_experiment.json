@@ -336,7 +336,13 @@
       "max_drafts_per_call": 4,
       "review": "Independent semantic and actual JPEG hash approval; only individually approved private previews promoted.",
       "reference": "Approved drainage prototype; live proof 46765729014 generated 14 intact JPEGs; individual proof narratives were not approved.",
-      "reel_dependency": false
+      "reel_dependency": false,
+      "one_time_recovery": {
+        "day": "2026-12-02",
+        "previous_run_id": "46861076638",
+        "reason": "Initial main batch zero accepted exclusively due to boundary role mismatch; one bounded two-draft recovery after deterministic fix; no paid services",
+        "max_additional_calls": 1
+      }
     }
   }
 }

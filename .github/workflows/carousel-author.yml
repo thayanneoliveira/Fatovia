@@ -37,7 +37,7 @@ jobs:
           python -m fatovia.carousel_author reserve
           git add data/carousel_author_jobs.json
           if ! git diff --cached --quiet; then
-            git commit -m "Reserve one free carousel author call [skip ci]"
+            git commit -m "Reserve bounded free carousel author call [skip ci]"
             git pull --rebase origin main
             git push origin HEAD:main
           fi
@@ -56,3 +56,5 @@ jobs:
           name: carousel-production-preview
           path: carousel-production-preview/
           retention-days: 7
+
+# Owner-requested bounded recovery of 02/12: positional roles compiled locally, no paid fallback.

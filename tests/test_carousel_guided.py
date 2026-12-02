@@ -114,3 +114,20 @@ class GuidedCarouselTests(unittest.TestCase):
         call=Mock(return_value={"drafts":[self.draft],"rejected":[{"id":self.item["id"],"reason":"contradictory"}]})
         result,rejected=author.generate({"items":[self.item]},"fake",call=call)
         self.assertFalse(result);self.assertEqual(rejected[0]["reason"],"ambiguous duplicate provider outcome")
+
+    def test_boundary_roles_derived_without_rewriting_authored_cards(self):
+        d=copy.deepcopy(self.draft)
+        d["cards"][0]["role"]="context";d["cards"][6]["role"]="reflection"
+        r,b=author.generate({"items":[self.item]},"fake",call=lambda *a,**kw:{"drafts":[d],"rejected":[]})
+        self.assertEqual(len(r),1);self.assertFalse(b)
+        self.assertEqual(r[0]["cards"],self.draft["cards"])
+        self.assertEqual(g.assessment(self.item,r[0],self.now,[]),"pending_independent_semantic_review")
+    def test_recovery_exactly_once_after_boundary_failure(self):
+        state={"pending":[self.item],"published":[]}
+        prior=author.reserve(state,self.now,"first",[],[],[],live=lambda p:True)
+        prior.update(status="completed",draft_count=0,rejected=[{"id":self.item["id"],"reason":"carousel opening/closing"}])
+        recovery={"day":self.now.date().isoformat(),"previous_run_id":"first"}
+        self.assertIsNone(author.reserve(state,self.now,"second",[prior],[],[],live=lambda p:True))
+        second=author.reserve(state,self.now,"second",[prior],[],[],live=lambda p:True,recovery=recovery)
+        self.assertEqual(second["recovery_of"],"first")
+        self.assertIsNone(author.reserve(state,self.now,"third",[prior,second],[],[],live=lambda p:True,recovery=recovery))
