@@ -603,7 +603,7 @@ test("adaptive reel without matching handoff is isolated, carousels still recove
 });
 
 test("adaptive factory refuses divergent author budgets and still avoids repeat dispatches",()=>{
-  const policy={...factoryPolicy,autonomy_contract:{adaptive_narrative:{guided_revision:"guided-narrative-v1",evidence_scheme:"numbered-source-spans-v1",perspective_policy:"contextual-counterpoint-v1",matrices:["perspectives","discovery","perception_reality","domino","investigation"],max_author_calls:2,author_models:["gemini-3.8-flash","gemini-3.5-flash-lite"]}}};
+  const policy={...factoryPolicy,autonomy_contract:{adaptive_narrative:{guided_revision:"guided-narrative-v1",evidence_scheme:"numbered-source-spans-v1",perspective_policy:"contextual-counterpoint-v1",matrices:["perspectives","discovery","perception_reality","domino","investigation"],max_author_calls:2,author_models:["gemini-3.5-flash-lite","gemini-3.8-flash"]}}};
   assert.equal(factoryDecision(factoryState,policy,[],factoryNow,"true").action,"dispatch");
   assert.equal(factoryDecision(factoryState,{...policy,autonomy_contract:{adaptive_narrative:{...policy.autonomy_contract.adaptive_narrative,max_author_calls:3}}},[],factoryNow,"true").reason,"invalid_adaptive_author_budget");
   assert.equal(factoryDecision(factoryState,policy,[{event:"schedule",status:"completed",created_at:"2026-11-27T12:05:00Z",conclusion:"failure"}],factoryNow,"true").reason,"factory_attempt_already_recorded");

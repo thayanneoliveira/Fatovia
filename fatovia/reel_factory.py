@@ -84,6 +84,11 @@ def main():
                     raise ValueError("adaptive failover without 503")
                 if generated.get("model")!=generated["attempted_models"][-1]:
                     raise ValueError("adaptive generating model mismatch")
+            if generated.get("api_calls",0)>0:
+                packet=load(args.out/"adaptive_author_packet.json")
+                offered=packet["documents"]
+                if generated.get("offered_source_ids")!=[d["id"] for d in offered] or not 1<=len(offered)<=3 or len({d["id"] for d in offered})!=len(offered):raise ValueError("adaptive offered source packet mismatch")
+                if any(r.get("research_support",{}).get("document") not in offered for r in generated["candidates"]):raise ValueError("adaptive source document not offered")
             if len(generated["candidates"])>1 or any(r.get("guided",{}).get("revision")!=GUIDED_REVISION or r.get("guided",{}).get("evidence_scheme")!=EVIDENCE_SCHEME or r.get("research_support",{}).get("document",{}).get("id")!=generated.get("selected_source_id") for r in generated["candidates"]):
                 raise ValueError("guided selected source or manuscript contract mismatch")
             if any(r.get("research_support",{}).get("author_model")!=generated.get("model") for r in generated["candidates"]):

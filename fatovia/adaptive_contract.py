@@ -7,7 +7,7 @@ REVISION="adaptive-contextual-v1"
 CONTRACT="adaptive-chain-v2"
 from .reel_guided import REVISION as GUIDED_REVISION, PERSPECTIVE_POLICY, EVIDENCE_SCHEME, MATRICES, validate_plan
 PREFIX="reel:editorial-camara-"
-AUTHOR_MODELS=("gemini-3.8-flash","gemini-3.5-flash-lite")
+AUTHOR_MODELS=("gemini-3.5-flash-lite","gemini-3.8-flash")
 AUTHOR_MAX_CALLS=2
 
 def sha(value):

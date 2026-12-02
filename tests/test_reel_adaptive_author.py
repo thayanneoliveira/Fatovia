@@ -385,3 +385,21 @@ class AdaptiveAuthorTests(unittest.TestCase):
         self.assertEqual(result["status"],"contextual_manuscripts_available")
         self.assertEqual(post.call_count,1)
         self.assertEqual(post.call_args.kwargs["json"]["generationConfig"]["responseJsonSchema"],reel_schema())
+
+    def test_one_call_can_choose_another_verified_document(self):
+        other={**self.doc,"id":"camara:2660999","version":"0"*14}
+        call=Mock(return_value={"manuscripts":[self.raw],"rejected":[{"source_id":other["id"],"reason":"Falta informação para explicar a primeira pauta."}]})
+        result=aa.author([other,self.doc],self.now,self.attestation,self.env,call)
+        self.assertEqual(result["status"],"contextual_manuscripts_available")
+        self.assertEqual(result["offered_source_ids"],[other["id"],self.doc["id"]])
+        self.assertEqual(result["selected_source_id"],self.doc["id"])
+        call.assert_called_once_with([other,self.doc],self.key)
+        raw={**self.raw,"source_id":"camara:999999"}
+        result=aa.author([other,self.doc],self.now,self.attestation,self.env,Mock(return_value={"manuscripts":[raw],"rejected":[]}))
+        self.assertFalse(result["candidates"])
+        self.assertIsNone(result["selected_source_id"])
+        self.assertTrue({other["id"],self.doc["id"]} <= {x["source_id"] for x in result["rejected"]})
+    def test_one_document_cannot_be_both_accepted_and_rejected(self):
+        call=Mock(return_value={"manuscripts":[self.raw],"rejected":[{"source_id":self.doc["id"],"reason":"A mesma pauta foi rejeitada."}]})
+        result=aa.author([self.doc],self.now,self.attestation,self.env,call)
+        self.assertFalse(result["candidates"]);self.assertIsNone(result["selected_source_id"])
