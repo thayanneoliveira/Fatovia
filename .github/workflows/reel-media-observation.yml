@@ -1,0 +1,73 @@
+name: FatoVia | Observação independente do MP4
+on:
+  workflow_run:
+    workflows: ['FatoVia | V6 factory isolated']
+    branches: [main]
+    types: [completed]
+  push:
+    branches: [main]
+    paths: ['data/reel_observation_request.json']
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Execução concluída da fábrica na main
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: reel-observation-${{ github.event.workflow_run.id || inputs.run_id }}
+  cancel-in-progress: false
+jobs:
+  observe:
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      FACTORY_RUN: ${{ github.event.workflow_run.id || inputs.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Read versioned observation request
+        if: github.event_name == 'push'
+        run: |
+          run=$(jq -er '.run_id | select(type == "number")' data/reel_observation_request.json)
+          [[ "$run" =~ ^[1-9][0-9]*$ ]]
+          echo "FACTORY_RUN=$run" >> "$GITHUB_ENV"
+      - name: Check producer and locate draft
+        id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$FACTORY_RUN" =~ ^[1-9][0-9]*$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$FACTORY_RUN" | python -m fatovia.reel_review_request --provenance
+          count=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$FACTORY_RUN/artifacts" --jq '[.artifacts[] | select(.name == "reel-v6-draft" and (.expired | not))] | length')
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        if: steps.source.outputs.count == '1'
+        with:
+          name: reel-v6-draft
+          run-id: ${{ env.FACTORY_RUN }}
+          github-token: ${{ github.token }}
+          path: bundle
+      - name: Inspect bound audio and video independently
+        if: hashFiles('bundle/reel.mp4') != ''
+        env:
+          FATOVIA_GEMINI_API_KEY: ${{ secrets.FATOVIA_GEMINI_API_KEY }}
+          FREE_OVERRIDE: ${{ vars.FATOVIA_GEMINI_FREE_TIER_VERIFIED }}
+        run: |
+          python -m pip install -r requirements.txt
+          python -m fatovia.reel_media_observation bundle observation.json
+      - uses: actions/upload-artifact@v4
+        if: hashFiles('observation.json') != ''
+        with:
+          name: independent-media-observation
+          path: observation.json
+          retention-days: 7
