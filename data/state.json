@@ -1399,7 +1399,14 @@
       "version": "42517694849646"
     }
   ],
-  "publishing": null,
+  "publishing": {
+    "format": "carousel",
+    "id": "camara:2660963",
+    "protocol": 2,
+    "started_at": "2026-12-02T08:20:30.253410-03:00",
+    "status": "checkpointed",
+    "version": "8d053c4539595e"
+  },
   "reel_pending": [],
   "replacement_request": {
     "authorization": "owner_requested_replacement_after_manual_deletion_2026-11-15",
