@@ -642,6 +642,224 @@
         "tecnologia"
       ],
       "version": "b9e7b129ed5e57"
+    },
+    {
+      "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+      "caption": "O que está previsto nesta proposta?\n\nPDL 1293/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-12-01. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2660963\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660963\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2660963/8d053c4539595e/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
+      "cards": [
+        "docs/media/camara-2660963/8d053c4539595e/premium-editorial-v1/01.jpg",
+        "docs/media/camara-2660963/8d053c4539595e/premium-editorial-v1/02.jpg",
+        "docs/media/camara-2660963/8d053c4539595e/premium-editorial-v1/03.jpg",
+        "docs/media/camara-2660963/8d053c4539595e/premium-editorial-v1/04.jpg",
+        "docs/media/camara-2660963/8d053c4539595e/premium-editorial-v1/05.jpg",
+        "docs/media/camara-2660963/8d053c4539595e/premium-editorial-v1/06.jpg",
+        "docs/media/camara-2660963/8d053c4539595e/premium-editorial-v1/07.jpg"
+      ],
+      "discovery_source_count": 0,
+      "editorial_score": 75,
+      "evidence": {
+        "checked_at": "2026-12-02T06:02:41.306474-03:00",
+        "claims": [
+          {
+            "basis": "identificacao_da_proposicao",
+            "field": "title"
+          },
+          {
+            "basis": "ementa_oficial_atribuida",
+            "field": "summary"
+          },
+          {
+            "basis": "registro_de_tramitacao",
+            "field": "stage"
+          }
+        ],
+        "content_sha256": "4d5da3765a3648b7e4876cf8bcbea5e2e5095e2b21ac9d6c9dcb736513fb16f9",
+        "kind": "official_document_attribution",
+        "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
+        "record_date": "2026-12-01",
+        "schema": 1,
+        "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660963"
+      },
+      "explore_signal_count": 0,
+      "id": "camara:2660963",
+      "public_url": "https://www.camara.leg.br/propostas-legislativas/2660963",
+      "source_name": "Câmara dos Deputados",
+      "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660963",
+      "stage": "Apresentação de Proposição",
+      "stage_date": "2026-12-01",
+      "status": "ready",
+      "summary": "Susta os efeitos da Portaria nº 214, de 12 de novembro de 2026, do Instituto Brasileiro do Meio Ambiente e dos Recursos Naturais Renováveis – Ibama.",
+      "summary_hash": "2dd1529a84f02f",
+      "template_revision": "premium-editorial-v1",
+      "title": "PDL 1293/2026",
+      "topics": [
+        "saude",
+        "ambiente"
+      ],
+      "version": "8d053c4539595e"
+    },
+    {
+      "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+      "caption": "O que está previsto nesta proposta?\n\nPL 6044/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-12-01. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2660956\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660956\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2660956/b5fcd74c2736e2/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
+      "cards": [
+        "docs/media/camara-2660956/b5fcd74c2736e2/premium-editorial-v1/01.jpg",
+        "docs/media/camara-2660956/b5fcd74c2736e2/premium-editorial-v1/02.jpg",
+        "docs/media/camara-2660956/b5fcd74c2736e2/premium-editorial-v1/03.jpg",
+        "docs/media/camara-2660956/b5fcd74c2736e2/premium-editorial-v1/04.jpg",
+        "docs/media/camara-2660956/b5fcd74c2736e2/premium-editorial-v1/05.jpg",
+        "docs/media/camara-2660956/b5fcd74c2736e2/premium-editorial-v1/06.jpg",
+        "docs/media/camara-2660956/b5fcd74c2736e2/premium-editorial-v1/07.jpg"
+      ],
+      "discovery_source_count": 0,
+      "editorial_score": 66,
+      "evidence": {
+        "checked_at": "2026-12-02T06:02:41.306474-03:00",
+        "claims": [
+          {
+            "basis": "identificacao_da_proposicao",
+            "field": "title"
+          },
+          {
+            "basis": "ementa_oficial_atribuida",
+            "field": "summary"
+          },
+          {
+            "basis": "registro_de_tramitacao",
+            "field": "stage"
+          }
+        ],
+        "content_sha256": "32e90abc0532f3b415d0eeac1781628cc18aa44a4a33e178c24fd62e57f5e242",
+        "kind": "official_document_attribution",
+        "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
+        "record_date": "2026-12-01",
+        "schema": 1,
+        "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660956"
+      },
+      "explore_signal_count": 0,
+      "id": "camara:2660956",
+      "public_url": "https://www.camara.leg.br/propostas-legislativas/2660956",
+      "source_name": "Câmara dos Deputados",
+      "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660956",
+      "stage": "Apresentação de Proposição",
+      "stage_date": "2026-12-01",
+      "status": "ready",
+      "summary": "Institui a Lei Acompanhante Livre, assegura a autonomia do paciente e o caráter não compulsório do acompanhamento durante a internação hospitalar ou a permanência em observação, veda o condicionamento da assistência à presença de acompanhante e a transferência indevida de responsabilidades assistenciais a familiares ou cuidadores, e estabelece medidas de proteção, continuidade do cuidado e responsabilização dos estabelecimentos de saúde.",
+      "summary_hash": "f7440de8f2238b",
+      "template_revision": "premium-editorial-v1",
+      "title": "PL 6044/2026",
+      "topics": [
+        "saude"
+      ],
+      "version": "b5fcd74c2736e2"
+    },
+    {
+      "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+      "caption": "O que está previsto nesta proposta?\n\nPL 6029/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-12-01. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2660860\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660860\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2660860/4c11a5744640a5/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
+      "cards": [
+        "docs/media/camara-2660860/4c11a5744640a5/premium-editorial-v1/01.jpg",
+        "docs/media/camara-2660860/4c11a5744640a5/premium-editorial-v1/02.jpg",
+        "docs/media/camara-2660860/4c11a5744640a5/premium-editorial-v1/03.jpg",
+        "docs/media/camara-2660860/4c11a5744640a5/premium-editorial-v1/04.jpg",
+        "docs/media/camara-2660860/4c11a5744640a5/premium-editorial-v1/05.jpg",
+        "docs/media/camara-2660860/4c11a5744640a5/premium-editorial-v1/06.jpg",
+        "docs/media/camara-2660860/4c11a5744640a5/premium-editorial-v1/07.jpg"
+      ],
+      "discovery_source_count": 0,
+      "editorial_score": 65,
+      "evidence": {
+        "checked_at": "2026-12-02T06:02:41.306474-03:00",
+        "claims": [
+          {
+            "basis": "identificacao_da_proposicao",
+            "field": "title"
+          },
+          {
+            "basis": "ementa_oficial_atribuida",
+            "field": "summary"
+          },
+          {
+            "basis": "registro_de_tramitacao",
+            "field": "stage"
+          }
+        ],
+        "content_sha256": "e343a7c2fe4ea484e12b6e8987e2bde68787b642dbe4b2b40fe69ac7aba43d00",
+        "kind": "official_document_attribution",
+        "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
+        "record_date": "2026-12-01",
+        "schema": 1,
+        "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660860"
+      },
+      "explore_signal_count": 0,
+      "id": "camara:2660860",
+      "public_url": "https://www.camara.leg.br/propostas-legislativas/2660860",
+      "source_name": "Câmara dos Deputados",
+      "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660860",
+      "stage": "Apresentação de Proposição",
+      "stage_date": "2026-12-01",
+      "status": "ready",
+      "summary": "Altera a Lei nº 14.620, de 13 de julho de 2023, a Lei nº 11.124, de 16 de junho de 2005, e a Lei nº 15.069, de 23 de dezembro de 2024, para dispor sobre equipamentos comunitários de cuidado e convivência, como lavanderias coletivas, brinquedotecas, espaços de acolhimento de crianças e creches nos empreendimentos do Programa Minha Casa, Minha Vida e da habitação de interesse social.",
+      "summary_hash": "f916b93248a8f8",
+      "template_revision": "premium-editorial-v1",
+      "title": "PL 6029/2026",
+      "topics": [
+        "infraestrutura"
+      ],
+      "version": "4c11a5744640a5"
+    },
+    {
+      "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+      "caption": "O que está previsto nesta proposta?\n\nPL 6033/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-12-01. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2660889\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660889\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2660889/7ad65f9ebeeb44/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
+      "cards": [
+        "docs/media/camara-2660889/7ad65f9ebeeb44/premium-editorial-v1/01.jpg",
+        "docs/media/camara-2660889/7ad65f9ebeeb44/premium-editorial-v1/02.jpg",
+        "docs/media/camara-2660889/7ad65f9ebeeb44/premium-editorial-v1/03.jpg",
+        "docs/media/camara-2660889/7ad65f9ebeeb44/premium-editorial-v1/04.jpg",
+        "docs/media/camara-2660889/7ad65f9ebeeb44/premium-editorial-v1/05.jpg",
+        "docs/media/camara-2660889/7ad65f9ebeeb44/premium-editorial-v1/06.jpg",
+        "docs/media/camara-2660889/7ad65f9ebeeb44/premium-editorial-v1/07.jpg"
+      ],
+      "discovery_source_count": 0,
+      "editorial_score": 65,
+      "evidence": {
+        "checked_at": "2026-12-02T06:02:41.306474-03:00",
+        "claims": [
+          {
+            "basis": "identificacao_da_proposicao",
+            "field": "title"
+          },
+          {
+            "basis": "ementa_oficial_atribuida",
+            "field": "summary"
+          },
+          {
+            "basis": "registro_de_tramitacao",
+            "field": "stage"
+          }
+        ],
+        "content_sha256": "4d5d78f3d4433c8648830c3d1326924ad58d65c94e1f21b2d71f77bbfea43116",
+        "kind": "official_document_attribution",
+        "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
+        "record_date": "2026-12-01",
+        "schema": 1,
+        "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660889"
+      },
+      "explore_signal_count": 0,
+      "id": "camara:2660889",
+      "public_url": "https://www.camara.leg.br/propostas-legislativas/2660889",
+      "source_name": "Câmara dos Deputados",
+      "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660889",
+      "stage": "Apresentação de Proposição",
+      "stage_date": "2026-12-01",
+      "status": "ready",
+      "summary": "Institui o Programa Nacional de Atendimento Integrado às Crianças e aos Adolescentes Vítimas ou Testemunhas de Violência, estabelece os Centros de Atendimento Integrado como instrumentos de sua implementação e dispõe sobre as condições de realização do depoimento especial, de assistência social, de atenção à saúde e de preservação de vestígios nessas unidades.",
+      "summary_hash": "24c0473a6363a5",
+      "template_revision": "premium-editorial-v1",
+      "title": "PL 6033/2026",
+      "topics": [
+        "saude",
+        "seguranca"
+      ],
+      "version": "7ad65f9ebeeb44"
     }
   ],
   "publication_holds": [
