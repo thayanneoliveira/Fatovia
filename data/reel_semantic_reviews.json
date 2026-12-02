@@ -216,6 +216,66 @@
           "perspectives_checked": []
         }
       }
+    },
+    {
+      "plan_sha256": "c3f07ec6fa5d5c476cb5c3361a87fcca623206b62dd3ba2e5b2e38375d265101",
+      "id": "reel:editorial-camara-2660954",
+      "version": "b4c1f6c5eac3e6",
+      "script_sha256": "e53f72e76f80588bbadfe52a9b526d657d7b0fad384eb3a3f6754e5cc82ee83c",
+      "caption_sha256": "c656638474fa1cdf1bc1f694a1e30bf53e3cf2d2248b7304bc8bc5e47db0a836",
+      "source_sha256": "0903e508c2c7fc841d31ef8c5e0020d2c47cdddad0146971f99f8d6f876abff7",
+      "checked_at": "2026-12-02T09:30:38.001700-03:00",
+      "revision": "semantic-review-contract-v1",
+      "reviewer": "fatovia_supervisor",
+      "scope": "independent_pre_render",
+      "publish_allowed": false,
+      "decision": "approved",
+      "review_provenance": {
+        "run_id": 46881341728,
+        "artifact_id": 15603885755,
+        "artifact_sha256": "10213f938288b0cf440b9b47fee3bc28630cf831502ca351e405a9a600fd8b36",
+        "official_full_text": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3207949",
+        "full_text_sha256": "e451dca947fb2d492c8189232f50f06fd5ddb7a42917f05884b4d7249808d834"
+      },
+      "criteria": {
+        "factual_accuracy": {
+          "decision": "approved",
+          "quote": "obrigar a regularização cadastral",
+          "reason": "O artigo 4º prevê a retificação dos registros e declaração de regularização se constatada a contratação fraudulenta ou a inexistência de obrigação válida."
+        },
+        "neutrality": {
+          "decision": "approved",
+          "quote": "Se aprovado como está,",
+          "reason": "A nova versão condiciona os efeitos à aprovação, sem endossar parlamentar ou prometer resultado financeiro."
+        },
+        "specific_explanation": {
+          "decision": "approved",
+          "quote": "na suspensão de cobranças indevidas e na responsabilização dos fornecedores envolvidos.",
+          "reason": "O texto apresenta a cobrança como consequência de uso indevido dos dados. A suspensão é expressa no art. 3º, II."
+        },
+        "narrative_quality": {
+          "decision": "approved",
+          "quote": "sem que ninguém da família perceba?",
+          "reason": "A abertura apresenta um risco familiar, segue da fraude ao mecanismo previsto e encerra situando a tramitação. O roteiro é compreensível sem os cards."
+        },
+        "balanced_questions": {
+          "decision": "approved",
+          "quote": "operações de crédito e contratações financeiras sem que ninguém da família perceba?",
+          "reason": "A pergunta descreve uma possibilidade. O texto não sugere frequência nem atribui intenção a grupos."
+        },
+        "source_context": {
+          "decision": "approved",
+          "quote": "apresentação de proposição na Câmara dos Deputados.",
+          "reason": "A fase de apresentação consta no registro oficial. A legenda identifica o PL e a fonte verificável."
+        },
+        "contextual_counterpoint": {
+          "decision": "approved",
+          "quote": "A proposta também foca na prevenção de fraudes,",
+          "reason": "O recorte descreve medidas previstas e seu estágio. Não há disputa entre grupos alegada neste roteiro.",
+          "applicability": "not_applicable",
+          "perspectives_checked": []
+        }
+      }
     }
   ]
 }
