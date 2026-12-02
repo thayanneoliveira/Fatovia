@@ -1445,7 +1445,14 @@
       "version": "b9e7b129ed5e57"
     }
   ],
-  "publishing": null,
+  "publishing": {
+    "format": "carousel",
+    "id": "camara:2661288",
+    "protocol": 2,
+    "started_at": "2026-12-02T20:25:29.359634-03:00",
+    "status": "checkpointed",
+    "version": "ba75a77e9b5317"
+  },
   "reel_pending": [
     {
       "adaptive_handoff": {
