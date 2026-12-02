@@ -1,1 +1,277 @@
-{"jobs":[]}
+{
+  "jobs": [
+    {
+      "day": "2026-12-02",
+      "documents": [
+        {
+          "id": "camara:2660487",
+          "observation": null,
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2660487",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660487",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-11-27",
+          "summary": "Institui a Política Nacional Juventude Negra Viva, de enfrentamento à violência contra a juventude negra e de promoção de seus direitos.",
+          "title": "PL 6004/2026",
+          "version": "3b264e0622b4ec"
+        },
+        {
+          "id": "camara:2660527",
+          "observation": null,
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2660527",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660527",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-11-30",
+          "summary": "Institui o Agosto Vermelho, mês nacional de conscientização sobre a saúde do fígado e de prevenção das doenças hepáticas, e estabelece diretrizes para ações de informação, educação e mobilização social em todo o território nacional.",
+          "title": "PL 6011/2026",
+          "version": "6bdbbd402c158e"
+        },
+        {
+          "id": "camara:2660535",
+          "observation": null,
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2660535",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660535",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-11-30",
+          "summary": "Dispõe sobre a comunicação ao titular, a reemissão sem custo e a responsabilidade das operadoras de cartões de benefício em caso de incidente de segurança que exponha dados pessoais.",
+          "title": "PL 6014/2026",
+          "version": "b9e7b129ed5e57"
+        },
+        {
+          "id": "camara:2660956",
+          "observation": null,
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2660956",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660956",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-01",
+          "summary": "Institui a Lei Acompanhante Livre, assegura a autonomia do paciente e o caráter não compulsório do acompanhamento durante a internação hospitalar ou a permanência em observação, veda o condicionamento da assistência à presença de acompanhante e a transferência indevida de responsabilidades assistenciais a familiares ou cuidadores, e estabelece medidas de proteção, continuidade do cuidado e responsabilização dos estabelecimentos de saúde.",
+          "title": "PL 6044/2026",
+          "version": "b5fcd74c2736e2"
+        }
+      ],
+      "items": [
+        {
+          "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+          "caption": "O que está previsto nesta proposta?\n\nPL 6004/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-11-27. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2660487\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660487\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2660487/3b264e0622b4ec/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
+          "cards": [
+            "docs/media/camara-2660487/3b264e0622b4ec/premium-editorial-v1/01.jpg",
+            "docs/media/camara-2660487/3b264e0622b4ec/premium-editorial-v1/02.jpg",
+            "docs/media/camara-2660487/3b264e0622b4ec/premium-editorial-v1/03.jpg",
+            "docs/media/camara-2660487/3b264e0622b4ec/premium-editorial-v1/04.jpg",
+            "docs/media/camara-2660487/3b264e0622b4ec/premium-editorial-v1/05.jpg",
+            "docs/media/camara-2660487/3b264e0622b4ec/premium-editorial-v1/06.jpg",
+            "docs/media/camara-2660487/3b264e0622b4ec/premium-editorial-v1/07.jpg"
+          ],
+          "discovery_source_count": 0,
+          "editorial_score": 62,
+          "evidence": {
+            "checked_at": "2026-11-29T18:07:48.829744-03:00",
+            "claims": [
+              {
+                "basis": "identificacao_da_proposicao",
+                "field": "title"
+              },
+              {
+                "basis": "ementa_oficial_atribuida",
+                "field": "summary"
+              },
+              {
+                "basis": "registro_de_tramitacao",
+                "field": "stage"
+              }
+            ],
+            "content_sha256": "fdd8de2c721c6252cd32882e706ffe997c94358c65dba1fd5ae66c2cac77f3a3",
+            "kind": "official_document_attribution",
+            "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
+            "record_date": "2026-11-27",
+            "schema": 1,
+            "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660487"
+          },
+          "explore_signal_count": 0,
+          "id": "camara:2660487",
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2660487",
+          "source_name": "Câmara dos Deputados",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660487",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-11-27",
+          "status": "ready",
+          "summary": "Institui a Política Nacional Juventude Negra Viva, de enfrentamento à violência contra a juventude negra e de promoção de seus direitos.",
+          "summary_hash": "2dfae589a1fb25",
+          "template_revision": "premium-editorial-v1",
+          "title": "PL 6004/2026",
+          "topics": [
+            "seguranca"
+          ],
+          "version": "3b264e0622b4ec"
+        },
+        {
+          "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+          "caption": "O que está previsto nesta proposta?\n\nPL 6011/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-11-30. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2660527\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660527\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2660527/6bdbbd402c158e/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
+          "cards": [
+            "docs/media/camara-2660527/6bdbbd402c158e/premium-editorial-v1/01.jpg",
+            "docs/media/camara-2660527/6bdbbd402c158e/premium-editorial-v1/02.jpg",
+            "docs/media/camara-2660527/6bdbbd402c158e/premium-editorial-v1/03.jpg",
+            "docs/media/camara-2660527/6bdbbd402c158e/premium-editorial-v1/04.jpg",
+            "docs/media/camara-2660527/6bdbbd402c158e/premium-editorial-v1/05.jpg",
+            "docs/media/camara-2660527/6bdbbd402c158e/premium-editorial-v1/06.jpg",
+            "docs/media/camara-2660527/6bdbbd402c158e/premium-editorial-v1/07.jpg"
+          ],
+          "discovery_source_count": 1,
+          "editorial_score": 70,
+          "evidence": {
+            "checked_at": "2026-11-30T13:57:51.578197-03:00",
+            "claims": [
+              {
+                "basis": "identificacao_da_proposicao",
+                "field": "title"
+              },
+              {
+                "basis": "ementa_oficial_atribuida",
+                "field": "summary"
+              },
+              {
+                "basis": "registro_de_tramitacao",
+                "field": "stage"
+              }
+            ],
+            "content_sha256": "c1d214ca237fc42bfbbc02326504964ef9fb44e815f530294bb8d3fe49821552",
+            "kind": "official_document_attribution",
+            "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
+            "record_date": "2026-11-30",
+            "schema": 1,
+            "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660527"
+          },
+          "explore_signal_count": 0,
+          "id": "camara:2660527",
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2660527",
+          "source_name": "Câmara dos Deputados",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660527",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-11-30",
+          "status": "ready",
+          "summary": "Institui o Agosto Vermelho, mês nacional de conscientização sobre a saúde do fígado e de prevenção das doenças hepáticas, e estabelece diretrizes para ações de informação, educação e mobilização social em todo o território nacional.",
+          "summary_hash": "6d5ec1efc0ee81",
+          "template_revision": "premium-editorial-v1",
+          "title": "PL 6011/2026",
+          "topics": [
+            "saude",
+            "educacao"
+          ],
+          "version": "6bdbbd402c158e"
+        },
+        {
+          "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+          "caption": "O que está previsto nesta proposta?\n\nPL 6014/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-11-30. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2660535\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660535\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2660535/b9e7b129ed5e57/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
+          "cards": [
+            "docs/media/camara-2660535/b9e7b129ed5e57/premium-editorial-v1/01.jpg",
+            "docs/media/camara-2660535/b9e7b129ed5e57/premium-editorial-v1/02.jpg",
+            "docs/media/camara-2660535/b9e7b129ed5e57/premium-editorial-v1/03.jpg",
+            "docs/media/camara-2660535/b9e7b129ed5e57/premium-editorial-v1/04.jpg",
+            "docs/media/camara-2660535/b9e7b129ed5e57/premium-editorial-v1/05.jpg",
+            "docs/media/camara-2660535/b9e7b129ed5e57/premium-editorial-v1/06.jpg",
+            "docs/media/camara-2660535/b9e7b129ed5e57/premium-editorial-v1/07.jpg"
+          ],
+          "discovery_source_count": 0,
+          "editorial_score": 66,
+          "evidence": {
+            "checked_at": "2026-12-01T04:45:02.192330-03:00",
+            "claims": [
+              {
+                "basis": "identificacao_da_proposicao",
+                "field": "title"
+              },
+              {
+                "basis": "ementa_oficial_atribuida",
+                "field": "summary"
+              },
+              {
+                "basis": "registro_de_tramitacao",
+                "field": "stage"
+              }
+            ],
+            "content_sha256": "91b4cced848a72e6b112f312842c9ea0a29fe519a135f7bbc565033eb00148ef",
+            "kind": "official_document_attribution",
+            "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
+            "record_date": "2026-11-30",
+            "schema": 1,
+            "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660535"
+          },
+          "explore_signal_count": 0,
+          "id": "camara:2660535",
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2660535",
+          "source_name": "Câmara dos Deputados",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660535",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-11-30",
+          "status": "ready",
+          "summary": "Dispõe sobre a comunicação ao titular, a reemissão sem custo e a responsabilidade das operadoras de cartões de benefício em caso de incidente de segurança que exponha dados pessoais.",
+          "summary_hash": "abe2df786daf8c",
+          "template_revision": "premium-editorial-v1",
+          "title": "PL 6014/2026",
+          "topics": [
+            "tecnologia"
+          ],
+          "version": "b9e7b129ed5e57"
+        },
+        {
+          "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+          "caption": "O que está previsto nesta proposta?\n\nPL 6044/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-12-01. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2660956\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660956\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2660956/b5fcd74c2736e2/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
+          "cards": [
+            "docs/media/camara-2660956/b5fcd74c2736e2/premium-editorial-v1/01.jpg",
+            "docs/media/camara-2660956/b5fcd74c2736e2/premium-editorial-v1/02.jpg",
+            "docs/media/camara-2660956/b5fcd74c2736e2/premium-editorial-v1/03.jpg",
+            "docs/media/camara-2660956/b5fcd74c2736e2/premium-editorial-v1/04.jpg",
+            "docs/media/camara-2660956/b5fcd74c2736e2/premium-editorial-v1/05.jpg",
+            "docs/media/camara-2660956/b5fcd74c2736e2/premium-editorial-v1/06.jpg",
+            "docs/media/camara-2660956/b5fcd74c2736e2/premium-editorial-v1/07.jpg"
+          ],
+          "discovery_source_count": 0,
+          "editorial_score": 66,
+          "evidence": {
+            "checked_at": "2026-12-02T06:02:41.306474-03:00",
+            "claims": [
+              {
+                "basis": "identificacao_da_proposicao",
+                "field": "title"
+              },
+              {
+                "basis": "ementa_oficial_atribuida",
+                "field": "summary"
+              },
+              {
+                "basis": "registro_de_tramitacao",
+                "field": "stage"
+              }
+            ],
+            "content_sha256": "32e90abc0532f3b415d0eeac1781628cc18aa44a4a33e178c24fd62e57f5e242",
+            "kind": "official_document_attribution",
+            "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
+            "record_date": "2026-12-01",
+            "schema": 1,
+            "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660956"
+          },
+          "explore_signal_count": 0,
+          "id": "camara:2660956",
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2660956",
+          "source_name": "Câmara dos Deputados",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660956",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-01",
+          "status": "ready",
+          "summary": "Institui a Lei Acompanhante Livre, assegura a autonomia do paciente e o caráter não compulsório do acompanhamento durante a internação hospitalar ou a permanência em observação, veda o condicionamento da assistência à presença de acompanhante e a transferência indevida de responsabilidades assistenciais a familiares ou cuidadores, e estabelece medidas de proteção, continuidade do cuidado e responsabilização dos estabelecimentos de saúde.",
+          "summary_hash": "f7440de8f2238b",
+          "template_revision": "premium-editorial-v1",
+          "title": "PL 6044/2026",
+          "topics": [
+            "saude"
+          ],
+          "version": "b5fcd74c2736e2"
+        }
+      ],
+      "max_calls": 1,
+      "model": "gemini-3.5-flash-lite",
+      "publish_allowed": false,
+      "run_id": "46861076638",
+      "status": "reserved"
+    }
+  ]
+}
