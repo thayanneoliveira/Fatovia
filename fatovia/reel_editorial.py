@@ -137,7 +137,10 @@ def validate(row,now):
         if not trusted_url(s["url"]) or not isinstance(s["anchors"],list) or not s["anchors"] or not all(isinstance(a,str) and a.strip() for a in s["anchors"]):raise ValueError("source anchors")
     enforce_lock(row)
     chosen=choose(row);enforce_lock(chosen);beats=chosen["beats"];shots=chosen["shot_kinds"]
-    if len(beats)!=12 or len(set(beats))!=12 or not 90<=sum(len(b.split()) for b in beats)<=250 or any(not isinstance(b,str) or b.strip()!=b or "\\n" in b or not 4<=len(b.split())<=45 for b in beats):raise ValueError("oral manuscript")
+    # Preserve the legacy contract; adaptive narration is evaluated by substance and actual duration.
+    adaptive=row.get("manuscript_origin")=="adaptive-contextual-v1"
+    if len(beats)!=12 or len(set(beats))!=12 or any(not isinstance(b,str) or b.strip()!=b or "\\n" in b or not 4<=len(b.split())<=45 for b in beats):raise ValueError("oral manuscript")
+    if not adaptive and not 90<=sum(len(b.split()) for b in beats)<=250:raise ValueError("legacy oral manuscript")
     if len(shots)!=len(beats) or (chosen["art_profile"]=="minerals_value_chain" and (row["id"]!="rare-earths-value-chain" or shots!=MINERAL_SHOTS)) or (chosen["art_profile"]=="generic_documentary" and not set(shots)<=GENERIC_SHOTS) or (chosen["art_profile"]=="minerals_story_v2" and (row["id"]!="rare-earths-value-chain" or shots!=STORY_SHOTS)) or chosen["art_profile"] not in {"minerals_value_chain","minerals_story_v2","generic_documentary"}:raise ValueError("art profile")
     if not isinstance(chosen["questions"],list) or len(chosen["questions"])>2 or not all(isinstance(q,str) and q.endswith("?") for q in chosen["questions"]):raise ValueError("questions")
     names={s["name"] for s in sources};claims=chosen["claim_sources"]

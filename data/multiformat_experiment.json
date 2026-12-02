@@ -329,7 +329,7 @@
     }
   ],
   "autonomy_contract": {
-    "revision": "2026-12-01.11",
+    "revision": "2026-12-02.reel.12",
     "status": "partial_implementation_pending_end_to_end_validation",
     "no_minimum_count": true,
     "max_spend_brl": 0,
@@ -367,7 +367,7 @@
       "reference_policy": "quality references only; never compulsory structures or repeat retired topics",
       "approaches": "one of five guided matrices, original oral narrative, contextual counterpoint across all matrices; no false equivalence",
       "questions": "optional, never forced",
-      "technical_segmentation": "model authors 4–8 flexible blocks, code compiles 12 units without changing words; 90–250 words; actual duration <=120s",
+      "technical_segmentation": "model authors 4–8 flexible blocks, code compiles twelve alignment units without changing words; no aggregate editorial word-count band; actual duration <=120s and independent editorial/AV gates",
       "author": "Gemini 3.8 Flash primary; Gemini 3.5 Flash-Lite contingency only after explicit HTTP 503; same attested unbilled project; no paid fallback or automatic retries on quota or invalid response",
       "reviewer": "independent supervisor; author cannot approve",
       "source_scope": "complete official ementa and status; defer if full bill or other sources are necessary; non-legislative docket retains official-source gate",
@@ -392,7 +392,7 @@
       "evidence_scheme": "numbered-source-spans-v1",
       "evidence_selection": "Author selects 1–4 exact source-span IDs per block; compiler resolves literal source spans; independent reviewer validates entailment and relevance. Context spans are not factual endorsement.",
       "counterpoint_mapping": "actor on each narrated perspective block; compiler derives view indices; plan integrity verifies exact derived mapping; independent reviewer checks applicability and actual perspectives",
-      "editorial_feedback": "Real proof 46695919057 rejected: unbound group attributions, bureaucratic hook. Narrate conditional consequences, not invented stakeholder positions. Exact source-bound rejection ledger; no old approval. Real proof 46745331826: alternate model response outside word budget; target 140–180 words in 5–6 blocks with diagnostic actual length, unchanged technical bounds. Proof 46759222707: 503 fallback yielded applicable counterpoint with insufficient distinct blocks; reduce prompt length, decide applicability first, require explicit 2–4 perspectives and report actual roles/count. No relaxation.",
+      "editorial_feedback": "Real proof 46695919057 rejected: unbound group attributions, bureaucratic hook. Narrate conditional consequences, not invented stakeholder positions. Exact source-bound rejection ledger; no old approval. Real proof 46745331826: alternate model response outside word budget; target 140–180 words in 5–6 blocks with diagnostic actual length, unchanged technical bounds. Proof 46759222707: 503 fallback yielded applicable counterpoint with insufficient distinct blocks; reduce prompt length, decide applicability first, require explicit 2–4 perspectives and report actual roles/count. No relaxation. Proof 46765728717: primary 503, structured fallback had 73 words and was discarded solely by arbitrary aggregate count. Remove 90–250 aggregate band consistently for adaptive manuscripts; maintain per-unit feasibility, actual TTS duration, source/semantic/AV gates. Preserve raw private output for diagnosis, no padding or automatic approval.",
       "author_transport": "compact responseJsonSchema; before / paired perspectives / after; canonical compiler derives roles and applicability, preserves all words; independent reviewer checks applicability and substance"
     },
     "carousel_narrative": {

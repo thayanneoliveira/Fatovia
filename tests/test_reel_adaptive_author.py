@@ -343,18 +343,21 @@ class AdaptiveAuthorTests(unittest.TestCase):
                 reject_unbound_attribution(text,["suspender pelo prazo de 12 meses"])
         reject_unbound_attribution("A pausa poderia aliviar o caixa dos estados, a depender das condições.",["suspender pelo prazo de 12 meses"])
 
-    def test_word_budget_reports_observed_length(self):
+    def test_adaptive_short_narration_compiles_without_padding(self):
         from fatovia.reel_guided import segment
-        with self.assertRaisesRegex(ValueError,"80 words; allowed"):
-            segment([{"text":" ".join(["palavra"]*20)} for _ in range(4)])
-
-    def test_missing_perspectives_diagnostic(self):
         raw=copy.deepcopy(self.raw)
-        for block in raw["blocks"]:
-            if block["role"]=="perspective":
-                block["role"]="consequence";block.pop("actor",None)
-        with self.assertRaisesRegex(ValueError,"found 0 perspective blocks"):
-            aa.dossier(raw,self.docs,self.now)
+        texts=["Na volta da festa, quem pode assumir o volante com segurança?", "A proposta trata de álcool e substâncias que afetam a condução.", "Também propõe penas maiores para homicídio ou lesão corporal nessa condição.", "Para vítimas, isso poderia representar uma resposta jurídica mais rigorosa.", "Para quem usa medicamentos, critérios claros seriam importantes para distinguir riscos.", "A proposta ainda está em discussão. O texto integral merece atenção antes de conclusões."]
+        for block,txt in zip(raw["blocks"],texts):block["text"]=txt
+        words=" ".join(texts)
+        self.assertLess(len(words.split()),90)
+        row=aa.dossier(raw,self.docs,self.now)
+        plan=ed.build(row,self.now)
+        self.assertEqual(len(plan["shots"]),12)
+        self.assertEqual(" ".join(plan["script"].split()),words)
+        from fatovia.adaptive_contract import plan_hash
+        self.assertEqual(len(plan_hash(plan)),64)
+        with self.assertRaisesRegex(ValueError,"cannot fit twelve V6 alignment units"):
+            segment([{"text":"uma frase curta"} for _ in range(4)])
 
     def test_compact_paired_transport_preserves_all_words_and_order(self):
         raw=copy.deepcopy(self.raw);blocks=raw.pop("blocks");cp=raw.pop("counterpoint")

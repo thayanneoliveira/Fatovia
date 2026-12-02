@@ -119,6 +119,8 @@ jobs:
           if-no-files-found: error
           retention-days: 7
   adaptive-author-live-proof:
+    permissions:
+      contents: read
     # Explicit one-time branch-only proof using the same existing project attestation.
     # Never executes on pull_request, fork, main, or a normal push.
     if: github.event_name == 'push' && github.ref == 'refs/heads/fix/autonomy-contract-20261130' && github.repository == 'thayanneoliveira/Fatovia' && contains(github.event.head_commit.message, '[adaptive-live-proof]')
@@ -128,7 +130,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          persist-credentials: false
+          persist-credentials: true
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -144,7 +146,11 @@ jobs:
           FATOVIA_GEMINI_FREE_TIER_VERIFIED: ${{ steps.cost.outputs.verified }}
           FATOVIA_GEMINI_API_KEY: ${{ secrets.FATOVIA_GEMINI_API_KEY }}
           FREE_OVERRIDE: ${{ vars.FATOVIA_GEMINI_FREE_TIER_VERIFIED }}
+          FATOVIA_PRIVATE_AUTHOR_DIAGNOSTICS: "true"
+          FATOVIA_PRIVATE_AUTHOR_DIAGNOSTICS_DIR: adaptive-live-proof
         run: |
+          git fetch --depth=1 origin main
+          git show FETCH_HEAD:data/state.json > data/state.json
           python -m fatovia.reel_research --out adaptive-live-proof
           python -m fatovia.reel_adaptive_author --out adaptive-live-proof
           python -m fatovia.reel_factory --out adaptive-live-proof
