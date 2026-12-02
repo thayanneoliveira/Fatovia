@@ -1,4 +1,287 @@
 {
-  "drafts": [],
+  "drafts": [
+    {
+      "id": "camara:2660860",
+      "matrix": "cotidiano_politica",
+      "matrix_reason": "Parte de uma situação cotidiana e conecta os espaços comunitários à proposta de habitação social.",
+      "cards": [
+        {
+          "role": "hook",
+          "label": "Moradia e cuidado",
+          "headline": "E se a creche ficasse perto de casa?",
+          "body": "Imagine morar em um conjunto habitacional com um espaço de cuidado das crianças por perto. Uma proposta na Câmara trata dessa possibilidade.",
+          "evidence_ids": [
+            "E4",
+            "E5"
+          ],
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Sem elemento adicional; o texto comunica uma ideia."
+          }
+        },
+        {
+          "role": "context",
+          "label": "O que está em debate",
+          "headline": "Não é só sobre construir casas.",
+          "body": "O PL 6029/2026 trata de equipamentos comunitários de cuidado e convivência nos empreendimentos habitacionais de interesse social.",
+          "evidence_ids": [
+            "E3",
+            "E4",
+            "E5",
+            "S1"
+          ],
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Sem elemento adicional; o texto comunica uma ideia."
+          }
+        },
+        {
+          "role": "mechanism",
+          "label": "Espaços compartilhados",
+          "headline": "O que entraria nessa estrutura?",
+          "body": "A proposta menciona lavanderias coletivas, brinquedotecas, espaços de acolhimento de crianças e creches.",
+          "evidence_ids": [
+            "E3",
+            "E4"
+          ],
+          "visual": {
+            "kind": "comparison",
+            "labels": [
+              "Moradia",
+              "Espaços de cuidado"
+            ],
+            "purpose": "Distingue a unidade de moradia dos equipamentos comunitários citados no projeto."
+          }
+        },
+        {
+          "role": "policy",
+          "label": "Decisão pública",
+          "headline": "Como isso entraria nas regras?",
+          "body": "O projeto propõe alterar três leis federais para tratar desses equipamentos no Minha Casa, Minha Vida e na habitação de interesse social.",
+          "evidence_ids": [
+            "E1",
+            "E2",
+            "E3",
+            "E5"
+          ],
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Sem elemento adicional; o texto comunica uma ideia."
+          }
+        },
+        {
+          "role": "consequence",
+          "label": "Na vida cotidiana",
+          "headline": "O cuidado poderia ficar mais perto.",
+          "body": "Se os equipamentos forem instalados, moradores poderiam ter espaços de convivência e cuidado no próprio empreendimento.",
+          "evidence_ids": [
+            "E3",
+            "E4",
+            "E5"
+          ],
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Sem elemento adicional; o texto comunica uma ideia."
+          }
+        },
+        {
+          "role": "perspective",
+          "label": "Limites da proposta",
+          "headline": "Construir é suficiente?",
+          "body": "O benefício dependeria do funcionamento dos espaços. A ementa não esclarece quem financiaria, administraria ou manteria os equipamentos.",
+          "evidence_ids": [
+            "E3",
+            "E4",
+            "E5"
+          ],
+          "visual": {
+            "kind": "comparison",
+            "labels": [
+              "Instalar",
+              "Manter funcionando"
+            ],
+            "purpose": "Contrasta a criação de uma estrutura com a necessidade de seu funcionamento efetivo, sem atribuir posições."
+          }
+        },
+        {
+          "role": "closing",
+          "label": "Para acompanhar",
+          "headline": "A discussão é sobre morar e cuidar.",
+          "body": "É uma proposta em tramitação. A ementa não comprova que esses espaços já serão instalados.",
+          "evidence_ids": [
+            "S1",
+            "E3",
+            "E5"
+          ],
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Sem elemento adicional; o texto comunica uma ideia."
+          }
+        }
+      ],
+      "counterpoint": {
+        "status": "applicable",
+        "reason": "O potencial acesso a estruturas de cuidado deve ser distinguido das condições de funcionamento que a ementa não esclarece."
+      },
+      "save_cta": "Salve para acompanhar como essa proposta evolui.",
+      "share_cta": "Compartilhe com quem quer entender as regras da habitação social.",
+      "caption_context": "O PL 6029/2026 propõe alterações nas Leis 14.620/2023, 11.124/2005 e 15.069/2024. A ementa aborda equipamentos comunitários nos empreendimentos de habitação social. Para avaliar eventual obrigatoriedade, financiamento e manutenção, é preciso consultar o texto e acompanhar a tramitação.",
+      "version": "4c11a5744640a5",
+      "revision": "guided-carousel-v2",
+      "source_sha256": "29d7381616d954f02725d2d6b0d6876592392136615be9964dde7a3f52db5ca8",
+      "publish_allowed": false,
+      "author": "chatgpt_editorial_recovery",
+      "model": "chatgpt",
+      "provenance": {
+        "kind": "owner_requested_editorial_recovery",
+        "date": "2026-12-02",
+        "provider_run": 46861449954,
+        "independent_review_required": true
+      }
+    },
+    {
+      "id": "camara:2660956",
+      "matrix": "quebra_percepcao",
+      "matrix_reason": "Distingue a presença voluntária de acompanhante da responsabilidade assistencial prevista na proposta.",
+      "cards": [
+        {
+          "role": "hook",
+          "label": "Internação e família",
+          "headline": "E se você não tiver acompanhante?",
+          "body": "Imagine precisar de internação sem alguém disponível para ficar com você. Um projeto na Câmara aborda essa situação.",
+          "evidence_ids": [
+            "E1",
+            "E2",
+            "E3"
+          ],
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Sem elemento adicional; o texto comunica uma ideia."
+          }
+        },
+        {
+          "role": "context",
+          "label": "O que se propõe",
+          "headline": "Acompanhar seria uma escolha.",
+          "body": "O PL 6044/2026 propõe assegurar a autonomia do paciente e tornar não obrigatório o acompanhamento na internação ou observação.",
+          "evidence_ids": [
+            "E1",
+            "E2",
+            "S1"
+          ],
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Sem elemento adicional; o texto comunica uma ideia."
+          }
+        },
+        {
+          "role": "mechanism",
+          "label": "Acesso ao atendimento",
+          "headline": "Sem acompanhante, haveria assistência?",
+          "body": "Se aprovado, o projeto vedaria condicionar a assistência à presença de um acompanhante.",
+          "evidence_ids": [
+            "E2",
+            "E3"
+          ],
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Sem elemento adicional; o texto comunica uma ideia."
+          }
+        },
+        {
+          "role": "policy",
+          "label": "Responsabilidades",
+          "headline": "Acompanhar não é prestar assistência.",
+          "body": "A proposta também veda a transferência indevida de responsabilidades assistenciais a familiares ou cuidadores.",
+          "evidence_ids": [
+            "E3",
+            "E4"
+          ],
+          "visual": {
+            "kind": "comparison",
+            "labels": [
+              "Acompanhar",
+              "Prestar assistência"
+            ],
+            "purpose": "Distingue a presença do acompanhante da assistência de responsabilidade do estabelecimento, como abordada na proposta."
+          }
+        },
+        {
+          "role": "consequence",
+          "label": "Proteção do paciente",
+          "headline": "O que o texto pretende proteger?",
+          "body": "A ementa prevê medidas de proteção, continuidade do cuidado e responsabilização dos estabelecimentos de saúde.",
+          "evidence_ids": [
+            "E4",
+            "E5"
+          ],
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Sem elemento adicional; o texto comunica uma ideia."
+          }
+        },
+        {
+          "role": "perspective",
+          "label": "Como funcionaria",
+          "headline": "E na prática, como seria o cuidado?",
+          "body": "O objetivo é separar acompanhamento e assistência. A ementa não detalha como as unidades organizariam equipes e recursos para aplicar as medidas.",
+          "evidence_ids": [
+            "E3",
+            "E4",
+            "E5"
+          ],
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Sem elemento adicional; o texto comunica uma ideia."
+          }
+        },
+        {
+          "role": "closing",
+          "label": "Para acompanhar",
+          "headline": "Presença voluntária, cuidado contínuo.",
+          "body": "Essa é a proposta descrita pelo projeto, ainda em tramitação. Não é uma nova regra em vigor.",
+          "evidence_ids": [
+            "E1",
+            "E4",
+            "S1"
+          ],
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Sem elemento adicional; o texto comunica uma ideia."
+          }
+        }
+      ],
+      "counterpoint": {
+        "status": "applicable",
+        "reason": "Distingue o objetivo de proteger autonomia e assistência das condições operacionais de aplicação, não detalhadas na ementa."
+      },
+      "save_cta": "Salve para acompanhar as próximas etapas do projeto.",
+      "share_cta": "Compartilhe com quem quer entender os direitos em uma internação.",
+      "caption_context": "O PL 6044/2026 trata de autonomia do paciente, acompanhamento voluntário e deveres assistenciais. O registro de tramitação de 1º de dezembro não demonstra aprovação. Consulte a íntegra para avaliar as condições e eventuais responsabilidades previstas.",
+      "version": "b5fcd74c2736e2",
+      "revision": "guided-carousel-v2",
+      "source_sha256": "5b912ac1ef47b8ce13549c2af2aff1e1534b35252c2e8079809ed469e9c6c25b",
+      "publish_allowed": false,
+      "author": "chatgpt_editorial_recovery",
+      "model": "chatgpt",
+      "provenance": {
+        "kind": "owner_requested_editorial_recovery",
+        "date": "2026-12-02",
+        "provider_run": 46861449954,
+        "independent_review_required": true
+      }
+    }
+  ],
   "revision": "guided-carousel-v2"
 }

@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/carousel-author.yml']
+    paths: ['.github/workflows/carousel-author.yml', 'data/carousel_guided_drafts.json']
   schedule:
     # Recovery windows only if no daily reservation exists; at most one call per day.
     - cron: '40 8,11,14 * * *'
@@ -58,3 +58,5 @@ jobs:
           retention-days: 7
 
 # Owner-requested bounded recovery of 02/12: positional roles compiled locally, no paid fallback.
+
+# No extra provider call: already-reserved day may render pending editorial drafts privately.
