@@ -583,3 +583,12 @@ test("authorized civic candidate recovery uses same production template",()=>ass
 
 test("uncertain item reserves original slot, never blocks unrelated item later",()=>{const hold={kind:"uncertain",resolution:null,held_at:"2026-11-29T08:35:00-03:00",transaction:{id:"camara:8",version:"v",format:"carousel",started_at:"2026-11-29T08:20:00-03:00"}};const s={...prodState,publication_holds:[hold],pending:[...prodState.pending,{...prodState.pending[0],id:"camara:123"}]};assert.equal(decideProduction(s,prodPolicy,[],new Date("2026-11-29T14:25:00Z"),"true").action,"dispatch");assert.equal(decideProduction({...s,pending:prodState.pending},prodPolicy,[],new Date("2026-11-29T20:25:00Z"),"true").reason,"no_eligible_candidate");assert.equal(decideProduction(s,prodPolicy,[],new Date("2026-11-29T11:35:00Z"),"true").reason,"slot_already_published");});
 test("failed job with open transaction requests reconciliation only after cooldown",()=>{const s={...prodState,publishing:{id:"camara:8"}};const r=[{status:"completed",event:"workflow_dispatch",conclusion:"failure",created_at:"2026-11-29T11:20:00Z",updated_at:"2026-11-29T11:21:00Z"}];assert.equal(decideProduction(s,prodPolicy,r,new Date("2026-11-29T11:35:00Z"),"true").reason,"transaction_requires_reconciliation");assert.equal(decideProduction(s,prodPolicy,r,new Date("2026-11-29T11:25:00Z"),"true").reason,"recent_attempt_cooldown");});
+
+test("guided carousels enabled independently with legacy continuity and no Reel required",()=>{
+ const policy={...prodPolicy,autonomy_contract:{carousel_narrative:{status:"enabled_after_ci"}}};
+ const now=new Date("2026-11-28T11:25:00Z");
+ const s={...prodState,reel_pending:[],pending:[{...prodState.pending[0],template_revision:"guided-carousel-v2"}]};
+ assert.equal(decideProduction(s,policy,[],now,"true").action,"dispatch");
+ assert.equal(decideProduction(s,prodPolicy,[],now,"true").reason,"no_eligible_candidate");
+ assert.equal(decideProduction({...prodState,reel_pending:[]},policy,[],now,"true").action,"dispatch");
+});

@@ -46,6 +46,8 @@ def main():
 
     errors = []
     diagnostics = {}
+    from .carousel_guided import enabled, REVISION as GUIDED, select, media_assessment
+    guided=enabled(load("data/multiformat_experiment.json"))
     # Do not remove a candidate matching an unresolved publication transaction.
     tx = state.get("publishing") or {}
     old_pending = state.get("pending", [])
@@ -53,11 +55,36 @@ def main():
         (p.get("id"),p.get("version")) == (tx.get("id"),tx.get("version"))
         or (not validate_candidate(p) and fresh_stage(p,now) and sealed(p,now))]
     diagnostics["expired_or_unsealed_removed"] = len(old_pending)-len(state["pending"])
+    # Independently reviewed private bytes replace a legacy pending item atomically.
+    # Keep legacy production functioning until the replacement is approved and reconstructible.
+    if guided:
+        from tempfile import TemporaryDirectory
+        from hashlib import sha256
+        from .editorial_source_scope import sufficient_for_author
+        held={(h.get("transaction",{}).get("id"),h.get("transaction",{}).get("version")) for h in state.get("publication_holds",[]) if h.get("resolution") is None}
+        held.add((tx.get("id"),tx.get("version")))
+        migrated=0
+        for index,item in enumerate(state["pending"]):
+            if (item["id"],item["version"]) in held or item.get("template_revision")==GUIDED or not sufficient_for_author(item):continue
+            try:
+                draft=select(item,now)
+                if draft is None or not verify_live(item):continue
+                revised=copy.deepcopy(item);revised["guided_carousel"]=draft
+                with TemporaryDirectory() as temp:
+                    preview=render(copy.deepcopy(revised),temp)
+                    hashes=[sha256(Path(p).read_bytes()).hexdigest() for p in preview["cards"]]
+                if media_assessment(revised,hashes,now)!="visual_approved":continue
+                render(revised);seal(revised,now);revised.update(status="ready",guided_rendered_at=now.isoformat())
+                if [sha256(Path(p).read_bytes()).hexdigest() for p in revised["cards"]]!=hashes:raise ValueError("guided bytes changed")
+                state["pending"][index]=revised;migrated+=1
+            except Exception as exc:errors.append("Guided migration "+item["id"]+": "+type(exc).__name__)
+        diagnostics["guided_migrated"]=migrated
     from .brand import approved_logo
     logo_sha=load("data/multiformat_experiment.json")["approved_logo"]["sha256"] if approved_logo() is not None else None
     for index,item in enumerate(state["pending"]):
         if (item.get("id"),item.get("version")) == (tx.get("id"),tx.get("version")):
             continue
+        if item.get("template_revision")==GUIDED:continue
         if item.get("template_revision") != PREMIUM or (logo_sha and item.get("brand_sha256")!=logo_sha):
             try:
                 if not verify_live(item):
@@ -123,7 +150,7 @@ def main():
     catalog = []
     for item in state.get("pending", [])[:8]:
         cards = item.get("cards", [])
-        if item.get("status") != "ready" or item.get("template_revision") != PREMIUM or len(cards) != 7:
+        if item.get("status") != "ready" or item.get("template_revision") not in ((PREMIUM,GUIDED) if guided else (PREMIUM,)) or len(cards) != 7:
             continue
         paths = [Path(path) for path in cards]
         try:

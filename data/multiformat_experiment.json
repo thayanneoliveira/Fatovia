@@ -324,5 +324,19 @@
       "date": "2026-11-29",
       "reason": "Owner assumed manual publication; cancel extraordinary release and exclude all automatic revisions."
     }
-  ]
+  ],
+  "autonomy_contract": {
+    "carousel_narrative": {
+      "revision": "guided-carousel-v2",
+      "status": "enabled_after_ci",
+      "activation_mode": "guarded_independent_rollout",
+      "legacy_fallback": true,
+      "max_spend_brl": 0,
+      "max_author_calls_per_day": 1,
+      "max_drafts_per_call": 4,
+      "review": "Independent semantic and actual JPEG hash approval; only individually approved private previews promoted.",
+      "reference": "Approved drainage prototype; live proof 46765729014 generated 14 intact JPEGs; individual proof narratives were not approved.",
+      "reel_dependency": false
+    }
+  }
 }

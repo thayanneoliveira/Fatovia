@@ -10,6 +10,8 @@ on:
       - "tests/**"
       - "requirements.txt"
       - "data/didactic_reviews.json"
+      - "data/carousel_semantic_reviews.json"
+      - "data/carousel_visual_reviews.json"
   schedule:
     - cron: "17 5,11,17,23 * * *"
 
