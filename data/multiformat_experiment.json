@@ -368,7 +368,7 @@
       "approaches": "one of five guided matrices, original oral narrative, contextual counterpoint across all matrices; no false equivalence",
       "questions": "optional, never forced",
       "technical_segmentation": "model authors 4–8 flexible blocks, code compiles twelve alignment units without changing words; no aggregate editorial word-count band; actual duration <=120s and independent editorial/AV gates",
-      "author": "Gemini 3.8 Flash primary; Gemini 3.5 Flash-Lite contingency only after explicit HTTP 503; same attested unbilled project; no paid fallback or automatic retries on quota or invalid response",
+      "author": "Gemini 3.5 Flash-Lite primary; Gemini 3.8 Flash contingency only after explicit HTTP 503; same attested unbilled project; no paid fallback or automatic retries on quota or invalid response",
       "reviewer": "independent supervisor; author cannot approve",
       "source_scope": "complete official ementa and status; defer if full bill or other sources are necessary; non-legislative docket retains official-source gate",
       "status": "guided_implementation_pending_real_proof",
@@ -388,7 +388,7 @@
         "domino",
         "investigation"
       ],
-      "author_selection": "one verified source per invocation; rotates within top three by local date; no extra API calls",
+      "author_selection": "Up to three verified source alternatives offered in one inference; exactly one original manuscript bound to one unchanged offered document; explicit deferrals otherwise; no additional calls for choosing topics",
       "evidence_scheme": "numbered-source-spans-v1",
       "evidence_selection": "Author selects 1–4 exact source-span IDs per block; compiler resolves literal source spans; independent reviewer validates entailment and relevance. Context spans are not factual endorsement.",
       "counterpoint_mapping": "actor on each narrated perspective block; compiler derives view indices; plan integrity verifies exact derived mapping; independent reviewer checks applicability and actual perspectives",
