@@ -359,6 +359,14 @@ class AdaptiveAuthorTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"cannot fit twelve V6 alignment units"):
             segment([{"text":"uma frase curta"} for _ in range(4)])
 
+    def test_missing_perspectives_diagnostic(self):
+        raw=copy.deepcopy(self.raw)
+        for block in raw["blocks"]:
+            if block["role"]=="perspective":
+                block["role"]="consequence";block.pop("actor",None)
+        with self.assertRaisesRegex(ValueError,"found 0 perspective blocks"):
+            aa.dossier(raw,self.docs,self.now)
+
     def test_compact_paired_transport_preserves_all_words_and_order(self):
         raw=copy.deepcopy(self.raw);blocks=raw.pop("blocks");cp=raw.pop("counterpoint")
         raw.update(before=blocks[:3],perspectives=[{k:v for k,v in x.items() if k!="role"} for x in blocks[3:5]],after=blocks[5:],counterpoint_reason=cp["reason"])
