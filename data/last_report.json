@@ -1,7 +1,7 @@
 {
-  "already_published": 33,
+  "already_published": 35,
   "errors": [],
-  "found": 28,
+  "found": 27,
   "pending": 8,
   "publication": "DISABLED",
   "recommended_daily_limit": 4,
@@ -21,13 +21,26 @@
     "history_errors": 0,
     "history_http_errors": {},
     "history_missing": 0,
-    "invalid": 0,
+    "invalid": 1,
     "records": 100,
     "stale": 0,
     "topic_matches": 26,
-    "verified": 25
+    "verified": 24
   },
-  "selected": [],
-  "staged": 0,
-  "timestamp": "2026-12-02T09:43:27.381863-03:00"
+  "selected": [
+    {
+      "discover_sources": 0,
+      "explore": 0,
+      "id": "camara:2661288",
+      "score": 67
+    },
+    {
+      "discover_sources": 0,
+      "explore": 0,
+      "id": "camara:2661127",
+      "score": 65
+    }
+  ],
+  "staged": 2,
+  "timestamp": "2026-12-02T17:41:36.522129-03:00"
 }
