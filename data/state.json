@@ -536,61 +536,6 @@
     },
     {
       "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
-      "caption": "O que está previsto nesta proposta?\n\nPL 6011/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-11-30. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2660527\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660527\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2660527/6bdbbd402c158e/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
-      "cards": [
-        "docs/media/camara-2660527/6bdbbd402c158e/premium-editorial-v1/01.jpg",
-        "docs/media/camara-2660527/6bdbbd402c158e/premium-editorial-v1/02.jpg",
-        "docs/media/camara-2660527/6bdbbd402c158e/premium-editorial-v1/03.jpg",
-        "docs/media/camara-2660527/6bdbbd402c158e/premium-editorial-v1/04.jpg",
-        "docs/media/camara-2660527/6bdbbd402c158e/premium-editorial-v1/05.jpg",
-        "docs/media/camara-2660527/6bdbbd402c158e/premium-editorial-v1/06.jpg",
-        "docs/media/camara-2660527/6bdbbd402c158e/premium-editorial-v1/07.jpg"
-      ],
-      "discovery_source_count": 1,
-      "editorial_score": 70,
-      "evidence": {
-        "checked_at": "2026-11-30T13:57:51.578197-03:00",
-        "claims": [
-          {
-            "basis": "identificacao_da_proposicao",
-            "field": "title"
-          },
-          {
-            "basis": "ementa_oficial_atribuida",
-            "field": "summary"
-          },
-          {
-            "basis": "registro_de_tramitacao",
-            "field": "stage"
-          }
-        ],
-        "content_sha256": "c1d214ca237fc42bfbbc02326504964ef9fb44e815f530294bb8d3fe49821552",
-        "kind": "official_document_attribution",
-        "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
-        "record_date": "2026-11-30",
-        "schema": 1,
-        "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660527"
-      },
-      "explore_signal_count": 0,
-      "id": "camara:2660527",
-      "public_url": "https://www.camara.leg.br/propostas-legislativas/2660527",
-      "source_name": "Câmara dos Deputados",
-      "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660527",
-      "stage": "Apresentação de Proposição",
-      "stage_date": "2026-11-30",
-      "status": "ready",
-      "summary": "Institui o Agosto Vermelho, mês nacional de conscientização sobre a saúde do fígado e de prevenção das doenças hepáticas, e estabelece diretrizes para ações de informação, educação e mobilização social em todo o território nacional.",
-      "summary_hash": "6d5ec1efc0ee81",
-      "template_revision": "premium-editorial-v1",
-      "title": "PL 6011/2026",
-      "topics": [
-        "saude",
-        "educacao"
-      ],
-      "version": "6bdbbd402c158e"
-    },
-    {
-      "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
       "caption": "O que está previsto nesta proposta?\n\nPL 6014/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-11-30. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2660535\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660535\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2660535/b9e7b129ed5e57/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
       "cards": [
         "docs/media/camara-2660535/b9e7b129ed5e57/premium-editorial-v1/01.jpg",
@@ -1413,18 +1358,25 @@
         "ambiente"
       ],
       "version": "8d053c4539595e"
+    },
+    {
+      "evidence_sha256": "c1d214ca237fc42bfbbc02326504964ef9fb44e815f530294bb8d3fe49821552",
+      "format": "carousel",
+      "id": "camara:2660527",
+      "media_id": "18112146389249679",
+      "permalink": "https://www.instagram.com/p/Dgcw-kMm-y8/",
+      "published_at": "2026-12-02T11:26:30.595206-03:00",
+      "summary": "Institui o Agosto Vermelho, mês nacional de conscientização sobre a saúde do fígado e de prevenção das doenças hepáticas, e estabelece diretrizes para ações de informação, educação e mobilização social em todo o território nacional.",
+      "summary_hash": "6d5ec1efc0ee81",
+      "title": "PL 6011/2026",
+      "topics": [
+        "saude",
+        "educacao"
+      ],
+      "version": "6bdbbd402c158e"
     }
   ],
-  "publishing": {
-    "container_id": "18116293187156683",
-    "format": "carousel",
-    "id": "camara:2660527",
-    "protocol": 2,
-    "staged_at": "2026-12-02T11:25:32.657040-03:00",
-    "started_at": "2026-12-02T11:25:29.624435-03:00",
-    "status": "publish_pending",
-    "version": "6bdbbd402c158e"
-  },
+  "publishing": null,
   "reel_pending": [],
   "replacement_request": {
     "authorization": "owner_requested_replacement_after_manual_deletion_2026-11-15",
