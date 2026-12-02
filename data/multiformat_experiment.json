@@ -326,6 +326,73 @@
     }
   ],
   "autonomy_contract": {
+    "revision": "2026-12-02.reel.13",
+    "status": "partial_implementation_pending_end_to_end_validation",
+    "no_minimum_count": true,
+    "max_spend_brl": 0,
+    "daily_caps": {
+      "carousel": 4,
+      "reel": 1
+    },
+    "stages": {
+      "research": "fresh official sources and auditable ranking",
+      "curation": "compare new themes and reject used or excluded identities",
+      "manuscript": "guided-narrative-v1; five matrices, contextual counterpoint, lossless V6 compiler",
+      "render": "real MP4 Algenib V6 synchronized captions",
+      "review": "independent factual, contextual counterpoint and audiovisual reviews bound to plan and media",
+      "carousel": "guided-carousel-v2, seven continuous concise cards, optional explanatory diagrams; independent semantic and byte review",
+      "delivery": "public byte integrity and durable queue",
+      "publication": "reconciliation quota intervals deduplication",
+      "watchdog": "bounded recovery without bypassing gates",
+      "governance": "single versioned policy; no stage self-approves"
+    },
+    "validation_required": [
+      "live discovery",
+      "new manuscript generation",
+      "actual MP4 render",
+      "independent factual and audiovisual review",
+      "host and queue verification",
+      "Meta transaction reconciliation",
+      "watchdog recovery"
+    ],
+    "adaptive_narrative": {
+      "revision": "adaptive-contextual-v1",
+      "references": [
+        "escala 5x2",
+        "terras raras"
+      ],
+      "reference_policy": "quality references only; never compulsory structures or repeat retired topics",
+      "approaches": "one of five guided matrices, original oral narrative, contextual counterpoint across all matrices; no false equivalence",
+      "questions": "optional, never forced",
+      "technical_segmentation": "model authors 4–8 flexible blocks, code compiles twelve alignment units without changing words; no aggregate editorial word-count band; actual duration <=120s and independent editorial/AV gates",
+      "author": "Gemini 3.5 Flash-Lite primary; Gemini 3.8 Flash contingency only after explicit HTTP 503; same attested unbilled project; no paid fallback or automatic retries on quota or invalid response",
+      "reviewer": "independent supervisor; author cannot approve",
+      "source_scope": "complete official ementa and status; defer if full bill or other sources are necessary; non-legislative docket retains official-source gate",
+      "status": "guided_implementation_pending_real_proof",
+      "cost_evidence": "owner-attested project from 2026-11-27, existing key suffix validation, official text free-tier pricing checked 2026-12-01; no billing change; actual model quota and charges unconfirmed; official Standard Free Tier prices for both models checked 2026-12-01 at https://ai.google.dev/gemini-api/docs/pricing",
+      "handoff_revision": "adaptive-chain-v2",
+      "author_models": [
+        "gemini-3.5-flash-lite",
+        "gemini-3.8-flash"
+      ],
+      "max_author_calls": 2,
+      "guided_revision": "guided-narrative-v1",
+      "perspective_policy": "contextual-counterpoint-v1",
+      "matrices": [
+        "perspectives",
+        "discovery",
+        "perception_reality",
+        "domino",
+        "investigation"
+      ],
+      "author_selection": "Up to three verified source alternatives offered in one inference; exactly one original manuscript bound to one unchanged offered document; explicit deferrals otherwise; no additional calls for choosing topics",
+      "evidence_scheme": "numbered-source-spans-v1",
+      "evidence_selection": "Author selects 1–4 exact source-span IDs per block; compiler resolves literal source spans; independent reviewer validates entailment and relevance. Context spans are not factual endorsement.",
+      "counterpoint_mapping": "actor on each narrated perspective block; compiler derives view indices; plan integrity verifies exact derived mapping; independent reviewer checks applicability and actual perspectives",
+      "editorial_feedback": "Real proof 46695919057 rejected: unbound group attributions, bureaucratic hook. Narrate conditional consequences, not invented stakeholder positions. Exact source-bound rejection ledger; no old approval. Real proof 46745331826: alternate model response outside word budget; target 140–180 words in 5–6 blocks with diagnostic actual length, unchanged technical bounds. Proof 46759222707: 503 fallback yielded applicable counterpoint with insufficient distinct blocks; reduce prompt length, decide applicability first, require explicit 2–4 perspectives and report actual roles/count. No relaxation. Proof 46765728717: primary 503, structured fallback had 73 words and was discarded solely by arbitrary aggregate count. Remove 90–250 aggregate band consistently for adaptive manuscripts; maintain per-unit feasibility, actual TTS duration, source/semantic/AV gates. Preserve raw private output for diagnosis, no padding or automatic approval. Proof 46873554582: structured provider explicitly deferred housing because cost/operation not documented, despite possible scoped explanation. Model chooses alternative within one verified packet; change primary to repeatedly responsive Lite, preserve 503-only failover and two-call ceiling; do not require unsupported cost data. Main carousels remain independent.",
+      "author_transport": "compact responseJsonSchema; before / paired perspectives / after; canonical compiler derives roles and applicability, preserves all words; independent reviewer checks applicability and substance",
+      "source_selection": "Up to three live verified alternative packets per existing inference; select one exact document, never blend. On missing necessary perspectives choose another; document limitations do not mandate debate. All rejections accounted."
+    },
     "carousel_narrative": {
       "revision": "guided-carousel-v2",
       "status": "enabled_after_ci",

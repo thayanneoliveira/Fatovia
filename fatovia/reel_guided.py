@@ -82,8 +82,10 @@ def split_block(words,n):
 
 def segment(blocks):
     words=[b["text"].split() for b in blocks]
+    # No editorial word-count threshold. Bound the actual V6 alignment workload,
+    # not the story length: twelve units of 4–45 words; real audio duration is checked separately.
     total=sum(map(len,words))
-    if not 90<=total<=250:raise ValueError("guided narrative word budget: "+str(total)+" words; allowed 90–250")
+    if not 12*4<=total<=12*45:raise ValueError("cannot fit twelve V6 alignment units: "+str(total)+" words")
     options=[]
     for group in words:
         row={}
