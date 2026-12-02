@@ -1,0 +1,24 @@
+{
+  "run_id": 46882989180,
+  "scope": "independent_final_media",
+  "reviewer": "fatovia_supervisor",
+  "checked_at": "2026-12-02T20:42:36.623Z",
+  "video_sha256": "01889aa9cbae1eaf259a85304e997026dd9f7cf2be5f741616b9acf11ac82795",
+  "script_sha256": "e53f72e76f80588bbadfe52a9b526d657d7b0fad384eb3a3f6754e5cc82ee83c",
+  "caption_sha256": "c656638474fa1cdf1bc1f694a1e30bf53e3cf2d2248b7304bc8bc5e47db0a836",
+  "logo_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+  "audio_review": "approved",
+  "visual_review": "approved",
+  "editorial_review": "approved",
+  "source_review": "approved",
+  "closing_review": "approved",
+  "technical_review": "approved",
+  "review_evidence": {
+    "audio_review": "Observação cega do MP4 no run 46883904517: voz clara, sem cortes ou ruído; abertura Você já confirmada, pra/tá são variantes orais sem alteração de sentido.",
+    "visual_review": "Frames conferidos do início ao final; número correto do PL, lupa, telas, personagens e legenda legível. Monitores genéricos e repetidos são limitação estética.",
+    "editorial_review": "Segunda versão distingue proposta e vigência e explica suspensão de cobrança e retificação condicional, sem prometer resultado.",
+    "source_review": "Íntegra oficial Câmara codteor 3207949, artigos 3 e 4, PL 6043/2026; confronto com o roteiro e o número no quadro.",
+    "closing_review": "Quadro extraído do final exibe símbolo circular FatoVia no centro sobre fundo verde, confirmado na observação 00:56 até o fim.",
+    "technical_review": "Decodificação integral verificada com ffmpeg, H.264/AAC, 1080x1920, 24 fps, 57,708 s e hash do MP4 conferido."
+  }
+}
