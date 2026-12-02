@@ -168,6 +168,9 @@ def cards_for(item):
 
 
 def render(item, root="docs/media", premium=False):
+    if item.get("guided_carousel") is not None:
+        from .carousel_clean_render import render as guided_render
+        return guided_render(item,root)
     from .premium_carousel import REVISION as PREMIUM, card as premium_card, closing
     civic=str(item.get("id","")).startswith("civic:")
     premium = civic or premium or item.get("template_revision") == PREMIUM

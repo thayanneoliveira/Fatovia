@@ -31,7 +31,8 @@ def paths_for(item):
     from .didactic import REVISION
     from .premium_carousel import REVISION as PREMIUM
     revision=item.get("template_revision")
-    suffix="/"+revision if revision in (REVISION,PREMIUM) else ""
+    from .carousel_guided import REVISION as GUIDED
+    suffix="/"+revision if revision in (REVISION,PREMIUM,GUIDED) else ""
     return [f"docs/media/{ident}/{version}{suffix}/{i:02}.jpg" for i in range(1,8)]
 
 
@@ -63,6 +64,15 @@ def review(item,now,source_check=verify_live):
     if not source_check(item):
         issues.append("source_unavailable_or_changed")
         return row
+    from .carousel_guided import REVISION as GUIDED, assessment, media_assessment
+    guided=item.get("template_revision")==GUIDED
+    if guided:
+        try:semantic=assessment(item,item["guided_carousel"],now)
+        except (ValueError,KeyError,TypeError):semantic="invalid_independent_review"
+        if semantic!="semantic_approved":
+            row.update(decision="pending_semantic_review" if semantic=="pending_independent_semantic_review" else "rejected",semantic_status=semantic,content_sha256=fingerprint(item))
+            issues.append(semantic)
+            return row
     try:
         matrix=build(item)
         actual=inspect_files(item)
@@ -75,9 +85,17 @@ def review(item,now,source_check=verify_live):
             issues.append("caption_differs_from_template")
         if actual!=expected:
             issues.append("cards_differ_from_template")
+        if not issues and guided:
+            visual=media_assessment(item,actual,now)
+            if visual!="visual_approved":
+                row.update(decision="pending_visual_review" if visual=="pending_independent_visual_review" else "rejected",semantic_status="semantic_approved",visual_status=visual,content_sha256=fingerprint(item),card_sha256=actual)
+                issues.append(visual)
+                return row
+            row["visual_status"]="visual_approved"
         if not issues:
             row.update(decision="approved_documentary_only",content_sha256=fingerprint(item),card_sha256=actual,
                        claim_matrix=matrix,claim_matrix_sha256=digest(matrix))
+            if guided:row["semantic_status"]="semantic_approved"
             from .brand import approved_logo
             logo=approved_logo()
             if logo is not None:
@@ -98,6 +116,8 @@ def approved(item,now,report=None):
             return False
         row=rows[0]
         checked=datetime.fromisoformat(row["checked_at"])
+        from .carousel_guided import REVISION as GUIDED, assessment, media_assessment
+        if item.get("template_revision")==GUIDED and (row.get("semantic_status")!="semantic_approved" or assessment(item,item["guided_carousel"],now)!="semantic_approved" or row.get("visual_status")!="visual_approved" or media_assessment(item,inspect_files(item),now)!="visual_approved"):return False
         return (row["decision"]=="approved_documentary_only" and row.get("policy")==POLICY
                 and not row.get("issues") and checked<=now
                 and row["content_sha256"]==fingerprint(item) and row["card_sha256"]==inspect_files(item)
@@ -137,7 +157,7 @@ def main():
     state=load("data/state.json")
     rows=[review(item,now) for item in state.get("pending",[])[:8]]
     report={"policy":POLICY,"generated_at":now.isoformat(),"reviews":rows,
-            "limitations":"Independent rule-based check of the official source, approved template and bytes; not general factual or semantic review."}
+            "limitations":"Legacy templates receive documentary-only review. Guided-carousel-v2 additionally requires independently bound semantic and actual visual review; mechanical reconstruction is not semantic approval."}
     save(REPORT,report)
     print(json.dumps({"reviewed":len(rows),"approved":sum(r["decision"]=="approved_documentary_only" for r in rows),
                       "rejected":sum(r["decision"]=="rejected" for r in rows),
