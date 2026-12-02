@@ -158,6 +158,64 @@
           ]
         }
       }
+    },
+    {
+      "plan_sha256": "c271db55b06e171ab375221a8cff49bde255178a55a4e1fd38a29a01eb20678b",
+      "id": "reel:editorial-camara-2660954",
+      "version": "61fa378ed2bcc9",
+      "script_sha256": "db6f07f479e3f42d7f35d2a43a48207209b5462e31cc15e509aa05df852f459d",
+      "caption_sha256": "b5d946ed4c2ea46b6c0f37e11861c7f599758c6c81067f411cb69509303bda9d",
+      "source_sha256": "0903e508c2c7fc841d31ef8c5e0020d2c47cdddad0146971f99f8d6f876abff7",
+      "checked_at": "2026-12-02T09:27:29.491217-03:00",
+      "revision": "semantic-review-contract-v1",
+      "reviewer": "fatovia_supervisor",
+      "scope": "independent_pre_render",
+      "publish_allowed": false,
+      "decision": "rejected",
+      "review_provenance": {
+        "run_id": 46879763140,
+        "artifact_id": 15602332309,
+        "artifact_sha256": "4846ffac595b9dd71433342ecd13e4bee35600cf81acdddd675ba9d348077cf0"
+      },
+      "criteria": {
+        "factual_accuracy": {
+          "decision": "rejected",
+          "quote": "cedo garante mais segurança para",
+          "reason": "A ementa apresenta uma proposta. Não demonstra que a medida garanta resultados financeiros às famílias."
+        },
+        "neutrality": {
+          "decision": "rejected",
+          "quote": "o futuro financeiro das famílias.",
+          "reason": "O fechamento endossa um benefício futuro como certo sem apoio documental."
+        },
+        "specific_explanation": {
+          "decision": "approved",
+          "quote": "responsabilização dos fornecedores envolvidos.",
+          "reason": "Suspensão de cobranças indevidas e responsabilização dos fornecedores são mecanismos expressos na ementa."
+        },
+        "narrative_quality": {
+          "decision": "rejected",
+          "quote": "o futuro financeiro das famílias.",
+          "reason": "O cenário inicial é concreto, mas o encerramento é uma promessa genérica e não resolve o exemplo da cobrança indevida."
+        },
+        "balanced_questions": {
+          "decision": "approved",
+          "quote": "Imagine descobrir que o nome de uma criança",
+          "reason": "A situação é apresentada como hipótese. O recorte não requer uma pergunta final nem dois lados artificiais."
+        },
+        "source_context": {
+          "decision": "approved",
+          "quote": "A proposta da Lei Infância sem Dívida",
+          "reason": "O texto identifica a iniciativa como proposta e traz o endereço oficial na legenda."
+        },
+        "contextual_counterpoint": {
+          "decision": "approved",
+          "quote": "responsabilização dos fornecedores envolvidos.",
+          "reason": "A explicação do mecanismo documental dispensa atribuir posições a grupos que a fonte não ouviu.",
+          "applicability": "not_applicable",
+          "perspectives_checked": []
+        }
+      }
     }
   ]
 }

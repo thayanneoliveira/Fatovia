@@ -34,7 +34,7 @@ role, kind, evidence_ids e visual. Pelo menos um mecanismo documentado e dois tr
 Quando houver contraponto, escreva duas perspectivas distintas na lista perspectives, cada uma
 com actor (interesse ou perspectiva, não opinião atribuída sem fonte), text, kind, evidence_ids e visual.
 Não force a matriz de perspectivas. Se o documento sustenta uma explicação útil, mas não descreve custos, execução ou posições de atores, escolha descoberta ou investigação e exponha no texto o limite preciso da informação. Ausência de custo documentado não é por si só razão para rejeitar a explicação. Se não houver controvérsia necessária ao recorte, deixe perspectives vazia e justifique em counterpoint_reason. Se omitir uma perspectiva material distorceria o assunto, escolha outra pauta ou rejeite. Não coloque contrapontos só nos metadados.
-Benefícios e riscos possíveis são condicionais. Não invente falas, números, efeitos ou equivalências.
+Antes de entregar, confronte a última frase com a fonte. Para um projeto em tramitação, diga o que mudaria no caso inicial se aprovado. Não prometa que ele garante segurança ou resolve o problema. Se a ementa só especifica a medida, termine com a medida e a etapa atual. Benefícios e riscos possíveis são condicionais. Não invente falas, números, efeitos ou equivalências.
 Proposta não é lei. Todos os blocos devem usar 1–4 IDs reais, e visual deve ser uma descrição concreta.
 Legenda complementar. Não gere cenas, índices, notas, status de contraponto ou role em perspectives:
 o código organiza esses campos. Responda um manuscrito conforme esquema ou uma rejeição.
