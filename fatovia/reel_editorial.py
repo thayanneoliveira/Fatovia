@@ -49,7 +49,7 @@ def score(row):
 def trusted_url(url):
     p=urlsplit(url)
     h=p.hostname or ""
-    return p.scheme=="https" and not p.username and not p.password and p.port in (None,443) and (h.endswith(".gov.br") or h=="gov.br" or h in {"www2.camara.leg.br","legis.senado.gov.br","www.iea.org","www.ilo.org","www.oecd.org","www.worldbank.org","www.imf.org","www.who.int","www.bcb.gov.br","www.ibge.gov.br"})
+    return p.scheme=="https" and not p.username and not p.password and p.port in (None,443) and ((h=="dadosabertos.camara.leg.br" and re.fullmatch(r"/api/v2/proposicoes/[0-9]+",p.path) is not None and not p.query and not p.fragment) or h.endswith(".gov.br") or h=="gov.br" or h in {"www2.camara.leg.br","legis.senado.gov.br","www.iea.org","www.ilo.org","www.oecd.org","www.worldbank.org","www.imf.org","www.who.int","www.bcb.gov.br","www.ibge.gov.br"})
 # Explicit same-law mirrors, not arbitrary search results or substitute claims.
 LAW_URL="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15506.htm"
 LAW_MIRRORS=("https://www2.camara.leg.br/legin/fed/lei/2026/lei-15506-16-setembro-2026-799928-publicacaooriginal-181356-pl.html","https://legis.senado.gov.br/norma/43923839")
@@ -87,6 +87,14 @@ def probe(url,anchors,session):
     except (requests.Timeout,requests.ConnectionError) as exc:return {**result,"reason":type(exc).__name__,"transient":True}
     except (requests.RequestException,OSError,ValueError) as exc:return {**result,"reason":type(exc).__name__,"transient":False}
 def verify_source(s,session=requests):
+    if "document" in s:
+        from .evidence import verify_live, source_ok
+        doc=s["document"]
+        if not source_ok(doc) or s["url"]!=doc["source_url"] or not all(a in doc["summary"] for a in s["anchors"]):
+            return {"name":s["name"],"url":s["url"],"mode":"failed","reason":"source_snapshot_mismatch"}
+        if not verify_live(doc):
+            return {"name":s["name"],"url":s["url"],"mode":"failed","reason":"official_document_changed_or_unavailable"}
+        return {"name":s["name"],"url":s["url"],"mode":"live","verified_url":s["url"],"sha256":hash_text(canonical(doc)),"evidence_kind":"revalidated_document_snapshot_not_raw_http"}
     # A successful official mirror must independently contain every original anchor.
     # Never treat a missing anchor, 404, TLS error, or changed content as transient.
     attempts=[]
@@ -129,7 +137,10 @@ def validate(row,now):
         if not trusted_url(s["url"]) or not isinstance(s["anchors"],list) or not s["anchors"] or not all(isinstance(a,str) and a.strip() for a in s["anchors"]):raise ValueError("source anchors")
     enforce_lock(row)
     chosen=choose(row);enforce_lock(chosen);beats=chosen["beats"];shots=chosen["shot_kinds"]
-    if len(beats)!=12 or len(set(beats))!=12 or not 90<=sum(len(b.split()) for b in beats)<=250 or any(not isinstance(b,str) or b.strip()!=b or "\\n" in b or not 4<=len(b.split())<=45 for b in beats):raise ValueError("oral manuscript")
+    # Preserve the legacy contract; adaptive narration is evaluated by substance and actual duration.
+    adaptive=row.get("manuscript_origin")=="adaptive-contextual-v1"
+    if len(beats)!=12 or len(set(beats))!=12 or any(not isinstance(b,str) or b.strip()!=b or "\\n" in b or not 4<=len(b.split())<=45 for b in beats):raise ValueError("oral manuscript")
+    if not adaptive and not 90<=sum(len(b.split()) for b in beats)<=250:raise ValueError("legacy oral manuscript")
     if len(shots)!=len(beats) or (chosen["art_profile"]=="minerals_value_chain" and (row["id"]!="rare-earths-value-chain" or shots!=MINERAL_SHOTS)) or (chosen["art_profile"]=="generic_documentary" and not set(shots)<=GENERIC_SHOTS) or (chosen["art_profile"]=="minerals_story_v2" and (row["id"]!="rare-earths-value-chain" or shots!=STORY_SHOTS)) or chosen["art_profile"] not in {"minerals_value_chain","minerals_story_v2","generic_documentary"}:raise ValueError("art profile")
     if not isinstance(chosen["questions"],list) or len(chosen["questions"])>2 or not all(isinstance(q,str) and q.endswith("?") for q in chosen["questions"]):raise ValueError("questions")
     names={s["name"] for s in sources};claims=chosen["claim_sources"]
@@ -149,15 +160,29 @@ def build(row,now):
     parts.extend(["Fontes: "+" | ".join(s["url"] for s in row["sources"]),"ID editorial: "+ident+"/"+version," ".join("#"+t for t in tags)])
     caption="\n\n".join(parts)
     if not 50<=len(caption)<=2200:raise ValueError("caption length")
-    return {"schema":1,"id":ident,"version":version,"scope":"editorial_draft","publish_allowed":False,"editorial_revision":REVISION,"dossier_sha256":dossier_hash,"relevance_score":score(row),"narrative_revision":"oral-story-v1","approach":row["approach"],"approach_reason":row["approach_reason"],"topic":row["topic"],"seed":seed,"hook":row["beats"][0],"questions":row["questions"],"source":{"id":"editorial:"+row["id"],"title":row["title"],"topics":[row["topic"]],"editorial_score":score(row)},"sources":row["sources"],"claim_sources":row["claim_sources"],"public_connection":row["public_connection"],"script":script,"script_sha256":hash_text(script),"caption":caption,"art_profile":row["art_profile"],"shots":[{"kind":k,"line":i,"art_seed":hash_text(seed+str(i)+k)[:16]} for i,k in enumerate(row["shot_kinds"])],"voice":"Algenib","visual_revision":"V6","status":"draft_requires_independent_review"}
-def select(state,now,excluded=(),docket=None,check=verify_source):
+    plan={"schema":1,"id":ident,"version":version,"scope":"editorial_draft","publish_allowed":False,"editorial_revision":REVISION,"dossier_sha256":dossier_hash,"relevance_score":score(row),"narrative_revision":"oral-story-v1","approach":row["approach"],"approach_reason":row["approach_reason"],"topic":row["topic"],"seed":seed,"hook":row["beats"][0],"questions":row["questions"],"source":{"id":"editorial:"+row["id"],"title":row["title"],"topics":[row["topic"]],"editorial_score":score(row)},"sources":row["sources"],"claim_sources":row["claim_sources"],"public_connection":row["public_connection"],"script":script,"script_sha256":hash_text(script),"caption":caption,"art_profile":row["art_profile"],"shots":[{"kind":k,"line":i,"art_seed":hash_text(seed+str(i)+k)[:16]} for i,k in enumerate(row["shot_kinds"])],"voice":"Algenib","visual_revision":"V6","status":"draft_requires_independent_review"}
+    if row.get("manuscript_origin")=="adaptive-contextual-v1":
+        plan.update(manuscript_origin=row["manuscript_origin"],author=row["author"],author_model=row["research_support"]["author_model"],guided=row["guided"],source={**row["research_support"]["document"],"topics":[row["topic"]],"editorial_score":score(row)},beat_evidence=row["beat_evidence"],scene_intents=row["scene_intents"])
+    if row.get("manuscript_origin")=="adaptive-contextual-v1":
+        from .adaptive_contract import plan_hash
+        plan_hash(plan)
+    return plan
+def select(state,now,excluded=(),docket=None,check=verify_source,semantic=None):
     d=load_docket() if docket is None else docket
     used={x.get("id") for k in ("published","reel_pending","withdrawn_publications") for x in state.get(k,[])}
-    audit=[];ranked=[]
+    audit=[];ranked=[];pending=None
     for row in d["candidates"]:
         try:
             plan=build(row,now)
             if plan["id"] in used or plan["id"] in excluded or rejected(plan["id"],docket=d,version=plan["version"]):raise ValueError("used or rejected")
+            if row.get("manuscript_origin")=="adaptive-contextual-v1":
+                from .reel_research import source_ids
+                aliases=source_ids(plan["source"])
+                if any(aliases & source_ids({"id":v}) for v in used | set(excluded)):raise ValueError("used or excluded source")
+            if semantic is not None:
+                readiness=semantic(plan,now)
+                if readiness["status"] in ("semantic_rejected","invalid_independent_review"):
+                    audit.append({"id":plan["id"],"version":plan["version"],"decision":readiness["status"]});continue
             ranked.append((plan,row))
         except (KeyError,TypeError,ValueError,AttributeError) as e:audit.append({"id":row.get("id"),"decision":"ineligible","reason":str(e)})
     ranked.sort(key=lambda x:(-x[0]["relevance_score"],x[0]["id"],x[0]["version"]))
@@ -170,10 +195,13 @@ def select(state,now,excluded=(),docket=None,check=verify_source):
         if all(live_valid(e,s) or (e.get("mode")=="private_render_cache" and e.get("publish_allowed") is False) for e,s in zip(resolved,plan["sources"])):
             cached=any(e.get("mode")=="private_render_cache" for e in resolved)
             audit.append({"id":plan["id"],"decision":"selected_private_render_cache" if cached else "selected","score":plan["relevance_score"],"evidence":resolved,"publish_allowed":False})
+            if semantic is not None and not semantic(plan,now)["render_allowed"]:
+                if pending is None:pending=plan
+                continue
             audit.extend({"id":p["id"],"decision":"lower_rank","score":p["relevance_score"]} for p,_ in ranked if p["id"]!=plan["id"] and not any(a["id"]==p["id"] for a in audit))
             return plan,audit
         audit.append({"id":plan["id"],"decision":"source_not_verified","score":plan["relevance_score"],"evidence":resolved})
-    return None,audit
+    return pending,audit
 def reconstruct(plan,now,check=verify_source):
     if plan.get("scope")!="editorial_draft" or plan.get("editorial_revision")!=REVISION or rejected(plan.get("id"),version=plan.get("version")):raise ValueError("retired or rejected editorial plan")
     rows=[]

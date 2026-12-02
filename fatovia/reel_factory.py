@@ -58,19 +58,59 @@ def select(state,now,check=approved,live=verify_live,reviewer=narrative_for,excl
 def main():
     ap=argparse.ArgumentParser();ap.add_argument("--out",type=Path,required=True);ap.add_argument("--preview",action="store_true");args=ap.parse_args()
     policy=load("data/multiformat_experiment.json")
+    from .adaptive_contract import policy_check, AUTHOR_MODELS, AUTHOR_MAX_CALLS, GUIDED_REVISION, EVIDENCE_SCHEME
+    policy_check(policy)
     if args.preview:
         if "reel:editorial-rare-earths-value-chain" in (policy.get("owner_per_content_authorization") or {}).get("excluded_ids",[]):
             print("MANUAL_ONLY_REEL_PREVIEW_RETIRED");return
         from .reel_preview import preview_plan
         plan=preview_plan()
     else:
-        from .reel_editorial import select as select_editorial
-        plan,audit=select_editorial(load("data/state.json"),now_local(),excluded=(policy.get("owner_per_content_authorization") or {}).get("excluded_ids",[]))
+        from .reel_editorial import select as select_editorial, load_docket
+        from .reel_editorial_readiness import assess, load_reviews
+        reviews=load_reviews()
+        semantic=lambda candidate, now: assess(candidate,reviews,now)
+        docket=load_docket()
+        if (args.out/"adaptive_docket.json").is_file():
+            generated=load(args.out/"adaptive_docket.json")
+            if generated.get("revision")!="adaptive-contextual-v1" or generated.get("guided_revision")!=GUIDED_REVISION or generated.get("evidence_scheme")!=EVIDENCE_SCHEME or generated.get("publish_allowed") is not False:
+                raise ValueError("invalid adaptive author result")
+            if generated.get("api_calls") not in range(AUTHOR_MAX_CALLS+1):
+                raise ValueError("adaptive author call budget invalid")
+            if generated.get("api_calls",0)>0:
+                if generated.get("attempted_models")!=list(AUTHOR_MODELS[:generated["api_calls"]]):
+                    raise ValueError("adaptive author attempt sequence invalid")
+                if generated["api_calls"]==2 and generated.get("primary_error",{}).get("http_status")!=503:
+                    raise ValueError("adaptive failover without 503")
+                if generated.get("model")!=generated["attempted_models"][-1]:
+                    raise ValueError("adaptive generating model mismatch")
+            if generated.get("api_calls",0)>0:
+                packet=load(args.out/"adaptive_author_packet.json")
+                offered=packet["documents"]
+                if generated.get("offered_source_ids")!=[d["id"] for d in offered] or not 1<=len(offered)<=3 or len({d["id"] for d in offered})!=len(offered):raise ValueError("adaptive offered source packet mismatch")
+                if any(r.get("research_support",{}).get("document") not in offered for r in generated["candidates"]):raise ValueError("adaptive source document not offered")
+            if len(generated["candidates"])>1 or any(r.get("guided",{}).get("revision")!=GUIDED_REVISION or r.get("guided",{}).get("evidence_scheme")!=EVIDENCE_SCHEME or r.get("research_support",{}).get("document",{}).get("id")!=generated.get("selected_source_id") for r in generated["candidates"]):
+                raise ValueError("guided selected source or manuscript contract mismatch")
+            if any(r.get("research_support",{}).get("author_model")!=generated.get("model") for r in generated["candidates"]):
+                raise ValueError("adaptive dossier model provenance mismatch")
+            # Persisted docket records are canonical; unreviewed fresh manuscripts
+            # are private artifacts until the independent supervisor commits them.
+            existing={r["id"] for r in docket["candidates"]}
+            docket={**docket,"candidates":docket["candidates"]+[r for r in generated["candidates"] if r["id"] not in existing]}
+        plan,audit=select_editorial(load("data/state.json"),now_local(),docket=docket,
+            excluded=(policy.get("owner_per_content_authorization") or {}).get("excluded_ids",[]),semantic=semantic)
         args.out.mkdir(parents=True,exist_ok=True)
         save(args.out/"editorial_selection.json",{"revision":"editorial-docket-v1","checked_at":now_local().isoformat(),"decisions":audit})
+        # No rule-based or carousel fallback. Absence of a contextual manuscript
+        # is a normal deferred state, not permission to generate generic copy.
     if not plan:
+        args.out.mkdir(parents=True,exist_ok=True)
+        save(args.out/"factory_status.json",{"status":"no_eligible_manuscript","publish_allowed":False,"checked_at":now_local().isoformat()})
         print("NO_SOURCE_APPROVED_REEL_MANUSCRIPT");return
     args.out.mkdir(parents=True,exist_ok=True)
+    save(args.out/"factory_status.json",{"status":"private_research_draft_selected" if plan.get("scope")=="research_draft" else "draft_selected","publish_allowed":False,"id":plan["id"],"version":plan["version"],"checked_at":now_local().isoformat()})
+    if plan.get("pre_render_review"):
+        save(args.out/"pre_render_review.json",plan["pre_render_review"])
     save(args.out/"plan.json",plan)
     (args.out/"script.txt").write_text(plan["script"],encoding="utf-8")
     (args.out/"caption.txt").write_text(plan["caption"],encoding="utf-8")

@@ -11,7 +11,7 @@ def reel_schema():
     normal=obj(text=string(),role=string(("context","mechanism","consequence","reflection")),kind=string(sorted(KINDS)),evidence_ids=arr(string()),visual=string())
     perspective=obj(text=string(),actor=string(),kind=string(("documentary","interpretation","hypothetical")),evidence_ids=arr(string()),visual=string())
     draft=obj(source_id=string(),title=string(),topic=string(TOPICS),reason=string(),matrix=string(MATRICES),matrix_reason=string(),caption_context=string(),before=arr(normal),perspectives=arr(perspective),after=arr(normal),counterpoint_reason=string())
-    return obj(manuscripts=arr(draft,0,1),rejected=arr(obj(source_id=string(),reason=string()),0,1))
+    return obj(manuscripts=arr(draft,0,1),rejected=arr(obj(source_id=string(),reason=string()),0,3))
 def canonical_reel(raw):
     """Only transform transport fields; never generate, rewrite or omit narrative."""
     if not isinstance(raw,dict):raise ValueError("manuscript shape")

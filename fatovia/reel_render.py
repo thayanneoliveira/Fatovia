@@ -14,6 +14,13 @@ W,H,FPS=1080,1920,24
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def render(plan,audio,out):
     out=Path(out);out.mkdir(parents=True,exist_ok=True)
+    from .adaptive_contract import adaptive, review_seal, policy_check
+    from .reel_editorial_readiness import load_reviews
+    from .engine import now_local
+    handoff=None
+    if adaptive(plan):
+        policy_check(load("data/multiformat_experiment.json"))
+        handoff=review_seal(plan,load_reviews(),now_local())
     seal=load(audio.with_suffix(".json"))
     if seal["voice"]!="Algenib" or seal["sha256"]!=sha(audio):raise ValueError("audio seal")
     with wave.open(str(audio)) as f:duration=f.getnframes()/f.getframerate()
@@ -65,10 +72,16 @@ def render(plan,audio,out):
     sheet=Image.new("RGB",(180*6,320*math.ceil(len(thumb)/6)),"#142f29")
     for i,im in enumerate(thumb):sheet.paste(im,(180*(i%6),320*(i//6)))
     sheet.save(out/"storyboard.jpg",quality=94)
-    save(out/"report.json",{"status":"draft_requires_independent_review","publish_allowed":False,"video_sha256":sha(target),"audio_sha256":sha(audio),"script_sha256":plan["script_sha256"],"caption_sha256":hashlib.sha256(plan["caption"].encode()).hexdigest(),"caption_revision":CAPTION_REVISION,"caption_source":"editorial_script","caption_word_coverage":1.0,"captions_sha256":sha(out/"captions.json"),"asr_match":asr_match,"asr_pass":asr_pass,"word_count":len(words),"shots":len(thumb),"duration":frames/FPS,"resolution":[W,H],"fps":FPS,"rms":rms,"peak":peak,"voice":"Algenib","visual_revision":"V6","logo_sha256":sha(logo)})
+    save(out/"report.json",{**({"adaptive_handoff":handoff} if handoff else {}),"status":"draft_requires_independent_review","publish_allowed":False,"video_sha256":sha(target),"audio_sha256":sha(audio),"script_sha256":plan["script_sha256"],"caption_sha256":hashlib.sha256(plan["caption"].encode()).hexdigest(),"caption_revision":CAPTION_REVISION,"caption_source":"editorial_script","caption_word_coverage":1.0,"captions_sha256":sha(out/"captions.json"),"asr_match":asr_match,"asr_pass":asr_pass,"word_count":len(words),"shots":len(thumb),"duration":frames/FPS,"resolution":[W,H],"fps":FPS,"rms":rms,"peak":peak,"voice":"Algenib","visual_revision":"V6","logo_sha256":sha(logo)})
 def main():
     ap=argparse.ArgumentParser();ap.add_argument("--out",type=Path,required=True);ap.add_argument("--cache",type=Path,required=True);args=ap.parse_args()
     plan=load(args.out/"plan.json")
+    from .adaptive_contract import adaptive, review_seal, policy_check
+    from .reel_editorial_readiness import load_reviews
+    from .engine import now_local
+    if adaptive(plan):
+        policy_check(load("data/multiformat_experiment.json"))
+        review_seal(plan,load_reviews(),now_local())
     audio=generate(plan["script"],args.cache)
     render(plan,audio,args.out)
 if __name__=="__main__":main()

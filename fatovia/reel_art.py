@@ -49,10 +49,18 @@ def human(a,x,y,k,seed,role,t,walk=False):
 def document(a,x,y,w,h,title,seed):
     a.box(x+7,y+9,w,h,"#a4b4a2",8);a.box(x,y,w,h,C,8);a.box(x,y,w,50,G,8);a.text(x+w/2,y+25,title,19,C)
     for j in range(5):a.line([(x+20,y+78+j*33),(x+w-20-(j%3)*20,y+78+j*33)],"#b0baad",3)
+SCENE_INDEX={name:i for i,name in enumerate(("human_hook","context_detail","street","document","document_detail","mechanism","mechanism_detail","people","tradeoff","comparison","questions","reflection"))}
+def scene_index(plan,i):
+    from .adaptive_contract import adaptive
+    return SCENE_INDEX[plan["shots"][i]["kind"]] if adaptive(plan) else i
+
 def scene(plan,i,t):
     if plan.get("scope")=="private_preview_only" or plan.get("art_profile") in {"minerals_value_chain","minerals_story_v2"}:
         from .reel_mineral_art import scene as mineral_scene
         return mineral_scene(plan,i,t)
+    from .adaptive_contract import adaptive
+    is_adaptive=adaptive(plan)
+    i=scene_index(plan,i)
     seed=plan["seed"];bg,accent,contrast=PALETTES[int(seed[:3],16)%len(PALETTES)]
     kind=PROPS[plan["topic"]];a=v.A(Image.new("RGB",(1620,2880),bg));q=min(1,t/2)
     def p(x,y,k=1):prop(a,x,y,k,kind,t)
@@ -73,14 +81,14 @@ def scene(plan,i,t):
     elif i==5:
         a.box(40,305,180,215,C,15);a.box(320,305,180,215,C,15);p(130,408,.9);p(410,408,.9)
         a.line([(230,414),(310,414)],G,6);a.poly([(310,414),(292,399),(292,429)],G);a.e(230+60*q,410,8,8,Y)
-        a.text(130,560,"ANTES",18);a.text(410,560,"HIPÓTESE",18)
+        if not is_adaptive:a.text(130,560,"ANTES",18);a.text(410,560,"HIPÓTESE",18)
     elif i==6:
         a.box(0,565,540,175,accent);p(110,500,.95);p(405,500,.95);h(270,600,1.7,1)
         a.line([(115,375),(270,300),(405,375)],D,4)
     elif i==7:
         a.box(0,540,540,200,"#aabca8");a.box(45,240,450,60,C,12);a.text(270,270,"CONTEXTO E CONSEQUÊNCIAS" if plan.get("scope")=="editorial_draft" else "PROPOSTA ≠ LEI EM VIGOR",20);h(150,690,1.65,0);h(385,690,1.65,1)
     elif i==8:
-        for j in range(3):a.box(37+j*165,310,136,230,C,9);p(105+j*165,415,.65);a.text(105+j*165,575,["CUSTO","ACESSO","EXECUÇÃO"][j],17)
+        for j in range(3):a.box(37+j*165,310,136,230,C,9);p(105+j*165,415,.65);a.text(105+j*165,575,"" if is_adaptive else ["CUSTO","ACESSO","EXECUÇÃO"][j],17)
         a.line([(105,615),(270,670),(435,615)],D,3)
     elif i==9:
         a.box(0,300,260,375,accent,8);a.box(280,250,260,425,contrast,8);h(130,630,1.4,0);h(410,630,1.7,2);p(130,345,.6);p(410,305,.6)

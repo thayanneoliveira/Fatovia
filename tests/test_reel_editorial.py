@@ -5,7 +5,9 @@ from fatovia import reel_editorial as ed
 from fatovia.reel_review_request import validate as validate_review
 class EditorialDocketTests(unittest.TestCase):
     def setUp(self):
-        self.d=ed.load_docket();self.r=copy.deepcopy(self.d["candidates"][0])
+        self.d = ed.load_docket()
+        self.r = copy.deepcopy(next(row for row in self.d["candidates"] if row["id"] == "rare-earths-value-chain"))
+        self.d = {**self.d, "candidates": [self.r]}
         self.now=datetime.fromisoformat("2026-11-29T10:00:00-03:00")
     def live(self,s):return {"url":s["url"],"mode":"live","sha256":"a"*64}
     def test_independent_of_carousels(self):
