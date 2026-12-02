@@ -1446,7 +1446,41 @@
     }
   ],
   "publishing": null,
-  "reel_pending": [],
+  "reel_pending": [
+    {
+      "adaptive_handoff": {
+        "caption_sha256": "c656638474fa1cdf1bc1f694a1e30bf53e3cf2d2248b7304bc8bc5e47db0a836",
+        "evidence_scheme": "numbered-source-spans-v1",
+        "guided_revision": "guided-narrative-v1",
+        "id": "reel:editorial-camara-2660954",
+        "plan_sha256": "c3f07ec6fa5d5c476cb5c3361a87fcca623206b62dd3ba2e5b2e38375d265101",
+        "review_sha256": "32a00639c86931812bf1fc350396f17f8ccc4e1a75bc1714a60fe6884ddc7101",
+        "revision": "adaptive-chain-v2",
+        "script_sha256": "e53f72e76f80588bbadfe52a9b526d657d7b0fad384eb3a3f6754e5cc82ee83c",
+        "source_sha256": "0903e508c2c7fc841d31ef8c5e0020d2c47cdddad0146971f99f8d6f876abff7",
+        "version": "b4c1f6c5eac3e6"
+      },
+      "caption": "Lei Infância sem Dívida\n\nEntenda o PL 6043/2026 que institui a Lei Infância sem Dívida para proteger dados de crianças e adolescentes em operações de crédito.\n\nFontes: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660954\n\nID editorial: reel:editorial-camara-2660954/b4c1f6c5eac3e6\n\n#FatoVia #Tecnologia #Inovacao #DireitosDigitais #PoliticasPublicas",
+      "editorial_score": 77.0,
+      "format": "reel",
+      "id": "reel:editorial-camara-2660954",
+      "manuscript_origin": "adaptive-contextual-v1",
+      "script_sha256": "e53f72e76f80588bbadfe52a9b526d657d7b0fad384eb3a3f6754e5cc82ee83c",
+      "source_urls": [
+        "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660954"
+      ],
+      "status": "ready",
+      "title": "Você já parou para pensar que os dados pessoais de crianças e adolescentes podem acabar sendo usados em operações de crédito e contratações financeiras sem que ninguém da família perceba?",
+      "topics": [
+        "tecnologia"
+      ],
+      "version": "b4c1f6c5eac3e6",
+      "video_path": "docs/media/reels/reel-editorial-camara-2660954-b4c1f6c5eac3e6.mp4",
+      "video_sha256": "01889aa9cbae1eaf259a85304e997026dd9f7cf2be5f741616b9acf11ac82795",
+      "visual_revision": "V6",
+      "voice": "Algenib"
+    }
+  ],
   "replacement_request": {
     "authorization": "owner_requested_replacement_after_manual_deletion_2026-11-15",
     "id": "camara:2653819",
