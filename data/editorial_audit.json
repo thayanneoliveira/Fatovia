@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T09:55:17.655447-03:00",
+  "generated_at": "2026-12-03T09:56:38.997938-03:00",
   "limitations": "Legacy templates receive documentary-only review. Guided-carousel-v2 additionally requires independently bound semantic and actual visual review; mechanical reconstruction is not semantic approval.",
   "policy": "documentary-template-v4-didactic",
   "reviews": [
@@ -13,7 +13,7 @@
         "cc945ab07f9da873da558bbbf03219579812f3541fda5af582171b850527cc7b",
         "a325327e5212d0dbf83a87e6339014779929c470d7086fa2dde3e7089514e5ef"
       ],
-      "checked_at": "2026-12-03T09:55:17.655447-03:00",
+      "checked_at": "2026-12-03T09:56:38.997938-03:00",
       "claim_matrix": {
         "document_id": "camara:2658959",
         "entries": [
@@ -274,7 +274,7 @@
         "382db042319ecfc9675ad70e2fe167f866ad3eeecaef19d33857b08a3fb72374",
         "57c2805d201cfd2841a2aae43ea93118b3b931a2bb5b5c9a1027d5d49499f38a"
       ],
-      "checked_at": "2026-12-03T09:55:17.655447-03:00",
+      "checked_at": "2026-12-03T09:56:38.997938-03:00",
       "claim_matrix": {
         "document_id": "camara:2660487",
         "entries": [
@@ -444,7 +444,7 @@
         "57869d9045fb7bac742c8a4212c3f5dfb061b50acbb4cdc5768eaeae58d8cdd6",
         "4921fec100cebb24d0e4d6f93bf9ea8058783b402dab24f80e63fc0356be2dd6"
       ],
-      "checked_at": "2026-12-03T09:55:17.655447-03:00",
+      "checked_at": "2026-12-03T09:56:38.997938-03:00",
       "claim_matrix": {
         "document_id": "camara:2660956",
         "entries": [
@@ -613,180 +613,205 @@
     },
     {
       "card_sha256": [
-        "39b6d144965ba940f5198f29fb9c92dcebd3dd204463c700df56b417f762baf8",
-        "b49a66be954f6f874c74d5fe8cd251be2f8a72d58ed2e46f352ff174ecbb072c",
-        "9469af192f8191b8df127b4d8b532115b6e4bcca6fb57f66a3cd2cd721901388",
-        "7bd0b1d3686600b85c01814d26d862607b5c80c320bd1948d5d2cfe57516179e",
-        "5bcb8b6d347ba3c659c632f794635063fe46bbdfa7f3750b31e623d0c5a4e842",
-        "f8abbe0f0f0c433874519022dc1d8bf94f14c9cd4f638951ad5eff02d2e82afd",
-        "3f43bb161cc5cfedb21d5ac0501aa77a827a770ba1dbc05baca42eab03af4d10"
+        "20b8a319ad8f9f7ae2b2f2d7b87b321813e1c8df92835912936e418af2649327",
+        "d2bc5a71f7f8fb4e045c7c4efb8b1e84b8a62df87f724a6b0b36bd996b4ec6eb",
+        "3ab40fd31339e353b4b76b24ce8f5f2ef9d850470925a345ac27b5a3ef71ec0d",
+        "df8038930d28c1f3c6bbc8a6c17460dc2cd008ab164c8314452592c868665d96",
+        "9c042480599a7eab09cb320afc6024b7d82657ee10272ccfe4c0c33cfaffd7aa",
+        "f32e3ddffb02d4eee8aaeed733c1a049dfb6aea60f28e07d380af7124abdf345",
+        "83410339e036f0b6967b23f5d4aad7a7578794f35642b592e1d7198be62c1c36"
       ],
-      "checked_at": "2026-12-03T09:55:17.655447-03:00",
+      "checked_at": "2026-12-03T09:56:38.997938-03:00",
       "claim_matrix": {
+        "caption": "E se a creche ficasse perto de casa?\n\nO PL 6029/2026 propõe alterações nas Leis 14.620/2023, 11.124/2005 e 15.069/2024. A ementa aborda equipamentos comunitários nos empreendimentos de habitação social. Para avaliar eventual obrigatoriedade, financiamento e manutenção, é preciso consultar o texto e acompanhar a tramitação.\n\nSalve para acompanhar como essa proposta evolui. Compartilhe com quem quer entender as regras da habitação social.\n\nFonte oficial: https://www.camara.leg.br/propostas-legislativas/2660860\nAPI: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660860\nPL 6029/2026 | Registro de 2026-12-01. Proposta não equivale a lei vigente.\nID editorial: camara:2660860/4c11a5744640a5/guided-carousel-v2\n#FatoVia #Cidadania #PoliticasPublicas",
         "document_id": "camara:2660860",
+        "draft_sha256": "5c7c86612c832c5b43c0b13c363e8a9b89ab38bb258dc9b7c63484245992f3b7",
         "entries": [
           {
-            "evidence": {
-              "end": 12,
-              "excerpt": "PL 6029/2026",
-              "field": "title",
-              "field_sha256": "fff6cfd549b7f2ae94230958222db5444023101a1c74157fd848a81237146b53",
-              "start": 0,
-              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660860"
-            },
-            "limitation": "Identifica a proposição, não sua aprovação.",
+            "evidence": [
+              {
+                "excerpt": "e convivência, como lavanderias coletivas, brinquedotecas, espaços de acolhimento de crianças e creches nos empreendimentos do Programa Minha",
+                "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660860"
+              },
+              {
+                "excerpt": "nos empreendimentos do Programa Minha Casa, Minha Vida e da habitação de interesse social.",
+                "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660860"
+              }
+            ],
             "location": "card_01",
-            "text": "PL 6029/2026",
-            "type": "document_identity"
+            "text": "E se a creche ficasse perto de casa? | Imagine morar em um conjunto habitacional com um espaço de cuidado das crianças por perto. Uma proposta na Câmara trata dessa possibilidade.",
+            "visual": {
+              "kind": "none",
+              "labels": [],
+              "purpose": "Sem elemento adicional; o texto comunica uma ideia."
+            }
           },
           {
-            "evidence": {
-              "end": 325,
-              "excerpt": "Altera a Lei nº 14.620, de 13 de julho de 2023, a Lei nº 11.124, de 16 de junho de 2005, e a Lei nº 15.069, de 23 de dezembro de 2024, para dispor sobre equipamentos comunitários de cuidado e convivência, como lavanderias coletivas, brinquedotecas, espaços de acolhimento de crianças e creches nos empreendimentos do Programa",
-              "field": "summary",
-              "field_sha256": "f9beb63d0618fce39b1ff79a3c846e039ceff2a293dc1b7727c69ae00b23611d",
-              "start": 0,
-              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660860"
-            },
-            "limitation": "Ementa oficial, não texto integral nem prova de impacto.",
+            "evidence": [
+              {
+                "excerpt": "de 23 de dezembro de 2024, para dispor sobre equipamentos comunitários de cuidado e convivência, como lavanderias coletivas,",
+                "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660860"
+              },
+              {
+                "excerpt": "e convivência, como lavanderias coletivas, brinquedotecas, espaços de acolhimento de crianças e creches nos empreendimentos do Programa Minha",
+                "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660860"
+              },
+              {
+                "excerpt": "nos empreendimentos do Programa Minha Casa, Minha Vida e da habitação de interesse social.",
+                "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660860"
+              },
+              {
+                "excerpt": "PL 6029/2026 | 2026-12-01 | Apresentação de Proposição",
+                "kind": "procedural_record",
+                "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660860"
+              }
+            ],
             "location": "card_02",
-            "text": "Altera a Lei nº 14.620, de 13 de julho de 2023, a Lei nº 11.124, de 16 de junho de 2005, e a Lei nº 15.069, de 23 de dezembro de 2024, para dispor sobre equipamentos comunitários de cuidado e convivência, como lavanderias coletivas, brinquedotecas, espaços de acolhimento de crianças e creches nos empreendimentos do Programa",
-            "type": "attributed_excerpt"
+            "text": "Não é só sobre construir casas. | O PL 6029/2026 trata de equipamentos comunitários de cuidado e convivência nos empreendimentos habitacionais de interesse social.",
+            "visual": {
+              "kind": "none",
+              "labels": [],
+              "purpose": "Sem elemento adicional; o texto comunica uma ideia."
+            }
           },
           {
-            "evidence": {
-              "end": 384,
-              "excerpt": "Minha Casa, Minha Vida e da habitação de interesse social.",
-              "field": "summary",
-              "field_sha256": "f9beb63d0618fce39b1ff79a3c846e039ceff2a293dc1b7727c69ae00b23611d",
-              "start": 326,
-              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660860"
-            },
-            "limitation": "Continuação da ementa oficial.",
+            "evidence": [
+              {
+                "excerpt": "de 23 de dezembro de 2024, para dispor sobre equipamentos comunitários de cuidado e convivência, como lavanderias coletivas,",
+                "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660860"
+              },
+              {
+                "excerpt": "e convivência, como lavanderias coletivas, brinquedotecas, espaços de acolhimento de crianças e creches nos empreendimentos do Programa Minha",
+                "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660860"
+              }
+            ],
             "location": "card_03",
-            "text": "Minha Casa, Minha Vida e da habitação de interesse social.",
-            "type": "attributed_excerpt"
+            "text": "O que entraria nessa estrutura? | A proposta menciona lavanderias coletivas, brinquedotecas, espaços de acolhimento de crianças e creches.",
+            "visual": {
+              "kind": "comparison",
+              "labels": [
+                "Moradia",
+                "Espaços de cuidado"
+              ],
+              "purpose": "Distingue a unidade de moradia dos equipamentos comunitários citados no projeto."
+            }
           },
           {
-            "evidence": {
-              "end": 26,
-              "excerpt": "Apresentação de Proposição",
-              "field": "stage",
-              "field_sha256": "7ad4f3a2409e2196a7e3ccc89d81061c388c76f096e8a3e5181944076982a9b7",
-              "start": 0,
-              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660860"
-            },
-            "limitation": "Registro de tramitação na data de referência.",
+            "evidence": [
+              {
+                "excerpt": "Altera a Lei nº 14.620, de 13 de julho de 2023, a Lei nº 11.124, de 16 de",
+                "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660860"
+              },
+              {
+                "excerpt": "nº 11.124, de 16 de junho de 2005, e a Lei nº 15.069, de 23 de dezembro de",
+                "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660860"
+              },
+              {
+                "excerpt": "de 23 de dezembro de 2024, para dispor sobre equipamentos comunitários de cuidado e convivência, como lavanderias coletivas,",
+                "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660860"
+              },
+              {
+                "excerpt": "nos empreendimentos do Programa Minha Casa, Minha Vida e da habitação de interesse social.",
+                "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660860"
+              }
+            ],
             "location": "card_04",
-            "text": "Apresentação de Proposição",
-            "type": "procedural_record"
+            "text": "Como isso entraria nas regras? | O projeto propõe alterar três leis federais para tratar desses equipamentos no Minha Casa, Minha Vida e na habitação de interesse social.",
+            "visual": {
+              "kind": "none",
+              "labels": [],
+              "purpose": "Sem elemento adicional; o texto comunica uma ideia."
+            }
           },
           {
-            "evidence": {
-              "end": 10,
-              "excerpt": "2026-12-01",
-              "field": "stage_date",
-              "field_sha256": "6acf9310c02192cab48cdfeae19ab82af37f5c20d585b2916003e16d89ec701d",
-              "start": 0,
-              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660860"
-            },
-            "limitation": "Data do andamento, não da vigência.",
-            "location": "card_04",
-            "text": "2026-12-01",
-            "type": "record_date"
-          },
-          {
-            "evidence": null,
-            "limitation": "Não atribui impacto, vigência ou financiamento.",
+            "evidence": [
+              {
+                "excerpt": "de 23 de dezembro de 2024, para dispor sobre equipamentos comunitários de cuidado e convivência, como lavanderias coletivas,",
+                "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660860"
+              },
+              {
+                "excerpt": "e convivência, como lavanderias coletivas, brinquedotecas, espaços de acolhimento de crianças e creches nos empreendimentos do Programa Minha",
+                "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660860"
+              },
+              {
+                "excerpt": "nos empreendimentos do Programa Minha Casa, Minha Vida e da habitação de interesse social.",
+                "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660860"
+              }
+            ],
             "location": "card_05",
-            "text": "A existência de um projeto não comprova aprovação, entrada em vigor, financiamento ou resultados.",
-            "type": "scope_limitation"
+            "text": "O cuidado poderia ficar mais perto. | Se os equipamentos forem instalados, moradores poderiam ter espaços de convivência e cuidado no próprio empreendimento.",
+            "visual": {
+              "kind": "none",
+              "labels": [],
+              "purpose": "Sem elemento adicional; o texto comunica uma ideia."
+            }
           },
           {
-            "evidence": null,
-            "limitation": "Questões para acompanhamento, não afirmações comprovadas.",
+            "evidence": [
+              {
+                "excerpt": "de 23 de dezembro de 2024, para dispor sobre equipamentos comunitários de cuidado e convivência, como lavanderias coletivas,",
+                "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660860"
+              },
+              {
+                "excerpt": "e convivência, como lavanderias coletivas, brinquedotecas, espaços de acolhimento de crianças e creches nos empreendimentos do Programa Minha",
+                "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660860"
+              },
+              {
+                "excerpt": "nos empreendimentos do Programa Minha Casa, Minha Vida e da habitação de interesse social.",
+                "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660860"
+              }
+            ],
             "location": "card_06",
-            "text": "Qual é o texto final?\n\nQuais órgãos respondem pela execução?\n\nHá custo previsto e indicadores de resultado?",
-            "type": "open_questions"
+            "text": "Construir é suficiente? | O benefício dependeria do funcionamento dos espaços. A ementa não esclarece quem financiaria, administraria ou manteria os equipamentos.",
+            "visual": {
+              "kind": "comparison",
+              "labels": [
+                "Instalar",
+                "Manter funcionando"
+              ],
+              "purpose": "Contrasta a criação de uma estrutura com a necessidade de seu funcionamento efetivo, sem atribuir posições."
+            }
           },
           {
-            "evidence": {
-              "end": 12,
-              "excerpt": "PL 6029/2026",
-              "field": "title",
-              "field_sha256": "fff6cfd549b7f2ae94230958222db5444023101a1c74157fd848a81237146b53",
-              "start": 0,
-              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660860"
-            },
-            "limitation": "Referência documental.",
+            "evidence": [
+              {
+                "excerpt": "PL 6029/2026 | 2026-12-01 | Apresentação de Proposição",
+                "kind": "procedural_record",
+                "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660860"
+              },
+              {
+                "excerpt": "de 23 de dezembro de 2024, para dispor sobre equipamentos comunitários de cuidado e convivência, como lavanderias coletivas,",
+                "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660860"
+              },
+              {
+                "excerpt": "nos empreendimentos do Programa Minha Casa, Minha Vida e da habitação de interesse social.",
+                "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660860"
+              }
+            ],
             "location": "card_07",
-            "text": "PL 6029/2026",
-            "type": "source_reference"
-          },
-          {
-            "evidence": null,
-            "limitation": "Convite não factual.",
-            "location": "card_07",
-            "text": "Compartilhe com quem quer entender esta proposta antes de opinar.",
-            "type": "contextual_cta"
-          },
-          {
-            "evidence": null,
-            "limitation": "Convite não factual.",
-            "location": "caption",
-            "text": "Compartilhe com quem quer entender esta proposta antes de opinar.",
-            "type": "contextual_cta"
-          },
-          {
-            "evidence": {
-              "end": 12,
-              "excerpt": "PL 6029/2026",
-              "field": "title",
-              "field_sha256": "fff6cfd549b7f2ae94230958222db5444023101a1c74157fd848a81237146b53",
-              "start": 0,
-              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660860"
-            },
-            "limitation": "Identifica a proposição.",
-            "location": "caption",
-            "text": "PL 6029/2026",
-            "type": "document_identity"
-          },
-          {
-            "evidence": {
-              "end": 10,
-              "excerpt": "2026-12-01",
-              "field": "stage_date",
-              "field_sha256": "6acf9310c02192cab48cdfeae19ab82af37f5c20d585b2916003e16d89ec701d",
-              "start": 0,
-              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660860"
-            },
-            "limitation": "Data registrada na fonte.",
-            "location": "caption",
-            "text": "2026-12-01",
-            "type": "record_date"
+            "text": "A discussão é sobre morar e cuidar. | É uma proposta em tramitação. A ementa não comprova que esses espaços já serão instalados.",
+            "visual": {
+              "kind": "none",
+              "labels": [],
+              "purpose": "Sem elemento adicional; o texto comunica uma ideia."
+            }
           }
         ],
-        "limitation": "Mapeamento do modelo fixo; não valida narrativa livre, nem o conteúdo substantivo da ementa.",
-        "policy": "documentary-claims-v2-hooks",
-        "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660860",
-        "unverified_dimensions": [
-          "legal_effect",
-          "implementation",
-          "budget",
-          "causality",
-          "social_impact"
-        ],
+        "limitation": "Literal source binding is not entailment; independent semantic review required.",
+        "policy": "guided-carousel-v2",
         "version": "4c11a5744640a5"
       },
-      "claim_matrix_sha256": "673fc890a794e119d8974fa289db4b1c228863d664281ba0e33d695e565884f7",
-      "closing_media_sha256": "3f43bb161cc5cfedb21d5ac0501aa77a827a770ba1dbc05baca42eab03af4d10",
-      "content_sha256": "e343a7c2fe4ea484e12b6e8987e2bde68787b642dbe4b2b40fe69ac7aba43d00",
+      "claim_matrix_sha256": "c3ceb422c6672ca3dd723b7d414c1b8015414a6372d4aa3f41e9ae2af96ac38a",
+      "closing_media_sha256": "83410339e036f0b6967b23f5d4aad7a7578794f35642b592e1d7198be62c1c36",
+      "content_sha256": "76f6e752c13ad0739a9be5bfeb754afd59115db0374c02b655e1f8691bbc8a24",
       "decision": "approved_documentary_only",
       "id": "camara:2660860",
       "issues": [],
       "logo_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
       "policy": "documentary-template-v4-didactic",
-      "version": "4c11a5744640a5"
+      "semantic_status": "semantic_approved",
+      "version": "4c11a5744640a5",
+      "visual_status": "visual_approved"
     },
     {
       "card_sha256": [
@@ -798,7 +823,7 @@
         "086bc098b08bd3e249a7e8be03083ed295802cb01bd9e29ee751e04b469b6f72",
         "bffb136f582ee9194341087d71930a5e2061b7ccc15f18b5fca963233bf0c5c7"
       ],
-      "checked_at": "2026-12-03T09:55:17.655447-03:00",
+      "checked_at": "2026-12-03T09:56:38.997938-03:00",
       "claim_matrix": {
         "document_id": "camara:2660889",
         "entries": [
@@ -975,7 +1000,7 @@
         "e366b1f42245d20997e848448ce3913016911954b47cdf0a35cf0ac8ae3b92c8",
         "594d7a0cca07a801b5abdf0bbc57984ed3ba0461e23f1f5d99aebff3fc81da89"
       ],
-      "checked_at": "2026-12-03T09:55:17.655447-03:00",
+      "checked_at": "2026-12-03T09:56:38.997938-03:00",
       "claim_matrix": {
         "document_id": "camara:2660954",
         "entries": [
@@ -1152,7 +1177,7 @@
         "787b858f04eec079427d108cf9e44813ed3b8e74add4f93e60bb622fe5ce2da8",
         "40aa672d058fc43e1433284d147b849a63c1b0d5902b33838f0b7983154de7b6"
       ],
-      "checked_at": "2026-12-03T09:55:17.655447-03:00",
+      "checked_at": "2026-12-03T09:56:38.997938-03:00",
       "claim_matrix": {
         "document_id": "camara:2661127",
         "entries": [
@@ -1322,7 +1347,7 @@
         "6048380034a9bcf48f48961e6c7f1e9cf1fae5e9f274cdda6838be6583c548ca",
         "ab37197df150642def619a4932125bf2eb381f56e2c4bf4f4f262aa94b317b1f"
       ],
-      "checked_at": "2026-12-03T09:55:17.655447-03:00",
+      "checked_at": "2026-12-03T09:56:38.997938-03:00",
       "claim_matrix": {
         "document_id": "camara:2661729",
         "entries": [
