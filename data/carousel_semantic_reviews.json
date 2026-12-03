@@ -196,6 +196,104 @@
           "reason": "Fecho genérico sem síntese do direito discutido."
         }
       ]
+    },
+    {
+      "id": "camara:2660860",
+      "version": "4c11a5744640a5",
+      "draft_sha256": "5c7c86612c832c5b43c0b13c363e8a9b89ab38bb258dc9b7c63484245992f3b7",
+      "source_sha256": "29d7381616d954f02725d2d6b0d6876592392136615be9964dde7a3f52db5ca8",
+      "reviewer": "fatovia_supervisor",
+      "checked_at": "2026-12-03T12:53:46.712798+00:00",
+      "publish_allowed": false,
+      "decision": "approved",
+      "contract": "carousel-semantic-v1",
+      "criteria": {
+        "factual_accuracy": {
+          "decision": "approved",
+          "quote": "O que entraria nessa estrutura?",
+          "reason": "O cadastro oficial confirma identidade, estado de tramitação, quatro exemplos, escopo habitacional e legislação citada."
+        },
+        "neutrality": {
+          "decision": "approved",
+          "quote": "A discussão é sobre morar e cuidar.",
+          "reason": "A narrativa distingue situação hipotética, proposta em tramitação e efeito condicional, sem defender voto ou fazer promessa."
+        },
+        "continuity": {
+          "decision": "approved",
+          "quote": "Não é só sobre construir casas.",
+          "reason": "O cenário doméstico leva ao escopo, aos equipamentos, à mudança proposta, à utilidade condicional e à manutenção."
+        },
+        "clarity": {
+          "decision": "approved",
+          "quote": "O que entraria nessa estrutura?",
+          "reason": "Exemplos concretos explicam o que são equipamentos comunitários sem exigir que o leitor conheça termos legislativos."
+        },
+        "one_idea_per_card": {
+          "decision": "approved",
+          "quote": "O cuidado poderia ficar mais perto.",
+          "reason": "Cada card acrescenta uma etapa, e os quatro exemplos do card 3 respondem à mesma pergunta sobre a estrutura."
+        },
+        "contextual_counterpoint": {
+          "decision": "approved",
+          "quote": "Construir é suficiente?",
+          "reason": "O contraste entre instalar e manter é operacionalmente pertinente. Quem financia ou mantém não é especificado na ementa, sem alegação sobre a íntegra.",
+          "applicability": "applicable"
+        },
+        "visual_relevance": {
+          "decision": "approved",
+          "quote": "Construir é suficiente?",
+          "reason": "Os dois diagramas contrastam conceitos que sustentam a leitura; os demais cards usam texto sem ilustração genérica."
+        },
+        "closing": {
+          "decision": "approved",
+          "quote": "A discussão é sobre morar e cuidar.",
+          "reason": "A síntese é específica, ressalva a tramitação e oferece CTAs compatíveis com acompanhar e explicar a proposta."
+        }
+      },
+      "cards": [
+        {
+          "card": 1,
+          "decision": "approved",
+          "quote": "E se a creche ficasse perto de casa?",
+          "reason": "O cenário de creche próxima é apresentado como hipótese e introduz os equipamentos previstos na ementa, sem afirmar disponibilidade atual."
+        },
+        {
+          "card": 2,
+          "decision": "approved",
+          "quote": "Não é só sobre construir casas.",
+          "reason": "O número do PL e seu escopo de equipamentos comunitários em habitação de interesse social correspondem ao registro da Câmara."
+        },
+        {
+          "card": 3,
+          "decision": "approved",
+          "quote": "O que entraria nessa estrutura?",
+          "reason": "Lavanderias, brinquedotecas, acolhimento e creches constam na ementa; o card explica o conteúdo em vez de repetir o texto oficial."
+        },
+        {
+          "card": 4,
+          "decision": "approved",
+          "quote": "Como isso entraria nas regras?",
+          "reason": "A ementa identifica as três leis federais e vincula o tema ao Minha Casa, Minha Vida e à habitação de interesse social."
+        },
+        {
+          "card": 5,
+          "decision": "approved",
+          "quote": "O cuidado poderia ficar mais perto.",
+          "reason": "A proximidade é uma possibilidade explicitamente condicionada à instalação nos empreendimentos; não é alegada como efeito já observado."
+        },
+        {
+          "card": 6,
+          "decision": "approved",
+          "quote": "Construir é suficiente?",
+          "reason": "O contraste entre instalar e manter é operacionalmente pertinente. Quem financia ou mantém não é especificado na ementa, sem alegação sobre a íntegra."
+        },
+        {
+          "card": 7,
+          "decision": "approved",
+          "quote": "A discussão é sobre morar e cuidar.",
+          "reason": "O fechamento retoma morar e cuidar e distingue proposta de instalação garantida. Não força posicionamento nem promete benefício."
+        }
+      ]
     }
   ]
 }

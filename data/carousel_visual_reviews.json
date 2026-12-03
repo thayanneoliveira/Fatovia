@@ -1,1 +1,90 @@
-{"revision":"guided-carousel-v2","reviews":[]}
+{
+  "revision": "guided-carousel-v2",
+  "reviews": [
+    {
+      "id": "camara:2660860",
+      "version": "4c11a5744640a5",
+      "draft_sha256": "5c7c86612c832c5b43c0b13c363e8a9b89ab38bb258dc9b7c63484245992f3b7",
+      "source_sha256": "29d7381616d954f02725d2d6b0d6876592392136615be9964dde7a3f52db5ca8",
+      "reviewer": "fatovia_supervisor",
+      "checked_at": "2026-12-03T12:53:46.712798+00:00",
+      "publish_allowed": false,
+      "decision": "approved",
+      "contract": "carousel-visual-v1",
+      "card_sha256": [
+        "20b8a319ad8f9f7ae2b2f2d7b87b321813e1c8df92835912936e418af2649327",
+        "d2bc5a71f7f8fb4e045c7c4efb8b1e84b8a62df87f724a6b0b36bd996b4ec6eb",
+        "3ab40fd31339e353b4b76b24ce8f5f2ef9d850470925a345ac27b5a3ef71ec0d",
+        "df8038930d28c1f3c6bbc8a6c17460dc2cd008ab164c8314452592c868665d96",
+        "9c042480599a7eab09cb320afc6024b7d82657ee10272ccfe4c0c33cfaffd7aa",
+        "f32e3ddffb02d4eee8aaeed733c1a049dfb6aea60f28e07d380af7124abdf345",
+        "83410339e036f0b6967b23f5d4aad7a7578794f35642b592e1d7198be62c1c36"
+      ],
+      "cards": [
+        {
+          "card": 1,
+          "sha256": "20b8a319ad8f9f7ae2b2f2d7b87b321813e1c8df92835912936e418af2649327",
+          "reason": "Gancho e introdução íntegros, alto contraste e ampla separação; dispensam ilustração para não competir com a abertura.",
+          "complete_text": true,
+          "legible": true,
+          "no_overlap": true,
+          "explanatory_visual": true
+        },
+        {
+          "card": 2,
+          "sha256": "d2bc5a71f7f8fb4e045c7c4efb8b1e84b8a62df87f724a6b0b36bd996b4ec6eb",
+          "reason": "Título e explicação completos, texto em bloco curto, sem cortes ou sobreposição; ausência de diagrama apropriada ao contexto.",
+          "complete_text": true,
+          "legible": true,
+          "no_overlap": true,
+          "explanatory_visual": true
+        },
+        {
+          "card": 3,
+          "sha256": "3ab40fd31339e353b4b76b24ce8f5f2ef9d850470925a345ac27b5a3ef71ec0d",
+          "reason": "Os rótulos Moradia e Espaços de cuidado ficam íntegros e legíveis; comparação apoia a lista concreta logo abaixo.",
+          "complete_text": true,
+          "legible": true,
+          "no_overlap": true,
+          "explanatory_visual": true
+        },
+        {
+          "card": 4,
+          "sha256": "df8038930d28c1f3c6bbc8a6c17460dc2cd008ab164c8314452592c868665d96",
+          "reason": "Texto sobre mudança legal cabe inteiramente. Hierarquia de título e corpo preservada sem gráfico decorativo.",
+          "complete_text": true,
+          "legible": true,
+          "no_overlap": true,
+          "explanatory_visual": true
+        },
+        {
+          "card": 5,
+          "sha256": "9c042480599a7eab09cb320afc6024b7d82657ee10272ccfe4c0c33cfaffd7aa",
+          "reason": "Condição de instalação legível e íntegra, sem texto cortado; uma imagem não acrescentaria informação à consequência descrita.",
+          "complete_text": true,
+          "legible": true,
+          "no_overlap": true,
+          "explanatory_visual": true
+        },
+        {
+          "card": 6,
+          "sha256": "f32e3ddffb02d4eee8aaeed733c1a049dfb6aea60f28e07d380af7124abdf345",
+          "reason": "Instalar e Manter funcionando são legíveis em caixas distintas; diagrama ilumina a limitação e não invade a legenda textual.",
+          "complete_text": true,
+          "legible": true,
+          "no_overlap": true,
+          "explanatory_visual": true
+        },
+        {
+          "card": 7,
+          "sha256": "83410339e036f0b6967b23f5d4aad7a7578794f35642b592e1d7198be62c1c36",
+          "reason": "Síntese, ressalva, CTAs e fonte aparecem inteiros, sem sobreposição; o contraste diferencia encerramento e chamadas.",
+          "complete_text": true,
+          "legible": true,
+          "no_overlap": true,
+          "explanatory_visual": true
+        }
+      ]
+    }
+  ]
+}
