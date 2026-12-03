@@ -1,19 +1,18 @@
 {
   "drafts": [
     {
-      "id": "camara:2660860",
-      "matrix": "cotidiano_politica",
-      "matrix_reason": "Parte de uma situação cotidiana e conecta os espaços comunitários à proposta de habitação social.",
+      "author": "chatgpt_editorial_recovery",
+      "caption_context": "O PL 6029/2026 propõe alterações nas Leis 14.620/2023, 11.124/2005 e 15.069/2024. A ementa aborda equipamentos comunitários nos empreendimentos de habitação social. Para avaliar eventual obrigatoriedade, financiamento e manutenção, é preciso consultar o texto e acompanhar a tramitação.",
       "cards": [
         {
-          "role": "hook",
-          "label": "Moradia e cuidado",
-          "headline": "E se a creche ficasse perto de casa?",
           "body": "Imagine morar em um conjunto habitacional com um espaço de cuidado das crianças por perto. Uma proposta na Câmara trata dessa possibilidade.",
           "evidence_ids": [
             "E4",
             "E5"
           ],
+          "headline": "E se a creche ficasse perto de casa?",
+          "label": "Moradia e cuidado",
+          "role": "hook",
           "visual": {
             "kind": "none",
             "labels": [],
@@ -21,9 +20,6 @@
           }
         },
         {
-          "role": "context",
-          "label": "O que está em debate",
-          "headline": "Não é só sobre construir casas.",
           "body": "O PL 6029/2026 trata de equipamentos comunitários de cuidado e convivência nos empreendimentos habitacionais de interesse social.",
           "evidence_ids": [
             "E3",
@@ -31,6 +27,9 @@
             "E5",
             "S1"
           ],
+          "headline": "Não é só sobre construir casas.",
+          "label": "O que está em debate",
+          "role": "context",
           "visual": {
             "kind": "none",
             "labels": [],
@@ -38,14 +37,14 @@
           }
         },
         {
-          "role": "mechanism",
-          "label": "Espaços compartilhados",
-          "headline": "O que entraria nessa estrutura?",
           "body": "A proposta menciona lavanderias coletivas, brinquedotecas, espaços de acolhimento de crianças e creches.",
           "evidence_ids": [
             "E3",
             "E4"
           ],
+          "headline": "O que entraria nessa estrutura?",
+          "label": "Espaços compartilhados",
+          "role": "mechanism",
           "visual": {
             "kind": "comparison",
             "labels": [
@@ -56,9 +55,6 @@
           }
         },
         {
-          "role": "policy",
-          "label": "Decisão pública",
-          "headline": "Como isso entraria nas regras?",
           "body": "O projeto propõe alterar três leis federais para tratar desses equipamentos no Minha Casa, Minha Vida e na habitação de interesse social.",
           "evidence_ids": [
             "E1",
@@ -66,6 +62,9 @@
             "E3",
             "E5"
           ],
+          "headline": "Como isso entraria nas regras?",
+          "label": "Decisão pública",
+          "role": "policy",
           "visual": {
             "kind": "none",
             "labels": [],
@@ -73,15 +72,15 @@
           }
         },
         {
-          "role": "consequence",
-          "label": "Na vida cotidiana",
-          "headline": "O cuidado poderia ficar mais perto.",
           "body": "Se os equipamentos forem instalados, moradores poderiam ter espaços de convivência e cuidado no próprio empreendimento.",
           "evidence_ids": [
             "E3",
             "E4",
             "E5"
           ],
+          "headline": "O cuidado poderia ficar mais perto.",
+          "label": "Na vida cotidiana",
+          "role": "consequence",
           "visual": {
             "kind": "none",
             "labels": [],
@@ -89,15 +88,15 @@
           }
         },
         {
-          "role": "perspective",
-          "label": "Limites da proposta",
-          "headline": "Construir é suficiente?",
           "body": "O benefício dependeria do funcionamento dos espaços. A ementa não esclarece quem financiaria, administraria ou manteria os equipamentos.",
           "evidence_ids": [
             "E3",
             "E4",
             "E5"
           ],
+          "headline": "Construir é suficiente?",
+          "label": "Limites da proposta",
+          "role": "perspective",
           "visual": {
             "kind": "comparison",
             "labels": [
@@ -108,15 +107,15 @@
           }
         },
         {
-          "role": "closing",
-          "label": "Para acompanhar",
-          "headline": "A discussão é sobre morar e cuidar.",
           "body": "É uma proposta em tramitação. A ementa não comprova que esses espaços já serão instalados.",
           "evidence_ids": [
             "S1",
             "E3",
             "E5"
           ],
+          "headline": "A discussão é sobre morar e cuidar.",
+          "label": "Para acompanhar",
+          "role": "closing",
           "visual": {
             "kind": "none",
             "labels": [],
@@ -125,40 +124,40 @@
         }
       ],
       "counterpoint": {
-        "status": "applicable",
-        "reason": "O potencial acesso a estruturas de cuidado deve ser distinguido das condições de funcionamento que a ementa não esclarece."
+        "reason": "O potencial acesso a estruturas de cuidado deve ser distinguido das condições de funcionamento que a ementa não esclarece.",
+        "status": "applicable"
       },
-      "save_cta": "Salve para acompanhar como essa proposta evolui.",
-      "share_cta": "Compartilhe com quem quer entender as regras da habitação social.",
-      "caption_context": "O PL 6029/2026 propõe alterações nas Leis 14.620/2023, 11.124/2005 e 15.069/2024. A ementa aborda equipamentos comunitários nos empreendimentos de habitação social. Para avaliar eventual obrigatoriedade, financiamento e manutenção, é preciso consultar o texto e acompanhar a tramitação.",
-      "version": "4c11a5744640a5",
-      "revision": "guided-carousel-v2",
-      "source_sha256": "29d7381616d954f02725d2d6b0d6876592392136615be9964dde7a3f52db5ca8",
-      "publish_allowed": false,
-      "author": "chatgpt_editorial_recovery",
+      "id": "camara:2660860",
+      "matrix": "cotidiano_politica",
+      "matrix_reason": "Parte de uma situação cotidiana e conecta os espaços comunitários à proposta de habitação social.",
       "model": "chatgpt",
       "provenance": {
-        "kind": "owner_requested_editorial_recovery",
         "date": "2026-12-02",
-        "provider_run": 46861449954,
-        "independent_review_required": true
-      }
+        "independent_review_required": true,
+        "kind": "owner_requested_editorial_recovery",
+        "provider_run": 46861449954
+      },
+      "publish_allowed": false,
+      "revision": "guided-carousel-v2",
+      "save_cta": "Salve para acompanhar como essa proposta evolui.",
+      "share_cta": "Compartilhe com quem quer entender as regras da habitação social.",
+      "source_sha256": "29d7381616d954f02725d2d6b0d6876592392136615be9964dde7a3f52db5ca8",
+      "version": "4c11a5744640a5"
     },
     {
-      "id": "camara:2660956",
-      "matrix": "quebra_percepcao",
-      "matrix_reason": "Distingue a presença voluntária de acompanhante da responsabilidade assistencial prevista na proposta.",
+      "author": "chatgpt_editorial_recovery",
+      "caption_context": "O PL 6044/2026 trata de autonomia do paciente, acompanhamento voluntário e deveres assistenciais. O registro de tramitação de 1º de dezembro não demonstra aprovação. Consulte a íntegra para avaliar as condições e eventuais responsabilidades previstas.",
       "cards": [
         {
-          "role": "hook",
-          "label": "Internação e família",
-          "headline": "E se você não tiver acompanhante?",
           "body": "Imagine precisar de internação sem alguém disponível para ficar com você. Um projeto na Câmara aborda essa situação.",
           "evidence_ids": [
             "E1",
             "E2",
             "E3"
           ],
+          "headline": "E se você não tiver acompanhante?",
+          "label": "Internação e família",
+          "role": "hook",
           "visual": {
             "kind": "none",
             "labels": [],
@@ -166,15 +165,15 @@
           }
         },
         {
-          "role": "context",
-          "label": "O que se propõe",
-          "headline": "Acompanhar seria uma escolha.",
           "body": "O PL 6044/2026 propõe assegurar a autonomia do paciente e tornar não obrigatório o acompanhamento na internação ou observação.",
           "evidence_ids": [
             "E1",
             "E2",
             "S1"
           ],
+          "headline": "Acompanhar seria uma escolha.",
+          "label": "O que se propõe",
+          "role": "context",
           "visual": {
             "kind": "none",
             "labels": [],
@@ -182,14 +181,14 @@
           }
         },
         {
-          "role": "mechanism",
-          "label": "Acesso ao atendimento",
-          "headline": "Sem acompanhante, haveria assistência?",
           "body": "Se aprovado, o projeto vedaria condicionar a assistência à presença de um acompanhante.",
           "evidence_ids": [
             "E2",
             "E3"
           ],
+          "headline": "Sem acompanhante, haveria assistência?",
+          "label": "Acesso ao atendimento",
+          "role": "mechanism",
           "visual": {
             "kind": "none",
             "labels": [],
@@ -197,14 +196,14 @@
           }
         },
         {
-          "role": "policy",
-          "label": "Responsabilidades",
-          "headline": "Acompanhar não é prestar assistência.",
           "body": "A proposta também veda a transferência indevida de responsabilidades assistenciais a familiares ou cuidadores.",
           "evidence_ids": [
             "E3",
             "E4"
           ],
+          "headline": "Acompanhar não é prestar assistência.",
+          "label": "Responsabilidades",
+          "role": "policy",
           "visual": {
             "kind": "comparison",
             "labels": [
@@ -215,14 +214,14 @@
           }
         },
         {
-          "role": "consequence",
-          "label": "Proteção do paciente",
-          "headline": "O que o texto pretende proteger?",
           "body": "A ementa prevê medidas de proteção, continuidade do cuidado e responsabilização dos estabelecimentos de saúde.",
           "evidence_ids": [
             "E4",
             "E5"
           ],
+          "headline": "O que o texto pretende proteger?",
+          "label": "Proteção do paciente",
+          "role": "consequence",
           "visual": {
             "kind": "none",
             "labels": [],
@@ -230,15 +229,15 @@
           }
         },
         {
-          "role": "perspective",
-          "label": "Como funcionaria",
-          "headline": "E na prática, como seria o cuidado?",
           "body": "O objetivo é separar acompanhamento e assistência. A ementa não detalha como as unidades organizariam equipes e recursos para aplicar as medidas.",
           "evidence_ids": [
             "E3",
             "E4",
             "E5"
           ],
+          "headline": "E na prática, como seria o cuidado?",
+          "label": "Como funcionaria",
+          "role": "perspective",
           "visual": {
             "kind": "none",
             "labels": [],
@@ -246,15 +245,15 @@
           }
         },
         {
-          "role": "closing",
-          "label": "Para acompanhar",
-          "headline": "Presença voluntária, cuidado contínuo.",
           "body": "Essa é a proposta descrita pelo projeto, ainda em tramitação. Não é uma nova regra em vigor.",
           "evidence_ids": [
             "E1",
             "E4",
             "S1"
           ],
+          "headline": "Presença voluntária, cuidado contínuo.",
+          "label": "Para acompanhar",
+          "role": "closing",
           "visual": {
             "kind": "none",
             "labels": [],
@@ -263,24 +262,403 @@
         }
       ],
       "counterpoint": {
-        "status": "applicable",
-        "reason": "Distingue o objetivo de proteger autonomia e assistência das condições operacionais de aplicação, não detalhadas na ementa."
+        "reason": "Distingue o objetivo de proteger autonomia e assistência das condições operacionais de aplicação, não detalhadas na ementa.",
+        "status": "applicable"
       },
-      "save_cta": "Salve para acompanhar as próximas etapas do projeto.",
-      "share_cta": "Compartilhe com quem quer entender os direitos em uma internação.",
-      "caption_context": "O PL 6044/2026 trata de autonomia do paciente, acompanhamento voluntário e deveres assistenciais. O registro de tramitação de 1º de dezembro não demonstra aprovação. Consulte a íntegra para avaliar as condições e eventuais responsabilidades previstas.",
-      "version": "b5fcd74c2736e2",
-      "revision": "guided-carousel-v2",
-      "source_sha256": "5b912ac1ef47b8ce13549c2af2aff1e1534b35252c2e8079809ed469e9c6c25b",
-      "publish_allowed": false,
-      "author": "chatgpt_editorial_recovery",
+      "id": "camara:2660956",
+      "matrix": "quebra_percepcao",
+      "matrix_reason": "Distingue a presença voluntária de acompanhante da responsabilidade assistencial prevista na proposta.",
       "model": "chatgpt",
       "provenance": {
-        "kind": "owner_requested_editorial_recovery",
         "date": "2026-12-02",
-        "provider_run": 46861449954,
-        "independent_review_required": true
-      }
+        "independent_review_required": true,
+        "kind": "owner_requested_editorial_recovery",
+        "provider_run": 46861449954
+      },
+      "publish_allowed": false,
+      "revision": "guided-carousel-v2",
+      "save_cta": "Salve para acompanhar as próximas etapas do projeto.",
+      "share_cta": "Compartilhe com quem quer entender os direitos em uma internação.",
+      "source_sha256": "5b912ac1ef47b8ce13549c2af2aff1e1534b35252c2e8079809ed469e9c6c25b",
+      "version": "b5fcd74c2736e2"
+    },
+    {
+      "author": "gemini_carousel_author",
+      "caption_context": "Conheça os detalhes do PL 6043/2026, que cria a Lei Infância sem Dívida contra fraudes financeiras.",
+      "cards": [
+        {
+          "body": "Muitas famílias descobrem tarde demais que dados de crianças foram usados por fraudadores para contratações e créditos indevidos.",
+          "evidence_ids": [
+            "E1",
+            "E2"
+          ],
+          "headline": "E se seu filho já tivesse dívidas no CPF?",
+          "label": "Nome Limpo Cedo",
+          "role": "hook",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Expor a situação surpreendente de fraudes financeiras infantis."
+          }
+        },
+        {
+          "body": "O projeto institui a Lei Infância sem Dívida para blindar o CPF de crianças contra o uso abusivo e fraudulento.",
+          "evidence_ids": [
+            "E1"
+          ],
+          "headline": "Protegendo o patrimônio financeiro dos menores de idade",
+          "label": "Infância sem Dívida",
+          "role": "context",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Apresentar o contexto da nova proposta de proteção patrimonial."
+          }
+        },
+        {
+          "body": "A iniciativa estabelece barreiras rígidas em operações de crédito e previne o uso desautorizado de dados pessoais sensíveis.",
+          "evidence_ids": [
+            "E2",
+            "E3"
+          ],
+          "headline": "Como evitar que CPFs infantis sejam alvos fáceis",
+          "label": "Mecanismos de Defesa",
+          "role": "mechanism",
+          "visual": {
+            "kind": "flow",
+            "labels": [
+              "Uso de Dados",
+              "Bloqueio Legal"
+            ],
+            "purpose": "Ilustrar o fluxo de proteção contra fraudes em cadastros."
+          }
+        },
+        {
+          "body": "A norma propõe regras para suspender cobranças abusivas, regularizar cadastros e responsabilizar diretamente os fornecedores envolvidos.",
+          "evidence_ids": [
+            "E3",
+            "E4"
+          ],
+          "headline": "Limpar o nome e suspender cobranças indevidas",
+          "label": "Ajuste Cadastral",
+          "role": "policy",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Explicar as ferramentas de suspensão e regularização previstas."
+          }
+        },
+        {
+          "body": "Garantir que jovens cheguem à maioridade com o nome limpo evita bloqueios e transtornos financeiros logo no início da vida.",
+          "evidence_ids": [
+            "E2",
+            "E4"
+          ],
+          "headline": "Mais segurança para iniciar a vida adulta sem surpresas",
+          "label": "Tranquilidade Familiar",
+          "role": "consequence",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Mostrar o benefício de longo prazo para as famílias."
+          }
+        },
+        {
+          "body": "Embora responsabilize os fornecedores, a eficácia depende da adesão rápida dos birôs de crédito aos novos bloqueios.",
+          "evidence_ids": [
+            "E4"
+          ],
+          "headline": "A lei pune fraudes, mas exige fiscalização rigorosa",
+          "label": "Responsabilização",
+          "role": "limit",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Destacar o limite operacional da proposta legislativa."
+          }
+        },
+        {
+          "body": "Salve este carrossel para lembrar dos seus direitos e envie para pais que precisam conhecer esta proteção.",
+          "evidence_ids": [
+            "E1"
+          ],
+          "headline": "Defenda os direitos financeiros das nossas crianças",
+          "label": "Fechamento",
+          "role": "closing",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Concluir com aprendizado e chamadas para ação."
+          }
+        }
+      ],
+      "counterpoint": {
+        "reason": "O projeto visa proteger menores contra fraudes, sem oposição relevante documentada na ementa.",
+        "status": "not_applicable"
+      },
+      "id": "camara:2660954",
+      "matrix": "descoberta",
+      "matrix_reason": "Revela o problema pouco conhecido do uso de dados de crianças em fraudes financeiras.",
+      "model": "gemini-3.5-flash-lite",
+      "publish_allowed": false,
+      "revision": "guided-carousel-v2",
+      "save_cta": "Salve para proteger o CPF de crianças.",
+      "share_cta": "Compartilhe para alertar outros responsáveis.",
+      "source_sha256": "60b49202d71f2dc0a6177449458b6322347e3cc80c8b05adf0e02500a2b704e9",
+      "version": "910b247accf2b4"
+    },
+    {
+      "author": "gemini_carousel_author",
+      "caption_context": "Saiba como o PL 6033/2026 organiza o atendimento integrado a crianças e adolescentes vítimas de violência.",
+      "cards": [
+        {
+          "body": "Crianças e adolescentes vítimas de violência muitas vezes sofrem novos traumas ao relatar o mesmo caso em vários lugares diferentes.",
+          "evidence_ids": [
+            "E1",
+            "E2"
+          ],
+          "headline": "E se a vítima de violência não precisasse repetir tudo?",
+          "label": "Atendimento Único",
+          "role": "hook",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Apresentar a dor de reviver o trauma em múltiplos atendimentos."
+          }
+        },
+        {
+          "body": "O programa nacional propõe centros especializados para concentrar todos os serviços essenciais de acolhimento e proteção.",
+          "evidence_ids": [
+            "E1",
+            "E2"
+          ],
+          "headline": "Unindo saúde, justiça e assistência no mesmo local",
+          "label": "Rede Integrada",
+          "role": "context",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Contextualizar a criação do programa nacional de atendimento."
+          }
+        },
+        {
+          "body": "Essas unidades estruturam o depoimento especial, a assistência social e o cuidado à saúde de forma coordenada e humanizada.",
+          "evidence_ids": [
+            "E2",
+            "E3"
+          ],
+          "headline": "Como funcionam os centros de atendimento integrado",
+          "label": "Centros de Apoio",
+          "role": "mechanism",
+          "visual": {
+            "kind": "flow",
+            "labels": [
+              "Escuta Segura",
+              "Apoio Multidisciplinar"
+            ],
+            "purpose": "Explicar o fluxo unificado de atendimento às vítimas."
+          }
+        },
+        {
+          "body": "A proposta também define regras claras para a preservação de vestígios e a realização de perícias sem expor o menor.",
+          "evidence_ids": [
+            "E3",
+            "E4"
+          ],
+          "headline": "Cuidado técnico que protege provas e dignidade",
+          "label": "Preservação",
+          "role": "policy",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Detalhar os procedimentos técnicos e de saúde nas unidades."
+          }
+        },
+        {
+          "body": "Concentrar os serviços reduz o desgaste psicológico e acelera o suporte integral necessário para a superação do trauma.",
+          "evidence_ids": [
+            "E2",
+            "E4"
+          ],
+          "headline": "Um caminho mais seguro para a recuperação emocional",
+          "label": "Menos Revitimização",
+          "role": "consequence",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Mostrar a consequência positiva na vida das vítimas."
+          }
+        },
+        {
+          "body": "Embora fixe diretrizes avançadas, a implantação física de centros em todo o país depende de pactuação entre estados e municípios.",
+          "evidence_ids": [
+            "E1"
+          ],
+          "headline": "A lei propõe o modelo, mas exige expansão de rede",
+          "label": "Estrutura Física",
+          "role": "limit",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Explicar o limite estrutural para a expansão dos centros."
+          }
+        },
+        {
+          "body": "Compartilhe este post para divulgar essa rede de proteção e salve para consultar as diretrizes do programa.",
+          "evidence_ids": [
+            "E1"
+          ],
+          "headline": "Acolhimento humanizado para quem mais precisa",
+          "label": "Aprendizado Final",
+          "role": "closing",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Concluir com aprendizado e CTAs úteis."
+          }
+        }
+      ],
+      "counterpoint": {
+        "reason": "A proposta foca em aprimorar o acolhimento a vítimas, sem oposição direta na ementa.",
+        "status": "not_applicable"
+      },
+      "id": "camara:2660889",
+      "matrix": "quebra_percepcao",
+      "matrix_reason": "Modifica a visão isolada sobre denúncias mostrando a integração do atendimento a vítimas.",
+      "model": "gemini-3.5-flash-lite",
+      "publish_allowed": false,
+      "revision": "guided-carousel-v2",
+      "save_cta": "Salve para conhecer os centros integrados.",
+      "share_cta": "Compartilhe para apoiar a rede de proteção.",
+      "source_sha256": "d18566c721a5128a6f793c757a4d94be84fc683a89326baa56801f044a8bc3ce",
+      "version": "7ad65f9ebeeb44"
+    },
+    {
+      "author": "gemini_carousel_author",
+      "caption_context": "Veja como o PLP 328/2026 protege incentivos fiscais sociais de cortes lineares na legislação.",
+      "cards": [
+        {
+          "body": "Reduções lineares de benefícios fiscais podem comprometer o financiamento de importantes políticas públicas sociais e esportivas.",
+          "evidence_ids": [
+            "E1",
+            "E2"
+          ],
+          "headline": "E se o corte de impostos afetasse a cultura e a saúde?",
+          "label": "Cortes Fiscais",
+          "role": "hook",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Apresentar a dúvida sobre o impacto de cortes em incentivos fiscais."
+          }
+        },
+        {
+          "body": "O projeto altera a Lei Complementar nº 224 de 2025 para blindar determinados incentivos voltados ao desenvolvimento social.",
+          "evidence_ids": [
+            "E1",
+            "E2"
+          ],
+          "headline": "Protegendo recursos vitais para áreas essenciais",
+          "label": "Incentivos Sociais",
+          "role": "context",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Contextualizar a mudança legislativa nos incentivos fiscais."
+          }
+        },
+        {
+          "body": "A medida retira áreas sensíveis — como saúde, cultura e esporte — das listas de cortes lineares previstos na legislação anterior.",
+          "evidence_ids": [
+            "E2",
+            "E3"
+          ],
+          "headline": "Como o projeto protege políticas públicas específicas",
+          "label": "Exclusão de Cortes",
+          "role": "mechanism",
+          "visual": {
+            "kind": "comparison",
+            "labels": [
+              "Corte Linear",
+              "Áreas Excluídas"
+            ],
+            "purpose": "Comparar o efeito de cortes gerais com a exceção proposta."
+          }
+        },
+        {
+          "body": "Ao excluir esses incentivos dos cortes, a proposta busca manter a estabilidade de investimentos em projetos sociais essenciais.",
+          "evidence_ids": [
+            "E2",
+            "E3"
+          ],
+          "headline": "Garantia de recursos para esporte, cultura e saúde",
+          "label": "Financiamento",
+          "role": "policy",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Explicar a manutenção do financiamento público."
+          }
+        },
+        {
+          "body": "A preservação desses fundos impede descontinuidades em projetos culturais e esportivos de grande impacto comunitário.",
+          "evidence_ids": [
+            "E2",
+            "E3"
+          ],
+          "headline": "Previsibilidade para programas de longo prazo",
+          "label": "Estabilidade",
+          "role": "consequence",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Mostrar a consequência na continuidade de projetos."
+          }
+        },
+        {
+          "body": "Proteger incentivos específicos significa que o esforço de ajuste fiscal terá de ser absorvido por outras áreas do orçamento.",
+          "evidence_ids": [
+            "E1",
+            "E3"
+          ],
+          "headline": "A exceção protege setores, mas exige ajustes fiscais",
+          "label": "Orçamento Geral",
+          "role": "limit",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Destacar o limite e o impacto fiscal da exceção proposta."
+          }
+        },
+        {
+          "body": "Compartilhe para debater o orçamento social e salve este carrossel para lembrar das regras de incentivo.",
+          "evidence_ids": [
+            "E1"
+          ],
+          "headline": "Entenda os rumos do financiamento público no país",
+          "label": "Fechamento",
+          "role": "closing",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Concluir com aprendizado e CTAs úteis."
+          }
+        }
+      ],
+      "counterpoint": {
+        "reason": "A proposta ajusta exceções fiscais sem gerar um contraponto estrutural unânime na ementa.",
+        "status": "not_applicable"
+      },
+      "id": "camara:2661127",
+      "matrix": "explicacao_legislativa",
+      "matrix_reason": "Explica o impacto de alterar reduções lineares em incentivos fiscais sociais e culturais.",
+      "model": "gemini-3.5-flash-lite",
+      "publish_allowed": false,
+      "revision": "guided-carousel-v2",
+      "save_cta": "Salve para entender as regras de incentivos fiscais.",
+      "share_cta": "Compartilhe para debater o financiamento da cultura e saúde.",
+      "source_sha256": "a9ec365165c9594bdcc1d0490e4dc1a671982e564dcef131081363aa29b0feed",
+      "version": "367d9d563e0841"
     }
   ],
   "revision": "guided-carousel-v2"
