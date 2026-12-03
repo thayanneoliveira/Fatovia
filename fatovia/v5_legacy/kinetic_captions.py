@@ -17,6 +17,7 @@ class CaptionStyle:
     outline: str = '#142f29'
     hold: float = .10
     max_words: int = 4
+    phrase_display: bool = False
 
 @lru_cache(maxsize=64)
 def font(path,size):
@@ -65,6 +66,7 @@ class KineticCaptions:
         i,shown=self.state(t)
         if i is None or not shown:return im
         text,_,(f,positions,_)=self.groups[i];d=ImageDraw.Draw(im);s=self.style
-        for j in shown:
-            d.text((positions[j],self.baseline),text[j],font=f,fill=s.active_color if j==shown[-1] else s.text_color,stroke_width=self.stroke,stroke_fill=s.outline,anchor='ls')
+        active=shown[-1]
+        for j in (range(len(text)) if s.phrase_display else shown):
+            d.text((positions[j],self.baseline),text[j],font=f,fill=s.active_color if j==active else s.text_color,stroke_width=self.stroke,stroke_fill=s.outline,anchor='ls')
         return im
