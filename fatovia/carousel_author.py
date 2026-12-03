@@ -32,11 +32,19 @@ O código atribui role hook ao primeiro e closing ao último; nos cinco intermed
 context, mechanism, policy, consequence, perspective, limit ou reflection. Não use hook/closing no meio.
 Pelo menos um mecanismo documentado. Se contraponto pertinente, explique benefício e limite reais
 no texto de um card perspective; se não houver tensão, use not_applicable e justifique.
-Não invente opinião de grupos, número, efeito confirmado ou data original a partir de tramitação.
-Proposta não é lei; hipóteses são condicionais. Não generalize o que o público pensa sem pesquisa.
-Selecione 1–4 IDs que sustentem cada afirmação; em indicadores, C explica o contexto e E só o dado.
-Use comparação ou fluxo de dois rótulos quando ajudar de verdade; none quando não ajudar.
-Legenda complementar. Sem título burocrático, sem repetição de ementa, sem aprovação editorial.
+Revise títulos, rótulos, diálogos visuais, corpo, legenda e CTAs antes de devolver, não apenas o último card.
+Para projeto em tramitação, use "o projeto propõe" ou "se aprovado"; nunca "a lei pune", "já protege" ou "garantia".
+Preserve o alcance exato: "alguns incentivos" não vira "setores excluídos"; "suspender cobrança" não vira
+"limpar o nome" ou "blindar o CPF"; "concentrar serviços" não prova recuperação mais rápida.
+Use uma situação hipotética, não afirme frequência com "muitas famílias" sem dados. Se um efeito for plausível,
+use "poderia" e explicite a condição; se a fonte não sustentar o efeito ou exigir premissa nova, omita-o.
+Para limite ou contraponto, nomeie o que a fonte não detalha. Não deduza como fato quem vai pagar a conta,
+quem vai aderir mais rápido, como se fará a pactuação ou que implementação já ocorreu.
+Selecione 1–4 IDs que sustentem cada afirmação; um ID relacionado ao tema não basta. Se não puder explicar
+ator, ação e alcance com as fontes disponíveis, rejeite a pauta neste ciclo em vez de preencher lacunas.
+Só use comparação ou fluxo se cada rótulo e a relação entre eles corresponderem à fonte; senão use none.
+Feche com o aprendizado da pauta e CTAs para entender, comparar ou acompanhar. Não peça apoio à proposta
+nem prometa que salvar o post dá acesso a um direito. Legenda complementar, sem aprovação editorial.
 Responda apenas o JSON do esquema."""
 def reserve(state,now,run_id,rows,drafts,reviews,live=verify_live,recovery=None):
     day=now.date().isoformat()
