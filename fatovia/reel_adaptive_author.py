@@ -36,7 +36,9 @@ com actor (interesse ou perspectiva, não opinião atribuída sem fonte), text, 
 Não force a matriz de perspectivas. Se o documento sustenta uma explicação útil, mas não descreve custos, execução ou posições de atores, escolha descoberta ou investigação e exponha no texto o limite preciso da informação. Ausência de custo documentado não é por si só razão para rejeitar a explicação. Se não houver controvérsia necessária ao recorte, deixe perspectives vazia e justifique em counterpoint_reason. Se omitir uma perspectiva material distorceria o assunto, escolha outra pauta ou rejeite. Não coloque contrapontos só nos metadados.
 Antes de entregar, confronte a última frase com a fonte. Para um projeto em tramitação, diga o que mudaria no caso inicial se aprovado. Não prometa que ele garante segurança ou resolve o problema. Se a ementa só especifica a medida, termine com a medida e a etapa atual. Benefícios e riscos possíveis são condicionais. Não invente falas, números, efeitos ou equivalências.
 Proposta não é lei. Todos os blocos devem usar 1–4 IDs reais, e visual deve ser uma descrição concreta.
-Legenda complementar. Não gere cenas, índices, notas, status de contraponto ou role em perspectives:
+No primeiro bloco, entre direto em uma situação cotidiana concreta, claramente hipotética quando necessário; evite "Você já parou para pensar". Explique pelo menos uma medida com ator, ação, condição e limite em linguagem comum, sem enumerar a ementa.
+No fechamento, escreva um bloco reflection com uma pergunta crítica concreta, diferente do gancho: quem tem de agir ou provar, quem fica de fora, qual exceção muda o resultado, ou como saber se funciona? Responda na própria narração com uma afirmação apoiada pelos IDs de evidência, no mesmo bloco ou em bloco factual posterior. Diga o que a fonte não permite concluir quando for pertinente. Não use "Qual sua opinião?" ou uma pergunta de engajamento no lugar da análise. Uma pergunta crítica bem respondida basta.
+Escreva visuais com ações que avancem o mesmo caso, não uma sequência decorativa de telas. A legenda do post deve complementar, sem repetir a fala. Não gere cenas, índices, notas, status de contraponto ou role em perspectives:
 o código organiza esses campos. Responda um manuscrito conforme esquema ou uma rejeição.
 Se não produzir roteiro, informe motivo específico para cada pauta oferecida. Nunca declare aprovação."""
 
@@ -52,6 +54,19 @@ def packet(report, now, live=verify_live, excluded=()):
 
 def valid_text(x, minimum=8, maximum=1500):
     return isinstance(x,str) and minimum<=len(x.strip())<=maximum and x==x.strip()
+
+def require_critical_reflection(blocks):
+    """Mechanical floor only; independent review judges the specificity and answer."""
+    for i, block in enumerate(blocks[1:], 1):
+        if block["role"] != "reflection" or "?" not in block["text"]:
+            continue
+        tail = block["text"].rsplit("?", 1)[-1].strip()
+        if block["kind"] in {"documentary", "interpretation"} and tail:
+            return
+        if any(b["kind"] in {"documentary", "interpretation"} and "?" not in b["text"]
+               for b in blocks[i+1:]):
+            return
+    raise ValueError("critical reflection needs a narrated question and grounded response")
 
 def dossier(raw, documents, now, model=MODEL):
     if model not in AUTHOR_MODELS:raise ValueError("unauthorized author model")
@@ -78,6 +93,7 @@ def dossier(raw, documents, now, model=MODEL):
     if any(t in " ".join(beats).casefold() for t in retired): raise ValueError("retired template")
     if not isinstance(raw["questions"],list) or any(q not in beats for q in raw["questions"]):
         raise ValueError("questions must be actual narrated beats; optional")
+    require_critical_reflection(raw["guided"]["blocks"])
     ids=set(); factual=[]; anchors=[]
     for e in evidence:
         i=e["line"]; kind=e["kind"]; a=e["anchors"]

@@ -4,11 +4,11 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 from faster_whisper import WhisperModel
-from .v5_legacy.kinetic_captions import KineticCaptions
+from .v5_legacy.kinetic_captions import CaptionStyle, KineticCaptions
 from .reel_art import scene
 from .narration import generate
 from .reel_alignment import norm,recover
-from .reel_captions import timed_captions,REVISION as CAPTION_REVISION
+from .reel_captions import phrase_groups,timed_captions,REVISION as CAPTION_REVISION
 from .engine import save,load
 W,H,FPS=1080,1920,24
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
@@ -35,14 +35,8 @@ def render(plan,audio,out):
     words,starts,asr_match,asr_pass=recover(plan["script"],len(plan["shots"]),duration,transcribe,record)
     editorial_words,caption_audit=timed_captions(plan["script"],len(plan["shots"]),words,duration)
     save(out/"captions.json",{"script_sha256":plan["script_sha256"],"audio_sha256":seal["sha256"],"words":editorial_words,**caption_audit})
-    groups=[];run=[]
-    for w in editorial_words:
-        if run and (len(run)>=3 or len(" ".join(x["text"] for x in run+[w]))>24):
-            groups.append(([x["text"] for x in run],run));run=[]
-        run.append(w)
-        if w["text"].endswith((".",",","?","!",":",";")):groups.append(([x["text"] for x in run],run));run=[]
-    if run:groups.append(([x["text"] for x in run],run))
-    cap=KineticCaptions(groups,W,H)
+    cap=KineticCaptions(phrase_groups(editorial_words),W,H,
+        CaptionStyle(baseline_fraction=.77, width_fraction=.75, max_words=7, phrase_display=True))
     logo=Path("assets/fatovia-approved.png")
     if sha(logo)!="df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6":raise ValueError("logo mismatch")
     closing=Image.new("RGB",(W,H),"#142f29");lg=Image.open(logo).convert("RGBA");lg.thumbnail((460,460));closing.paste(lg,((W-lg.width)//2,(H-lg.height)//2),lg)

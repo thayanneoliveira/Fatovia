@@ -1,5 +1,5 @@
 import unittest
-from fatovia.reel_captions import timed_captions
+from fatovia.reel_captions import phrase_groups,timed_captions
 from fatovia.reel_alignment import AlignmentError
 def words(text):
     return [{"text":w,"start":i*.3,"end":i*.3+.24} for i,w in enumerate(text.split())]
@@ -30,3 +30,10 @@ class CaptionTests(unittest.TestCase):
     def test_long_mismatch_blocked(self):
         s=" ".join(["palavra"]*100)+" quatro palavras que mudam."
         with self.assertRaises(AlignmentError):timed_captions(s,1,words(s.replace("palavras que mudam","outras coisas diferentes")),60)
+
+    def test_phrase_display_preserves_all_words_and_respects_sentence_breaks(self):
+        s="Quem tem de provar? A proposta põe essa obrigação no fornecedor."
+        groups=phrase_groups(words(s))
+        self.assertEqual(groups[0][0],["Quem","tem","de","provar?"])
+        self.assertEqual(" ".join(w for group,_ in groups for w in group),s)
+        self.assertTrue(all(len(" ".join(group))<=34 for group,_ in groups))

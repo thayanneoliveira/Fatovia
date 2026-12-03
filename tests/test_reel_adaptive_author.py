@@ -40,17 +40,17 @@ class AdaptiveAuthorTests(unittest.TestCase):
                     {"text":" ".join(beats[4:6]),"role":"mechanism","kind":"documentary","anchors":[b,c],"visual":"Texto da proposta e símbolos de proteção no trânsito."},
                     {"text":"Para as vítimas de acidentes, penas maiores poderiam representar uma resposta jurídica mais rigorosa diante da condução com capacidade comprometida.","role":"perspective","actor":"Vítimas de acidentes","kind":"hypothetical","anchors":[b,c],"visual":"Pessoa e família em contexto de proteção no trânsito."},
                     {"text":"Para quem precisa usar medicamentos, critérios claros seriam importantes para distinguir o uso de um remédio da alteração efetiva da capacidade de conduzir.","role":"perspective","actor":"Pessoas que utilizam medicamentos","kind":"hypothetical","anchors":[a,c],"visual":"Motorista avaliando condições para dirigir, sem indicar diagnóstico."},
-                    {"text":" ".join(beats[10:]),"role":"reflection","kind":"transition","anchors":[],"visual":"Documento aberto para acompanhar o debate legislativo."}],
+                    {"text":"Um remédio citado na proposta basta para agravar a pena? O texto vincula o aumento à capacidade psicomotora alterada do motorista. Ainda é uma proposta na Câmara.","role":"reflection","kind":"documentary","anchors":[c],"visual":"Documento aberto ao lado de volante; realce da condição descrita."}],
                   "counterpoint":{"status":"applicable","reason":"A proposta permite contrastar proteção no trânsito e clareza dos critérios, como hipóteses."}}
         # Provider outputs only numbered references, never copied citations.
         for i,block in enumerate(self.raw["blocks"]):
             block.pop("anchors")
-            block["evidence_ids"]=["E1"] if i in (0,1,5) else ["E2","E3"] if i in (2,3) else ["E1","E3"]
+            block["evidence_ids"]=["E1"] if i in (0,1) else ["E2","E3"] if i in (2,3,5) else ["E1","E3"]
         self.key="AIza"+("x"*25)+"1234"
         self.attestation={"schema":1,"status":"verified_free_tier","project":"FatoVia-TTS","billing":"not_configured_as_shown",
                           "max_spend_brl":0,"model":TTS,"voice":VOICE,"key_suffix_sha256":hashlib.sha256(b"1234").hexdigest()}
         self.env={"FATOVIA_GEMINI_API_KEY":self.key,"FATOVIA_GEMINI_FREE_TIER_VERIFIED":"true"}
-    def test_context_not_source_category_no_forced_question(self):
+    def test_context_and_narrated_reflection(self):
         row=aa.dossier(self.raw,self.docs,self.now)
         plan=ed.build(row,self.now)
         self.assertEqual(plan["topic"],"seguranca")
@@ -63,13 +63,22 @@ class AdaptiveAuthorTests(unittest.TestCase):
         self.assertEqual(plan["manuscript_origin"],aa.REVISION)
         self.assertFalse(plan["publish_allowed"])
         self.assertEqual(len(plan["scene_intents"]),12)
+    def test_missing_reflection_or_answer_rejects_before_selection(self):
+        for text,kind in (("A proposta está em discussão na Câmara dos Deputados.", "documentary"),
+                          ("Quem precisaria comprovar a condição descrita?", "documentary"),
+                          ("Quem precisaria comprovar a condição descrita? Comente o que você acha.", "transition")):
+            raw=copy.deepcopy(self.raw)
+            raw["blocks"][-1].update(text=text,kind=kind)
+            with self.subTest(text=text), self.assertRaisesRegex(ValueError,"critical reflection"):
+                aa.dossier(raw,self.docs,self.now)
+
     def test_exact_source_anchor_not_fabricated(self):
         raw=copy.deepcopy(self.raw);raw["blocks"][1]["evidence_ids"]=["E999"]
         with self.assertRaisesRegex(ValueError,"anchor"):aa.dossier(raw,self.docs,self.now)
     def test_retired_template_is_rejected(self):
         raw=copy.deepcopy(self.raw);raw["blocks"][0]["text"]+=" Para entender o debate, vale começar pelo documento, não pela promessa."
         with self.assertRaisesRegex(ValueError,"retired template"):aa.dossier(raw,self.docs,self.now)
-    def test_only_five_matrices_and_no_mandatory_question(self):
+    def test_only_five_matrices(self):
         raw=copy.deepcopy(self.raw);raw["matrix"]="observacao_cotidiana"
         with self.assertRaisesRegex(ValueError,"matrix"):aa.dossier(raw,self.docs,self.now)
         from fatovia.reel_guided import MATRICES
@@ -346,7 +355,7 @@ class AdaptiveAuthorTests(unittest.TestCase):
     def test_adaptive_short_narration_compiles_without_padding(self):
         from fatovia.reel_guided import segment
         raw=copy.deepcopy(self.raw)
-        texts=["Na volta da festa, quem pode assumir o volante com segurança?", "A proposta trata de álcool e substâncias que afetam a condução.", "Também propõe penas maiores para homicídio ou lesão corporal nessa condição.", "Para vítimas, isso poderia representar uma resposta jurídica mais rigorosa.", "Para quem usa medicamentos, critérios claros seriam importantes para distinguir riscos.", "A proposta ainda está em discussão. O texto integral merece atenção antes de conclusões."]
+        texts=["Na volta da festa, quem pode assumir o volante com segurança?", "A proposta trata de álcool e substâncias que afetam a condução.", "Também propõe penas maiores para homicídio ou lesão corporal nessa condição.", "Para vítimas, isso poderia representar uma resposta jurídica mais rigorosa.", "Para quem usa medicamentos, critérios claros seriam importantes para distinguir riscos.", "O remédio basta para agravar a pena? A proposta exige capacidade psicomotora alterada."]
         for block,txt in zip(raw["blocks"],texts):block["text"]=txt
         words=" ".join(texts)
         self.assertLess(len(words.split()),90)

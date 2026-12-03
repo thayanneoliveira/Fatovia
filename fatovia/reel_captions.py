@@ -77,3 +77,16 @@ def timed_captions(script,shots,words,duration):
                 raise AlignmentError("caption text mismatch")
     return aligned,{"revision":REVISION,"source":"editorial_script","word_coverage":1.0,
                     "requires_audio_review":True,"estimates":estimates}
+
+def phrase_groups(words):
+    """Display a whole short phrase at its first spoken word, never ASR spelling."""
+    groups=[]; run=[]
+    for word in words:
+        if run and (len(run)>=7 or len(" ".join(w["text"] for w in run+[word]))>34
+                    or word["start"]-run[-1]["end"]>.45):
+            groups.append(run); run=[]
+        run.append(word)
+        if word["text"].endswith((".", "?", "!", ";", ":")):
+            groups.append(run); run=[]
+    if run:groups.append(run)
+    return [([w["text"] for w in group],group) for group in groups]
