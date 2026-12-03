@@ -294,6 +294,202 @@
           "reason": "O fechamento retoma morar e cuidar e distingue proposta de instalação garantida. Não força posicionamento nem promete benefício."
         }
       ]
+    },
+    {
+      "id": "camara:2660889",
+      "version": "7ad65f9ebeeb44",
+      "draft_sha256": "d432aa6af3600421aa47238504b9f6b17eb654da910f5154acd8b261131dd238",
+      "source_sha256": "d18566c721a5128a6f793c757a4d94be84fc683a89326baa56801f044a8bc3ce",
+      "reviewer": "fatovia_supervisor",
+      "checked_at": "2026-12-03T15:15:06.158213+00:00",
+      "publish_allowed": false,
+      "decision": "rejected",
+      "contract": "carousel-semantic-v1",
+      "criteria": {
+        "factual_accuracy": {
+          "decision": "rejected",
+          "quote": "Um caminho mais seguro para a recuperação emocional",
+          "reason": "Trata uma redução de desgaste e uma aceleração de atendimento como resultados certos, não hipóteses."
+        },
+        "neutrality": {
+          "decision": "rejected",
+          "quote": "Acolhimento humanizado para quem mais precisa",
+          "reason": "O fechamento confunde proposta com rede já disponível e a legenda pede apoio em vez de acompanhamento factual."
+        },
+        "continuity": {
+          "decision": "approved",
+          "quote": "Unindo saúde, justiça e assistência no mesmo local",
+          "reason": "A sequência liga hipótese, escopo, mecanismo, efeitos, limites e fechamento; os erros factuais são avaliados em critérios separados."
+        },
+        "clarity": {
+          "decision": "approved",
+          "quote": "Como funcionam os centros de atendimento integrado",
+          "reason": "Depoimento especial, assistência social e atenção à saúde correspondem às funções citadas na ementa."
+        },
+        "one_idea_per_card": {
+          "decision": "approved",
+          "quote": "Cuidado técnico que protege provas e dignidade",
+          "reason": "Os cards mantêm uma função narrativa por vez; as medidas do card 4 compõem a mesma etapa do tema."
+        },
+        "contextual_counterpoint": {
+          "decision": "rejected",
+          "quote": "A lei propõe o modelo, mas exige expansão de rede",
+          "reason": "Chama projeto de lei e apresenta pactuação como condição nacional comprovada sem citar o dispositivo correspondente.",
+          "applicability": "not_applicable"
+        },
+        "visual_relevance": {
+          "decision": "approved",
+          "quote": "Como funcionam os centros de atendimento integrado",
+          "reason": "Depoimento especial, assistência social e atenção à saúde correspondem às funções citadas na ementa."
+        },
+        "closing": {
+          "decision": "rejected",
+          "quote": "Acolhimento humanizado para quem mais precisa",
+          "reason": "O fechamento confunde proposta com rede já disponível e a legenda pede apoio em vez de acompanhamento factual."
+        }
+      },
+      "cards": [
+        {
+          "card": 1,
+          "decision": "rejected",
+          "quote": "E se a vítima de violência não precisasse repetir tudo?",
+          "reason": "O risco de revitimização explica o recorte, mas “muitas vezes” afirma frequência sem evidência no pacote."
+        },
+        {
+          "card": 2,
+          "decision": "rejected",
+          "quote": "Unindo saúde, justiça e assistência no mesmo local",
+          "reason": "A ementa cita serviços específicos nos centros, não concentração de todos os serviços essenciais."
+        },
+        {
+          "card": 3,
+          "decision": "approved",
+          "quote": "Como funcionam os centros de atendimento integrado",
+          "reason": "Depoimento especial, assistência social e atenção à saúde correspondem às funções citadas na ementa."
+        },
+        {
+          "card": 4,
+          "decision": "rejected",
+          "quote": "Cuidado técnico que protege provas e dignidade",
+          "reason": "Preservar vestígios consta da ementa, mas o card acrescenta perícias sem exposição sem demonstrar essa garantia."
+        },
+        {
+          "card": 5,
+          "decision": "rejected",
+          "quote": "Um caminho mais seguro para a recuperação emocional",
+          "reason": "Trata uma redução de desgaste e uma aceleração de atendimento como resultados certos, não hipóteses."
+        },
+        {
+          "card": 6,
+          "decision": "rejected",
+          "quote": "A lei propõe o modelo, mas exige expansão de rede",
+          "reason": "Chama projeto de lei e apresenta pactuação como condição nacional comprovada sem citar o dispositivo correspondente."
+        },
+        {
+          "card": 7,
+          "decision": "rejected",
+          "quote": "Acolhimento humanizado para quem mais precisa",
+          "reason": "O fechamento confunde proposta com rede já disponível e a legenda pede apoio em vez de acompanhamento factual."
+        }
+      ]
+    },
+    {
+      "id": "camara:2660954",
+      "version": "910b247accf2b4",
+      "draft_sha256": "30d9b0a7d9924e33636e2a19357dcdb6ed4028e87e0e6d3aa3547e406ce183e2",
+      "source_sha256": "60b49202d71f2dc0a6177449458b6322347e3cc80c8b05adf0e02500a2b704e9",
+      "reviewer": "fatovia_supervisor",
+      "checked_at": "2026-12-03T15:15:06.158213+00:00",
+      "publish_allowed": false,
+      "decision": "rejected",
+      "contract": "carousel-semantic-v1",
+      "criteria": {
+        "factual_accuracy": {
+          "decision": "rejected",
+          "quote": "Mais segurança para iniciar a vida adulta sem surpresas",
+          "reason": "O projeto não garante que jovens cheguem à maioridade com nome limpo nem elimina todos os transtornos."
+        },
+        "neutrality": {
+          "decision": "rejected",
+          "quote": "Defenda os direitos financeiros das nossas crianças",
+          "reason": "O imperativo de defender a causa e a promessa de proteger o CPF substituem uma síntese factual e neutra."
+        },
+        "continuity": {
+          "decision": "approved",
+          "quote": "Protegendo o patrimônio financeiro dos menores de idade",
+          "reason": "A sequência liga hipótese, escopo, mecanismo, efeitos, limites e fechamento; os erros factuais são avaliados em critérios separados."
+        },
+        "clarity": {
+          "decision": "rejected",
+          "quote": "Como evitar que CPFs infantis sejam alvos fáceis",
+          "reason": "“Previne” e o diagrama fazem o bloqueio parecer inevitável sem explicar condição, agente ou exceções."
+        },
+        "one_idea_per_card": {
+          "decision": "approved",
+          "quote": "Limpar o nome e suspender cobranças indevidas",
+          "reason": "Os cards mantêm uma função narrativa por vez; as medidas do card 4 compõem a mesma etapa do tema."
+        },
+        "contextual_counterpoint": {
+          "decision": "rejected",
+          "quote": "A lei pune fraudes, mas exige fiscalização rigorosa",
+          "reason": "Trata um PL como lei e afirma que a eficácia depende de adesão rápida dos birôs, sem sustentação no pacote.",
+          "applicability": "not_applicable"
+        },
+        "visual_relevance": {
+          "decision": "rejected",
+          "quote": "Como evitar que CPFs infantis sejam alvos fáceis",
+          "reason": "“Previne” e o diagrama fazem o bloqueio parecer inevitável sem explicar condição, agente ou exceções."
+        },
+        "closing": {
+          "decision": "rejected",
+          "quote": "Defenda os direitos financeiros das nossas crianças",
+          "reason": "O imperativo de defender a causa e a promessa de proteger o CPF substituem uma síntese factual e neutra."
+        }
+      },
+      "cards": [
+        {
+          "card": 1,
+          "decision": "rejected",
+          "quote": "E se seu filho já tivesse dívidas no CPF?",
+          "reason": "O gancho poderia ser hipotético; a afirmação de que muitas famílias descobrem tarde não tem comprovação no pacote."
+        },
+        {
+          "card": 2,
+          "decision": "rejected",
+          "quote": "Protegendo o patrimônio financeiro dos menores de idade",
+          "reason": "“Blindar” promete proteção absoluta que não decorre dos mecanismos propostos."
+        },
+        {
+          "card": 3,
+          "decision": "rejected",
+          "quote": "Como evitar que CPFs infantis sejam alvos fáceis",
+          "reason": "“Previne” e o diagrama fazem o bloqueio parecer inevitável sem explicar condição, agente ou exceções."
+        },
+        {
+          "card": 4,
+          "decision": "approved",
+          "quote": "Limpar o nome e suspender cobranças indevidas",
+          "reason": "Suspensão de cobranças, regularização cadastral e responsabilização dos fornecedores aparecem na ementa."
+        },
+        {
+          "card": 5,
+          "decision": "rejected",
+          "quote": "Mais segurança para iniciar a vida adulta sem surpresas",
+          "reason": "O projeto não garante que jovens cheguem à maioridade com nome limpo nem elimina todos os transtornos."
+        },
+        {
+          "card": 6,
+          "decision": "rejected",
+          "quote": "A lei pune fraudes, mas exige fiscalização rigorosa",
+          "reason": "Trata um PL como lei e afirma que a eficácia depende de adesão rápida dos birôs, sem sustentação no pacote."
+        },
+        {
+          "card": 7,
+          "decision": "rejected",
+          "quote": "Defenda os direitos financeiros das nossas crianças",
+          "reason": "O imperativo de defender a causa e a promessa de proteger o CPF substituem uma síntese factual e neutra."
+        }
+      ]
     }
   ]
 }
