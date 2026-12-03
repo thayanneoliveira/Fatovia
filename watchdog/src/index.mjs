@@ -88,7 +88,7 @@ export function decideProduction(state,policy,runs,now,gate){
 
 const BASE="https://api.github.com/repos/thayanneoliveira/Fatovia";
 const WORKFLOW="/actions/workflows/publish.yml";
-export const REVISION="watchdog-production-v8";
+export const REVISION="watchdog-production-v9";
 
 class CheckError extends Error {
   constructor(stage,reason){super(reason);this.stage=stage;this.reason=reason;}
@@ -164,6 +164,43 @@ async function recoverFactory(env,mode,now){
   return {revision:REVISION,...d,mode,action:"dispatch_requested"};
 }
 
+const CAROUSEL_AUTHOR="/actions/workflows/carousel-author.yml";
+function authorRecoveryWindow(now){
+  const local=new Date(now.getTime()-10800000), h=local.getUTCHours(), m=local.getUTCMinutes();
+  return (h===6&&m<=20)||(h===9&&m<=20)||(h===12&&m<=20);
+}
+export function carouselAuthorDecision(policy,jobs,runs,now,freeTier){
+  const t=now.getTime(),localDay=x=>new Date(x-10800000).toISOString().slice(0,10),day=localDay(t);
+  const out=(reason,action="observe")=>({action,reason,day,target:"carousel_author"});
+  if(!authorRecoveryWindow(now))return out("outside_carousel_author_recovery_window");
+  const gate=policy?.autonomy_contract?.carousel_narrative;
+  if(policy?.status!=="approved"||policy?.max_spend_brl!==0||gate?.status!=="enabled_after_ci"||gate?.legacy_fallback!==false||gate?.max_spend_brl!==0||gate?.max_author_calls_per_day!==1)return out("carousel_author_policy_not_approved","attention");
+  if(!Array.isArray(jobs)||!Array.isArray(runs)||jobs.some(x=>typeof x?.day!=="string")||runs.some(x=>!Number.isFinite(Date.parse(x?.created_at))))return out("invalid_carousel_author_snapshot","attention");
+  if(jobs.some(x=>x.day===day))return out("carousel_author_already_reserved");
+  if(runs.some(x=>x.status!=="completed"))return out("carousel_author_active");
+  const attempts=runs.filter(x=>localDay(Date.parse(x.created_at))===day);
+  if(attempts.filter(x=>x.event==="workflow_dispatch").length>=2)return out("carousel_author_dispatch_budget");
+  if(attempts.some(x=>t-Date.parse(x.updated_at||x.created_at)<45*60000))return out("carousel_author_cooldown");
+  if(freeTier!=="true")return out("gemini_free_tier_unverified","attention");
+  return out("carousel_author_schedule_missed","dispatch");
+}
+export async function recoverCarouselAuthor(env,now){
+  const mode=env.WATCHDOG_MODE==="active"?"active":"observe";
+  try {
+    const latest=await request(env,"carousel_author_branch","/branches/main"),ref=latest?.commit?.sha;
+    if(typeof ref!=="string"||! /^[a-f0-9]{40}$/i.test(ref))fail("carousel_author_branch","invalid_branch_response");
+    const [policy,ledger,history]=await Promise.all([file(env,"carousel_author_policy","data/multiformat_experiment.json",ref),file(env,"carousel_author_ledger","data/carousel_author_jobs.json",ref),request(env,"carousel_author_runs",CAROUSEL_AUTHOR+"/runs?branch=main&per_page=30")]);
+    const d=carouselAuthorDecision(policy,ledger?.jobs,history?.workflow_runs,now,await factoryCostGate(env,ref));
+    if(d.action!=="dispatch")return {revision:REVISION,...d,mode};
+    if(mode!=="active")return {revision:REVISION,...d,mode,action:"observe",would_dispatch:true};
+    const recheck=await request(env,"carousel_author_branch_recheck","/branches/main");
+    if(recheck?.commit?.sha!==ref)return {revision:REVISION,action:"observe",target:"carousel_author",reason:"carousel_author_state_changed",mode};
+    if(await factoryCostGate(env,ref)!=="true")return {revision:REVISION,action:"attention",target:"carousel_author",reason:"gemini_free_tier_unverified",mode};
+    await request(env,"carousel_author_dispatch",CAROUSEL_AUTHOR+"/dispatches","POST",{ref:"main"});
+    return {revision:REVISION,...d,mode,action:"dispatch_requested"};
+  } catch(error){return {...result(error),target:"carousel_author",mode};}
+}
+
 export async function supervise(env,now=new Date()){
   try {
     const h=new Date(now.getTime()-10800000).getUTCHours();
@@ -199,8 +236,10 @@ export async function supervise(env,now=new Date()){
 }
 export default {
   async scheduled(event,env){
-    const outcome=await supervise(env);
-    console.log(JSON.stringify(outcome));
+    const now=new Date();
+    const checks=[supervise(env,now)];
+    if(authorRecoveryWindow(now))checks.push(recoverCarouselAuthor(env,now));
+    for(const outcome of await Promise.all(checks))console.log(JSON.stringify(outcome));
   },
   async fetch(){
     return new Response("FatoVia watchdog",{status:404,headers:{"Cache-Control":"no-store"}});

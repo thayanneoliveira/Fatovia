@@ -25,7 +25,9 @@ antes de explicar a decisão pública. Varie o gancho e a progressão conforme a
 Prefira uma ideia legível por card, espaço visual e comparação que ensine algo. Evite títulos
 jurídicos, contraponto artificial, generalizações e promessa de resultado. A ementa não permite
 concluir como uma medida será financiada ou executada se isso não estiver documentado.
-Títulos até 90 caracteres/15 palavras, corpo até 210 caracteres/32 palavras, label até 32 caracteres.
+Mire títulos de 5 a 10 palavras (até 65 caracteres), corpo de 14 a 24 palavras (até 170 caracteres)
+e rótulos de 2 a 4 palavras (até 25 caracteres). Escreva português com acentos corretos e releia
+antes de responder. Use o espaço que sobra para legibilidade, não para repetir a ementa.
 O código atribui role hook ao primeiro e closing ao último; nos cinco intermediários escolha
 context, mechanism, policy, consequence, perspective, limit ou reflection. Não use hook/closing no meio.
 Pelo menos um mecanismo documentado. Se contraponto pertinente, explique benefício e limite reais
@@ -105,14 +107,19 @@ def main():
     p=argparse.ArgumentParser();p.add_argument("stage",choices=("reserve","produce"));a=p.parse_args();now=now_local()
     run_id=os.environ["GITHUB_RUN_ID"]
     policy=load("data/multiformat_experiment.json")
-    if not enabled(policy) or os.getenv("GITHUB_RUN_ATTEMPT","1")!="1":return
+    if not enabled(policy) or os.getenv("GITHUB_RUN_ATTEMPT","1")!="1":
+        print("Carousel author deferred: disabled policy or repeated workflow attempt.")
+        return
     key=os.getenv("FATOVIA_GEMINI_API_KEY","").strip()
-    if not permitted(load("data/gemini_free_tier.json"),key,os.getenv("FREE_OVERRIDE","")):return
+    if not permitted(load("data/gemini_free_tier.json"),key,os.getenv("FREE_OVERRIDE","")):
+        print("Carousel author deferred: free-tier evidence not verified.")
+        return
     rows=load(JOBS)["jobs"] if JOBS.is_file() else []
     drafts=read(DRAFTS,"drafts");reviews=read(REVIEWS,"reviews")
     if a.stage=="reserve":
         job=reserve(load("data/state.json"),now,run_id,rows,drafts,reviews,recovery=policy.get("autonomy_contract",{}).get("carousel_narrative",{}).get("one_time_recovery"))
         if job:rows.append(job);save(JOBS,{"jobs":rows})
+        else:print("Carousel author deferred: daily reservation already recorded or no eligible verified source.")
         return
     jobs=[r for r in rows if r["run_id"]==run_id and r["status"]=="reserved" and r["day"]==now.date().isoformat()]
     if len(jobs)!=1:return

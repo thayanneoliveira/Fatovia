@@ -13,3 +13,5 @@ Proprietária gostou do carrossel sobre habitação e cuidado (camara:2660860), 
 ## Regra de publicação a partir de 03/12
 
 O padrão narrativo `guided-carousel-v2` é obrigatório na produção. O publicador e o watchdog não elegem carrosséis legados. Sem um carrossel no novo padrão com revisão independente e mídia verificada, a janela fica vazia. Os registros anteriores e os itens pendentes são preservados; um pendente antigo pode seguir para reautoria, mas não para publicação no formato anterior. Nenhuma mudança de janela, cota, custo ou rota de Reels.
+
+O watchdog recupera a autoria em janelas de contingência caso o cron do GitHub não inicie. A recuperação usa o mesmo workflow e a mesma reserva diária que precede a inferência; nunca repete uma chamada registrada. Sem atestação de camada gratuita ou com outro run ativo, não dispara. O supervisor é independente do autor e precisa revisar os JPEGs reais e o texto contra a fonte viva; o radar só promove itens com ambos os pareceres vinculados ao arquivo. Esta etapa não interfere no horário do Reel nem afrouxa a política exclusiva de carrosséis narrativos.
