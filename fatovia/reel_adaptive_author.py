@@ -37,7 +37,7 @@ Não force a matriz de perspectivas. Se o documento sustenta uma explicação ú
 Antes de entregar, confronte a última frase com a fonte. Para um projeto em tramitação, diga o que mudaria no caso inicial se aprovado. Não prometa que ele garante segurança ou resolve o problema. Se a ementa só especifica a medida, termine com a medida e a etapa atual. Benefícios e riscos possíveis são condicionais. Não invente falas, números, efeitos ou equivalências.
 Proposta não é lei. Todos os blocos devem usar 1–4 IDs reais, e visual deve ser uma descrição concreta.
 No primeiro bloco, entre direto em uma situação cotidiana concreta, claramente hipotética quando necessário; evite "Você já parou para pensar". Explique pelo menos uma medida com ator, ação, condição e limite em linguagem comum, sem enumerar a ementa.
-No fechamento, escreva um bloco reflection com uma pergunta crítica concreta, diferente do gancho: quem tem de agir ou provar, quem fica de fora, qual exceção muda o resultado, ou como saber se funciona? Responda na própria narração com uma afirmação apoiada pelos IDs de evidência, no mesmo bloco ou em bloco factual posterior. Diga o que a fonte não permite concluir quando for pertinente. Não use "Qual sua opinião?" ou uma pergunta de engajamento no lugar da análise. Uma pergunta crítica bem respondida basta.
+No fechamento, escreva um bloco reflection com uma pergunta crítica concreta, diferente do gancho: quem tem de agir ou provar, quem fica de fora, qual prioridade deve pesar mais, ou como saber se funciona? Há dois finais válidos. Para uma questão factual, explique o que a fonte sustenta e quais são os limites. Para um dilema, uma escolha de prioridades ou uma incerteza real, você pode terminar com a pergunta em aberto, para o público formar e compartilhar a própria opinião. Antes da pergunta, dê fatos e contexto suficientes; não omita um fato verificável necessário para entender o assunto, nem induza uma posição. Evite perguntas vagas como "Qual sua opinião?".
 Escreva visuais com ações que avancem o mesmo caso, não uma sequência decorativa de telas. A legenda do post deve complementar, sem repetir a fala. Não gere cenas, índices, notas, status de contraponto ou role em perspectives:
 o código organiza esses campos. Responda um manuscrito conforme esquema ou uma rejeição.
 Se não produzir roteiro, informe motivo específico para cada pauta oferecida. Nunca declare aprovação."""
@@ -56,17 +56,9 @@ def valid_text(x, minimum=8, maximum=1500):
     return isinstance(x,str) and minimum<=len(x.strip())<=maximum and x==x.strip()
 
 def require_critical_reflection(blocks):
-    """Mechanical floor only; independent review judges the specificity and answer."""
-    for i, block in enumerate(blocks[1:], 1):
-        if block["role"] != "reflection" or "?" not in block["text"]:
-            continue
-        tail = block["text"].rsplit("?", 1)[-1].strip()
-        if block["kind"] in {"documentary", "interpretation"} and tail:
-            return
-        if any(b["kind"] in {"documentary", "interpretation"} and "?" not in b["text"]
-               for b in blocks[i+1:]):
-            return
-    raise ValueError("critical reflection needs a narrated question and grounded response")
+    """Require a narrated reflection, not an answer; independent review judges substance."""
+    if not any(b["role"] == "reflection" and "?" in b["text"] for b in blocks[1:]):
+        raise ValueError("critical reflection needs a narrated question beyond the opening")
 
 def dossier(raw, documents, now, model=MODEL):
     if model not in AUTHOR_MODELS:raise ValueError("unauthorized author model")

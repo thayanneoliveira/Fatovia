@@ -63,14 +63,21 @@ class AdaptiveAuthorTests(unittest.TestCase):
         self.assertEqual(plan["manuscript_origin"],aa.REVISION)
         self.assertFalse(plan["publish_allowed"])
         self.assertEqual(len(plan["scene_intents"]),12)
-    def test_missing_reflection_or_answer_rejects_before_selection(self):
-        for text,kind in (("A proposta está em discussão na Câmara dos Deputados.", "documentary"),
-                          ("Quem precisaria comprovar a condição descrita?", "documentary"),
-                          ("Quem precisaria comprovar a condição descrita? Comente o que você acha.", "transition")):
-            raw=copy.deepcopy(self.raw)
-            raw["blocks"][-1].update(text=text,kind=kind)
-            with self.subTest(text=text), self.assertRaisesRegex(ValueError,"critical reflection"):
-                aa.dossier(raw,self.docs,self.now)
+    def test_unanswered_contextual_dilemma_stays_in_narration(self):
+        raw=copy.deepcopy(self.raw)
+        open_question="Que critério deveria pesar mais para avaliar se alguém podia dirigir com segurança?"
+        raw["blocks"][-1].update(text=open_question,kind="interpretation")
+        row=aa.dossier(raw,self.docs,self.now)
+        plan=ed.build(row,self.now)
+        self.assertTrue(" ".join(plan["script"].split()).endswith(open_question))
+        self.assertFalse(plan["publish_allowed"])
+
+    def test_opening_question_does_not_replace_critical_reflection(self):
+        raw=copy.deepcopy(self.raw)
+        raw["blocks"][0]["text"]="Na volta da festa, quem pode assumir o volante com segurança?"
+        raw["blocks"][-1]["text"]="A proposta está em discussão na Câmara dos Deputados."
+        with self.assertRaisesRegex(ValueError,"critical reflection"):
+            aa.dossier(raw,self.docs,self.now)
 
     def test_exact_source_anchor_not_fabricated(self):
         raw=copy.deepcopy(self.raw);raw["blocks"][1]["evidence_ids"]=["E999"]
