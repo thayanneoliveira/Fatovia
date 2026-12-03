@@ -147,6 +147,48 @@ class MixedTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as t,patch.object(pub,"STATE_PATH",Path(t)/"state.json"),patch.object(mf,"allowed",return_value=True):
             pub.prepare(state,NOW,CFG);self.assertEqual(pub.reconcile(state,NOW,CFG,client=client)["action"],"recovered")
         self.assertFalse(client.calls)
+
+class GuidedOnlyPublicationTests(unittest.TestCase):
+    now = datetime.fromisoformat("2026-12-03T08:27:00-03:00")
+    legacy = {"id":"camara:123","version":"legacy","status":"ready",
+              "format":"carousel","template_revision":"premium-editorial-v1"}
+
+    def test_legacy_only_queue_does_not_start_a_publication(self):
+        state={"pending":[dict(self.legacy)],"reel_pending":[],"published":[]}
+        with patch.object(mf,"approved",side_effect=AssertionError("legacy must not reach review")):
+            result=pub.prepare(state,self.now,CFG)
+        self.assertEqual(result["action"],"idle")
+        self.assertEqual(state["pending"],[self.legacy])
+        self.assertNotIn("publishing",state)
+
+    def test_already_staged_legacy_container_cannot_post(self):
+        state={"pending":[dict(self.legacy)],"reel_pending":[],"published":[],
+               "publishing":{"id":self.legacy["id"],"version":self.legacy["version"],
+                             "format":"carousel","status":"publish_pending","protocol":2,
+                             "container_id":"old-container","started_at":self.now.isoformat()}}
+        client=FakeMeta()
+        with tempfile.TemporaryDirectory() as t,patch.object(pub,"STATE_PATH",Path(t)/"state.json"):
+            result=pub.publish_staged(state,self.now,CFG,client=client)
+        self.assertEqual(result["action"],"isolated")
+        self.assertEqual(result["phase"],"final_gate")
+        self.assertEqual(client.calls,[])
+        self.assertEqual(state["published"],[])
+
+    def test_guided_still_requires_audit_and_binds_final_media(self):
+        from fatovia.carousel_guided import REVISION
+        item={**self.legacy,"template_revision":REVISION}
+        policy=mf.load_policy()
+        state={"published":[]}
+        audit='{"reviews":[{"id":"camara:123","version":"legacy","logo_sha256":"'+policy["approved_logo"]["sha256"]+'","closing_media_sha256":"closing"}]}'
+        with patch.object(mf,"owner_authorized",return_value=True),patch.object(mf,"transition_authorized",return_value=True),patch.object(mf,"quota",return_value=True),patch.object(mf,"approved_logo",return_value=object()),patch.object(mf,"approved",return_value=False) as review,patch.object(mf,"inspect_files",return_value=["closing"]),patch.object(Path,"read_text",return_value=audit):
+            self.assertFalse(mf.allowed(state,item,self.now,policy))
+            review.assert_called_once_with(item,self.now)
+            review.return_value=True
+            self.assertTrue(mf.allowed(state,item,self.now,policy))
+            review.reset_mock()
+            self.assertFalse(mf.allowed(state,item,self.now,{**policy,"autonomy_contract":{}}))
+            review.assert_not_called()
+
 if __name__=="__main__":unittest.main()
 
 

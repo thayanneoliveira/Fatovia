@@ -9,3 +9,7 @@ Recovery 46861449954 exhausted the scoped two-call limit; raw response artifact 
 ## Referência editorial positiva 02/12
 
 Proprietária gostou do carrossel sobre habitação e cuidado (camara:2660860), draft 5c7c86612c832c5b43c0b13c363e8a9b89ab38bb258dc9b7c63484245992f3b7, artefato 15593951537. ZIP, fonte e draft conferidos por SHA-256, sete JPEGs 1080x1350 conferidos e inspecionados. A referência foi incorporada ao prompt e política, não é autorização de publicação nem substitui revisão independente. Alagamentos permanece referência complementar. Não repetir chamadas ao Gemini hoje: duas reservas já registradas (incluindo recuperação excepcional). Não alterar Reel ou estado de publicação.
+
+## Regra de publicação a partir de 03/12
+
+O padrão narrativo `guided-carousel-v2` é obrigatório na produção. O publicador e o watchdog não elegem carrosséis legados. Sem um carrossel no novo padrão com revisão independente e mídia verificada, a janela fica vazia. Os registros anteriores e os itens pendentes são preservados; um pendente antigo pode seguir para reautoria, mas não para publicação no formato anterior. Nenhuma mudança de janela, cota, custo ou rota de Reels.

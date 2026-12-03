@@ -31,8 +31,8 @@ export function decide(state,policy,runs,now,gate){
   return out("missed_or_unfulfilled_slot","dispatch");
 }
 
-export const PRODUCTION_CAROUSEL_REVISION="premium-editorial-v1";
 export const GUIDED_CAROUSEL_REVISION="guided-carousel-v2";
+export const PRODUCTION_CAROUSEL_REVISION=GUIDED_CAROUSEL_REVISION;
 export const ADAPTIVE_HANDOFF_REVISION="adaptive-chain-v2";
 export function adaptiveEligible(item,approval,policy){
   if(!item.id?.startsWith("reel:editorial-camara-")&&item.manuscript_origin!=="adaptive-contextual-v1")return true;
@@ -76,7 +76,7 @@ export function decideProduction(state,policy,runs,now,gate){
     if(related.some(a=>a.kind==="uncertain"))return false;
     const exact=related.filter(a=>a.transaction.version===x.version);
     if(exact.length>=2||exact.some(a=>localDate(a.held_at)>=day))return false;
-    if(fmt==="carousel")return (x.template_revision===PRODUCTION_CAROUSEL_REVISION||(policy.autonomy_contract?.carousel_narrative?.status==="enabled_after_ci"&&x.template_revision===GUIDED_CAROUSEL_REVISION))&&((ids||[]).includes(x.id)||(policy.criteria_authorization?.status==="enabled_after_ci"&&policy.criteria_authorization?.carousel===true&&/^(?:camara:\d+|civic:(?:selic|ipca|emprego|energia))$/.test(x.id)));
+    if(fmt==="carousel")return (policy.autonomy_contract?.carousel_narrative?.status==="enabled_after_ci"&&x.template_revision===PRODUCTION_CAROUSEL_REVISION)&&((ids||[]).includes(x.id)||(policy.criteria_authorization?.status==="enabled_after_ci"&&policy.criteria_authorization?.carousel===true&&/^(?:camara:\d+|civic:(?:selic|ipca|emprego|energia))$/.test(x.id)));
     return (policy.approved_items||[]).some(p=>p.id===x.id&&p.version===x.version&&p.format==="reel"&&adaptiveEligible(x,p,policy))&&((ids||[]).includes(x.id)||(policy.v6_authorization?.status==="enabled_after_ci"&&policy.v6_authorization?.owner_profile_approved===true&&x.voice==="Algenib"&&x.visual_revision==="V6"));
   });
   if(!eligible)return out("no_eligible_candidate");
@@ -88,7 +88,7 @@ export function decideProduction(state,policy,runs,now,gate){
 
 const BASE="https://api.github.com/repos/thayanneoliveira/Fatovia";
 const WORKFLOW="/actions/workflows/publish.yml";
-export const REVISION="watchdog-production-v7";
+export const REVISION="watchdog-production-v8";
 
 class CheckError extends Error {
   constructor(stage,reason){super(reason);this.stage=stage;this.reason=reason;}
