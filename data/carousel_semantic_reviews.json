@@ -490,6 +490,104 @@
           "reason": "O imperativo de defender a causa e a promessa de proteger o CPF substituem uma síntese factual e neutra."
         }
       ]
+    },
+    {
+      "id": "camara:2661127",
+      "version": "367d9d563e0841",
+      "draft_sha256": "485135db4ae6cb404cb87f6a0ecbb9a6a110e01b383859e124c83383532e9930",
+      "source_sha256": "a9ec365165c9594bdcc1d0490e4dc1a671982e564dcef131081363aa29b0feed",
+      "reviewer": "fatovia_supervisor",
+      "checked_at": "2026-12-03T15:16:10.588584+00:00",
+      "publish_allowed": false,
+      "decision": "rejected",
+      "contract": "carousel-semantic-v1",
+      "criteria": {
+        "factual_accuracy": {
+          "decision": "rejected",
+          "quote": "Previsibilidade para programas de longo prazo",
+          "reason": "Afirma que o ajuste tributário impede descontinuidades; nem a execução dos projetos nem a relação causal são demonstradas."
+        },
+        "neutrality": {
+          "decision": "rejected",
+          "quote": "Entenda os rumos do financiamento público no país",
+          "reason": "Fecha com chamadas genéricas sem explicar a diferença central entre preservar um incentivo e garantir o financiamento de um projeto."
+        },
+        "continuity": {
+          "decision": "approved",
+          "quote": "Protegendo recursos vitais para áreas essenciais",
+          "reason": "A sequência liga hipótese, escopo, mecanismo, efeitos, limites e fechamento; os erros factuais são avaliados em critérios separados."
+        },
+        "clarity": {
+          "decision": "rejected",
+          "quote": "Como o projeto protege políticas públicas específicas",
+          "reason": "A isenção alcançaria determinados incentivos e benefícios, não áreas inteiras; o diagrama repete essa generalização."
+        },
+        "one_idea_per_card": {
+          "decision": "approved",
+          "quote": "Garantia de recursos para esporte, cultura e saúde",
+          "reason": "Os cards mantêm uma função narrativa por vez; as medidas do card 4 compõem a mesma etapa do tema."
+        },
+        "contextual_counterpoint": {
+          "decision": "rejected",
+          "quote": "A exceção protege setores, mas exige ajustes fiscais",
+          "reason": "A ementa não demonstra compensação obrigatória em outras partes do orçamento nem quantifica impacto fiscal.",
+          "applicability": "not_applicable"
+        },
+        "visual_relevance": {
+          "decision": "rejected",
+          "quote": "Como o projeto protege políticas públicas específicas",
+          "reason": "A isenção alcançaria determinados incentivos e benefícios, não áreas inteiras; o diagrama repete essa generalização."
+        },
+        "closing": {
+          "decision": "rejected",
+          "quote": "Entenda os rumos do financiamento público no país",
+          "reason": "Fecha com chamadas genéricas sem explicar a diferença central entre preservar um incentivo e garantir o financiamento de um projeto."
+        }
+      },
+      "cards": [
+        {
+          "card": 1,
+          "decision": "rejected",
+          "quote": "E se o corte de impostos afetasse a cultura e a saúde?",
+          "reason": "A abertura chama redução de benefícios de corte de impostos: são mecanismos diferentes e a diferença altera a leitura."
+        },
+        {
+          "card": 2,
+          "decision": "rejected",
+          "quote": "Protegendo recursos vitais para áreas essenciais",
+          "reason": "A ementa trata de excluir determinados incentivos de uma redução, não de blindar amplamente recursos para áreas essenciais."
+        },
+        {
+          "card": 3,
+          "decision": "rejected",
+          "quote": "Como o projeto protege políticas públicas específicas",
+          "reason": "A isenção alcançaria determinados incentivos e benefícios, não áreas inteiras; o diagrama repete essa generalização."
+        },
+        {
+          "card": 4,
+          "decision": "rejected",
+          "quote": "Garantia de recursos para esporte, cultura e saúde",
+          "reason": "O título garante recursos, mas o projeto propõe preservar certos incentivos sem garantir volume ou continuidade de financiamento."
+        },
+        {
+          "card": 5,
+          "decision": "rejected",
+          "quote": "Previsibilidade para programas de longo prazo",
+          "reason": "Afirma que o ajuste tributário impede descontinuidades; nem a execução dos projetos nem a relação causal são demonstradas."
+        },
+        {
+          "card": 6,
+          "decision": "rejected",
+          "quote": "A exceção protege setores, mas exige ajustes fiscais",
+          "reason": "A ementa não demonstra compensação obrigatória em outras partes do orçamento nem quantifica impacto fiscal."
+        },
+        {
+          "card": 7,
+          "decision": "rejected",
+          "quote": "Entenda os rumos do financiamento público no país",
+          "reason": "Fecha com chamadas genéricas sem explicar a diferença central entre preservar um incentivo e garantir o financiamento de um projeto."
+        }
+      ]
     }
   ]
 }

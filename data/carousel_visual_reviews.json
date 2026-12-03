@@ -255,6 +255,91 @@
           "reason": "Título, corpo, chamadas de ação e fonte são distinguíveis e têm espaço suficiente."
         }
       ]
+    },
+    {
+      "id": "camara:2661127",
+      "version": "367d9d563e0841",
+      "draft_sha256": "485135db4ae6cb404cb87f6a0ecbb9a6a110e01b383859e124c83383532e9930",
+      "source_sha256": "a9ec365165c9594bdcc1d0490e4dc1a671982e564dcef131081363aa29b0feed",
+      "reviewer": "fatovia_supervisor",
+      "checked_at": "2026-12-03T15:16:10.588584+00:00",
+      "publish_allowed": false,
+      "decision": "rejected",
+      "contract": "carousel-visual-v1",
+      "card_sha256": [
+        "f408781816ec8cf39bf74988889db3683a2799a04abd17debb757cacafd82165",
+        "077bc8894a4b54e89fa3c8e7a428c5f85f644360b0d0c2a806c173963c77dfe0",
+        "e0beee2d53d21bd8fd1a4c73271804b9be8f82cb403fff70b31fc23ccbb4c94e",
+        "9f0d919cf0c04b1072e6487e494ec94ce94e70d342e66073f387752310a53785",
+        "5f816eb47a4ea62f384cab75497dfe0e81254472126b4fc70ae850ed8a1bbe7e",
+        "6b8e502a0deb73458603c713265d3b3af7e88b5f839bb548323a315b62cd2098",
+        "bd9643db8b211f9fda05314e098438566aa35e3abc43b4272926056b26de986b"
+      ],
+      "cards": [
+        {
+          "card": 1,
+          "sha256": "f408781816ec8cf39bf74988889db3683a2799a04abd17debb757cacafd82165",
+          "complete_text": true,
+          "legible": true,
+          "no_overlap": true,
+          "explanatory_visual": true,
+          "reason": "Capa legível e íntegra; ausência de arte deixa o gancho hierarquizado."
+        },
+        {
+          "card": 2,
+          "sha256": "077bc8894a4b54e89fa3c8e7a428c5f85f644360b0d0c2a806c173963c77dfe0",
+          "complete_text": true,
+          "legible": true,
+          "no_overlap": true,
+          "explanatory_visual": true,
+          "reason": "Título e corpo legíveis, sem corte nem colisão entre elementos."
+        },
+        {
+          "card": 3,
+          "sha256": "e0beee2d53d21bd8fd1a4c73271804b9be8f82cb403fff70b31fc23ccbb4c94e",
+          "complete_text": true,
+          "legible": true,
+          "no_overlap": true,
+          "explanatory_visual": false,
+          "reason": "O fluxo é legível, mas os dois rótulos e a seta não esclarecem uma sequência efetivamente sustentada no texto."
+        },
+        {
+          "card": 4,
+          "sha256": "9f0d919cf0c04b1072e6487e494ec94ce94e70d342e66073f387752310a53785",
+          "complete_text": true,
+          "legible": true,
+          "no_overlap": true,
+          "explanatory_visual": true,
+          "reason": "Card íntegro e legível, com texto alinhado e espaço entre blocos."
+        },
+        {
+          "card": 5,
+          "sha256": "5f816eb47a4ea62f384cab75497dfe0e81254472126b4fc70ae850ed8a1bbe7e",
+          "complete_text": true,
+          "legible": true,
+          "no_overlap": true,
+          "explanatory_visual": true,
+          "reason": "Título e parágrafo aparecem completos, sem texto colidindo com margens."
+        },
+        {
+          "card": 6,
+          "sha256": "6b8e502a0deb73458603c713265d3b3af7e88b5f839bb548323a315b62cd2098",
+          "complete_text": true,
+          "legible": true,
+          "no_overlap": true,
+          "explanatory_visual": true,
+          "reason": "O título tem três linhas e o corpo cabe integralmente sem sobreposição."
+        },
+        {
+          "card": 7,
+          "sha256": "bd9643db8b211f9fda05314e098438566aa35e3abc43b4272926056b26de986b",
+          "complete_text": true,
+          "legible": true,
+          "no_overlap": true,
+          "explanatory_visual": true,
+          "reason": "Título, corpo, chamadas de ação e fonte são distinguíveis e têm espaço suficiente."
+        }
+      ]
     }
   ]
 }
