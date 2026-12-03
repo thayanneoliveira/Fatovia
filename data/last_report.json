@@ -1,7 +1,7 @@
 {
-  "already_published": 36,
+  "already_published": 37,
   "errors": [],
-  "found": 18,
+  "found": 24,
   "pending": 8,
   "publication": "DISABLED",
   "recommended_daily_limit": 4,
@@ -13,11 +13,9 @@
   ],
   "scan_diagnostics": {
     "civic_sources": {
-      "emprego": "ReadTimeout",
-      "energia": "ConnectTimeout",
-      "ipca": "ReadTimeout"
+      "energia": "ConnectTimeout"
     },
-    "detail_status_used": 21,
+    "detail_status_used": 25,
     "expired_or_unsealed_removed": 0,
     "guided_migrated": 0,
     "history_errors": 0,
@@ -26,10 +24,17 @@
     "invalid": 4,
     "records": 100,
     "stale": 0,
-    "topic_matches": 21,
-    "verified": 17
+    "topic_matches": 25,
+    "verified": 21
   },
-  "selected": [],
-  "staged": 0,
-  "timestamp": "2026-12-03T10:29:35.357823-03:00"
+  "selected": [
+    {
+      "discover_sources": 0,
+      "explore": 0,
+      "id": "camara:2661832",
+      "score": 75
+    }
+  ],
+  "staged": 1,
+  "timestamp": "2026-12-03T11:40:48.894761-03:00"
 }
