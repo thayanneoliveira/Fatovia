@@ -620,3 +620,26 @@ test("adaptive factory refuses divergent author budgets and still avoids repeat 
   assert.equal(factoryDecision(factoryState,{...policy,autonomy_contract:{adaptive_narrative:{...policy.autonomy_contract.adaptive_narrative,max_author_calls:3}}},[],factoryNow,"true").reason,"invalid_adaptive_author_budget");
   assert.equal(factoryDecision(factoryState,policy,[{event:"schedule",status:"completed",created_at:"2026-11-27T12:05:00Z",conclusion:"failure"}],factoryNow,"true").reason,"factory_attempt_already_recorded");
 });
+
+import {carouselAuthorDecision,recoverCarouselAuthor} from "./src/index.mjs";
+const authorNow=new Date("2026-12-03T12:10:00Z");
+const authorPolicy={status:"approved",max_spend_brl:0,autonomy_contract:{carousel_narrative:{status:"enabled_after_ci",legacy_fallback:false,max_spend_brl:0,max_author_calls_per_day:1}}};
+test("missing carousel schedule starts only when free with no daily reservation",()=>{
+ assert.equal(carouselAuthorDecision(authorPolicy,[],[],authorNow,"true").action,"dispatch");
+ for (const status of ["reserved","completed","failed"])assert.equal(carouselAuthorDecision(authorPolicy,[{day:"2026-12-03",status}],[],authorNow,"true").reason,"carousel_author_already_reserved");
+ assert.equal(carouselAuthorDecision(authorPolicy,[],[],authorNow,"false").reason,"gemini_free_tier_unverified");
+ assert.equal(carouselAuthorDecision({ ...authorPolicy,autonomy_contract:{}},[],[],authorNow,"true").action,"attention");
+ assert.equal(carouselAuthorDecision(authorPolicy,[],[],new Date("2026-12-03T13:10:00Z"),"true").action,"observe");
+});
+test("author cron recovery does not race a run or exceed bounded dispatch budget",()=>{
+ const old={event:"workflow_dispatch",created_at:"2026-12-03T09:05:00Z",status:"completed"};
+ assert.equal(carouselAuthorDecision(authorPolicy,[],[{...old,status:"in_progress"}],authorNow,"true").reason,"carousel_author_active");
+ assert.equal(carouselAuthorDecision(authorPolicy,[],[old,{...old,created_at:"2026-12-03T09:15:00Z"}],authorNow,"true").reason,"carousel_author_dispatch_budget");
+ assert.equal(carouselAuthorDecision(authorPolicy,[],[{...old,created_at:"2026-12-03T12:05:00Z"}],authorNow,"true").reason,"carousel_author_cooldown");
+ assert.equal(carouselAuthorDecision(authorPolicy,null,[],authorNow,"true").action,"attention");
+});
+test("author can recover alongside an unchanged Reel decision",()=>{
+ assert.equal(carouselAuthorDecision(authorPolicy,[],[],authorNow,"true").action,"dispatch");
+ assert.equal(factoryDecision(factoryState,factoryPolicy,[],authorNow,"true").reason,"outside_factory_recovery_window");
+ assert.equal(decideProduction(prodState,prodPolicy,[],new Date("2026-12-03T17:25:00Z"),"true").action,"dispatch");
+});

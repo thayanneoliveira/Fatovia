@@ -5,7 +5,7 @@ on:
     branches: [main]
     paths: ['.github/workflows/carousel-author.yml', 'data/carousel_guided_drafts.json']
   schedule:
-    # Recovery windows only if no daily reservation exists; at most one call per day.
+    # Cloudflare independently recovers missing launches; the durable ledger still limits inference.
     - cron: '40 8,11,14 * * *'
 permissions:
   contents: write
@@ -49,6 +49,7 @@ jobs:
             git push origin HEAD:main
           fi
       - name: Render actual private preview bytes for independent review
+        if: always() && !cancelled()
         run: python -m fatovia.carousel_private_previews
       - uses: actions/upload-artifact@v4
         if: always()
