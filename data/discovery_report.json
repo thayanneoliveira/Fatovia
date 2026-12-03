@@ -1,11 +1,23 @@
 {
-  "generated_at": "2026-12-02T02:42:55.589149-03:00",
+  "generated_at": "2026-12-03T04:01:26.632166-03:00",
   "note": "Topic co-occurrence is not corroboration of an individual claim or proof of virality.",
   "publication_authorized": false,
-  "signals": [],
+  "signals": [
+    {
+      "id": "08a3b8591878a71d2773",
+      "published_at": "2026-12-02T19:29:00-03:00",
+      "source": "agencia_brasil",
+      "status": "discovery_only",
+      "title": "Vacinação contra HPV é ampliada para maiores de 45 com HIV",
+      "topics": [
+        "saude"
+      ],
+      "url": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-12/vacinacao-contra-hpv-e-ampliada-para-maiores-de-45-com-hiv"
+    }
+  ],
   "sources": {
     "agencia_brasil": {
-      "eligible_signals": 0,
+      "eligible_signals": 1,
       "status": "ok"
     },
     "ibge": {
@@ -17,5 +29,16 @@
       "status": "ok"
     }
   },
-  "topic_groups": []
+  "topic_groups": [
+    {
+      "document_count": 1,
+      "explore_links": 0,
+      "source_count": 1,
+      "sources": [
+        "agencia_brasil"
+      ],
+      "status": "research_required",
+      "topic": "saude"
+    }
+  ]
 }
