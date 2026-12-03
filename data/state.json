@@ -590,20 +590,20 @@
     },
     {
       "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
-      "caption": "O que está previsto nesta proposta?\n\nPL 6029/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-12-01. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2660860\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660860\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2660860/4c11a5744640a5/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
+      "caption": "E se a creche ficasse perto de casa?\n\nO PL 6029/2026 propõe alterações nas Leis 14.620/2023, 11.124/2005 e 15.069/2024. A ementa aborda equipamentos comunitários nos empreendimentos de habitação social. Para avaliar eventual obrigatoriedade, financiamento e manutenção, é preciso consultar o texto e acompanhar a tramitação.\n\nSalve para acompanhar como essa proposta evolui. Compartilhe com quem quer entender as regras da habitação social.\n\nFonte oficial: https://www.camara.leg.br/propostas-legislativas/2660860\nAPI: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660860\nPL 6029/2026 | Registro de 2026-12-01. Proposta não equivale a lei vigente.\nID editorial: camara:2660860/4c11a5744640a5/guided-carousel-v2\n#FatoVia #Cidadania #PoliticasPublicas",
       "cards": [
-        "docs/media/camara-2660860/4c11a5744640a5/premium-editorial-v1/01.jpg",
-        "docs/media/camara-2660860/4c11a5744640a5/premium-editorial-v1/02.jpg",
-        "docs/media/camara-2660860/4c11a5744640a5/premium-editorial-v1/03.jpg",
-        "docs/media/camara-2660860/4c11a5744640a5/premium-editorial-v1/04.jpg",
-        "docs/media/camara-2660860/4c11a5744640a5/premium-editorial-v1/05.jpg",
-        "docs/media/camara-2660860/4c11a5744640a5/premium-editorial-v1/06.jpg",
-        "docs/media/camara-2660860/4c11a5744640a5/premium-editorial-v1/07.jpg"
+        "docs/media/camara-2660860/4c11a5744640a5/guided-carousel-v2/01.jpg",
+        "docs/media/camara-2660860/4c11a5744640a5/guided-carousel-v2/02.jpg",
+        "docs/media/camara-2660860/4c11a5744640a5/guided-carousel-v2/03.jpg",
+        "docs/media/camara-2660860/4c11a5744640a5/guided-carousel-v2/04.jpg",
+        "docs/media/camara-2660860/4c11a5744640a5/guided-carousel-v2/05.jpg",
+        "docs/media/camara-2660860/4c11a5744640a5/guided-carousel-v2/06.jpg",
+        "docs/media/camara-2660860/4c11a5744640a5/guided-carousel-v2/07.jpg"
       ],
       "discovery_source_count": 0,
       "editorial_score": 65,
       "evidence": {
-        "checked_at": "2026-12-02T06:02:41.306474-03:00",
+        "checked_at": "2026-12-03T09:55:51.300883-03:00",
         "claims": [
           {
             "basis": "identificacao_da_proposicao",
@@ -618,7 +618,7 @@
             "field": "stage"
           }
         ],
-        "content_sha256": "e343a7c2fe4ea484e12b6e8987e2bde68787b642dbe4b2b40fe69ac7aba43d00",
+        "content_sha256": "76f6e752c13ad0739a9be5bfeb754afd59115db0374c02b655e1f8691bbc8a24",
         "kind": "official_document_attribution",
         "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
         "record_date": "2026-12-01",
@@ -626,6 +626,151 @@
         "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660860"
       },
       "explore_signal_count": 0,
+      "guided_carousel": {
+        "author": "chatgpt_editorial_recovery",
+        "caption_context": "O PL 6029/2026 propõe alterações nas Leis 14.620/2023, 11.124/2005 e 15.069/2024. A ementa aborda equipamentos comunitários nos empreendimentos de habitação social. Para avaliar eventual obrigatoriedade, financiamento e manutenção, é preciso consultar o texto e acompanhar a tramitação.",
+        "cards": [
+          {
+            "body": "Imagine morar em um conjunto habitacional com um espaço de cuidado das crianças por perto. Uma proposta na Câmara trata dessa possibilidade.",
+            "evidence_ids": [
+              "E4",
+              "E5"
+            ],
+            "headline": "E se a creche ficasse perto de casa?",
+            "label": "Moradia e cuidado",
+            "role": "hook",
+            "visual": {
+              "kind": "none",
+              "labels": [],
+              "purpose": "Sem elemento adicional; o texto comunica uma ideia."
+            }
+          },
+          {
+            "body": "O PL 6029/2026 trata de equipamentos comunitários de cuidado e convivência nos empreendimentos habitacionais de interesse social.",
+            "evidence_ids": [
+              "E3",
+              "E4",
+              "E5",
+              "S1"
+            ],
+            "headline": "Não é só sobre construir casas.",
+            "label": "O que está em debate",
+            "role": "context",
+            "visual": {
+              "kind": "none",
+              "labels": [],
+              "purpose": "Sem elemento adicional; o texto comunica uma ideia."
+            }
+          },
+          {
+            "body": "A proposta menciona lavanderias coletivas, brinquedotecas, espaços de acolhimento de crianças e creches.",
+            "evidence_ids": [
+              "E3",
+              "E4"
+            ],
+            "headline": "O que entraria nessa estrutura?",
+            "label": "Espaços compartilhados",
+            "role": "mechanism",
+            "visual": {
+              "kind": "comparison",
+              "labels": [
+                "Moradia",
+                "Espaços de cuidado"
+              ],
+              "purpose": "Distingue a unidade de moradia dos equipamentos comunitários citados no projeto."
+            }
+          },
+          {
+            "body": "O projeto propõe alterar três leis federais para tratar desses equipamentos no Minha Casa, Minha Vida e na habitação de interesse social.",
+            "evidence_ids": [
+              "E1",
+              "E2",
+              "E3",
+              "E5"
+            ],
+            "headline": "Como isso entraria nas regras?",
+            "label": "Decisão pública",
+            "role": "policy",
+            "visual": {
+              "kind": "none",
+              "labels": [],
+              "purpose": "Sem elemento adicional; o texto comunica uma ideia."
+            }
+          },
+          {
+            "body": "Se os equipamentos forem instalados, moradores poderiam ter espaços de convivência e cuidado no próprio empreendimento.",
+            "evidence_ids": [
+              "E3",
+              "E4",
+              "E5"
+            ],
+            "headline": "O cuidado poderia ficar mais perto.",
+            "label": "Na vida cotidiana",
+            "role": "consequence",
+            "visual": {
+              "kind": "none",
+              "labels": [],
+              "purpose": "Sem elemento adicional; o texto comunica uma ideia."
+            }
+          },
+          {
+            "body": "O benefício dependeria do funcionamento dos espaços. A ementa não esclarece quem financiaria, administraria ou manteria os equipamentos.",
+            "evidence_ids": [
+              "E3",
+              "E4",
+              "E5"
+            ],
+            "headline": "Construir é suficiente?",
+            "label": "Limites da proposta",
+            "role": "perspective",
+            "visual": {
+              "kind": "comparison",
+              "labels": [
+                "Instalar",
+                "Manter funcionando"
+              ],
+              "purpose": "Contrasta a criação de uma estrutura com a necessidade de seu funcionamento efetivo, sem atribuir posições."
+            }
+          },
+          {
+            "body": "É uma proposta em tramitação. A ementa não comprova que esses espaços já serão instalados.",
+            "evidence_ids": [
+              "S1",
+              "E3",
+              "E5"
+            ],
+            "headline": "A discussão é sobre morar e cuidar.",
+            "label": "Para acompanhar",
+            "role": "closing",
+            "visual": {
+              "kind": "none",
+              "labels": [],
+              "purpose": "Sem elemento adicional; o texto comunica uma ideia."
+            }
+          }
+        ],
+        "counterpoint": {
+          "reason": "O potencial acesso a estruturas de cuidado deve ser distinguido das condições de funcionamento que a ementa não esclarece.",
+          "status": "applicable"
+        },
+        "id": "camara:2660860",
+        "matrix": "cotidiano_politica",
+        "matrix_reason": "Parte de uma situação cotidiana e conecta os espaços comunitários à proposta de habitação social.",
+        "model": "chatgpt",
+        "provenance": {
+          "date": "2026-12-02",
+          "independent_review_required": true,
+          "kind": "owner_requested_editorial_recovery",
+          "provider_run": 46861449954
+        },
+        "publish_allowed": false,
+        "revision": "guided-carousel-v2",
+        "save_cta": "Salve para acompanhar como essa proposta evolui.",
+        "share_cta": "Compartilhe com quem quer entender as regras da habitação social.",
+        "source_sha256": "29d7381616d954f02725d2d6b0d6876592392136615be9964dde7a3f52db5ca8",
+        "version": "4c11a5744640a5"
+      },
+      "guided_rendered_at": "2026-12-03T09:55:51.300883-03:00",
       "id": "camara:2660860",
       "public_url": "https://www.camara.leg.br/propostas-legislativas/2660860",
       "source_name": "Câmara dos Deputados",
@@ -635,7 +780,7 @@
       "status": "ready",
       "summary": "Altera a Lei nº 14.620, de 13 de julho de 2023, a Lei nº 11.124, de 16 de junho de 2005, e a Lei nº 15.069, de 23 de dezembro de 2024, para dispor sobre equipamentos comunitários de cuidado e convivência, como lavanderias coletivas, brinquedotecas, espaços de acolhimento de crianças e creches nos empreendimentos do Programa Minha Casa, Minha Vida e da habitação de interesse social.",
       "summary_hash": "f916b93248a8f8",
-      "template_revision": "premium-editorial-v1",
+      "template_revision": "guided-carousel-v2",
       "title": "PL 6029/2026",
       "topics": [
         "infraestrutura"
