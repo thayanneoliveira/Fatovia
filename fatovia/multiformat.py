@@ -160,6 +160,10 @@ def allowed(state,item,now,policy=None):
     try:
         p=load_policy() if policy is None else policy
         fmt=kind(item)
+        if fmt=="carousel":
+            from .carousel_guided import REVISION as GUIDED, enabled
+            if not enabled(p) or item.get("template_revision")!=GUIDED:
+                return False
         if (blocked_item(state,item,now) or not owner_authorized(item,p) or not transition_authorized(state,now,p) or p["status"] not in ("prepared_guarded", "approved") or p["daily_caps"]!=CAPS or p["max_spend_brl"]!=0
                 or now.astimezone(TZ).date()<date.fromisoformat(p["start_date"]) or not quota(state,now,fmt,item)):
             return False
@@ -170,10 +174,7 @@ def allowed(state,item,now,policy=None):
         if fmt=="carousel":
             # Independent auditor reconstructs actual final card with approved logo, checks live evidence,
             # then binds both the source-content seal and exact rendered bytes.
-            from .premium_carousel import REVISION as PREMIUM
-            from .carousel_guided import REVISION as GUIDED, enabled
-            allowed_revisions={PREMIUM,GUIDED} if enabled(p) else {PREMIUM}
-            if item.get("template_revision") not in allowed_revisions or not approved(item,now):return False
+            if not approved(item,now):return False
             report=json.loads(Path("data/editorial_audit.json").read_text(encoding="utf-8"))
             reviews=[r for r in report["reviews"] if (r["id"],r["version"])==(item["id"],item["version"])]
             return len(reviews)==1 and reviews[0].get("logo_sha256")==logo["sha256"] and reviews[0].get("closing_media_sha256")==inspect_files(item)[-1]

@@ -553,7 +553,7 @@ test("network failure is classified without raw exception",async()=>{
   }finally{globalThis.fetch=original;}
 });
 
-const prodPolicy={status:"approved",max_spend_brl:0,start_date:"2026-11-18",daily_caps:{carousel:4,reel:1},pilot_transition:{authorized:true},owner_per_content_authorization:{decision:"authorized_by_owner_pending_operational_validation",max_spend_brl:0,daily_caps:{carousel:4,reel:1},carousel_ids:[],reel_ids:[],excluded_ids:["camara:9"]},criteria_authorization:{status:"enabled_after_ci",carousel:true},v6_authorization:{status:"enabled_after_ci",owner_profile_approved:true},approved_items:[{id:"reel:next",version:"v",format:"reel"}]};
+const prodPolicy={autonomy_contract:{carousel_narrative:{status:"enabled_after_ci",legacy_fallback:false}},status:"approved",max_spend_brl:0,start_date:"2026-11-18",daily_caps:{carousel:4,reel:1},pilot_transition:{authorized:true},owner_per_content_authorization:{decision:"authorized_by_owner_pending_operational_validation",max_spend_brl:0,daily_caps:{carousel:4,reel:1},carousel_ids:[],reel_ids:[],excluded_ids:["camara:9"]},criteria_authorization:{status:"enabled_after_ci",carousel:true},v6_authorization:{status:"enabled_after_ci",owner_profile_approved:true},approved_items:[{id:"reel:next",version:"v",format:"reel"}]};
 const prodState={published:[],pending:[{id:"camara:8",version:"v",status:"ready",template_revision:PRODUCTION_CAROUSEL_REVISION}],reel_pending:[{id:"reel:next",version:"v",status:"ready",voice:"Algenib",visual_revision:"V6"}]};
 for(const h of [8,11,14,17,20])test("production slot "+h,()=>assert.equal(decideProduction(prodState,prodPolicy,[],new Date(Date.UTC(2026,10,27,h+3,25)),"true").action,"dispatch"));
 test("production min gap and no replay",()=>assert.equal(decideProduction({...prodState,published:[{published_at:"2026-11-27T16:48:00-03:00",format:"reel"}]},prodPolicy,[],new Date("2026-11-27T20:25:00Z"),"true").reason,"minimum_gap"));
@@ -576,21 +576,24 @@ const evidence={schema:1,status:"verified_free_tier",project:"FatoVia-TTS",billi
 test("free evidence and veto",()=>{assert(attestedFreeTier(evidence));assert(!attestedFreeTier(evidence,"false"));assert(!attestedFreeTier({...evidence,status:"revoked"}));assert(!attestedFreeTier({...evidence,billing:"enabled"}));});
 
 // Regression: production follows the exact revision required by Python.
-test("watchdog production template equals publisher renderer revision",()=>{const python=readFileSync(new URL("../fatovia/premium_carousel.py",import.meta.url),"utf8");assert.equal(PRODUCTION_CAROUSEL_REVISION,python.match(/^REVISION\s*=\s*["']([^"']+)["']/m)?.[1]);});
-test("premium recovery when first morning slot was fulfilled",()=>{const now=new Date("2026-11-28T20:25:00Z");const state={...prodState,published:[{id:"camara:old",version:"v",format:"carousel",published_at:"2026-11-28T08:20:31-03:00"}],pending:[{id:"camara:2658959",version:"312e525a513387",status:"ready",template_revision:"premium-editorial-v1"}],reel_pending:[]};assert.equal(decideProduction(state,prodPolicy,[],now,"true").action,"dispatch");});
+test("watchdog production template equals publisher renderer revision",()=>{const python=readFileSync(new URL("../fatovia/carousel_guided.py",import.meta.url),"utf8");assert.equal(PRODUCTION_CAROUSEL_REVISION,python.match(/^REVISION\s*=\s*["']([^"']+)["']/m)?.[1]);});
+test("guided recovery when first morning slot was fulfilled",()=>{const now=new Date("2026-11-28T20:25:00Z");const state={...prodState,published:[{id:"camara:old",version:"v",format:"carousel",published_at:"2026-11-28T08:20:31-03:00"}],pending:[{id:"camara:2658959",version:"312e525a513387",status:"ready",template_revision:PRODUCTION_CAROUSEL_REVISION}],reel_pending:[]};assert.equal(decideProduction(state,prodPolicy,[],now,"true").action,"dispatch");});
 test("production does not recover retired template",()=>assert.equal(decideProduction({...prodState,pending:[{...prodState.pending[0],template_revision:"didactic-v4"}]},prodPolicy,[],new Date("2026-11-28T20:25:00Z"),"true").reason,"no_eligible_candidate"));
 test("authorized civic candidate recovery uses same production template",()=>assert.equal(decideProduction({...prodState,pending:[{...prodState.pending[0],id:"civic:ipca"}]},prodPolicy,[],new Date("2026-11-28T20:25:00Z"),"true").action,"dispatch"));
 
 test("uncertain item reserves original slot, never blocks unrelated item later",()=>{const hold={kind:"uncertain",resolution:null,held_at:"2026-11-29T08:35:00-03:00",transaction:{id:"camara:8",version:"v",format:"carousel",started_at:"2026-11-29T08:20:00-03:00"}};const s={...prodState,publication_holds:[hold],pending:[...prodState.pending,{...prodState.pending[0],id:"camara:123"}]};assert.equal(decideProduction(s,prodPolicy,[],new Date("2026-11-29T14:25:00Z"),"true").action,"dispatch");assert.equal(decideProduction({...s,pending:prodState.pending},prodPolicy,[],new Date("2026-11-29T20:25:00Z"),"true").reason,"no_eligible_candidate");assert.equal(decideProduction(s,prodPolicy,[],new Date("2026-11-29T11:35:00Z"),"true").reason,"slot_already_published");});
 test("failed job with open transaction requests reconciliation only after cooldown",()=>{const s={...prodState,publishing:{id:"camara:8"}};const r=[{status:"completed",event:"workflow_dispatch",conclusion:"failure",created_at:"2026-11-29T11:20:00Z",updated_at:"2026-11-29T11:21:00Z"}];assert.equal(decideProduction(s,prodPolicy,r,new Date("2026-11-29T11:35:00Z"),"true").reason,"transaction_requires_reconciliation");assert.equal(decideProduction(s,prodPolicy,r,new Date("2026-11-29T11:25:00Z"),"true").reason,"recent_attempt_cooldown");});
 
-test("guided carousels enabled independently with legacy continuity and no Reel required",()=>{
- const policy={...prodPolicy,autonomy_contract:{carousel_narrative:{status:"enabled_after_ci"}}};
+test("production uses only guided carousels, without depending on Reel availability",()=>{
  const now=new Date("2026-11-28T11:25:00Z");
- const s={...prodState,reel_pending:[],pending:[{...prodState.pending[0],template_revision:"guided-carousel-v2"}]};
- assert.equal(decideProduction(s,policy,[],now,"true").action,"dispatch");
- assert.equal(decideProduction(s,prodPolicy,[],now,"true").reason,"no_eligible_candidate");
- assert.equal(decideProduction({...prodState,reel_pending:[]},policy,[],now,"true").action,"dispatch");
+ const s={...prodState,reel_pending:[]};
+ const legacy={...s,pending:[{...s.pending[0],template_revision:"premium-editorial-v1"}]};
+ const disabled={...prodPolicy,autonomy_contract:{}};
+ assert.equal(decideProduction(s,prodPolicy,[],now,"true").action,"dispatch");
+ assert.equal(decideProduction(s,disabled,[],now,"true").reason,"no_eligible_candidate");
+ assert.equal(decideProduction(legacy,prodPolicy,[],now,"true").reason,"no_eligible_candidate");
+ assert.equal(decideProduction(legacy,{...prodPolicy,autonomy_contract:{carousel_narrative:{status:"enabled_after_ci",legacy_fallback:true}}},[],now,"true").reason,"no_eligible_candidate");
+ assert.equal(decideProduction({...prodState,pending:legacy.pending},disabled,[],new Date("2026-11-28T17:25:00Z"),"true").action,"dispatch");
 });
 
 import {ADAPTIVE_HANDOFF_REVISION} from "./src/index.mjs";
@@ -603,7 +606,7 @@ test("adaptive handoff is same revision as Python and policy",()=>{
 test("adaptive reel without matching handoff is isolated, carousels still recover",()=>{
   const id="reel:editorial-camara-123",item={...prodState.reel_pending[0],id,script_sha256:"a".repeat(64),manuscript_origin:"adaptive-contextual-v1"};
   const approval={...prodPolicy.approved_items[0],id};
-  const policy={...prodPolicy,autonomy_contract:{adaptive_narrative:{handoff_revision:ADAPTIVE_HANDOFF_REVISION,guided_revision:"guided-narrative-v1",evidence_scheme:"numbered-source-spans-v1",perspective_policy:"contextual-counterpoint-v1"}},approved_items:[approval]};
+  const policy={...prodPolicy,autonomy_contract:{...prodPolicy.autonomy_contract,adaptive_narrative:{handoff_revision:ADAPTIVE_HANDOFF_REVISION,guided_revision:"guided-narrative-v1",evidence_scheme:"numbered-source-spans-v1",perspective_policy:"contextual-counterpoint-v1"}},approved_items:[approval]};
   const s={...prodState,reel_pending:[item]};
   assert.equal(decideProduction(s,policy,[],new Date("2026-11-27T17:25:00Z"),"true").reason,"no_eligible_candidate");
   assert.equal(decideProduction(s,policy,[],new Date("2026-11-27T14:25:00Z"),"true").action,"dispatch");
