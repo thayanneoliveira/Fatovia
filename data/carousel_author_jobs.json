@@ -445,6 +445,281 @@
       ],
       "run_id": "46861449954",
       "status": "completed"
+    },
+    {
+      "day": "2026-12-03",
+      "documents": [
+        {
+          "id": "camara:2661729",
+          "observation": null,
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2661729",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2661729",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-02",
+          "summary": "Altera a Lei nº 14.850, de 2 de maio de 2024, que institui a Política Nacional de Qualidade do Ar, para dispor sobre o conteúdo mínimo do Plano para Episódios Críticos de Poluição do Ar e instituir o Protocolo Nacional de Resposta à Fumaça, e a Lei nº 11.947, de 16 de junho de 2009, para assegurar a alimentação escolar durante a suspensão de aulas em razão de episódio crítico de poluição do ar.",
+          "title": "PL 6082/2026",
+          "version": "26e00dbd3aac00"
+        },
+        {
+          "id": "camara:2660954",
+          "observation": null,
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2660954",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660954",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-01",
+          "summary": "Institui a Lei Infância sem Dívida, estabelece mecanismos de proteção patrimonial e financeira de crianças e adolescentes contra a utilização fraudulenta ou abusiva de seus dados pessoais em operações de crédito e contratações financeiras, dispõe sobre a prevenção de fraudes, a suspensão de cobranças indevidas, a regularização cadastral e a responsabilização dos fornecedores, e dá outras providências.",
+          "title": "PL 6043/2026",
+          "version": "910b247accf2b4"
+        },
+        {
+          "id": "camara:2660889",
+          "observation": null,
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2660889",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660889",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-01",
+          "summary": "Institui o Programa Nacional de Atendimento Integrado às Crianças e aos Adolescentes Vítimas ou Testemunhas de Violência, estabelece os Centros de Atendimento Integrado como instrumentos de sua implementação e dispõe sobre as condições de realização do depoimento especial, de assistência social, de atenção à saúde e de preservação de vestígios nessas unidades.",
+          "title": "PL 6033/2026",
+          "version": "7ad65f9ebeeb44"
+        },
+        {
+          "id": "camara:2661127",
+          "observation": null,
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2661127",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2661127",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-02",
+          "summary": "Altera a Lei Complementar nº 224, de 26 de dezembro de 2025, para excluir determinados incentivos e benefícios fiscais destinados ao financiamento de políticas públicas sociais, culturais, esportivas e de saúde das reduções lineares previstas na legislação.",
+          "title": "PLP 328/2026",
+          "version": "367d9d563e0841"
+        }
+      ],
+      "items": [
+        {
+          "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+          "caption": "O que está previsto nesta proposta?\n\nPL 6082/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-12-02. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2661729\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2661729\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2661729/26e00dbd3aac00/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
+          "cards": [
+            "docs/media/camara-2661729/26e00dbd3aac00/premium-editorial-v1/01.jpg",
+            "docs/media/camara-2661729/26e00dbd3aac00/premium-editorial-v1/02.jpg",
+            "docs/media/camara-2661729/26e00dbd3aac00/premium-editorial-v1/03.jpg",
+            "docs/media/camara-2661729/26e00dbd3aac00/premium-editorial-v1/04.jpg",
+            "docs/media/camara-2661729/26e00dbd3aac00/premium-editorial-v1/05.jpg",
+            "docs/media/camara-2661729/26e00dbd3aac00/premium-editorial-v1/06.jpg",
+            "docs/media/camara-2661729/26e00dbd3aac00/premium-editorial-v1/07.jpg"
+          ],
+          "discovery_source_count": 1,
+          "editorial_score": 65,
+          "evidence": {
+            "checked_at": "2026-12-03T06:55:23.886357-03:00",
+            "claims": [
+              {
+                "basis": "identificacao_da_proposicao",
+                "field": "title"
+              },
+              {
+                "basis": "ementa_oficial_atribuida",
+                "field": "summary"
+              },
+              {
+                "basis": "registro_de_tramitacao",
+                "field": "stage"
+              }
+            ],
+            "content_sha256": "b7c6c7e371d413888fd01ecd34a3ba03513e98acae597102d080958273c7548a",
+            "kind": "official_document_attribution",
+            "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
+            "record_date": "2026-12-02",
+            "schema": 1,
+            "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2661729"
+          },
+          "explore_signal_count": 0,
+          "id": "camara:2661729",
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2661729",
+          "source_name": "Câmara dos Deputados",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2661729",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-02",
+          "status": "ready",
+          "summary": "Altera a Lei nº 14.850, de 2 de maio de 2024, que institui a Política Nacional de Qualidade do Ar, para dispor sobre o conteúdo mínimo do Plano para Episódios Críticos de Poluição do Ar e instituir o Protocolo Nacional de Resposta à Fumaça, e a Lei nº 11.947, de 16 de junho de 2009, para assegurar a alimentação escolar durante a suspensão de aulas em razão de episódio crítico de poluição do ar.",
+          "summary_hash": "98852db4e4a1ae",
+          "template_revision": "premium-editorial-v1",
+          "title": "PL 6082/2026",
+          "topics": [
+            "saude",
+            "educacao"
+          ],
+          "version": "26e00dbd3aac00"
+        },
+        {
+          "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+          "caption": "O que está previsto nesta proposta?\n\nPL 6043/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-12-01. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2660954\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660954\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2660954/910b247accf2b4/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
+          "cards": [
+            "docs/media/camara-2660954/910b247accf2b4/premium-editorial-v1/01.jpg",
+            "docs/media/camara-2660954/910b247accf2b4/premium-editorial-v1/02.jpg",
+            "docs/media/camara-2660954/910b247accf2b4/premium-editorial-v1/03.jpg",
+            "docs/media/camara-2660954/910b247accf2b4/premium-editorial-v1/04.jpg",
+            "docs/media/camara-2660954/910b247accf2b4/premium-editorial-v1/05.jpg",
+            "docs/media/camara-2660954/910b247accf2b4/premium-editorial-v1/06.jpg",
+            "docs/media/camara-2660954/910b247accf2b4/premium-editorial-v1/07.jpg"
+          ],
+          "discovery_source_count": 0,
+          "editorial_score": 65,
+          "evidence": {
+            "checked_at": "2026-12-02T09:38:19.020338-03:00",
+            "claims": [
+              {
+                "basis": "identificacao_da_proposicao",
+                "field": "title"
+              },
+              {
+                "basis": "ementa_oficial_atribuida",
+                "field": "summary"
+              },
+              {
+                "basis": "registro_de_tramitacao",
+                "field": "stage"
+              }
+            ],
+            "content_sha256": "5a414f8d1710bb2c5f850850b31cd963e8baa45ddde85efeddea377964828ba8",
+            "kind": "official_document_attribution",
+            "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
+            "record_date": "2026-12-01",
+            "schema": 1,
+            "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660954"
+          },
+          "explore_signal_count": 0,
+          "id": "camara:2660954",
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2660954",
+          "source_name": "Câmara dos Deputados",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660954",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-01",
+          "status": "ready",
+          "summary": "Institui a Lei Infância sem Dívida, estabelece mecanismos de proteção patrimonial e financeira de crianças e adolescentes contra a utilização fraudulenta ou abusiva de seus dados pessoais em operações de crédito e contratações financeiras, dispõe sobre a prevenção de fraudes, a suspensão de cobranças indevidas, a regularização cadastral e a responsabilização dos fornecedores, e dá outras providências.",
+          "summary_hash": "ac0ceb1f1d755b",
+          "template_revision": "premium-editorial-v1",
+          "title": "PL 6043/2026",
+          "topics": [
+            "saude",
+            "tecnologia"
+          ],
+          "version": "910b247accf2b4"
+        },
+        {
+          "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+          "caption": "O que está previsto nesta proposta?\n\nPL 6033/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-12-01. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2660889\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660889\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2660889/7ad65f9ebeeb44/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
+          "cards": [
+            "docs/media/camara-2660889/7ad65f9ebeeb44/premium-editorial-v1/01.jpg",
+            "docs/media/camara-2660889/7ad65f9ebeeb44/premium-editorial-v1/02.jpg",
+            "docs/media/camara-2660889/7ad65f9ebeeb44/premium-editorial-v1/03.jpg",
+            "docs/media/camara-2660889/7ad65f9ebeeb44/premium-editorial-v1/04.jpg",
+            "docs/media/camara-2660889/7ad65f9ebeeb44/premium-editorial-v1/05.jpg",
+            "docs/media/camara-2660889/7ad65f9ebeeb44/premium-editorial-v1/06.jpg",
+            "docs/media/camara-2660889/7ad65f9ebeeb44/premium-editorial-v1/07.jpg"
+          ],
+          "discovery_source_count": 0,
+          "editorial_score": 65,
+          "evidence": {
+            "checked_at": "2026-12-02T06:02:41.306474-03:00",
+            "claims": [
+              {
+                "basis": "identificacao_da_proposicao",
+                "field": "title"
+              },
+              {
+                "basis": "ementa_oficial_atribuida",
+                "field": "summary"
+              },
+              {
+                "basis": "registro_de_tramitacao",
+                "field": "stage"
+              }
+            ],
+            "content_sha256": "4d5d78f3d4433c8648830c3d1326924ad58d65c94e1f21b2d71f77bbfea43116",
+            "kind": "official_document_attribution",
+            "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
+            "record_date": "2026-12-01",
+            "schema": 1,
+            "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660889"
+          },
+          "explore_signal_count": 0,
+          "id": "camara:2660889",
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2660889",
+          "source_name": "Câmara dos Deputados",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660889",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-01",
+          "status": "ready",
+          "summary": "Institui o Programa Nacional de Atendimento Integrado às Crianças e aos Adolescentes Vítimas ou Testemunhas de Violência, estabelece os Centros de Atendimento Integrado como instrumentos de sua implementação e dispõe sobre as condições de realização do depoimento especial, de assistência social, de atenção à saúde e de preservação de vestígios nessas unidades.",
+          "summary_hash": "24c0473a6363a5",
+          "template_revision": "premium-editorial-v1",
+          "title": "PL 6033/2026",
+          "topics": [
+            "saude",
+            "seguranca"
+          ],
+          "version": "7ad65f9ebeeb44"
+        },
+        {
+          "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+          "caption": "O que está previsto nesta proposta?\n\nPLP 328/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-12-02. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2661127\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2661127\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2661127/367d9d563e0841/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
+          "cards": [
+            "docs/media/camara-2661127/367d9d563e0841/premium-editorial-v1/01.jpg",
+            "docs/media/camara-2661127/367d9d563e0841/premium-editorial-v1/02.jpg",
+            "docs/media/camara-2661127/367d9d563e0841/premium-editorial-v1/03.jpg",
+            "docs/media/camara-2661127/367d9d563e0841/premium-editorial-v1/04.jpg",
+            "docs/media/camara-2661127/367d9d563e0841/premium-editorial-v1/05.jpg",
+            "docs/media/camara-2661127/367d9d563e0841/premium-editorial-v1/06.jpg",
+            "docs/media/camara-2661127/367d9d563e0841/premium-editorial-v1/07.jpg"
+          ],
+          "discovery_source_count": 0,
+          "editorial_score": 65,
+          "evidence": {
+            "checked_at": "2026-12-02T17:41:36.522129-03:00",
+            "claims": [
+              {
+                "basis": "identificacao_da_proposicao",
+                "field": "title"
+              },
+              {
+                "basis": "ementa_oficial_atribuida",
+                "field": "summary"
+              },
+              {
+                "basis": "registro_de_tramitacao",
+                "field": "stage"
+              }
+            ],
+            "content_sha256": "b3e26058b66690509556b5f54a274cea1e3ad0cee9e0372ba4704438aaa88dc5",
+            "kind": "official_document_attribution",
+            "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
+            "record_date": "2026-12-02",
+            "schema": 1,
+            "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2661127"
+          },
+          "explore_signal_count": 0,
+          "id": "camara:2661127",
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2661127",
+          "source_name": "Câmara dos Deputados",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2661127",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-02",
+          "status": "ready",
+          "summary": "Altera a Lei Complementar nº 224, de 26 de dezembro de 2025, para excluir determinados incentivos e benefícios fiscais destinados ao financiamento de políticas públicas sociais, culturais, esportivas e de saúde das reduções lineares previstas na legislação.",
+          "summary_hash": "7d9992c83b40c8",
+          "template_revision": "premium-editorial-v1",
+          "title": "PLP 328/2026",
+          "topics": [
+            "saude"
+          ],
+          "version": "367d9d563e0841"
+        }
+      ],
+      "max_calls": 1,
+      "model": "gemini-3.5-flash-lite",
+      "publish_allowed": false,
+      "run_id": "47110105288",
+      "status": "reserved"
     }
   ]
 }
