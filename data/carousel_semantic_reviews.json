@@ -588,6 +588,402 @@
           "reason": "Fecha com chamadas genéricas sem explicar a diferença central entre preservar um incentivo e garantir o financiamento de um projeto."
         }
       ]
+    },
+    {
+      "id": "camara:2660956",
+      "version": "b5fcd74c2736e2",
+      "draft_sha256": "81d12cb7b7b51b0e28824f198276f6077f78ef46f427a271794e6ebd0ba233f4",
+      "source_sha256": "5b912ac1ef47b8ce13549c2af2aff1e1534b35252c2e8079809ed469e9c6c25b",
+      "reviewer": "fatovia_supervisor",
+      "checked_at": "2026-12-04T14:22:33.164162+00:00",
+      "publish_allowed": false,
+      "artifact_id": 15823332861,
+      "contract": "carousel-semantic-v1",
+      "criteria": {
+        "factual_accuracy": {
+          "decision": "approved",
+          "quote": "Acompanhar seria uma escolha.",
+          "reason": "O artigo segundo torna facultativa a participação e preserva o direito ao acompanhamento."
+        },
+        "neutrality": {
+          "decision": "approved",
+          "quote": "E se você não tiver acompanhante?",
+          "reason": "A internação desacompanhada é uma hipótese expressa, não uma alegação de que assistência seja negada hoje."
+        },
+        "continuity": {
+          "decision": "approved",
+          "quote": "Sem acompanhante, haveria assistência?",
+          "reason": "O artigo terceiro veda condicionar a assistência à presença de acompanhante."
+        },
+        "clarity": {
+          "decision": "approved",
+          "quote": "Acompanhar não é prestar assistência.",
+          "reason": "Artigo terceiro distingue auxílio voluntário e transferência compulsória de responsabilidades; o contraste esclarece o mecanismo."
+        },
+        "one_idea_per_card": {
+          "decision": "approved",
+          "quote": "O que o texto pretende proteger?",
+          "reason": "Cada página trata uma função narrativa; a enumeração de medidas permanece no mesmo ponto temático."
+        },
+        "contextual_counterpoint": {
+          "decision": "approved",
+          "quote": "E na prática, como seria o cuidado?",
+          "reason": "O card limita a ressalva à ementa e pergunta como as unidades organizariam recursos, sem adivinhar custo nem consequência.",
+          "applicability": "applicable"
+        },
+        "visual_relevance": {
+          "decision": "approved",
+          "quote": "Acompanhar não é prestar assistência.",
+          "reason": "O contraste explica a distinção apresentada, ou não há diagrama sem função quando o texto é suficiente."
+        },
+        "closing": {
+          "decision": "approved",
+          "quote": "Presença voluntária, cuidado contínuo.",
+          "reason": "A síntese recapitula o caso e é seguida de aviso explícito de que a proposta não é regra vigente."
+        }
+      },
+      "cards": [
+        {
+          "card": 1,
+          "decision": "approved",
+          "quote": "E se você não tiver acompanhante?",
+          "reason": "A internação desacompanhada é uma hipótese expressa, não uma alegação de que assistência seja negada hoje."
+        },
+        {
+          "card": 2,
+          "decision": "approved",
+          "quote": "Acompanhar seria uma escolha.",
+          "reason": "O artigo segundo torna facultativa a participação e preserva o direito ao acompanhamento."
+        },
+        {
+          "card": 3,
+          "decision": "approved",
+          "quote": "Sem acompanhante, haveria assistência?",
+          "reason": "O artigo terceiro veda condicionar a assistência à presença de acompanhante."
+        },
+        {
+          "card": 4,
+          "decision": "approved",
+          "quote": "Acompanhar não é prestar assistência.",
+          "reason": "Artigo terceiro distingue auxílio voluntário e transferência compulsória de responsabilidades; o contraste esclarece o mecanismo."
+        },
+        {
+          "card": 5,
+          "decision": "approved",
+          "quote": "O que o texto pretende proteger?",
+          "reason": "Os artigos quarto a sexto tratam de continuidade, medidas de proteção e responsabilidade dos estabelecimentos."
+        },
+        {
+          "card": 6,
+          "decision": "approved",
+          "quote": "E na prática, como seria o cuidado?",
+          "reason": "O card limita a ressalva à ementa e pergunta como as unidades organizariam recursos, sem adivinhar custo nem consequência."
+        },
+        {
+          "card": 7,
+          "decision": "approved",
+          "quote": "Presença voluntária, cuidado contínuo.",
+          "reason": "A síntese recapitula o caso e é seguida de aviso explícito de que a proposta não é regra vigente."
+        }
+      ],
+      "decision": "approved"
+    },
+    {
+      "id": "camara:2660889",
+      "version": "7ad65f9ebeeb44",
+      "draft_sha256": "97b0f82874d853686d925e9974af8635714185d7fcefad2d525f823640898d0c",
+      "source_sha256": "d18566c721a5128a6f793c757a4d94be84fc683a89326baa56801f044a8bc3ce",
+      "reviewer": "fatovia_supervisor",
+      "checked_at": "2026-12-04T14:22:33.164162+00:00",
+      "publish_allowed": false,
+      "artifact_id": 15823332861,
+      "contract": "carousel-semantic-v1",
+      "criteria": {
+        "factual_accuracy": {
+          "decision": "rejected",
+          "quote": "Como funciona o suporte atual?",
+          "reason": "Diz que atendimento hoje é muitas vezes disperso, frequência não demonstrada pelo material utilizado."
+        },
+        "neutrality": {
+          "decision": "rejected",
+          "quote": "E se o acolhimento fosse integrado?",
+          "reason": "A abertura trata a passagem por vários órgãos como necessária, sem base para a generalização no pacote."
+        },
+        "continuity": {
+          "decision": "approved",
+          "quote": "O que propõe o programa?",
+          "reason": "O projeto prevê criar o programa e usar centros integrados como instrumentos para implementá-lo."
+        },
+        "clarity": {
+          "decision": "approved",
+          "quote": "O que abrange o atendimento?",
+          "reason": "Depoimento, assistência, saúde e preservação de vestígios correspondem às disposições citadas no registro."
+        },
+        "one_idea_per_card": {
+          "decision": "approved",
+          "quote": "O que muda na prática?",
+          "reason": "Cada página trata uma função narrativa; a enumeração de medidas permanece no mesmo ponto temático."
+        },
+        "contextual_counterpoint": {
+          "decision": "rejected",
+          "quote": "Quais os limites da lei?",
+          "reason": "A pergunta chama de lei um projeto e não explicita se a descrição da lacuna se refere só à ementa.",
+          "applicability": "not_applicable"
+        },
+        "visual_relevance": {
+          "decision": "approved",
+          "quote": "O que abrange o atendimento?",
+          "reason": "O contraste explica a distinção apresentada, ou não há diagrama sem função quando o texto é suficiente."
+        },
+        "closing": {
+          "decision": "rejected",
+          "quote": "Acolhimento unificado para jovens",
+          "reason": "O fechamento e a legenda dão impressão de diretrizes já disponíveis sem manter a condicional."
+        }
+      },
+      "cards": [
+        {
+          "card": 1,
+          "decision": "rejected",
+          "quote": "E se o acolhimento fosse integrado?",
+          "reason": "A abertura trata a passagem por vários órgãos como necessária, sem base para a generalização no pacote."
+        },
+        {
+          "card": 2,
+          "decision": "rejected",
+          "quote": "Como funciona o suporte atual?",
+          "reason": "Diz que atendimento hoje é muitas vezes disperso, frequência não demonstrada pelo material utilizado."
+        },
+        {
+          "card": 3,
+          "decision": "approved",
+          "quote": "O que propõe o programa?",
+          "reason": "O projeto prevê criar o programa e usar centros integrados como instrumentos para implementá-lo."
+        },
+        {
+          "card": 4,
+          "decision": "approved",
+          "quote": "O que abrange o atendimento?",
+          "reason": "Depoimento, assistência, saúde e preservação de vestígios correspondem às disposições citadas no registro."
+        },
+        {
+          "card": 5,
+          "decision": "rejected",
+          "quote": "O que muda na prática?",
+          "reason": "“Diligências legais necessários” é mais amplo do que a enumeração documentada no recorte."
+        },
+        {
+          "card": 6,
+          "decision": "rejected",
+          "quote": "Quais os limites da lei?",
+          "reason": "A pergunta chama de lei um projeto e não explicita se a descrição da lacuna se refere só à ementa."
+        },
+        {
+          "card": 7,
+          "decision": "rejected",
+          "quote": "Acolhimento unificado para jovens",
+          "reason": "O fechamento e a legenda dão impressão de diretrizes já disponíveis sem manter a condicional."
+        }
+      ],
+      "decision": "rejected"
+    },
+    {
+      "id": "camara:2660954",
+      "version": "910b247accf2b4",
+      "draft_sha256": "cc5c5556325e65e9e0405b9b2cfbf6aab9af0ce26abac554196895154ee38e22",
+      "source_sha256": "60b49202d71f2dc0a6177449458b6322347e3cc80c8b05adf0e02500a2b704e9",
+      "reviewer": "fatovia_supervisor",
+      "checked_at": "2026-12-04T14:22:33.164162+00:00",
+      "publish_allowed": false,
+      "artifact_id": 15823332861,
+      "contract": "carousel-semantic-v1",
+      "criteria": {
+        "factual_accuracy": {
+          "decision": "rejected",
+          "quote": "Como ocorrem esses abusos?",
+          "reason": "Um registro negativo é possível, mas a frase apresenta o efeito de forma universal sem condição."
+        },
+        "neutrality": {
+          "decision": "rejected",
+          "quote": "E se usassem o CPF de uma criança?",
+          "reason": "O corpo transforma a hipótese numa consequência automática: nem toda contratação indevida é descoberta pela família."
+        },
+        "continuity": {
+          "decision": "approved",
+          "quote": "O que o projeto cria?",
+          "reason": "O projeto tem nome e finalidade patrimonial e financeira confirmados no texto oficial."
+        },
+        "clarity": {
+          "decision": "approved",
+          "quote": "Quais as frentes da norma?",
+          "reason": "As linhas de prevenção, suspensão, regularização e responsabilização constam da ementa."
+        },
+        "one_idea_per_card": {
+          "decision": "approved",
+          "quote": "O que muda para as empresas?",
+          "reason": "Cada página trata uma função narrativa; a enumeração de medidas permanece no mesmo ponto temático."
+        },
+        "contextual_counterpoint": {
+          "decision": "rejected",
+          "quote": "O que a norma omite?",
+          "reason": "A íntegra prevê procedimento e prazos. Dizer que a norma omite prazos induz erro mesmo com a menção posterior à ementa.",
+          "applicability": "not_applicable"
+        },
+        "visual_relevance": {
+          "decision": "approved",
+          "quote": "Quais as frentes da norma?",
+          "reason": "O contraste explica a distinção apresentada, ou não há diagrama sem função quando o texto é suficiente."
+        },
+        "closing": {
+          "decision": "rejected",
+          "quote": "Proteção financeira para menores",
+          "reason": "A legenda diz que o PL institui a lei, e o fechamento não distingue as travas propostas de regra já vigente."
+        }
+      },
+      "cards": [
+        {
+          "card": 1,
+          "decision": "rejected",
+          "quote": "E se usassem o CPF de uma criança?",
+          "reason": "O corpo transforma a hipótese numa consequência automática: nem toda contratação indevida é descoberta pela família."
+        },
+        {
+          "card": 2,
+          "decision": "rejected",
+          "quote": "Como ocorrem esses abusos?",
+          "reason": "Um registro negativo é possível, mas a frase apresenta o efeito de forma universal sem condição."
+        },
+        {
+          "card": 3,
+          "decision": "approved",
+          "quote": "O que o projeto cria?",
+          "reason": "O projeto tem nome e finalidade patrimonial e financeira confirmados no texto oficial."
+        },
+        {
+          "card": 4,
+          "decision": "approved",
+          "quote": "Quais as frentes da norma?",
+          "reason": "As linhas de prevenção, suspensão, regularização e responsabilização constam da ementa."
+        },
+        {
+          "card": 5,
+          "decision": "approved",
+          "quote": "O que muda para as empresas?",
+          "reason": "A responsabilização é apresentada condicionada à aprovação e se mantém no recorte de fraudes."
+        },
+        {
+          "card": 6,
+          "decision": "rejected",
+          "quote": "O que a norma omite?",
+          "reason": "A íntegra prevê procedimento e prazos. Dizer que a norma omite prazos induz erro mesmo com a menção posterior à ementa."
+        },
+        {
+          "card": 7,
+          "decision": "rejected",
+          "quote": "Proteção financeira para menores",
+          "reason": "A legenda diz que o PL institui a lei, e o fechamento não distingue as travas propostas de regra já vigente."
+        }
+      ],
+      "decision": "rejected"
+    },
+    {
+      "id": "camara:2661729",
+      "version": "26e00dbd3aac00",
+      "draft_sha256": "3b31b039976d2d38df8b3201be8802ee82faa875bc3c050c8ab367044dde15c2",
+      "source_sha256": "4c8124920588c9a61cac1e06a503dbd700d871e61b0aaab9888adf2329959e7d",
+      "reviewer": "fatovia_supervisor",
+      "checked_at": "2026-12-04T14:22:33.164162+00:00",
+      "publish_allowed": false,
+      "artifact_id": 15823332861,
+      "contract": "carousel-semantic-v1",
+      "criteria": {
+        "factual_accuracy": {
+          "decision": "rejected",
+          "quote": "O que diz a lei atual?",
+          "reason": "Nome da política contém erro de português em “Air”. A afirmação sobre ausência de protocolos atuais não é sustentada pela ementa."
+        },
+        "neutrality": {
+          "decision": "rejected",
+          "quote": "E se a escola fechasse por fumaça?",
+          "reason": "A suspensão automática das aulas em nível crítico e a frequência sugerida não estão demonstradas no material."
+        },
+        "continuity": {
+          "decision": "approved",
+          "quote": "Como o projeto atua?",
+          "reason": "O projeto prevê protocolo nacional de resposta à fumaça e conteúdo mínimo para planos de episódios críticos."
+        },
+        "clarity": {
+          "decision": "approved",
+          "quote": "Como fica a merenda?",
+          "reason": "A alimentação escolar durante a suspensão por episódio crítico é previsão expressa."
+        },
+        "one_idea_per_card": {
+          "decision": "approved",
+          "quote": "O que a mudança garante?",
+          "reason": "Cada página trata uma função narrativa; a enumeração de medidas permanece no mesmo ponto temático."
+        },
+        "contextual_counterpoint": {
+          "decision": "approved",
+          "quote": "O que a regra não diz?",
+          "reason": "O recorte descreve a previsão e não inventa uma logística que não consta da ementa.",
+          "applicability": "not_applicable"
+        },
+        "visual_relevance": {
+          "decision": "approved",
+          "quote": "Como fica a merenda?",
+          "reason": "O contraste explica a distinção apresentada, ou não há diagrama sem função quando o texto é suficiente."
+        },
+        "closing": {
+          "decision": "rejected",
+          "quote": "Proteção em dias críticos",
+          "reason": "O fecho e a legenda falam em garantia vigente sem retomar que o texto em tramitação apenas propõe a medida."
+        }
+      },
+      "cards": [
+        {
+          "card": 1,
+          "decision": "rejected",
+          "quote": "E se a escola fechasse por fumaça?",
+          "reason": "A suspensão automática das aulas em nível crítico e a frequência sugerida não estão demonstradas no material."
+        },
+        {
+          "card": 2,
+          "decision": "rejected",
+          "quote": "O que diz a lei atual?",
+          "reason": "Nome da política contém erro de português em “Air”. A afirmação sobre ausência de protocolos atuais não é sustentada pela ementa."
+        },
+        {
+          "card": 3,
+          "decision": "approved",
+          "quote": "Como o projeto atua?",
+          "reason": "O projeto prevê protocolo nacional de resposta à fumaça e conteúdo mínimo para planos de episódios críticos."
+        },
+        {
+          "card": 4,
+          "decision": "approved",
+          "quote": "Como fica a merenda?",
+          "reason": "A alimentação escolar durante a suspensão por episódio crítico é previsão expressa."
+        },
+        {
+          "card": 5,
+          "decision": "approved",
+          "quote": "O que a mudança garante?",
+          "reason": "O card usa a condição de aprovação e vincula o direito à suspensão das aulas por poluição."
+        },
+        {
+          "card": 6,
+          "decision": "approved",
+          "quote": "O que a regra não diz?",
+          "reason": "O recorte descreve a previsão e não inventa uma logística que não consta da ementa."
+        },
+        {
+          "card": 7,
+          "decision": "rejected",
+          "quote": "Proteção em dias críticos",
+          "reason": "O fecho e a legenda falam em garantia vigente sem retomar que o texto em tramitação apenas propõe a medida."
+        }
+      ],
+      "decision": "rejected"
     }
   ]
 }

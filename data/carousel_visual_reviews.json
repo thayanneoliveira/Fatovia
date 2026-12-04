@@ -340,6 +340,350 @@
           "reason": "Título, corpo, chamadas de ação e fonte são distinguíveis e têm espaço suficiente."
         }
       ]
+    },
+    {
+      "id": "camara:2660956",
+      "version": "b5fcd74c2736e2",
+      "draft_sha256": "81d12cb7b7b51b0e28824f198276f6077f78ef46f427a271794e6ebd0ba233f4",
+      "source_sha256": "5b912ac1ef47b8ce13549c2af2aff1e1534b35252c2e8079809ed469e9c6c25b",
+      "reviewer": "fatovia_supervisor",
+      "checked_at": "2026-12-04T14:22:33.164162+00:00",
+      "publish_allowed": false,
+      "artifact_id": 15823332861,
+      "contract": "carousel-visual-v1",
+      "card_sha256": [
+        "c58519483aee64f7a7492f39521397a3316f6521471b330410f13f76b22ef04f",
+        "861fdf8c9258dbff93e0d8efc47b7cac11c63b670e3c10dea8510e34fbfaa0ff",
+        "5b1147a6add69062ea45733692d3ff4d7305f77ed4030168119186e47aa5875e",
+        "72e2c49e0b254c3bb7dfaf9b0772f6bdf3a7f7a297a3254e03fd82b9f19229c1",
+        "2648f056d8bb4d4996d6bb5789f4b32e64617a8031b565ca165dba385d2e43e4",
+        "0d2c61ab557ecc13c62130ea804a7119ed1897a3b93d6e4d43fbce1903592645",
+        "636d1d38fe0bd93654d5f296c81d4a853201e2a843634da74542e61c832bcebb"
+      ],
+      "cards": [
+        {
+          "card": 1,
+          "sha256": "c58519483aee64f7a7492f39521397a3316f6521471b330410f13f76b22ef04f",
+          "complete_text": true,
+          "legible": true,
+          "no_overlap": true,
+          "explanatory_visual": true,
+          "reason": "Abertura legível, sem colisão entre fio, título, corpo ou margem."
+        },
+        {
+          "card": 2,
+          "sha256": "861fdf8c9258dbff93e0d8efc47b7cac11c63b670e3c10dea8510e34fbfaa0ff",
+          "complete_text": true,
+          "legible": true,
+          "no_overlap": true,
+          "explanatory_visual": true,
+          "reason": "Título e parágrafo aparecem completos com contraste e hierarquia."
+        },
+        {
+          "card": 3,
+          "sha256": "5b1147a6add69062ea45733692d3ff4d7305f77ed4030168119186e47aa5875e",
+          "complete_text": true,
+          "legible": true,
+          "no_overlap": true,
+          "explanatory_visual": true,
+          "reason": "O título e o corpo ficam em regiões próprias, sem sobreposição."
+        },
+        {
+          "card": 4,
+          "sha256": "72e2c49e0b254c3bb7dfaf9b0772f6bdf3a7f7a297a3254e03fd82b9f19229c1",
+          "complete_text": true,
+          "legible": true,
+          "no_overlap": true,
+          "explanatory_visual": true,
+          "reason": "As caixas Acompanhar e Prestar assistência estão claras e iluminam a diferença sem ocupar a área de texto."
+        },
+        {
+          "card": 5,
+          "sha256": "2648f056d8bb4d4996d6bb5789f4b32e64617a8031b565ca165dba385d2e43e4",
+          "complete_text": true,
+          "legible": true,
+          "no_overlap": true,
+          "explanatory_visual": true,
+          "reason": "As linhas finais permanecem na área útil e sem cortes."
+        },
+        {
+          "card": 6,
+          "sha256": "0d2c61ab557ecc13c62130ea804a7119ed1897a3b93d6e4d43fbce1903592645",
+          "complete_text": true,
+          "legible": true,
+          "no_overlap": true,
+          "explanatory_visual": true,
+          "reason": "Pergunta e explicação continuam legíveis sem bordas cortadas."
+        },
+        {
+          "card": 7,
+          "sha256": "636d1d38fe0bd93654d5f296c81d4a853201e2a843634da74542e61c832bcebb",
+          "complete_text": true,
+          "legible": true,
+          "no_overlap": true,
+          "explanatory_visual": true,
+          "reason": "Título, corpo, chamadas e fonte aparecem inteiros e separados."
+        }
+      ],
+      "decision": "approved"
+    },
+    {
+      "id": "camara:2660889",
+      "version": "7ad65f9ebeeb44",
+      "draft_sha256": "97b0f82874d853686d925e9974af8635714185d7fcefad2d525f823640898d0c",
+      "source_sha256": "d18566c721a5128a6f793c757a4d94be84fc683a89326baa56801f044a8bc3ce",
+      "reviewer": "fatovia_supervisor",
+      "checked_at": "2026-12-04T14:22:33.164162+00:00",
+      "publish_allowed": false,
+      "artifact_id": 15823332861,
+      "contract": "carousel-visual-v1",
+      "card_sha256": [
+        "9ea1fbd418bccb11d47fabc691a09f315a65fd9aaa7cd6626f222b05d9d3a6eb",
+        "77dfc1a8bb5ae4f75fee6bc1013c476e0647b3e78819853e724be5b9c7e49e72",
+        "8e9975041dbd4a85ac9bb2c6b4646b84edbe91e118117602fd4e364f8ddf620d",
+        "50ecbff407c80e414ca9dd00375cace06a82bd7e4bcb02af081d7c84f01474fe",
+        "ab62594857dd38ffbef9de3ca195d5aeba1350a014c1c926c4de469b638bb8cf",
+        "f828a5994c6f8dfc18c407427fc0f9ca5093bab7cbf571f7ceacef8c1779b6ce",
+        "b1228f8d911d48bcc85dadc6877a77d660372c336ed57ec8cc7c1afa291adbf6"
+      ],
+      "cards": [
+        {
+          "card": 1,
+          "sha256": "9ea1fbd418bccb11d47fabc691a09f315a65fd9aaa7cd6626f222b05d9d3a6eb",
+          "complete_text": true,
+          "legible": true,
+          "no_overlap": true,
+          "explanatory_visual": true,
+          "reason": "Abertura legível, sem colisão entre fio, título, corpo ou margem."
+        },
+        {
+          "card": 2,
+          "sha256": "77dfc1a8bb5ae4f75fee6bc1013c476e0647b3e78819853e724be5b9c7e49e72",
+          "complete_text": true,
+          "legible": true,
+          "no_overlap": true,
+          "explanatory_visual": true,
+          "reason": "Título e parágrafo aparecem completos com contraste e hierarquia."
+        },
+        {
+          "card": 3,
+          "sha256": "8e9975041dbd4a85ac9bb2c6b4646b84edbe91e118117602fd4e364f8ddf620d",
+          "complete_text": true,
+          "legible": true,
+          "no_overlap": true,
+          "explanatory_visual": true,
+          "reason": "O título e o corpo ficam em regiões próprias, sem sobreposição."
+        },
+        {
+          "card": 4,
+          "sha256": "50ecbff407c80e414ca9dd00375cace06a82bd7e4bcb02af081d7c84f01474fe",
+          "complete_text": true,
+          "legible": true,
+          "no_overlap": true,
+          "explanatory_visual": true,
+          "reason": "Texto tem linhas íntegros, sem corte; contraste diferencia os elementos."
+        },
+        {
+          "card": 5,
+          "sha256": "ab62594857dd38ffbef9de3ca195d5aeba1350a014c1c926c4de469b638bb8cf",
+          "complete_text": true,
+          "legible": true,
+          "no_overlap": true,
+          "explanatory_visual": true,
+          "reason": "As linhas finais permanecem na área útil e sem cortes."
+        },
+        {
+          "card": 6,
+          "sha256": "f828a5994c6f8dfc18c407427fc0f9ca5093bab7cbf571f7ceacef8c1779b6ce",
+          "complete_text": true,
+          "legible": true,
+          "no_overlap": true,
+          "explanatory_visual": true,
+          "reason": "Pergunta e explicação continuam legíveis sem bordas cortadas."
+        },
+        {
+          "card": 7,
+          "sha256": "b1228f8d911d48bcc85dadc6877a77d660372c336ed57ec8cc7c1afa291adbf6",
+          "complete_text": true,
+          "legible": true,
+          "no_overlap": true,
+          "explanatory_visual": true,
+          "reason": "Título, corpo, chamadas e fonte aparecem inteiros e separados."
+        }
+      ],
+      "decision": "approved"
+    },
+    {
+      "id": "camara:2660954",
+      "version": "910b247accf2b4",
+      "draft_sha256": "cc5c5556325e65e9e0405b9b2cfbf6aab9af0ce26abac554196895154ee38e22",
+      "source_sha256": "60b49202d71f2dc0a6177449458b6322347e3cc80c8b05adf0e02500a2b704e9",
+      "reviewer": "fatovia_supervisor",
+      "checked_at": "2026-12-04T14:22:33.164162+00:00",
+      "publish_allowed": false,
+      "artifact_id": 15823332861,
+      "contract": "carousel-visual-v1",
+      "card_sha256": [
+        "92a004d785dfc1101610d57541b586c1c64d9604df0257b000e6f00f567660d9",
+        "36aaaffd5aff45a9d3005389a664cfe5e934409bead0196a4c414a39f6b8bf57",
+        "310e329d7acff0eaf88603b8ea2fcf0c381750a8310629d347def97a68f43051",
+        "6988570d828c85a9c57b3dc51cdb69c47649ae96c2e03549d6161c4888dbb306",
+        "22ebe4e62978adc96d4d6349490894ec0c9b251ce1e1805b694ad4ce64f52d49",
+        "425965f9676d60eb6b247082becb2dcdf375da290abb0803e5822fb37d95e389",
+        "224bb6e12e4ff35d8f74ca59907a09edbbcf8d24699fcd9b681abc93cc7ebafb"
+      ],
+      "cards": [
+        {
+          "card": 1,
+          "sha256": "92a004d785dfc1101610d57541b586c1c64d9604df0257b000e6f00f567660d9",
+          "complete_text": true,
+          "legible": true,
+          "no_overlap": true,
+          "explanatory_visual": true,
+          "reason": "Abertura legível, sem colisão entre fio, título, corpo ou margem."
+        },
+        {
+          "card": 2,
+          "sha256": "36aaaffd5aff45a9d3005389a664cfe5e934409bead0196a4c414a39f6b8bf57",
+          "complete_text": true,
+          "legible": true,
+          "no_overlap": true,
+          "explanatory_visual": true,
+          "reason": "Título e parágrafo aparecem completos com contraste e hierarquia."
+        },
+        {
+          "card": 3,
+          "sha256": "310e329d7acff0eaf88603b8ea2fcf0c381750a8310629d347def97a68f43051",
+          "complete_text": true,
+          "legible": true,
+          "no_overlap": true,
+          "explanatory_visual": true,
+          "reason": "O título e o corpo ficam em regiões próprias, sem sobreposição."
+        },
+        {
+          "card": 4,
+          "sha256": "6988570d828c85a9c57b3dc51cdb69c47649ae96c2e03549d6161c4888dbb306",
+          "complete_text": true,
+          "legible": true,
+          "no_overlap": true,
+          "explanatory_visual": true,
+          "reason": "Texto tem linhas íntegros, sem corte; contraste diferencia os elementos."
+        },
+        {
+          "card": 5,
+          "sha256": "22ebe4e62978adc96d4d6349490894ec0c9b251ce1e1805b694ad4ce64f52d49",
+          "complete_text": true,
+          "legible": true,
+          "no_overlap": true,
+          "explanatory_visual": true,
+          "reason": "As linhas finais permanecem na área útil e sem cortes."
+        },
+        {
+          "card": 6,
+          "sha256": "425965f9676d60eb6b247082becb2dcdf375da290abb0803e5822fb37d95e389",
+          "complete_text": true,
+          "legible": true,
+          "no_overlap": true,
+          "explanatory_visual": true,
+          "reason": "Pergunta e explicação continuam legíveis sem bordas cortadas."
+        },
+        {
+          "card": 7,
+          "sha256": "224bb6e12e4ff35d8f74ca59907a09edbbcf8d24699fcd9b681abc93cc7ebafb",
+          "complete_text": true,
+          "legible": true,
+          "no_overlap": true,
+          "explanatory_visual": true,
+          "reason": "Título, corpo, chamadas e fonte aparecem inteiros e separados."
+        }
+      ],
+      "decision": "approved"
+    },
+    {
+      "id": "camara:2661729",
+      "version": "26e00dbd3aac00",
+      "draft_sha256": "3b31b039976d2d38df8b3201be8802ee82faa875bc3c050c8ab367044dde15c2",
+      "source_sha256": "4c8124920588c9a61cac1e06a503dbd700d871e61b0aaab9888adf2329959e7d",
+      "reviewer": "fatovia_supervisor",
+      "checked_at": "2026-12-04T14:22:33.164162+00:00",
+      "publish_allowed": false,
+      "artifact_id": 15823332861,
+      "contract": "carousel-visual-v1",
+      "card_sha256": [
+        "3289ce85ac5ad28b1a0f682fd12828a16e486a99c29f5bd55e755f6769f6917a",
+        "2a773befbc92ff0231cd33c959f7bffd8318d5b0911f88d6c5fb606b6da1827f",
+        "be6bfdaf422c34fb21df1bf43c79bfb0b82f49e64410cc8bcdc13e170d1b6b79",
+        "dfeaa0694344244b02019f2895f9d8ddd813b2333b3449c6a00537f2576cbf95",
+        "290b6a0cd88ba2fb0c0b80cbdcf171423f962da756af9ccc9f189cf30dde2eb8",
+        "36e9d6fb03a16a7457be10dff7713b180fe6e84f0d3cade4c951c79039a6b83d",
+        "0c009bfd103a04cd56d78ad38092261c947b251e219f94da4376eaf2cf3a2903"
+      ],
+      "cards": [
+        {
+          "card": 1,
+          "sha256": "3289ce85ac5ad28b1a0f682fd12828a16e486a99c29f5bd55e755f6769f6917a",
+          "complete_text": true,
+          "legible": true,
+          "no_overlap": true,
+          "explanatory_visual": true,
+          "reason": "Abertura legível, sem colisão entre fio, título, corpo ou margem."
+        },
+        {
+          "card": 2,
+          "sha256": "2a773befbc92ff0231cd33c959f7bffd8318d5b0911f88d6c5fb606b6da1827f",
+          "complete_text": true,
+          "legible": true,
+          "no_overlap": true,
+          "explanatory_visual": true,
+          "reason": "Título e parágrafo aparecem completos com contraste e hierarquia."
+        },
+        {
+          "card": 3,
+          "sha256": "be6bfdaf422c34fb21df1bf43c79bfb0b82f49e64410cc8bcdc13e170d1b6b79",
+          "complete_text": true,
+          "legible": true,
+          "no_overlap": true,
+          "explanatory_visual": true,
+          "reason": "O título e o corpo ficam em regiões próprias, sem sobreposição."
+        },
+        {
+          "card": 4,
+          "sha256": "dfeaa0694344244b02019f2895f9d8ddd813b2333b3449c6a00537f2576cbf95",
+          "complete_text": true,
+          "legible": true,
+          "no_overlap": true,
+          "explanatory_visual": true,
+          "reason": "Texto tem linhas íntegros, sem corte; contraste diferencia os elementos."
+        },
+        {
+          "card": 5,
+          "sha256": "290b6a0cd88ba2fb0c0b80cbdcf171423f962da756af9ccc9f189cf30dde2eb8",
+          "complete_text": true,
+          "legible": true,
+          "no_overlap": true,
+          "explanatory_visual": true,
+          "reason": "As linhas finais permanecem na área útil e sem cortes."
+        },
+        {
+          "card": 6,
+          "sha256": "36e9d6fb03a16a7457be10dff7713b180fe6e84f0d3cade4c951c79039a6b83d",
+          "complete_text": true,
+          "legible": true,
+          "no_overlap": true,
+          "explanatory_visual": true,
+          "reason": "Pergunta e explicação continuam legíveis sem bordas cortadas."
+        },
+        {
+          "card": 7,
+          "sha256": "0c009bfd103a04cd56d78ad38092261c947b251e219f94da4376eaf2cf3a2903",
+          "complete_text": true,
+          "legible": true,
+          "no_overlap": true,
+          "explanatory_visual": true,
+          "reason": "Título, corpo, chamadas e fonte aparecem inteiros e separados."
+        }
+      ],
+      "decision": "approved"
     }
   ]
 }
