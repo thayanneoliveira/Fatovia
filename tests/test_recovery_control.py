@@ -1,7 +1,7 @@
 import hashlib
 import unittest
 
-from fatovia.recovery_control import SCHEMA, ShadowSupervisor, compare_policies, event_key, replay
+from fatovia.recovery_control import SCHEMA, ShadowSupervisor, compare_policies, event_key, media_failure_event, replay
 
 
 def digest(value):
@@ -95,3 +95,17 @@ class ShadowRecoveryTests(unittest.TestCase):
         r=replay([{"failure":event} for event in events])
         self.assertEqual([d["action"] for d in r["decisions"]],["repair_stage","needs_human","reconcile_only"])
         self.assertTrue(all(d["evidence_origin"]=="synthetic" and not d["execute_allowed"] for d in r["decisions"]))
+
+
+    def test_media_diagnostics_map_without_weakening_numeric_guard(self):
+        report={"revision":"reel-media-recovery-v1","status":"blocked","id":"reel:case","version":"v1",
+                "script_sha256":digest("script"),"audio_sha256":digest("audio"),"publish_allowed":False}
+        audio={**report,"diagnostic":{"stage":"audio_alignment","reason_code":"numeric_disagreement",
+                                      "external_calls":0,"publication_authorized":False}}
+        visual={**report,"diagnostic":{"stage":"visual_render","reason_code":"explicit_intent_unsupported",
+                                       "external_calls":0,"publication_authorized":False}}
+        supervisor=ShadowSupervisor()
+        self.assertEqual(supervisor.observe(media_failure_event(audio,"production"))["action"],"needs_human")
+        self.assertEqual(supervisor.observe(media_failure_event(visual,"production"))["action"],"repair_stage")
+        with self.assertRaises(ValueError):
+            media_failure_event({**visual,"publish_allowed":True},"production")

@@ -28,3 +28,14 @@ independentes em produção apenas tornam o caso candidato a revisão de políti
 podem contar como autonomia comprovada. Nenhuma implantação altera a mídia, a aprovação ou a fila já
 existentes. Primeiro libere a correção do roteiro com revisão nova; depois valide áudio e arte por
 etapa. O Reconcile usa o mesmo vocabulário sem tocar em dados ou em artefatos vendidos.
+
+
+Após conferir a procedência e o hash de um artefato real, inspeção de falha de mídia em observação:
+
+```sh
+python -m fatovia.recovery_control media_recovery.json --media-artifact --origin production
+```
+
+Leitura não relaxa condições: divergência quantitativa não corrige nem publica, e uma intenção
+visual não suportada aconselha revisão do plano. Compare duas saídas em casos pareados antes
+de propor nova regra; nenhuma recomendação edita políticas automaticamente.

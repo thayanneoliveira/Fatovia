@@ -9,6 +9,7 @@ DECISIONS = {
     ("script", "factual_scope"): "repair_stage",
     ("script", "missing_critical_reflection"): "repair_stage",
     ("script", "incomplete_policy_status"): "repair_stage",
+    ("script", "verified_editorial_rejection"): "repair_stage",
     ("author", "temporary_unavailable"): "retry_stage",
     ("audio", "document_id_segmentation"): "repair_stage",
     ("visual", "intent_mismatch"): "repair_stage",
@@ -126,6 +127,31 @@ class ShadowSupervisor:
         return {"groups": rows, "policy_review_candidates": candidates, "auto_policy_change": False}
 
 
+def media_failure_event(report, evidence_origin):
+    """Map a render artifact without granting a resynthesis or publication."""
+    if (not isinstance(report, dict) or report.get("revision") != "reel-media-recovery-v1"
+            or report.get("status") != "blocked" or report.get("publish_allowed") is not False):
+        raise ValueError("untrusted media failure artifact")
+    d = report["diagnostic"]
+    if d.get("publication_authorized") is not False or type(d.get("external_calls")) is not int or d["external_calls"] != 0:
+        raise ValueError("unexpected media diagnostic privileges")
+    if not all(isinstance(report.get(k), str) and SHA.fullmatch(report[k]) for k in ("script_sha256", "audio_sha256")):
+        raise ValueError("missing media evidence hashes")
+    domain = d.get("stage")
+    failure = d.get("reason_code")
+    if domain == "audio_alignment":
+        stage = "audio"
+        reason = "changed_quantity" if failure == "numeric_disagreement" else "local_alignment_failed"
+    elif domain == "visual_render":
+        stage = "visual"
+        reason = "intent_mismatch" if failure == "explicit_intent_unsupported" else "visual_renderer_failure"
+    else:
+        raise ValueError("unknown media stage")
+    return _validate({"schema": SCHEMA, "work_id": report["id"], "revision": report["version"],
+                      "stage": stage, "reason": reason, "evidence_origin": evidence_origin,
+                      "evidence_sha256": _digest(report)})
+
+
 def compare_policies(baseline, candidate):
     """Evaluate paired holdout results; any regression blocks policy promotion.
 
@@ -181,8 +207,12 @@ def replay(records):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("events", type=argparse.FileType("r", encoding="utf-8"))
+    p.add_argument("--media-artifact", action="store_true", help="Adapt a versioned render-failure JSON.")
+    p.add_argument("--origin", choices=("synthetic", "production"), default="synthetic")
     args = p.parse_args()
     records = json.load(args.events)
+    if args.media_artifact:
+        records = [{"failure": media_failure_event(records, args.origin)}]
     if not isinstance(records, list) or len(records) > 10000:
         p.error("expected a JSON list of up to 10,000 records")
     print(json.dumps(replay(records), indent=2))
