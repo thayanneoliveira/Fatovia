@@ -17,7 +17,7 @@ class EditorialRepairTests(unittest.TestCase):
         self.now = self.f.now
         self.row = aa.dossier(self.f.raw, self.f.docs, self.now)
         self.plan = ed.build(self.row, self.now)
-        criteria = {k: {"quote": self.plan["hook"], "reason": "Parecer sintético somente para teste de contrato.", "decision": "approved"}
+        criteria = {k: {"quote": self.plan["caption"].split("\n\n")[1] if k == "social_caption" else self.plan["hook"], "reason": "Parecer sintético somente para teste de contrato.", "decision": "approved"}
                     for k in review.criteria_for(self.plan)}
         criteria["contextual_counterpoint"].update(
             applicability="applicable",
@@ -87,6 +87,28 @@ class EditorialRepairTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "changed"):
             repair.install(self.request, poisoned, repair.reserve(self.ledger, self.request),
                 self.docket, self.reviews, self.state, self.policy, self.now, self.run_id)
+
+    def test_caption_only_repair_preserves_narration_and_requires_new_review(self):
+        criteria = self.reviews[0]["criteria"]
+        criteria["factual_accuracy"] = {"decision": "approved", "quote": self.plan["hook"],
+                                        "reason": "Parecer sintético, só para isolar a decisão de legenda."}
+        criteria["social_caption"] = {
+            "decision": "rejected", "quote": self.plan["caption"].split("\n\n")[1],
+            "reason": "Achado simulado: acrescente orientação para interpretar os limites da ementa.",
+            "repair": {"action": "rewrite_social_caption", "evidence_ids": ["E1"],
+                       "instruction": "Contextualizar a condição na fonte e manter uma pergunta própria."}}
+        self.request = self.prep()
+        self.assertIsNotNone(self.request)
+        self.response = {"edits": [{"target": "caption_context",
+            "text": self.row["caption_context"].replace("Receitas e bulas", "Orientações sobre medicamentos")}]}
+        result = self.run_rewrite()
+        self.assertEqual(result["status"], "pending_independent_semantic_review", result)
+        self.assertEqual(result["api_calls"], 1)
+        revised = ed.build(result["candidate"], self.now)
+        self.assertEqual(revised["script"], self.plan["script"])
+        self.assertNotEqual(revised["caption"], self.plan["caption"])
+        self.assertNotEqual(revised["version"], self.plan["version"])
+        self.assertFalse(review.assess(revised, self.reviews, self.now)["render_allowed"])
 
     def test_unreserved_stale_and_duplicate_do_not_call_provider(self):
         call = Mock()

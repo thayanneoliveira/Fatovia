@@ -14,7 +14,9 @@ DEFAULT_LEDGER = Path("data/reel_semantic_reviews.json")
 
 def criteria_for(plan):
     from .adaptive_contract import adaptive
-    return CRITERIA+("contextual_counterpoint",) if adaptive(plan) else CRITERIA
+    from .reel_social_caption import REVISION as CAPTION_REVISION
+    base = CRITERIA+("contextual_counterpoint",) if adaptive(plan) else CRITERIA
+    return base + ("social_caption",) if plan.get("caption_revision") == CAPTION_REVISION else base
 
 def digest(text):
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
@@ -77,6 +79,11 @@ def assess(plan, reviews=(), now=None):
             quote = item["quote"]
             if not isinstance(quote, str) or len(quote.strip()) < 8 or not (quote in plan["script"] or quote in plan["caption"]):
                 raise ValueError("unbound review quotation: "+key)
+            if key == "social_caption":
+                paragraphs = plan["caption"].split("\n\n")
+                # Title, three copy paragraphs, followed by sources, ID, and tags.
+                if len(paragraphs) != 7 or not any(quote in p for p in paragraphs[1:4]):
+                    raise ValueError("social caption review must quote the post copy")
             if not isinstance(item["reason"],str) or len(item["reason"].strip()) < 25 or item["decision"] not in ("approved","rejected"):
                 raise ValueError("invalid review evidence: "+key)
         approved = all(criteria[k]["decision"] == "approved" for k in required)
