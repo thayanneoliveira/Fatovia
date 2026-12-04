@@ -17,6 +17,34 @@
       "version": "88cf094dc5a501",
       "video_sha256": "88cf094dc5a501c54510b7127347a194292a087bde6155dcca5a63af30e1da9d",
       "visual_review": "approved"
+    },
+    {
+      "adaptive_handoff": {
+        "caption_sha256": "8619807749f13b5b4a9890a466ac09010eadde62271948ed2f11ffe1e9a143b6",
+        "evidence_scheme": "numbered-source-spans-v1",
+        "guided_revision": "guided-narrative-v1",
+        "id": "reel:editorial-camara-2662086",
+        "plan_sha256": "5876ec8ec208dd6cf529651c922c6eeae6667a459f09ccd1928c636d7daa6031",
+        "review_sha256": "45ccec8a37b14b28f0a738e8a003a38b0cd2269f9750e6652b0e0937ce0ed7c8",
+        "revision": "adaptive-chain-v2",
+        "script_sha256": "c5df63acb87b3beb0741ed0737929e7aff6eb5b65aa24b49d2907202b5d1b0a9",
+        "source_sha256": "ea7150b1718528e8aa2761eec3cae6e99737fdfa941dd3c2659ae8605db149c3",
+        "version": "99248c19e9e57e"
+      },
+      "audio_review": "approved",
+      "checked_at": "2026-12-04T15:05:02Z",
+      "closing_media_sha256": "a836f64320d81f8cca1b2e8ef361d2ab6aa619bbdbf8460db33b51c03b58fab8",
+      "closing_review": "approved",
+      "content_sha256": "8f8abe487e8a2f56268279ae9b1c80a84bbaac040b292cd51132f0152da2a017",
+      "editorial_review": "approved",
+      "format": "reel",
+      "id": "reel:editorial-camara-2662086",
+      "logo_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+      "source_review": "approved",
+      "technical_review": "approved",
+      "version": "99248c19e9e57e",
+      "video_sha256": "a836f64320d81f8cca1b2e8ef361d2ab6aa619bbdbf8460db33b51c03b58fab8",
+      "visual_review": "approved"
     }
   ],
   "approved_logo": {
