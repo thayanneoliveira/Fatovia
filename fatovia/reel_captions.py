@@ -40,7 +40,7 @@ def timed_captions(script,shots,words,duration):
                 span(i,i+1,words[x]["start"],words[y]["end"],"observed")
             continue
         lhs=[v for v,_,__ in ref[a:b]];rhs=[v for v,_,__ in obs[c:d]]
-        if any(v.startswith("N:") or v in CRITICAL for v in lhs+rhs):
+        if any(v.startswith(("N:","D:")) or v in CRITICAL for v in lhs+rhs):
             raise AlignmentError("critical caption disagreement")
         if max(b-a,d-c)>2:raise AlignmentError("caption disagreement too long")
         # Insertion is not displayed, but must be reviewed as a possible

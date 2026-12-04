@@ -35,7 +35,7 @@ def assess(script, shots, words, duration):
     raw_ratio=difflib.SequenceMatcher(a=[norm(w) for w in script.split() if norm(w)],b=[norm(w["text"]) for w in words if norm(w["text"])],autojunk=False).ratio()
     m=difflib.SequenceMatcher(a=reference,b=observed,autojunk=False)
     ratio=m.ratio()
-    result={"ratio":ratio,"raw_ratio":raw_ratio,"normalization":"pt-cardinal-v1","reference_words":len(reference),"recognized_words":len(observed),"expected_quantities":expected_numbers,"recognized_quantities":observed_numbers,
+    result={"ratio":ratio,"raw_ratio":raw_ratio,"normalization":"pt-cardinal-doc-v2","reference_words":len(reference),"recognized_words":len(observed),"expected_quantities":expected_numbers,"recognized_quantities":observed_numbers,
             "transcript":" ".join(w["text"] for w in words),"differences":[{"kind":k,"expected":reference[a:b],"recognized":observed[c:d]} for k,a,b,c,d in m.get_opcodes() if k!="equal"]}
     if expected_numbers!=observed_numbers:
         return {**result,"reason":"numeric disagreement"}
