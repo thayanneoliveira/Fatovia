@@ -338,6 +338,70 @@
           "perspectives_checked": []
         }
       }
+    },
+    {
+      "plan_sha256": "5876ec8ec208dd6cf529651c922c6eeae6667a459f09ccd1928c636d7daa6031",
+      "id": "reel:editorial-camara-2662086",
+      "version": "99248c19e9e57e",
+      "script_sha256": "c5df63acb87b3beb0741ed0737929e7aff6eb5b65aa24b49d2907202b5d1b0a9",
+      "caption_sha256": "8619807749f13b5b4a9890a466ac09010eadde62271948ed2f11ffe1e9a143b6",
+      "source_sha256": "ea7150b1718528e8aa2761eec3cae6e99737fdfa941dd3c2659ae8605db149c3",
+      "checked_at": "2026-12-04T14:53:28.458771+00:00",
+      "revision": "semantic-review-contract-v1",
+      "reviewer": "fatovia_supervisor",
+      "scope": "independent_pre_render",
+      "publish_allowed": false,
+      "decision": "approved",
+      "review_provenance": {
+        "run_id": 47357204364,
+        "artifact_id": 15852577736,
+        "artifact_sha256": "bc91dbeaa46970bcb22402038930ff67c56602eb63038a92768423e9dc3f5fdf",
+        "official_full_text": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3210062",
+        "full_text_sha256": "105b5d7afc02ecdfc21b079659013c4bb1932894c26397d359a8bcfc0c073f52",
+        "assisted_revision": true,
+        "code_penal_reference": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm",
+        "replaces_version": "6ef2a4bc214b89",
+        "failed_render_run_id": 47358092611
+      },
+      "criteria": {
+        "factual_accuracy": {
+          "decision": "approved",
+          "quote": "Um projeto apresentado à Câmara propõe aumento de pena para lesão corporal em contexto de violência doméstica ou por razões da condição do sexo feminino.",
+          "reason": "Art. 2º e a ementa do PL delimitam lesão em contexto doméstico ou por razões da condição do sexo feminino; homicídio doloso é tratado separadamente."
+        },
+        "neutrality": {
+          "decision": "approved",
+          "quote": "Como verificar o que uma criança presenciou e preservar a privacidade dela?",
+          "reason": "A pergunta pede pensar em salvaguardas, não propõe resposta, voto nem atribui opiniões a grupos. A hipótese não indica caso real."
+        },
+        "specific_explanation": {
+          "decision": "approved",
+          "quote": "Nesses casos, a regra proposta vale quando o crime ocorre na presença física ou virtual de certos familiares,",
+          "reason": "Arts. 121 e 129 propostos descrevem quem deve estar presente, presencialmente ou por meio virtual; o roteiro liga a hipótese ao cálculo de pena, sem afirmar mudança processual."
+        },
+        "narrative_quality": {
+          "decision": "approved",
+          "quote": "Imagine que uma criança veja, por uma chamada de vídeo,",
+          "reason": "O caso hipotético situa a presença virtual, explica seu papel no cálculo e retorna à situação no fechamento, sem descrição gráfica da violência."
+        },
+        "balanced_questions": {
+          "decision": "approved",
+          "quote": "Como verificar o que uma criança presenciou e preservar a privacidade dela?",
+          "reason": "A primeira dúvida recebe resposta condicional sobre presença virtual. A pergunta final sobre verificação e proteção da criança é um dilema distinto deixado aberto."
+        },
+        "source_context": {
+          "decision": "approved",
+          "quote": "Ainda não virou lei.",
+          "reason": "Cadastro oficial registra apresentação em 03/12; o roteiro distingue situação da proposta e regra já existente de feminicídio sem afirmar que o projeto foi aprovado."
+        },
+        "contextual_counterpoint": {
+          "decision": "approved",
+          "quote": "ampliando o grupo de pessoas cuja presença seria considerada.",
+          "reason": "O recorte compara a regra atual e a mudança proposta. A ementa não documenta posições de grupos ou efeito sobre a violência e o vídeo não inventa tais posições.",
+          "applicability": "not_applicable",
+          "perspectives_checked": []
+        }
+      }
     }
   ]
 }
