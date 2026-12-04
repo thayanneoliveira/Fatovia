@@ -1519,53 +1519,25 @@
         "saude"
       ],
       "version": "b5fcd74c2736e2"
-    }
-  ],
-  "publishing": {
-    "container_id": "18116625245156683",
-    "format": "reel",
-    "id": "reel:editorial-camara-2662086",
-    "protocol": 2,
-    "staged_at": "2026-12-04T14:30:33.552335-03:00",
-    "started_at": "2026-12-04T14:30:30.423365-03:00",
-    "status": "publish_pending",
-    "version": "99248c19e9e57e"
-  },
-  "reel_pending": [
+    },
     {
-      "adaptive_handoff": {
-        "caption_sha256": "8619807749f13b5b4a9890a466ac09010eadde62271948ed2f11ffe1e9a143b6",
-        "evidence_scheme": "numbered-source-spans-v1",
-        "guided_revision": "guided-narrative-v1",
-        "id": "reel:editorial-camara-2662086",
-        "plan_sha256": "5876ec8ec208dd6cf529651c922c6eeae6667a459f09ccd1928c636d7daa6031",
-        "review_sha256": "45ccec8a37b14b28f0a738e8a003a38b0cd2269f9750e6652b0e0937ce0ed7c8",
-        "revision": "adaptive-chain-v2",
-        "script_sha256": "c5df63acb87b3beb0741ed0737929e7aff6eb5b65aa24b49d2907202b5d1b0a9",
-        "source_sha256": "ea7150b1718528e8aa2761eec3cae6e99737fdfa941dd3c2659ae8605db149c3",
-        "version": "99248c19e9e57e"
-      },
-      "caption": "Quando presenciar um crime por vídeo pode contar?\n\nO PL 6095/2026 propõe considerar a presença física ou virtual de determinadas pessoas no aumento de pena de crimes específicos. O projeto ainda tramita e a mudança não está em vigor.\n\nFontes: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662086\n\nID editorial: reel:editorial-camara-2662086/99248c19e9e57e\n\n#FatoVia #SegurancaPublica #Direitos #Cidadania #PoliticasPublicas",
-      "editorial_score": 77.0,
+      "evidence_sha256": "",
       "format": "reel",
       "id": "reel:editorial-camara-2662086",
-      "manuscript_origin": "adaptive-contextual-v1",
-      "script_sha256": "c5df63acb87b3beb0741ed0737929e7aff6eb5b65aa24b49d2907202b5d1b0a9",
-      "source_urls": [
-        "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662086"
-      ],
-      "status": "ready",
+      "media_id": "18120827696465446",
+      "permalink": "https://www.instagram.com/reel/DgiPvXxBiL1/",
+      "published_at": "2026-12-04T14:31:26.727625-03:00",
+      "summary": "",
+      "summary_hash": "",
       "title": "Imagine que uma criança veja, por uma chamada de vídeo,",
       "topics": [
         "seguranca"
       ],
-      "version": "99248c19e9e57e",
-      "video_path": "docs/media/reels/reel-editorial-camara-2662086-99248c19e9e57e.mp4",
-      "video_sha256": "a836f64320d81f8cca1b2e8ef361d2ab6aa619bbdbf8460db33b51c03b58fab8",
-      "visual_revision": "V6",
-      "voice": "Algenib"
+      "version": "99248c19e9e57e"
     }
   ],
+  "publishing": null,
+  "reel_pending": [],
   "replacement_request": {
     "authorization": "owner_requested_replacement_after_manual_deletion_2026-11-15",
     "id": "camara:2653819",
