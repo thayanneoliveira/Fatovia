@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 from fatovia import reel_art
-from fatovia.reel_alignment import assess
+from fatovia.reel_alignment import assess,recover,AlignmentError
 from fatovia.reel_captions import timed_captions
 from fatovia.reel_numbers import tokens, quantities
 
@@ -52,3 +52,29 @@ class LocalMediaRecoveryTests(unittest.TestCase):
             self.assertEqual(reel_art.scene({**plan,"version":"another"},0,.8),"new procedural art")
             new.assert_called_once_with("video_call",.8)
             old.assert_called_once_with(plan,0,.8)
+
+    def test_numeric_failure_returns_bounded_diagnostic_without_tts(self):
+        reports=[];calls=[]
+        script="A regra inclui quem tem menos de quatorze anos."
+        def transcribe(**kwargs):
+            calls.append(kwargs)
+            return words("A regra inclui quem tem menos de 15 anos.")
+        with self.assertRaises(AlignmentError) as err:
+            recover(script,1,8,transcribe,reports.append)
+        self.assertEqual(len(calls),2)
+        self.assertEqual(reports[0]["diagnostic"]["next_action"],"retry_local_asr_same_audio")
+        d=err.exception.diagnostic
+        self.assertEqual(d,reports[-1]["diagnostic"])
+        self.assertEqual(d["reason_code"],"numeric_disagreement")
+        self.assertEqual(d["next_action"],"compare_script_and_audio")
+        self.assertFalse(d["publication_authorized"])
+        self.assertEqual(d["external_calls"],0)
+
+    def test_explicit_visual_intent_without_implementation_never_falls_back(self):
+        plan={"id":"reel:editorial-camara-1","scene_intents":["intent:unimplemented"]}
+        with patch.object(reel_art,"scene_index") as generic:
+            with self.assertRaises(reel_art.VisualIntentError) as err:
+                reel_art.scene(plan,0,.3)
+            generic.assert_not_called()
+        self.assertEqual(err.exception.diagnostic["next_action"],"revise_intent_and_review_new_plan")
+        self.assertFalse(err.exception.diagnostic["publication_authorized"])

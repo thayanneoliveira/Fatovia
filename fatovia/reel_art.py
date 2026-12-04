@@ -77,6 +77,12 @@ def intent_kind(intent):
         return "privacy"
     return None
 
+class VisualIntentError(ValueError):
+    def __init__(self,index,reason,next_action):
+        super().__init__("Visual intent failed at shot "+str(index)+": "+reason)
+        self.diagnostic={"stage":"visual_render","shot":index,"reason_code":reason,
+                         "next_action":next_action,"external_calls":0,"publication_authorized":False}
+
 def intent_scene(kind,t):
     a=v.A(Image.new("RGB",(1620,2880),D))
     mint="#9ac7b3";panel="#416b5e";pulse=8*math.sin(t*2.4)
@@ -124,9 +130,15 @@ def scene(plan,i,t):
     is_adaptive=adaptive(plan)
     intents=plan.get("scene_intents")
     if is_adaptive and isinstance(intents,list) and 0<=i<len(intents):
-        kind=intent_kind(intents[i])
+        wanted=intents[i]
+        kind=intent_kind(wanted)
         if kind:
-            return intent_scene(kind,t)
+            try:
+                return intent_scene(kind,t)
+            except (OSError,ValueError) as exc:
+                raise VisualIntentError(i,"safe_renderer_failed","inspect_renderer_then_rerender_exact_plan") from exc
+        if isinstance(wanted,str) and wanted.strip().casefold().startswith("intent:"):
+            raise VisualIntentError(i,"explicit_intent_unsupported","revise_intent_and_review_new_plan")
     i=scene_index(plan,i)
     seed=plan["seed"];bg,accent,contrast=PALETTES[int(seed[:3],16)%len(PALETTES)]
     kind=PROPS[plan["topic"]];a=v.A(Image.new("RGB",(1620,2880),bg));q=min(1,t/2)
