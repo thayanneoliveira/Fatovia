@@ -8,14 +8,15 @@ def arr(item,lo=None,hi=None):
     return {"type":"array","items":item,**({"minItems":lo} if lo is not None else {}),**({"maxItems":hi} if hi is not None else {})}
 def reel_schema():
     # The author does not duplicate actor labels and role/status flags.
-    normal=obj(text=string(),role=string(("context","mechanism","consequence","reflection")),kind=string(sorted(KINDS)),evidence_ids=arr(string()),visual=string())
+    normal=obj(text=string(),role=string(("context","mechanism","consequence")),kind=string(sorted(KINDS)),evidence_ids=arr(string()),visual=string())
     perspective=obj(text=string(),actor=string(),kind=string(("documentary","interpretation","hypothetical")),evidence_ids=arr(string()),visual=string())
-    draft=obj(source_id=string(),title=string(),topic=string(TOPICS),reason=string(),matrix=string(MATRICES),matrix_reason=string(),caption_context=string(),before=arr(normal),perspectives=arr(perspective),after=arr(normal),counterpoint_reason=string())
+    reflection=obj(question=string(),answer=string(),kind=string(sorted(KINDS)),evidence_ids=arr(string()),visual=string())
+    draft=obj(source_id=string(),title=string(),topic=string(TOPICS),reason=string(),matrix=string(MATRICES),matrix_reason=string(),caption_context=string(),before=arr(normal),perspectives=arr(perspective),after=arr(normal),closing_reflection=reflection,counterpoint_reason=string())
     return obj(manuscripts=arr(draft,0,1),rejected=arr(obj(source_id=string(),reason=string()),0,3))
 def canonical_reel(raw):
     """Only transform transport fields; never generate, rewrite or omit narrative."""
     if not isinstance(raw,dict):raise ValueError("manuscript shape")
-    if not any(k in raw for k in ("before","perspectives","after")):
+    if not any(k in raw for k in ("before","perspectives","after","closing_reflection")):
         # Canonical persisted and older mock responses are validated as-is.
         return raw
     if "blocks" in raw or "counterpoint" in raw:raise ValueError("ambiguous reel transport")
@@ -26,7 +27,20 @@ def canonical_reel(raw):
     if any(x.get("role")=="perspective" or x.get("actor") for x in before+after):raise ValueError("perspectives belong in paired section")
     if any("role" in x for x in views):raise ValueError("ambiguous perspective role")
     blocks=[*before,*[{**x,"role":"perspective"} for x in views],*after]
-    return {**{k:v for k,v in raw.items() if k not in ("before","perspectives","after","counterpoint_reason")},"blocks":blocks,"counterpoint":{"status":"applicable" if views else "not_applicable","reason":raw["counterpoint_reason"]}}
+    if "closing_reflection" in raw:
+        closing=raw["closing_reflection"]
+        if not isinstance(closing,dict) or set(closing)!={"question","answer","kind","evidence_ids","visual"}:
+            raise ValueError("invalid structured closing reflection")
+        question,answer=closing["question"],closing["answer"]
+        if not isinstance(question,str) or question!=question.strip() or not question.endswith("?") or question.count("?")!=1:
+            raise ValueError("closing reflection requires one direct question")
+        if not isinstance(answer,str) or answer!=answer.strip() or "?" in answer:
+            raise ValueError("closing reflection answer must be a statement or empty")
+        if not before or any(x.get("role")=="reflection" for x in before+after):
+            raise ValueError("closing reflection must be separate from the opening and ordinary blocks")
+        blocks.append({k:closing[k] for k in ("kind","evidence_ids","visual")} | {
+            "role":"reflection","text":question+(" "+answer if answer else "")})
+    return {**{k:v for k,v in raw.items() if k not in ("before","perspectives","after","closing_reflection","counterpoint_reason")},"blocks":blocks,"counterpoint":{"status":"applicable" if views else "not_applicable","reason":raw["counterpoint_reason"]}}
 def carousel_schema():
     from .carousel_guided import MATRICES as C,ROLES
     visual=obj(kind=string(("none","comparison","flow")),labels=arr(string()),purpose=string())
