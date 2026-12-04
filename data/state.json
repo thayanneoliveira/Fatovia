@@ -1521,7 +1521,14 @@
       "version": "b5fcd74c2736e2"
     }
   ],
-  "publishing": null,
+  "publishing": {
+    "format": "reel",
+    "id": "reel:editorial-camara-2662086",
+    "protocol": 2,
+    "started_at": "2026-12-04T14:30:30.423365-03:00",
+    "status": "checkpointed",
+    "version": "99248c19e9e57e"
+  },
   "reel_pending": [
     {
       "adaptive_handoff": {
