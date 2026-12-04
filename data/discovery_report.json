@@ -1,34 +1,23 @@
 {
-  "generated_at": "2026-12-04T03:50:31.414546-03:00",
+  "generated_at": "2026-12-04T13:55:37.554859-03:00",
   "note": "Topic co-occurrence is not corroboration of an individual claim or proof of virality.",
   "publication_authorized": false,
   "signals": [
     {
-      "id": "67e8dd5ec76b16952703",
-      "published_at": "2026-12-03T21:25:00-03:00",
+      "id": "6672a76f17a72020222b",
+      "published_at": "2026-12-04T09:16:00-03:00",
       "source": "agencia_brasil",
       "status": "discovery_only",
-      "title": "Professor André Aires, espancado no Rio, deixa a CTI após 18 dias",
+      "title": "Em meio a queimadas, Saúde entrega fábrica de oxigênio em Manaus",
       "topics": [
-        "educacao"
+        "saude"
       ],
-      "url": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/professor-andre-aires-espancado-no-rio-deixa-cti-apos-18-dias"
-    },
-    {
-      "id": "4998d85ebf403eed50dc",
-      "published_at": "2026-12-03T21:07:00-03:00",
-      "source": "agencia_brasil",
-      "status": "discovery_only",
-      "title": "PR: Cimi denuncia violência policial contra indígenas em reintegração",
-      "topics": [
-        "seguranca"
-      ],
-      "url": "https://agenciabrasil.ebc.com.br/direitos-humanos/noticia/2026-12/pr-cimi-denuncia-violencia-policial-contra-indigenas-em-reintegracao"
+      "url": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-12/em-meio-queimadas-saude-entrega-fabrica-de-oxigenio-em-manaus"
     }
   ],
   "sources": {
     "agencia_brasil": {
-      "eligible_signals": 2,
+      "eligible_signals": 1,
       "status": "ok"
     },
     "ibge": {
@@ -36,8 +25,8 @@
       "status": "unavailable"
     },
     "senado": {
-      "error_type": "ParseError",
-      "status": "unavailable"
+      "eligible_signals": 0,
+      "status": "ok"
     }
   },
   "topic_groups": [
@@ -49,17 +38,7 @@
         "agencia_brasil"
       ],
       "status": "research_required",
-      "topic": "educacao"
-    },
-    {
-      "document_count": 1,
-      "explore_links": 0,
-      "source_count": 1,
-      "sources": [
-        "agencia_brasil"
-      ],
-      "status": "research_required",
-      "topic": "seguranca"
+      "topic": "saude"
     }
   ]
 }
