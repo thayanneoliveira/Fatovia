@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T15:20:33.145416-03:00",
+  "generated_at": "2026-12-04T16:45:06.111173-03:00",
   "limitations": "Legacy templates receive documentary-only review. Guided-carousel-v2 additionally requires independently bound semantic and actual visual review; mechanical reconstruction is not semantic approval.",
   "policy": "documentary-template-v4-didactic",
   "reviews": [
@@ -13,7 +13,7 @@
         "cc945ab07f9da873da558bbbf03219579812f3541fda5af582171b850527cc7b",
         "a325327e5212d0dbf83a87e6339014779929c470d7086fa2dde3e7089514e5ef"
       ],
-      "checked_at": "2026-12-04T15:20:33.145416-03:00",
+      "checked_at": "2026-12-04T16:45:06.111173-03:00",
       "claim_matrix": {
         "document_id": "camara:2658959",
         "entries": [
@@ -274,7 +274,7 @@
         "382db042319ecfc9675ad70e2fe167f866ad3eeecaef19d33857b08a3fb72374",
         "57c2805d201cfd2841a2aae43ea93118b3b931a2bb5b5c9a1027d5d49499f38a"
       ],
-      "checked_at": "2026-12-04T15:20:33.145416-03:00",
+      "checked_at": "2026-12-04T16:45:06.111173-03:00",
       "claim_matrix": {
         "document_id": "camara:2660487",
         "entries": [
@@ -444,7 +444,7 @@
         "086bc098b08bd3e249a7e8be03083ed295802cb01bd9e29ee751e04b469b6f72",
         "bffb136f582ee9194341087d71930a5e2061b7ccc15f18b5fca963233bf0c5c7"
       ],
-      "checked_at": "2026-12-04T15:20:33.145416-03:00",
+      "checked_at": "2026-12-04T16:45:06.111173-03:00",
       "claim_matrix": {
         "document_id": "camara:2660889",
         "entries": [
@@ -621,7 +621,7 @@
         "e366b1f42245d20997e848448ce3913016911954b47cdf0a35cf0ac8ae3b92c8",
         "594d7a0cca07a801b5abdf0bbc57984ed3ba0461e23f1f5d99aebff3fc81da89"
       ],
-      "checked_at": "2026-12-04T15:20:33.145416-03:00",
+      "checked_at": "2026-12-04T16:45:06.111173-03:00",
       "claim_matrix": {
         "document_id": "camara:2660954",
         "entries": [
@@ -789,172 +789,12 @@
       "version": "910b247accf2b4"
     },
     {
-      "card_sha256": [
-        "f4294caf4b676fcdac8338811b5f0f6b01472539fa073432148ce06c7f2ee24d",
-        "f0783230b5ca0008d24df05695fe108ad923b7c565c9fa1b67d6f291f833c490",
-        "e8cef99c5f1405583bfc35f5ffee4e9134d4adb0492e38f0171634044fb2581b",
-        "20e15b4df6b9c19caa3a30eb2b6776105c80ec0f75e699e13a8cb96e51e1aaab",
-        "4121b4215010b379ac677f1fd2fb4c198c1717d37c3cc03ab244ba31e14b7709",
-        "787b858f04eec079427d108cf9e44813ed3b8e74add4f93e60bb622fe5ce2da8",
-        "40aa672d058fc43e1433284d147b849a63c1b0d5902b33838f0b7983154de7b6"
-      ],
-      "checked_at": "2026-12-04T15:20:33.145416-03:00",
-      "claim_matrix": {
-        "document_id": "camara:2661127",
-        "entries": [
-          {
-            "evidence": {
-              "end": 12,
-              "excerpt": "PLP 328/2026",
-              "field": "title",
-              "field_sha256": "90ef97ff30dee7d9d20e530258ab156d007f36cef9c750473d38a9c3e804e1a0",
-              "start": 0,
-              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2661127"
-            },
-            "limitation": "Identifica a proposição, não sua aprovação.",
-            "location": "card_01",
-            "text": "PLP 328/2026",
-            "type": "document_identity"
-          },
-          {
-            "evidence": {
-              "end": 257,
-              "excerpt": "Altera a Lei Complementar nº 224, de 26 de dezembro de 2025, para excluir determinados incentivos e benefícios fiscais destinados ao financiamento de políticas públicas sociais, culturais, esportivas e de saúde das reduções lineares previstas na legislação.",
-              "field": "summary",
-              "field_sha256": "fdf8df8273eb5d7ec164c81c123606b63a71ee6892671485b7c03c40ebfd5edb",
-              "start": 0,
-              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2661127"
-            },
-            "limitation": "Ementa oficial, não texto integral nem prova de impacto.",
-            "location": "card_02",
-            "text": "Altera a Lei Complementar nº 224, de 26 de dezembro de 2025, para excluir determinados incentivos e benefícios fiscais destinados ao financiamento de políticas públicas sociais, culturais, esportivas e de saúde das reduções lineares previstas na legislação.",
-            "type": "attributed_excerpt"
-          },
-          {
-            "evidence": null,
-            "limitation": "Não acrescenta fatos externos.",
-            "location": "card_03",
-            "text": "A ementa resume o tema. Para conhecer condições, exceções e detalhes, consulte o texto integral.",
-            "type": "template_explanation"
-          },
-          {
-            "evidence": {
-              "end": 26,
-              "excerpt": "Apresentação de Proposição",
-              "field": "stage",
-              "field_sha256": "7ad4f3a2409e2196a7e3ccc89d81061c388c76f096e8a3e5181944076982a9b7",
-              "start": 0,
-              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2661127"
-            },
-            "limitation": "Registro de tramitação na data de referência.",
-            "location": "card_04",
-            "text": "Apresentação de Proposição",
-            "type": "procedural_record"
-          },
-          {
-            "evidence": {
-              "end": 10,
-              "excerpt": "2026-12-02",
-              "field": "stage_date",
-              "field_sha256": "c4dde6d36c4240062de46ed1b1870778ff50ba81a0b916aad38928645f3534ea",
-              "start": 0,
-              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2661127"
-            },
-            "limitation": "Data do andamento, não da vigência.",
-            "location": "card_04",
-            "text": "2026-12-02",
-            "type": "record_date"
-          },
-          {
-            "evidence": null,
-            "limitation": "Não atribui impacto, vigência ou financiamento.",
-            "location": "card_05",
-            "text": "A existência de um projeto não comprova aprovação, entrada em vigor, financiamento ou resultados.",
-            "type": "scope_limitation"
-          },
-          {
-            "evidence": null,
-            "limitation": "Questões para acompanhamento, não afirmações comprovadas.",
-            "location": "card_06",
-            "text": "Qual é o texto final?\n\nQuais órgãos respondem pela execução?\n\nHá custo previsto e indicadores de resultado?",
-            "type": "open_questions"
-          },
-          {
-            "evidence": {
-              "end": 12,
-              "excerpt": "PLP 328/2026",
-              "field": "title",
-              "field_sha256": "90ef97ff30dee7d9d20e530258ab156d007f36cef9c750473d38a9c3e804e1a0",
-              "start": 0,
-              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2661127"
-            },
-            "limitation": "Referência documental.",
-            "location": "card_07",
-            "text": "PLP 328/2026",
-            "type": "source_reference"
-          },
-          {
-            "evidence": null,
-            "limitation": "Convite não factual.",
-            "location": "card_07",
-            "text": "Compartilhe com quem quer entender esta proposta antes de opinar.",
-            "type": "contextual_cta"
-          },
-          {
-            "evidence": null,
-            "limitation": "Convite não factual.",
-            "location": "caption",
-            "text": "Compartilhe com quem quer entender esta proposta antes de opinar.",
-            "type": "contextual_cta"
-          },
-          {
-            "evidence": {
-              "end": 12,
-              "excerpt": "PLP 328/2026",
-              "field": "title",
-              "field_sha256": "90ef97ff30dee7d9d20e530258ab156d007f36cef9c750473d38a9c3e804e1a0",
-              "start": 0,
-              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2661127"
-            },
-            "limitation": "Identifica a proposição.",
-            "location": "caption",
-            "text": "PLP 328/2026",
-            "type": "document_identity"
-          },
-          {
-            "evidence": {
-              "end": 10,
-              "excerpt": "2026-12-02",
-              "field": "stage_date",
-              "field_sha256": "c4dde6d36c4240062de46ed1b1870778ff50ba81a0b916aad38928645f3534ea",
-              "start": 0,
-              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2661127"
-            },
-            "limitation": "Data registrada na fonte.",
-            "location": "caption",
-            "text": "2026-12-02",
-            "type": "record_date"
-          }
-        ],
-        "limitation": "Mapeamento do modelo fixo; não valida narrativa livre, nem o conteúdo substantivo da ementa.",
-        "policy": "documentary-claims-v2-hooks",
-        "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2661127",
-        "unverified_dimensions": [
-          "legal_effect",
-          "implementation",
-          "budget",
-          "causality",
-          "social_impact"
-        ],
-        "version": "367d9d563e0841"
-      },
-      "claim_matrix_sha256": "9a4c41e89506e37081a5b6211eaff76fbfbe08a374365e7869ce75baf8c2b6e4",
-      "closing_media_sha256": "40aa672d058fc43e1433284d147b849a63c1b0d5902b33838f0b7983154de7b6",
-      "content_sha256": "b3e26058b66690509556b5f54a274cea1e3ad0cee9e0372ba4704438aaa88dc5",
-      "decision": "approved_documentary_only",
+      "checked_at": "2026-12-04T16:45:06.111173-03:00",
+      "decision": "rejected",
       "id": "camara:2661127",
-      "issues": [],
-      "logo_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+      "issues": [
+        "source_unavailable_or_changed"
+      ],
       "policy": "documentary-template-v4-didactic",
       "version": "367d9d563e0841"
     },
@@ -968,7 +808,7 @@
         "6048380034a9bcf48f48961e6c7f1e9cf1fae5e9f274cdda6838be6583c548ca",
         "ab37197df150642def619a4932125bf2eb381f56e2c4bf4f4f262aa94b317b1f"
       ],
-      "checked_at": "2026-12-04T15:20:33.145416-03:00",
+      "checked_at": "2026-12-04T16:45:06.111173-03:00",
       "claim_matrix": {
         "document_id": "camara:2661729",
         "entries": [
@@ -1145,7 +985,7 @@
         "d0a8e3b0f2e828f2f77f4dcd5a1395604061a56bdf7449930a048c008f28e694",
         "3b500f06aad6be0065f9b415a59aef69907d4d774d07040568a283c61b44d9fc"
       ],
-      "checked_at": "2026-12-04T15:20:33.145416-03:00",
+      "checked_at": "2026-12-04T16:45:06.111173-03:00",
       "claim_matrix": {
         "document_id": "camara:2661832",
         "entries": [
@@ -1315,7 +1155,7 @@
         "0dccc4c45908ecdb37b2cffdf6a67bed2e1b26147f51f1ae18ea78802bb72f36",
         "f7732866d80e3c7484c3be62d437ed6cb598c5b15253ea7c574cff286b4dbd90"
       ],
-      "checked_at": "2026-12-04T15:20:33.145416-03:00",
+      "checked_at": "2026-12-04T16:45:06.111173-03:00",
       "claim_matrix": {
         "document_id": "camara:2662086",
         "entries": [
