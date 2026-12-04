@@ -684,6 +684,91 @@
         }
       ],
       "decision": "approved"
+    },
+    {
+      "card_sha256": [
+        "60bdff90535cad27827e15499555794c27501ad95f7c7b84481ab781b141cfb9",
+        "451b16434d7df89921d838d222ebd3df84994616196c803ec62892350c23af3c",
+        "2c5402228dbb99ddc6a50780bc31b134339a01c5f04d3b294be018231ec20cfb",
+        "26bd01f508f8ab9ee8c98b12764d7b765dc26172742dc6aa7b56e4addc1c1c5f",
+        "5ea2f0fcd37b64f41524fa93169756cdea317a165698371b11545ca8a642fbe1",
+        "a82f2287495b60734de531578d19ff88b04e928d5e0132384591c3828726a90e",
+        "33e9870d25bf868718ae95d2b6693b17b1db1eeeb509b8d5ba33b4382b5e89ff"
+      ],
+      "cards": [
+        {
+          "card": 1,
+          "complete_text": true,
+          "explanatory_visual": true,
+          "legible": true,
+          "no_overlap": true,
+          "reason": "Na prévia privada reexecutada, texto integral legível, hierarquia tipográfica adequada e sem sobreposição.",
+          "sha256": "60bdff90535cad27827e15499555794c27501ad95f7c7b84481ab781b141cfb9"
+        },
+        {
+          "card": 2,
+          "complete_text": true,
+          "explanatory_visual": true,
+          "legible": true,
+          "no_overlap": true,
+          "reason": "Na prévia privada reexecutada, texto integral legível, hierarquia tipográfica adequada e sem sobreposição.",
+          "sha256": "451b16434d7df89921d838d222ebd3df84994616196c803ec62892350c23af3c"
+        },
+        {
+          "card": 3,
+          "complete_text": true,
+          "explanatory_visual": true,
+          "legible": true,
+          "no_overlap": true,
+          "reason": "Na prévia privada reexecutada, texto integral legível, hierarquia tipográfica adequada e sem sobreposição.",
+          "sha256": "2c5402228dbb99ddc6a50780bc31b134339a01c5f04d3b294be018231ec20cfb"
+        },
+        {
+          "card": 4,
+          "complete_text": true,
+          "explanatory_visual": true,
+          "legible": true,
+          "no_overlap": true,
+          "reason": "Na prévia privada reexecutada, texto integral legível, hierarquia tipográfica adequada e sem sobreposição.",
+          "sha256": "26bd01f508f8ab9ee8c98b12764d7b765dc26172742dc6aa7b56e4addc1c1c5f"
+        },
+        {
+          "card": 5,
+          "complete_text": true,
+          "explanatory_visual": true,
+          "legible": true,
+          "no_overlap": true,
+          "reason": "Na prévia privada reexecutada, texto integral legível, hierarquia tipográfica adequada e sem sobreposição.",
+          "sha256": "5ea2f0fcd37b64f41524fa93169756cdea317a165698371b11545ca8a642fbe1"
+        },
+        {
+          "card": 6,
+          "complete_text": true,
+          "explanatory_visual": true,
+          "legible": true,
+          "no_overlap": true,
+          "reason": "Na prévia privada reexecutada, texto integral legível, hierarquia tipográfica adequada e sem sobreposição.",
+          "sha256": "a82f2287495b60734de531578d19ff88b04e928d5e0132384591c3828726a90e"
+        },
+        {
+          "card": 7,
+          "complete_text": true,
+          "explanatory_visual": true,
+          "legible": true,
+          "no_overlap": true,
+          "reason": "Na prévia privada reexecutada, texto integral legível, hierarquia tipográfica adequada e sem sobreposição.",
+          "sha256": "33e9870d25bf868718ae95d2b6693b17b1db1eeeb509b8d5ba33b4382b5e89ff"
+        }
+      ],
+      "checked_at": "2026-12-04T20:41:14.953374+00:00",
+      "contract": "carousel-visual-v1",
+      "decision": "approved",
+      "draft_sha256": "a76b6aefdd27d75776195321ddafe6144510e2995204c3d94866a0555447abff",
+      "id": "camara:2661832",
+      "publish_allowed": false,
+      "reviewer": "fatovia_supervisor",
+      "source_sha256": "c510efda33b0a21b31f26e2fb03bdf4caa803d182f7e4227b38115f5a0767ca4",
+      "version": "5c26eea643b705"
     }
   ]
 }

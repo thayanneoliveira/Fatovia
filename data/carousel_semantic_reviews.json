@@ -984,6 +984,104 @@
         }
       ],
       "decision": "rejected"
+    },
+    {
+      "cards": [
+        {
+          "card": 1,
+          "decision": "approved",
+          "quote": "E se a sua rua alagasse sempre?",
+          "reason": "Abre com hipótese cotidiana sobre enchente sem afirmar um caso real comprovado."
+        },
+        {
+          "card": 2,
+          "decision": "rejected",
+          "quote": "Como a cidade lida com isso?",
+          "reason": "Generaliza a ausência de roteiros técnicos nas prefeituras sem apoio documental."
+        },
+        {
+          "card": 3,
+          "decision": "approved",
+          "quote": "O que o projeto propõe?",
+          "reason": "A proposta de plano de drenagem em municípios com alagamento recorrente consta dos artigos 1º e 2º."
+        },
+        {
+          "card": 4,
+          "decision": "rejected",
+          "quote": "Qual a ligação com a política?",
+          "reason": "Repasse de verbas federais é amplo demais: o artigo 19-B limita modalidades e setores e enumera exceções."
+        },
+        {
+          "card": 5,
+          "decision": "rejected",
+          "quote": "O que muda para os cofres?",
+          "reason": "A condição não é simples adoção: o artigo 19-B exige plano aprovado e publicado e limita recursos e destinações."
+        },
+        {
+          "card": 6,
+          "decision": "rejected",
+          "quote": "Até onde vai a regra?",
+          "reason": "A afirmação sobre ausência de prazos não corresponde ao inteiro teor: há prazo de 24 meses para o plano e cronograma anual, nos artigos 4º e 19-A, IV e VIII."
+        },
+        {
+          "card": 7,
+          "decision": "rejected",
+          "quote": "O planejamento como condição",
+          "reason": "O fechamento volta a dizer repasse federal sem ressalvas e não oferece uma consequência nova para o morador."
+        }
+      ],
+      "checked_at": "2026-12-04T20:41:14.953374+00:00",
+      "contract": "carousel-semantic-v1",
+      "criteria": {
+        "clarity": {
+          "decision": "rejected",
+          "quote": "O que muda para os cofres?",
+          "reason": "A condição não é simples adoção: o artigo 19-B exige plano aprovado e publicado e limita recursos e destinações."
+        },
+        "closing": {
+          "decision": "rejected",
+          "quote": "O planejamento como condição",
+          "reason": "O fechamento volta a dizer repasse federal sem ressalvas e não oferece uma consequência nova para o morador."
+        },
+        "contextual_counterpoint": {
+          "applicability": "not_applicable",
+          "decision": "approved",
+          "quote": "O que o projeto propõe?",
+          "reason": "A explicação documental dispensa controvérsia artificial; o limite e as exceções devem ser apresentados como texto da proposta."
+        },
+        "continuity": {
+          "decision": "rejected",
+          "quote": "O planejamento como condição",
+          "reason": "Os cartões 4, 5 e 7 repetem o acesso a recursos; não desenvolvem consequências, exceções ou a aplicação ao caso inicial."
+        },
+        "factual_accuracy": {
+          "decision": "rejected",
+          "quote": "a fonte não detalha prazos de execução",
+          "reason": "A afirmação sobre ausência de prazos não corresponde ao inteiro teor: há prazo de 24 meses para o plano e cronograma anual, nos artigos 4º e 19-A, IV e VIII."
+        },
+        "neutrality": {
+          "decision": "rejected",
+          "quote": "Como a cidade lida com isso?",
+          "reason": "Generaliza a ausência de roteiros técnicos nas prefeituras sem apoio documental."
+        },
+        "one_idea_per_card": {
+          "decision": "approved",
+          "quote": "O que o projeto propõe?",
+          "reason": "As telas isolam uma ideia; o problema é repetição da mesma condição federal entre telas."
+        },
+        "visual_relevance": {
+          "decision": "approved",
+          "quote": "E se a sua rua alagasse sempre?",
+          "reason": "O leiaute tipográfico limpo, sem ilustração genérica, preserva a hierarquia do texto e a leitura de cada etapa."
+        }
+      },
+      "decision": "rejected",
+      "draft_sha256": "a76b6aefdd27d75776195321ddafe6144510e2995204c3d94866a0555447abff",
+      "id": "camara:2661832",
+      "publish_allowed": false,
+      "reviewer": "fatovia_supervisor",
+      "source_sha256": "c510efda33b0a21b31f26e2fb03bdf4caa803d182f7e4227b38115f5a0767ca4",
+      "version": "5c26eea643b705"
     }
   ]
 }
