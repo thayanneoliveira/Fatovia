@@ -86,3 +86,12 @@ class ShadowRecoveryTests(unittest.TestCase):
         self.assertFalse(compare_policies(base,fixed)["auto_policy_change"])
         with self.assertRaises(ValueError):
             compare_policies(base,fixed[:1])
+
+
+    def test_reconcile_synthetic_events_use_same_supervisor(self):
+        events=[example("normalize", "known_csv_dialect",work="reconcile:csv"),
+                example("match", "duplicate_reference",work="reconcile:duplicate"),
+                example("delivery", "acknowledgement_unknown",work="reconcile:export")]
+        r=replay([{"failure":event} for event in events])
+        self.assertEqual([d["action"] for d in r["decisions"]],["repair_stage","needs_human","reconcile_only"])
+        self.assertTrue(all(d["evidence_origin"]=="synthetic" and not d["execute_allowed"] for d in r["decisions"]))

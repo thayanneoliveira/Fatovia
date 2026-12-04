@@ -14,8 +14,15 @@ DECISIONS = {
     ("visual", "intent_mismatch"): "repair_stage",
     ("publish", "send_uncertain"): "reconcile_only",
     ("publish", "confirmed_absence_after_attempt"): "needs_human",
-    ("matching", "ambiguous_match"): "skip_item",
-    ("validation", "missing_required_column"): "repair_stage",
+    # Reconcile fixture adapter domain; same engine, different policy taxonomy.
+    ("ingest", "transient_read"): "retry_stage",
+    ("ingest", "unsupported_format"): "skip_item",
+    ("normalize", "known_csv_dialect"): "repair_stage",
+    ("normalize", "invalid_currency"): "needs_human",
+    ("match", "duplicate_reference"): "needs_human",
+    ("match", "unmatched_reference"): "needs_human",
+    ("export", "verification_mismatch"): "repair_stage",
+    ("delivery", "acknowledgement_unknown"): "reconcile_only",
 }
 ACTUATING = ("repair_stage", "retry_stage")
 RESULTS = ("verified_recovered", "still_failed", "needs_human")
