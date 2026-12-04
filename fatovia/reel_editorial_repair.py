@@ -7,6 +7,7 @@ import re
 import subprocess
 from datetime import date, datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from .adaptive_contract import REVISION as MANUSCRIPT, policy_check, sha
 from .author_schema import arr, obj, string
@@ -20,6 +21,7 @@ from .reel_guided import source_spans
 from .reel_research import source_ids
 
 REVISION = "reel-editorial-repair-v1"
+BRAZIL = ZoneInfo("America/Sao_Paulo")
 LEDGER = Path("data/reel_editorial_repairs.json")
 POLICY = Path("data/multiformat_experiment.json")
 REQUEST_NAME = "editorial_repair_request.json"
@@ -47,7 +49,9 @@ SCHEMA = obj(edits=arr(obj(target=string(), text=string()), 0, 8))
 def allowed(policy):
     policy_check(policy)
     gate = policy["autonomy_contract"].get("reel_editorial_repair")
-    return isinstance(gate, dict) and gate == {
+    return isinstance(gate, dict) and gate.get("enabled") is True and all(
+        type(gate.get(key)) is int for key in ("max_spend_brl", "max_daily_calls", "max_attempts_per_source")
+    ) and gate == {
         "revision": REVISION, "enabled": True, "max_spend_brl": 0,
         "max_daily_calls": 1, "max_attempts_per_source": 1,
     }
@@ -166,7 +170,9 @@ def prepare(docket, reviews, state, policy, ledger, now, run_id):
     rows = ledger_rows(ledger)
     if not isinstance(run_id, str) or not re.fullmatch(r"[1-9][0-9]*", run_id):
         raise ValueError("invalid repair run id")
-    day = now.date().isoformat()  # CLI passes now_local() (Brasília, same as factory).
+    if now.tzinfo is None:
+        raise ValueError("repair time must be timezone-aware")
+    day = now.astimezone(BRAZIL).date().isoformat()
     if any(x["day"] == day or x["run_id"] == run_id for x in rows):
         return None
     for row, plan, doc, review, problems in _available(docket, reviews, state, policy, now):
@@ -320,6 +326,7 @@ def _github_run():
     env = os.environ
     if (env.get("GITHUB_ACTIONS") != "true" or env.get("GITHUB_REF") != "refs/heads/main"
             or env.get("GITHUB_REPOSITORY", "").lower() != "thayanneoliveira/fatovia"
+            or env.get("GITHUB_EVENT_NAME") not in {"schedule", "workflow_dispatch", "push"}
             or env.get("GITHUB_RUN_ATTEMPT") != "1"):
         raise ValueError("repair requires main first-attempt workflow isolation")
     return env["GITHUB_RUN_ID"]
@@ -353,7 +360,9 @@ def main():
     if args.stage == "rewrite":
         def consume(key):
             try:
-                with (args.out / (key + ".consumed")).open("x") as out:
+                # Runner-local, independent of --out, so a second invocation cannot
+                # replay the same reservation in a different artifact directory.
+                with (Path(os.environ["RUNNER_TEMP"]) / ("fatovia-repair-" + key + ".consumed")).open("x") as out:
                     out.write(run_id + "\n")
                 return True
             except FileExistsError:
