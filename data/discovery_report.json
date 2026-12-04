@@ -1,23 +1,34 @@
 {
-  "generated_at": "2026-12-03T04:01:26.632166-03:00",
+  "generated_at": "2026-12-04T03:50:31.414546-03:00",
   "note": "Topic co-occurrence is not corroboration of an individual claim or proof of virality.",
   "publication_authorized": false,
   "signals": [
     {
-      "id": "08a3b8591878a71d2773",
-      "published_at": "2026-12-02T19:29:00-03:00",
+      "id": "67e8dd5ec76b16952703",
+      "published_at": "2026-12-03T21:25:00-03:00",
       "source": "agencia_brasil",
       "status": "discovery_only",
-      "title": "Vacinação contra HPV é ampliada para maiores de 45 com HIV",
+      "title": "Professor André Aires, espancado no Rio, deixa a CTI após 18 dias",
       "topics": [
-        "saude"
+        "educacao"
       ],
-      "url": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-12/vacinacao-contra-hpv-e-ampliada-para-maiores-de-45-com-hiv"
+      "url": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/professor-andre-aires-espancado-no-rio-deixa-cti-apos-18-dias"
+    },
+    {
+      "id": "4998d85ebf403eed50dc",
+      "published_at": "2026-12-03T21:07:00-03:00",
+      "source": "agencia_brasil",
+      "status": "discovery_only",
+      "title": "PR: Cimi denuncia violência policial contra indígenas em reintegração",
+      "topics": [
+        "seguranca"
+      ],
+      "url": "https://agenciabrasil.ebc.com.br/direitos-humanos/noticia/2026-12/pr-cimi-denuncia-violencia-policial-contra-indigenas-em-reintegracao"
     }
   ],
   "sources": {
     "agencia_brasil": {
-      "eligible_signals": 1,
+      "eligible_signals": 2,
       "status": "ok"
     },
     "ibge": {
@@ -25,8 +36,8 @@
       "status": "unavailable"
     },
     "senado": {
-      "eligible_signals": 0,
-      "status": "ok"
+      "error_type": "ParseError",
+      "status": "unavailable"
     }
   },
   "topic_groups": [
@@ -38,7 +49,17 @@
         "agencia_brasil"
       ],
       "status": "research_required",
-      "topic": "saude"
+      "topic": "educacao"
+    },
+    {
+      "document_count": 1,
+      "explore_links": 0,
+      "source_count": 1,
+      "sources": [
+        "agencia_brasil"
+      ],
+      "status": "research_required",
+      "topic": "seguranca"
     }
   ]
 }
