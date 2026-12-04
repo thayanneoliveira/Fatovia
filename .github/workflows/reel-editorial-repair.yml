@@ -1,0 +1,106 @@
+name: "FatoVia | Recuperação editorial isolada do Reel"
+on:
+  push:
+    branches: [main]
+    paths: ["data/reel_semantic_reviews.json"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: fatovia-reel-editorial-repair
+  cancel-in-progress: false
+jobs:
+  repair:
+    if: github.ref == 'refs/heads/main' && github.repository == 'thayanneoliveira/Fatovia' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - name: Check explicit recovery opt-in
+        id: policy
+        run: |
+          python - <<'PY'
+          import os
+          from fatovia.engine import load
+          from fatovia.reel_editorial_repair import allowed, POLICY
+          with open(os.environ["GITHUB_OUTPUT"], "a") as target:
+              target.write(f"enabled={str(allowed(load(POLICY))).lower()}\n")
+          PY
+      - name: Verify the existing zero-cost attestation
+        id: cost
+        if: steps.policy.outputs.enabled == 'true'
+        env:
+          FREE_OVERRIDE: ${{ vars.FATOVIA_GEMINI_FREE_TIER_VERIFIED }}
+          FATOVIA_GEMINI_API_KEY: ${{ secrets.FATOVIA_GEMINI_API_KEY }}
+        run: python -m fatovia.free_tier
+      - name: Reserve one eligible same-source repair before provider access
+        id: reserve
+        if: steps.cost.outputs.verified == 'true'
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/editorial-repair"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python -m fatovia.reel_editorial_repair prepare --out "$out"
+          if jq -e 'type == "object"' "$out/editorial_repair_request.json" >/dev/null; then
+            git add data/reel_editorial_repairs.json
+            git commit -m "Reserve one attested Reel repair [skip ci]"
+            git push origin HEAD:main
+            echo "reserved=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Revalidate current source and reserve before one rewrite
+        if: steps.reserve.outputs.reserved == 'true'
+        env:
+          FREE_OVERRIDE: ${{ vars.FATOVIA_GEMINI_FREE_TIER_VERIFIED }}
+          FATOVIA_GEMINI_API_KEY: ${{ secrets.FATOVIA_GEMINI_API_KEY }}
+          FATOVIA_GEMINI_FREE_TIER_VERIFIED: ${{ steps.cost.outputs.verified }}
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          git reset --hard origin/main
+          python -m fatovia.reel_editorial_repair rewrite --out "$RUNNER_TEMP/editorial-repair"
+      - name: Persist only an exact corrected draft for new independent review
+        if: steps.reserve.outputs.reserved == 'true'
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/editorial-repair"
+          git fetch origin main
+          git reset --hard origin/main
+          python -m fatovia.reel_editorial_repair install --out "$out"
+          if [ -s "$out/editorial_repair_docket.json" ]; then
+            cp "$out/editorial_repair_docket.json" data/reel_editorial_docket.json
+            git add data/reel_editorial_docket.json
+            git commit -m "Persist corrected Reel draft for fresh independent review [skip ci]"
+            git push origin HEAD:main
+          fi
+      - name: Export common recovery evidence without draft or private review text
+        if: always() && steps.reserve.outputs.reserved == 'true'
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/editorial-repair"
+          jq '[{failure: {
+            schema:"recovery-event-v1", work_id:.bindings.id,
+            revision:.bindings.version, stage:"script",
+            reason: (if ([.targets[][]|.criterion] | index("factual_accuracy")) != null then "factual_scope"
+                     elif ([.targets[][]|.criterion] | index("source_context")) != null then "incomplete_policy_status"
+                     elif ([.targets[][]|.criterion] | index("balanced_questions")) != null then "missing_critical_reflection"
+                     else "verified_editorial_rejection" end),
+            evidence_sha256:.review_sha256, evidence_origin:"production"}}]' \
+              "$out/editorial_repair_request.json" > "$out/recovery_events.json"
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.reserve.outputs.reserved == 'true'
+        with:
+          name: reel-editorial-repair
+          path: |
+            ${{ runner.temp }}/editorial-repair/editorial_repair_result.json
+            ${{ runner.temp }}/editorial-repair/recovery_events.json
+          retention-days: 7
