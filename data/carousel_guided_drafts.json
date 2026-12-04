@@ -659,6 +659,515 @@
       "share_cta": "Compartilhe para debater o financiamento da cultura e saúde.",
       "source_sha256": "a9ec365165c9594bdcc1d0490e4dc1a671982e564dcef131081363aa29b0feed",
       "version": "367d9d563e0841"
+    },
+    {
+      "author": "gemini_carousel_author",
+      "caption_context": "O PL 6087/2026 condiciona o acesso a recursos federais à criação de planos específicos de drenagem em municípios com alagamentos recorrentes.",
+      "cards": [
+        {
+          "body": "Quando a chuva forte toma a rua e invade casas, a rotina para e surge a incerteza de como evitar o prejuízo.",
+          "evidence_ids": [
+            "E1",
+            "E2",
+            "E3"
+          ],
+          "headline": "E se a sua rua alagasse sempre?",
+          "label": "Alagamentos frequentes",
+          "role": "hook",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Apresentar a situação cotidiana de alagamento recorrente."
+          }
+        },
+        {
+          "body": "Prefeituras enfrentam temporais frequentes sem um roteiro técnico unificado para escoar o volume d'água acumulado nas vias públicas.",
+          "evidence_ids": [
+            "E1",
+            "E2"
+          ],
+          "headline": "Como a cidade lida com isso?",
+          "label": "Gestão municipal",
+          "role": "context",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Descrever o contexto de planejamento municipal ausente."
+          }
+        },
+        {
+          "body": "O PL 6087/2026 propõe exigir dos municípios com alagamento recorrente a criação de um plano específico de drenagem urbana.",
+          "evidence_ids": [
+            "E1",
+            "E2",
+            "E3"
+          ],
+          "headline": "O que o projeto propõe?",
+          "label": "Plano específico",
+          "role": "mechanism",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Explicar a exigência do plano específico de drenagem."
+          }
+        },
+        {
+          "body": "A medida altera a Lei de Saneamento Básico para condicionar o repasse de verbas federais à existência desse planejamento.",
+          "evidence_ids": [
+            "E1",
+            "E3"
+          ],
+          "headline": "Qual a ligação com a política?",
+          "label": "Regra federal",
+          "role": "policy",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Ligar a obrigação municipal a financiamentos e transferências."
+          }
+        },
+        {
+          "body": "Se aprovado, o acesso a transferências voluntárias e financiamentos federais passará a depender da adoção do plano de manejo.",
+          "evidence_ids": [
+            "E2",
+            "E3"
+          ],
+          "headline": "O que muda para os cofres?",
+          "label": "Acesso a verbas",
+          "role": "consequence",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Mostrar a consequência financeira para os municípios afetados."
+          }
+        },
+        {
+          "body": "O texto define a exigência legal, mas a fonte não detalha prazos de execução nem a origem de recursos extras para as obras.",
+          "evidence_ids": [
+            "E1",
+            "E3"
+          ],
+          "headline": "Até onde vai a regra?",
+          "label": "Alcance da norma",
+          "role": "limit",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Apresentar o limite exato da ementa legislativa."
+          }
+        },
+        {
+          "body": "O projeto vincula o repasse federal à criação de planos de drenagem, definindo novas regras para municípios com alagamentos.",
+          "evidence_ids": [
+            "E1",
+            "E2",
+            "E3"
+          ],
+          "headline": "O planejamento como condição",
+          "label": "Síntese final",
+          "role": "closing",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Concluir com o aprendizado da pauta e CTAs."
+          }
+        }
+      ],
+      "counterpoint": {
+        "reason": "A fonte não traz contrapontos estruturados sobre a exigência do plano de drenagem.",
+        "status": "not_applicable"
+      },
+      "id": "camara:2661832",
+      "matrix": "cotidiano_politica",
+      "matrix_reason": "Conecta a vivência de alagamentos recorrentes a uma exigência específica de planejamento municipal na política pública.",
+      "model": "gemini-3.5-flash-lite",
+      "publish_allowed": false,
+      "revision": "guided-carousel-v2",
+      "save_cta": "Salve para entender as regras de repasse federal para drenagem urbana.",
+      "share_cta": "Compartilhe para debater o planejamento contra alagamentos em sua região.",
+      "source_sha256": "c510efda33b0a21b31f26e2fb03bdf4caa803d182f7e4227b38115f5a0767ca4",
+      "version": "5c26eea643b705"
+    },
+    {
+      "author": "gemini_carousel_author",
+      "caption_context": "O PL 6082/2026 propõe regras para episódios de poluição do ar e assegura alimentação escolar durante a suspensão de aulas.",
+      "cards": [
+        {
+          "body": "Quando a poluição do ar atinge níveis críticos, as aulas são suspensas e muitas famílias ficam sem saber o destino dos alunos.",
+          "evidence_ids": [
+            "E4",
+            "E5",
+            "E6"
+          ],
+          "headline": "E se a escola fechasse por fumaça?",
+          "label": "Fumaça e escolas",
+          "role": "hook",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Ilustrar a situação de suspensão de aulas por poluição."
+          }
+        },
+        {
+          "body": "A Política Nacional de Qualidade do Air estabelece diretrizes gerais, mas carece de protocolos unificados para episódios críticos.",
+          "evidence_ids": [
+            "E1",
+            "E2"
+          ],
+          "headline": "O que diz a lei atual?",
+          "label": "Qualidade do ar",
+          "role": "context",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Contextualizar a Política Nacional de Qualidade do Ar."
+          }
+        },
+        {
+          "body": "O PL 6082/2026 propõe instituir o Protocolo Nacional de Resposta à Fumaça e detalhar o conteúdo mínimo para planos de crise.",
+          "evidence_ids": [
+            "E2",
+            "E3"
+          ],
+          "headline": "Como o projeto atua?",
+          "label": "Protocolo de resposta",
+          "role": "mechanism",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Explicar o mecanismo do protocolo nacional contra fumaça."
+          }
+        },
+        {
+          "body": "A proposta altera regras do Programa Nacional de Alimentação Escolar para assegurar refeições mesmo com as escolas fechadas.",
+          "evidence_ids": [
+            "E4",
+            "E5"
+          ],
+          "headline": "Como fica a merenda?",
+          "label": "Alimentação escolar",
+          "role": "policy",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Conectar a suspensão de aulas à garantia de alimentos."
+          }
+        },
+        {
+          "body": "Se aprovado, o texto assegura a distribuição de alimentação escolar durante a suspensão de aulas por poluição severa.",
+          "evidence_ids": [
+            "E5",
+            "E6"
+          ],
+          "headline": "O que a mudança garante?",
+          "label": "Proteção aos alunos",
+          "role": "consequence",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Mostrar o efeito prático da medida na vida dos estudantes."
+          }
+        },
+        {
+          "body": "A proposição fixa a obrigatoriedade da merenda e do protocolo, mas a fonte não especifica a logística de entrega dos alimentos.",
+          "evidence_ids": [
+            "E4",
+            "E5"
+          ],
+          "headline": "O que a regra não diz?",
+          "label": "Limites da norma",
+          "role": "limit",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Esclarecer o limite operacional não detalhado na fonte."
+          }
+        },
+        {
+          "body": "O projeto cria protocolos para poluição do ar e garante merenda escolar mesmo com escolas fechadas por fumaça.",
+          "evidence_ids": [
+            "E3",
+            "E5",
+            "E6"
+          ],
+          "headline": "Proteção em dias críticos",
+          "label": "Aprendizado central",
+          "role": "closing",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Fechar com o aprendizado e CTAs contextuais."
+          }
+        }
+      ],
+      "counterpoint": {
+        "reason": "A fonte descreve uma medida protetiva sem evidenciar conflitos de aplicação direta.",
+        "status": "not_applicable"
+      },
+      "id": "camara:2661729",
+      "matrix": "quebra_percepcao",
+      "matrix_reason": "Contrapõe a suspensão de aulas por fumaça à garantia de alimentação escolar durante a paralisação.",
+      "model": "gemini-3.5-flash-lite",
+      "publish_allowed": false,
+      "revision": "guided-carousel-v2",
+      "save_cta": "Salve para acompanhar as regras de alimentação escolar em episódios de poluição.",
+      "share_cta": "Compartilhe para informar sobre o protocolo de resposta à fumaça nas escolas.",
+      "source_sha256": "4c8124920588c9a61cac1e06a503dbd700d871e61b0aaab9888adf2329959e7d",
+      "version": "26e00dbd3aac00"
+    },
+    {
+      "author": "gemini_carousel_author",
+      "caption_context": "O PL 6043/2026 institui a Lei Infância sem Dívida para proteger o patrimônio de crianças e adolescentes contra fraudes financeiras.",
+      "cards": [
+        {
+          "body": "Quando dados pessoais de menores são utilizados em operações de crédito sem consentimento, a família descobre dívidas inesperadas.",
+          "evidence_ids": [
+            "E1",
+            "E2"
+          ],
+          "headline": "E se usassem o CPF de uma criança?",
+          "label": "Dados de menores",
+          "role": "hook",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Apresentar a situação hipotética de uso fraudulento de dados."
+          }
+        },
+        {
+          "body": "O uso abusivo de informações de crianças e adolescentes em contratações financeiras gera registros negativos indevidos.",
+          "evidence_ids": [
+            "E2",
+            "E3"
+          ],
+          "headline": "Como ocorrem esses abusos?",
+          "label": "Fraudes financeiras",
+          "role": "context",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Contextualizar o problema de fraudes financeiras infantis."
+          }
+        },
+        {
+          "body": "O PL 6043/2026 institui a Lei Infância sem Dívida para estabelecer mecanismos de proteção patrimonial e financeira de menores.",
+          "evidence_ids": [
+            "E1",
+            "E2"
+          ],
+          "headline": "O que o projeto cria?",
+          "label": "Lei Infância sem Dívida",
+          "role": "mechanism",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Explicar a criação da lei de proteção patrimonial."
+          }
+        },
+        {
+          "body": "A proposta dispõe sobre prevenção de fraudes, suspensão de cobranças indevidas, regularização cadastral e responsabilização.",
+          "evidence_ids": [
+            "E3",
+            "E4"
+          ],
+          "headline": "Quais as frentes da norma?",
+          "label": "Regras de prevenção",
+          "role": "policy",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Detalhar os eixos da política pública proposta."
+          }
+        },
+        {
+          "body": "Se aprovado, o texto define a responsabilização dos fornecedores em casos de contratações financeiras indevidas com dados infantis.",
+          "evidence_ids": [
+            "E3",
+            "E4"
+          ],
+          "headline": "O que muda para as empresas?",
+          "label": "Ação contra fornecedores",
+          "role": "consequence",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Exibir a consequência legal para os prestadores de serviços."
+          }
+        },
+        {
+          "body": "A ementa prevê a suspensão de cobranças, mas a fonte não especifica prazos ou etapas do processo de regularização cadastral.",
+          "evidence_ids": [
+            "E3",
+            "E4"
+          ],
+          "headline": "O que a norma omite?",
+          "label": "Falta de detalhamento",
+          "role": "limit",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Aponte o limite de detalhamento técnico do projeto."
+          }
+        },
+        {
+          "body": "O projeto propõe travas contra o uso de dados de crianças em créditos e estabelece a responsabilização de fornecedores.",
+          "evidence_ids": [
+            "E1",
+            "E3",
+            "E4"
+          ],
+          "headline": "Proteção financeira para menores",
+          "label": "Síntese do tema",
+          "role": "closing",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Finalizar com síntese e CTAs para o público."
+          }
+        }
+      ],
+      "counterpoint": {
+        "reason": "A fonte não detalha contrapontos econômicos sobre a responsabilização de fornecedores.",
+        "status": "not_applicable"
+      },
+      "id": "camara:2660954",
+      "matrix": "explicacao_legislativa",
+      "matrix_reason": "Explica o projeto Infância sem Dívida e os mecanismos de proteção contra fraudes com dados de menores.",
+      "model": "gemini-3.5-flash-lite",
+      "publish_allowed": false,
+      "revision": "guided-carousel-v2",
+      "save_cta": "Salve para entender as regras propostas de proteção financeira para crianças.",
+      "share_cta": "Compartilhe para alertar sobre o uso de dados pessoais de menores em créditos.",
+      "source_sha256": "60b49202d71f2dc0a6177449458b6322347e3cc80c8b05adf0e02500a2b704e9",
+      "version": "910b247accf2b4"
+    },
+    {
+      "author": "gemini_carousel_author",
+      "caption_context": "O PL 6033/2026 institui o Programa Nacional de Atendimento Integrado para vítimas ou testemunhas de violência com foco em saúde e assistência.",
+      "cards": [
+        {
+          "body": "Quando crianças e adolescentes enfrentam situações de violência, o depoimento e os exames exigem um percurso complexo por vários órgãos.",
+          "evidence_ids": [
+            "E1",
+            "E2"
+          ],
+          "headline": "E se o acolhimento fosse integrado?",
+          "label": "Atendimento a vítimas",
+          "role": "hook",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Mostrar a dificuldade do atendimento fragmentado a vítimas."
+          }
+        },
+        {
+          "body": "O amparo a vítimas e testemunhas envolve saúde, assistência social e perícia, muitas vezes de forma dispersa na rede pública.",
+          "evidence_ids": [
+            "E2",
+            "E3",
+            "E4"
+          ],
+          "headline": "Como funciona o suporte atual?",
+          "label": "Rede de proteção",
+          "role": "context",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Contextualizar a dispersão dos serviços de atendimento."
+          }
+        },
+        {
+          "body": "O PL 6033/2026 institui o Programa Nacional de Atendimento Integrado com base em centros especializados.",
+          "evidence_ids": [
+            "E1",
+            "E2"
+          ],
+          "headline": "O que propõe o programa?",
+          "label": "Centros integrados",
+          "role": "mechanism",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Explicar o papel dos Centros de Atendimento Integrado."
+          }
+        },
+        {
+          "body": "A iniciativa disciplina a realização do depoimento especial, a assistência social, a atenção à saúde e a preservação de vestígios.",
+          "evidence_ids": [
+            "E3",
+            "E4"
+          ],
+          "headline": "O que abrange o atendimento?",
+          "label": "Diretrizes de apoio",
+          "role": "policy",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Ligar a estrutura física aos serviços essenciais prestados."
+          }
+        },
+        {
+          "body": "Se aprovado, o programa concentra em unidades específicas os cuidados de saúde, assistência e diligências legais necessários.",
+          "evidence_ids": [
+            "E2",
+            "E3",
+            "E4"
+          ],
+          "headline": "O que muda na prática?",
+          "label": "Integração de serviços",
+          "role": "consequence",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Demonstrar a consequência da unificação dos atendimentos."
+          }
+        },
+        {
+          "body": "O projeto estabelece as condições de atendimento, mas a fonte não indica cronograma nem custos de implantação dos centros.",
+          "evidence_ids": [
+            "E1",
+            "E2"
+          ],
+          "headline": "Quais os limites da lei?",
+          "label": "Implementação local",
+          "role": "limit",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Explicar o limite estrutural não informado na ementa."
+          }
+        },
+        {
+          "body": "O projeto cria o programa de atendimento integrado para articular saúde, assistência e depoimento especial em um só lugar.",
+          "evidence_ids": [
+            "E1",
+            "E2",
+            "E4"
+          ],
+          "headline": "Acolhimento unificado para jovens",
+          "label": "Aprendizado essencial",
+          "role": "closing",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Fechar com o aprendizado da pauta e CTAs."
+          }
+        }
+      ],
+      "counterpoint": {
+        "reason": "A fonte apresenta uma proposta de integração institucional sem conflitos apontados.",
+        "status": "not_applicable"
+      },
+      "id": "camara:2660889",
+      "matrix": "cotidiano_politica",
+      "matrix_reason": "Relata o atendimento a crianças vítimas de violência com a estrutura dos Centros de Atendimento Integrado.",
+      "model": "gemini-3.5-flash-lite",
+      "publish_allowed": false,
+      "revision": "guided-carousel-v2",
+      "save_cta": "Salve para saber como funcionará o atendimento integrado a vítimas de violência.",
+      "share_cta": "Compartilhe para divulgar as novas diretrizes de acolhimento a crianças e adolescentes.",
+      "source_sha256": "d18566c721a5128a6f793c757a4d94be84fc683a89326baa56801f044a8bc3ce",
+      "version": "7ad65f9ebeeb44"
     }
   ],
   "revision": "guided-carousel-v2"

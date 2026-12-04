@@ -776,6 +776,7 @@
           "version": "7ad65f9ebeeb44"
         }
       ],
+      "draft_count": 4,
       "items": [
         {
           "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
@@ -1000,8 +1001,9 @@
       "max_calls": 1,
       "model": "gemini-3.5-flash-lite",
       "publish_allowed": false,
+      "rejected": [],
       "run_id": "47299683670",
-      "status": "reserved"
+      "status": "completed"
     }
   ]
 }
