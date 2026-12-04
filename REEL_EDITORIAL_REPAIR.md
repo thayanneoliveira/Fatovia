@@ -29,3 +29,9 @@ Não homologar produção por passar testes sintéticos. Registrar a prova somen
 
 
 Após a publicação já enfileirada estar confirmada, revisar e habilitar a política para novos itens. O workflow recorda o limite em main antes de chamar o autor; falha na atualização concorrente bloqueia execução e nenhuma etapa altera a fila.
+
+Para a revisão de legenda de post (não a legenda sincronizada), use o critério
+`social_caption` do plano `reel-social-caption-v1` e cite o corpo da legenda.
+Se reprovado, `rewrite_social_caption` devolve somente o corpo da legenda ao
+autor com os identificadores de evidência. A narração não muda por essa
+correção e a nova versão exige nova revisão, sem reutilizar aprovações.

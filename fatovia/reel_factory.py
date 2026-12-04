@@ -97,6 +97,9 @@ def main():
             # are private artifacts until the independent supervisor commits them.
             existing={r["id"] for r in docket["candidates"]}
             docket={**docket,"candidates":docket["candidates"]+[r for r in generated["candidates"] if r["id"] not in existing]}
+        from .reel_social_caption import REVISION as CAPTION_REVISION
+        # Do not restore an older summary-only draft as a production fallback.
+        docket={**docket,"candidates":[r for r in docket["candidates"] if r.get("caption_revision")==CAPTION_REVISION]}
         plan,audit=select_editorial(load("data/state.json"),now_local(),docket=docket,
             excluded=(policy.get("owner_per_content_authorization") or {}).get("excluded_ids",[]),semantic=semantic)
         args.out.mkdir(parents=True,exist_ok=True)

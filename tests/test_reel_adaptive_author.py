@@ -33,7 +33,9 @@ class AdaptiveAuthorTests(unittest.TestCase):
         self.raw={"source_id":self.doc["id"],"title":"Trânsito e capacidade de condução","topic":"seguranca",
                   "reason":"O tema liga decisões cotidianas a consequências jurídicas.",
                   "matrix":"investigation","matrix_reason":"A alteração legal organiza a explicação.",
-                  "caption_context":"A proposta relaciona capacidade de condução e consequências jurídicas. Consulte a ementa e o texto integral antes de comparar as penas.",
+                  "caption_context":("Receitas e bulas são pontos de partida para uma conversa sobre segurança na direção.\n\n"
+                                     "O projeto discute capacidade de condução, e não estabelece que todo remédio produza o mesmo efeito.\n\n"
+                                     "Que informação sobre dirigir deveria ser mais clara para quem recebe um medicamento?"),
                   "blocks":[
                     {"text":" ".join(beats[:2]),"role":"context","kind":"transition","anchors":[],"visual":"Pessoa decidindo como voltar de uma festa."},
                     {"text":" ".join(beats[2:4]),"role":"mechanism","kind":"documentary","anchors":[a],"visual":"Documento e volante, substâncias sem marcas comerciais."},
@@ -77,6 +79,20 @@ class AdaptiveAuthorTests(unittest.TestCase):
         raw["blocks"][0]["text"]="Na volta da festa, quem pode assumir o volante com segurança?"
         raw["blocks"][-1]["text"]="A proposta está em discussão na Câmara dos Deputados."
         with self.assertRaisesRegex(ValueError,"critical reflection"):
+            aa.dossier(raw,self.docs,self.now)
+
+    def test_summary_only_caption_does_not_enter_the_factory(self):
+        raw=copy.deepcopy(self.raw)
+        raw["caption_context"]="Entenda como o projeto propõe aumentar penas em crimes específicos."
+        with self.assertRaisesRegex(ValueError, "three distinct paragraphs"):
+            aa.dossier(raw,self.docs,self.now)
+
+    def test_copied_spoken_conclusion_does_not_pass_as_social_caption(self):
+        raw=copy.deepcopy(self.raw)
+        repeated="Será que a capacidade do condutor deveria ser analisada antes de assumir o volante?"
+        raw["blocks"][-1]["text"]=repeated
+        raw["caption_context"]=raw["caption_context"].rsplit("\n\n",1)[0]+"\n\n"+repeated
+        with self.assertRaisesRegex(ValueError, "repeats the narration"):
             aa.dossier(raw,self.docs,self.now)
 
     def test_exact_source_anchor_not_fabricated(self):
@@ -178,9 +194,16 @@ class AdaptiveAuthorTests(unittest.TestCase):
         review={**bindings(plan),"revision":REVISION,"reviewer":REVIEWER,
                 "scope":"independent_pre_render","checked_at":self.now.isoformat(),
                 "decision":"approved","publish_allowed":False,
-                "criteria":{k:{"decision":"approved","quote":plan["hook"],
+                "criteria":{k:{"decision":"approved","quote": (plan["caption"].split("\n\n")[1] if k == "social_caption" else plan["hook"]),
                                "reason":"Synthetic fixture only; validates contract, not narrative quality."} for k in criteria_for(plan)}}
         review["criteria"]["contextual_counterpoint"].update(applicability="applicable",perspectives_checked=[v["actor"] for v in plan["guided"]["counterpoint"]["views"]])
+        omitted=copy.deepcopy(review)
+        del omitted["criteria"]["social_caption"]
+        narration_only=copy.deepcopy(review)
+        narration_only["criteria"]["social_caption"]["quote"]=plan["hook"]
+        for not_caption_review in (omitted, narration_only):
+            with self.assertRaisesRegex(ValueError,"independent"):
+                review_seal(plan,[not_caption_review],self.now)
         seal=review_seal(plan,[review],self.now)
         self.assertEqual(seal["plan_sha256"],plan_hash(plan))
         self.assertEqual(scene_index(plan,0),__import__("fatovia.reel_art",fromlist=["SCENE_INDEX"]).SCENE_INDEX[plan["shots"][0]["kind"]])
@@ -304,7 +327,7 @@ class AdaptiveAuthorTests(unittest.TestCase):
         plan=ed.build(aa.dossier(self.raw,self.docs,self.now),self.now)
         review={**bindings(plan),"revision":REVISION,"reviewer":REVIEWER,"scope":"independent_pre_render",
                 "checked_at":self.now.isoformat(),"decision":"approved","publish_allowed":False,
-                "criteria":{k:{"decision":"approved","quote":plan["hook"],"reason":"Synthetic fixture tests the review contract, not editorial quality."} for k in criteria_for(plan)}}
+                "criteria":{k:{"decision":"approved","quote": (plan["caption"].split("\n\n")[1] if k == "social_caption" else plan["hook"]),"reason":"Synthetic fixture tests the review contract, not editorial quality."} for k in criteria_for(plan)}}
         self.assertFalse(assess(plan,[review],self.now)["render_allowed"])
         review["criteria"]["contextual_counterpoint"].update(applicability="applicable",perspectives_checked=[v["actor"] for v in plan["guided"]["counterpoint"]["views"]])
         self.assertTrue(assess(plan,[review],self.now)["render_allowed"])

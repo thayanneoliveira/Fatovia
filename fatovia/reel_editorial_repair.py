@@ -26,7 +26,10 @@ LEDGER = Path("data/reel_editorial_repairs.json")
 POLICY = Path("data/multiformat_experiment.json")
 REQUEST_NAME = "editorial_repair_request.json"
 RESULT_NAME = "editorial_repair_result.json"
+from .reel_social_caption import BRIEF as CAPTION_BRIEF
+
 ACTIONS = {
+    "social_caption": {"rewrite_social_caption"},
     "factual_accuracy": {"correct_claim", "restore_condition"},
     "neutrality": {"remove_unverified_attribution"},
     "specific_explanation": {"clarify_mechanism", "restore_condition"},
@@ -286,9 +289,13 @@ def rewrite(request, ledger, docket, reviews, state, policy, now, run_id, attest
         old = row["caption_context"] if target == "caption_context" else row["guided"]["blocks"][int(target[6:])]["text"]
         inputs[target] = {"text": old, "feedback": issues}
     payload = {"document": doc, "source_spans": source_text, "targets": inputs}
+    prompt = PROMPT
+    if "caption_context" in inputs:
+        payload["narration_for_avoiding_repetition"] = plan["script"]
+        prompt += "\nPara o target caption_context, siga estas regras:\n" + CAPTION_BRIEF
     result["api_calls"] = 1
     try:
-        response = call([doc], key, model=MODEL, prompt=PROMPT, payload=payload, schema=SCHEMA)
+        response = call([doc], key, model=MODEL, prompt=prompt, payload=payload, schema=SCHEMA)
     except Exception:
         return dict(result, reason="provider_unavailable")  # No fallback/retry; never log provider data.
     try:

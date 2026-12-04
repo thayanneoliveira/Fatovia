@@ -155,8 +155,11 @@ def validate_counterpoint(counterpoint,blocks):
 def compile_manuscript(raw,document):
     if not isinstance(raw,dict) or raw.get("matrix") not in MATRICES:raise ValueError("choose one allowed narrative matrix")
     if raw.get("topic") not in TOPICS:raise ValueError("choose one allowed topic by actual subject")
-    for field in ("title","reason","matrix_reason","caption_context"):
+    for field in ("title","reason","matrix_reason"):
         if not clean(raw.get(field)):raise ValueError("missing guided "+field)
+    caption=raw.get("caption_context")
+    if not isinstance(caption,str) or not 8<=len(caption)<=1500 or not all(clean(p,minimum=1) for p in caption.split("\n\n")):
+        raise ValueError("missing guided caption_context")
     blocks=raw.get("blocks")
     if not isinstance(blocks,list) or not 4<=len(blocks)<=8:raise ValueError("guided blocks must number 4 to 8")
     blocks=resolve_evidence(blocks,document)

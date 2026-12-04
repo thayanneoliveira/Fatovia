@@ -59,6 +59,13 @@
     "source_sha256": "89b88cb9182576dc3336964295baaf322985d9bc43be61cc2425b8f3e082ca56"
   },
   "autonomy_contract": {
+    "reel_editorial_repair": {
+      "revision": "reel-editorial-repair-v1",
+      "enabled": true,
+      "max_spend_brl": 0,
+      "max_daily_calls": 1,
+      "max_attempts_per_source": 1
+    },
     "adaptive_narrative": {
       "approaches": "one of five guided matrices, original oral narrative, contextual counterpoint across all matrices; no false equivalence",
       "author": "Gemini 3.5 Flash-Lite primary; Gemini 3.8 Flash contingency only after explicit HTTP 503; same attested unbilled project; no paid fallback or automatic retries on quota or invalid response",
