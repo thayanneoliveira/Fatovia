@@ -78,3 +78,19 @@ class LocalMediaRecoveryTests(unittest.TestCase):
             generic.assert_not_called()
         self.assertEqual(err.exception.diagnostic["next_action"],"revise_intent_and_review_new_plan")
         self.assertFalse(err.exception.diagnostic["publication_authorized"])
+
+    def test_private_render_failure_artifact_does_not_authorize_publication(self):
+        from pathlib import Path
+        from fatovia import reel_render
+        plan={"id":"reel:editorial-camara-1","version":"test","script_sha256":"script-hash"}
+        err=reel_art.VisualIntentError(1,"explicit_intent_unsupported","revise_intent_and_review_new_plan")
+        with patch.object(reel_render,"save") as save:
+            reel_render.record_media_failure("reel-draft",plan,"audio-hash",err.diagnostic)
+        path,event=save.call_args.args
+        self.assertEqual(path,Path("reel-draft/media_recovery.json"))
+        self.assertEqual(event["id"],plan["id"])
+        self.assertEqual(event["version"],plan["version"])
+        self.assertEqual(event["audio_sha256"],"audio-hash")
+        self.assertEqual(event["script_sha256"],"script-hash")
+        self.assertEqual(event["diagnostic"],err.diagnostic)
+        self.assertFalse(event["publish_allowed"])
