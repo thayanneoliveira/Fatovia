@@ -55,6 +55,9 @@ def scene_index(plan,i):
     return SCENE_INDEX[plan["shots"][i]["kind"]] if adaptive(plan) else i
 
 def scene(plan,i,t):
+    if (plan.get("id"),plan.get("version"))==("reel:editorial-camara-2662086","99248c19e9e57e"):
+        from .reel_presence_art import scene as presence_scene
+        return presence_scene(plan,i,t)
     if plan.get("scope")=="private_preview_only" or plan.get("art_profile") in {"minerals_value_chain","minerals_story_v2"}:
         from .reel_mineral_art import scene as mineral_scene
         return mineral_scene(plan,i,t)
