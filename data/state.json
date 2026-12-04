@@ -536,20 +536,20 @@
     },
     {
       "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
-      "caption": "O que está previsto nesta proposta?\n\nPL 6044/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-12-01. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2660956\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660956\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2660956/b5fcd74c2736e2/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
+      "caption": "E se você não tiver acompanhante?\n\nO PL 6044/2026 trata de autonomia do paciente, acompanhamento voluntário e deveres assistenciais. O registro de tramitação de 1º de dezembro não demonstra aprovação. Consulte a íntegra para avaliar as condições e eventuais responsabilidades previstas.\n\nSalve para acompanhar as próximas etapas do projeto. Compartilhe com quem quer entender os direitos em uma internação.\n\nFonte oficial: https://www.camara.leg.br/propostas-legislativas/2660956\nAPI: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660956\nPL 6044/2026 | Registro de 2026-12-01. Proposta não equivale a lei vigente.\nID editorial: camara:2660956/b5fcd74c2736e2/guided-carousel-v2\n#FatoVia #Cidadania #PoliticasPublicas",
       "cards": [
-        "docs/media/camara-2660956/b5fcd74c2736e2/premium-editorial-v1/01.jpg",
-        "docs/media/camara-2660956/b5fcd74c2736e2/premium-editorial-v1/02.jpg",
-        "docs/media/camara-2660956/b5fcd74c2736e2/premium-editorial-v1/03.jpg",
-        "docs/media/camara-2660956/b5fcd74c2736e2/premium-editorial-v1/04.jpg",
-        "docs/media/camara-2660956/b5fcd74c2736e2/premium-editorial-v1/05.jpg",
-        "docs/media/camara-2660956/b5fcd74c2736e2/premium-editorial-v1/06.jpg",
-        "docs/media/camara-2660956/b5fcd74c2736e2/premium-editorial-v1/07.jpg"
+        "docs/media/camara-2660956/b5fcd74c2736e2/guided-carousel-v2/01.jpg",
+        "docs/media/camara-2660956/b5fcd74c2736e2/guided-carousel-v2/02.jpg",
+        "docs/media/camara-2660956/b5fcd74c2736e2/guided-carousel-v2/03.jpg",
+        "docs/media/camara-2660956/b5fcd74c2736e2/guided-carousel-v2/04.jpg",
+        "docs/media/camara-2660956/b5fcd74c2736e2/guided-carousel-v2/05.jpg",
+        "docs/media/camara-2660956/b5fcd74c2736e2/guided-carousel-v2/06.jpg",
+        "docs/media/camara-2660956/b5fcd74c2736e2/guided-carousel-v2/07.jpg"
       ],
       "discovery_source_count": 0,
       "editorial_score": 66,
       "evidence": {
-        "checked_at": "2026-12-02T06:02:41.306474-03:00",
+        "checked_at": "2026-12-04T11:23:08.200765-03:00",
         "claims": [
           {
             "basis": "identificacao_da_proposicao",
@@ -564,7 +564,7 @@
             "field": "stage"
           }
         ],
-        "content_sha256": "32e90abc0532f3b415d0eeac1781628cc18aa44a4a33e178c24fd62e57f5e242",
+        "content_sha256": "3602abe1aee2e4dc20ce34f18efb2480555ec66ee828ae522ea36b0df03814db",
         "kind": "official_document_attribution",
         "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
         "record_date": "2026-12-01",
@@ -572,6 +572,145 @@
         "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660956"
       },
       "explore_signal_count": 0,
+      "guided_carousel": {
+        "author": "chatgpt_editorial_recovery",
+        "caption_context": "O PL 6044/2026 trata de autonomia do paciente, acompanhamento voluntário e deveres assistenciais. O registro de tramitação de 1º de dezembro não demonstra aprovação. Consulte a íntegra para avaliar as condições e eventuais responsabilidades previstas.",
+        "cards": [
+          {
+            "body": "Imagine precisar de internação sem alguém disponível para ficar com você. Um projeto na Câmara aborda essa situação.",
+            "evidence_ids": [
+              "E1",
+              "E2",
+              "E3"
+            ],
+            "headline": "E se você não tiver acompanhante?",
+            "label": "Internação e família",
+            "role": "hook",
+            "visual": {
+              "kind": "none",
+              "labels": [],
+              "purpose": "Sem elemento adicional; o texto comunica uma ideia."
+            }
+          },
+          {
+            "body": "O PL 6044/2026 propõe assegurar a autonomia do paciente e tornar não obrigatório o acompanhamento na internação ou observação.",
+            "evidence_ids": [
+              "E1",
+              "E2",
+              "S1"
+            ],
+            "headline": "Acompanhar seria uma escolha.",
+            "label": "O que se propõe",
+            "role": "context",
+            "visual": {
+              "kind": "none",
+              "labels": [],
+              "purpose": "Sem elemento adicional; o texto comunica uma ideia."
+            }
+          },
+          {
+            "body": "Se aprovado, o projeto vedaria condicionar a assistência à presença de um acompanhante.",
+            "evidence_ids": [
+              "E2",
+              "E3"
+            ],
+            "headline": "Sem acompanhante, haveria assistência?",
+            "label": "Acesso ao atendimento",
+            "role": "mechanism",
+            "visual": {
+              "kind": "none",
+              "labels": [],
+              "purpose": "Sem elemento adicional; o texto comunica uma ideia."
+            }
+          },
+          {
+            "body": "A proposta também veda a transferência indevida de responsabilidades assistenciais a familiares ou cuidadores.",
+            "evidence_ids": [
+              "E3",
+              "E4"
+            ],
+            "headline": "Acompanhar não é prestar assistência.",
+            "label": "Responsabilidades",
+            "role": "policy",
+            "visual": {
+              "kind": "comparison",
+              "labels": [
+                "Acompanhar",
+                "Prestar assistência"
+              ],
+              "purpose": "Distingue a presença do acompanhante da assistência de responsabilidade do estabelecimento, como abordada na proposta."
+            }
+          },
+          {
+            "body": "A ementa prevê medidas de proteção, continuidade do cuidado e responsabilização dos estabelecimentos de saúde.",
+            "evidence_ids": [
+              "E4",
+              "E5"
+            ],
+            "headline": "O que o texto pretende proteger?",
+            "label": "Proteção do paciente",
+            "role": "consequence",
+            "visual": {
+              "kind": "none",
+              "labels": [],
+              "purpose": "Sem elemento adicional; o texto comunica uma ideia."
+            }
+          },
+          {
+            "body": "O objetivo é separar acompanhamento e assistência. A ementa não detalha como as unidades organizariam equipes e recursos para aplicar as medidas.",
+            "evidence_ids": [
+              "E3",
+              "E4",
+              "E5"
+            ],
+            "headline": "E na prática, como seria o cuidado?",
+            "label": "Como funcionaria",
+            "role": "perspective",
+            "visual": {
+              "kind": "none",
+              "labels": [],
+              "purpose": "Sem elemento adicional; o texto comunica uma ideia."
+            }
+          },
+          {
+            "body": "Essa é a proposta descrita pelo projeto, ainda em tramitação. Não é uma nova regra em vigor.",
+            "evidence_ids": [
+              "E1",
+              "E4",
+              "S1"
+            ],
+            "headline": "Presença voluntária, cuidado contínuo.",
+            "label": "Para acompanhar",
+            "role": "closing",
+            "visual": {
+              "kind": "none",
+              "labels": [],
+              "purpose": "Sem elemento adicional; o texto comunica uma ideia."
+            }
+          }
+        ],
+        "counterpoint": {
+          "reason": "Distingue o objetivo de proteger autonomia e assistência das condições operacionais de aplicação, não detalhadas na ementa.",
+          "status": "applicable"
+        },
+        "id": "camara:2660956",
+        "matrix": "quebra_percepcao",
+        "matrix_reason": "Distingue a presença voluntária de acompanhante da responsabilidade assistencial prevista na proposta.",
+        "model": "chatgpt",
+        "provenance": {
+          "date": "2026-12-02",
+          "independent_review_required": true,
+          "kind": "owner_requested_editorial_recovery",
+          "provider_run": 46861449954
+        },
+        "publish_allowed": false,
+        "revision": "guided-carousel-v2",
+        "save_cta": "Salve para acompanhar as próximas etapas do projeto.",
+        "share_cta": "Compartilhe com quem quer entender os direitos em uma internação.",
+        "source_sha256": "5b912ac1ef47b8ce13549c2af2aff1e1534b35252c2e8079809ed469e9c6c25b",
+        "version": "b5fcd74c2736e2"
+      },
+      "guided_rendered_at": "2026-12-04T11:23:08.200765-03:00",
       "id": "camara:2660956",
       "public_url": "https://www.camara.leg.br/propostas-legislativas/2660956",
       "source_name": "Câmara dos Deputados",
@@ -581,7 +720,7 @@
       "status": "ready",
       "summary": "Institui a Lei Acompanhante Livre, assegura a autonomia do paciente e o caráter não compulsório do acompanhamento durante a internação hospitalar ou a permanência em observação, veda o condicionamento da assistência à presença de acompanhante e a transferência indevida de responsabilidades assistenciais a familiares ou cuidadores, e estabelece medidas de proteção, continuidade do cuidado e responsabilização dos estabelecimentos de saúde.",
       "summary_hash": "f7440de8f2238b",
-      "template_revision": "premium-editorial-v1",
+      "template_revision": "guided-carousel-v2",
       "title": "PL 6044/2026",
       "topics": [
         "saude"
