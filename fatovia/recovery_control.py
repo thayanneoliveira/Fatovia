@@ -10,6 +10,7 @@ DECISIONS = {
     ("script", "missing_critical_reflection"): "repair_stage",
     ("script", "incomplete_policy_status"): "repair_stage",
     ("script", "verified_editorial_rejection"): "repair_stage",
+    ("caption", "verified_editorial_rejection"): "repair_stage",
     ("author", "temporary_unavailable"): "retry_stage",
     ("audio", "document_id_segmentation"): "repair_stage",
     ("visual", "intent_mismatch"): "repair_stage",
@@ -127,6 +128,48 @@ class ShadowSupervisor:
         return {"groups": rows, "policy_review_candidates": candidates, "auto_policy_change": False}
 
 
+def editorial_failure_events(request, evidence_origin):
+    """Classify by the bound edit target, not the reviewer criterion or draft text."""
+    if (not isinstance(request, dict) or request.get("revision") != "reel-editorial-repair-v1"
+            or request.get("publish_allowed") is not False):
+        raise ValueError("untrusted editorial repair request")
+    bindings = request.get("bindings")
+    targets = request.get("targets")
+    if not isinstance(bindings, dict) or not isinstance(targets, dict) or not targets:
+        raise ValueError("missing editorial repair bindings or targets")
+
+    result = {}
+    for target, findings in targets.items():
+        if target == "caption_context":
+            stage = "caption"
+        elif re.fullmatch(r"block_[0-7]", target):
+            stage = "script"
+        else:
+            raise ValueError("unknown editorial repair target")
+        if not isinstance(findings, list) or not findings or any(
+            not isinstance(f, dict) or not isinstance(f.get("criterion"), str) for f in findings
+        ):
+            raise ValueError("missing editorial repair findings")
+        result.setdefault(stage, set()).update(f["criterion"] for f in findings)
+
+    records = []
+    for stage, criteria in sorted(result.items()):
+        reason = "verified_editorial_rejection"
+        if stage == "script":
+            for criterion, code in (("factual_accuracy", "factual_scope"),
+                                    ("source_context", "incomplete_policy_status"),
+                                    ("balanced_questions", "missing_critical_reflection")):
+                if criterion in criteria:
+                    reason = code
+                    break
+        records.append({"failure": _validate({
+            "schema": SCHEMA, "work_id": bindings.get("id"), "revision": bindings.get("version"),
+            "stage": stage, "reason": reason, "evidence_origin": evidence_origin,
+            "evidence_sha256": request.get("review_sha256"),
+        })})
+    return records
+
+
 def media_failure_event(report, evidence_origin):
     """Map a render artifact without granting a resynthesis or publication."""
     if (not isinstance(report, dict) or report.get("revision") != "reel-media-recovery-v1"
@@ -207,10 +250,15 @@ def replay(records):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("events", type=argparse.FileType("r", encoding="utf-8"))
-    p.add_argument("--media-artifact", action="store_true", help="Adapt a versioned render-failure JSON.")
+    modes = p.add_mutually_exclusive_group()
+    modes.add_argument("--editorial-request", action="store_true", help="Export typed rejection records without review text.")
+    modes.add_argument("--media-artifact", action="store_true", help="Adapt a versioned render-failure JSON.")
     p.add_argument("--origin", choices=("synthetic", "production"), default="synthetic")
     args = p.parse_args()
     records = json.load(args.events)
+    if args.editorial_request:
+        print(json.dumps(editorial_failure_events(records, args.origin), indent=2))
+        return
     if args.media_artifact:
         records = [{"failure": media_failure_event(records, args.origin)}]
     if not isinstance(records, list) or len(records) > 10000:

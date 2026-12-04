@@ -99,12 +99,17 @@ class EditorialRepairTests(unittest.TestCase):
                        "instruction": "Contextualizar a condição na fonte e manter uma pergunta própria."}}
         self.request = self.prep()
         self.assertIsNotNone(self.request)
+        from fatovia.recovery_control import editorial_failure_events, replay
+        events = editorial_failure_events(self.request, "synthetic")
+        self.assertEqual([e["failure"]["stage"] for e in events], ["caption"])
+        self.assertFalse(replay(events)["decisions"][0]["execute_allowed"])
         self.response = {"edits": [{"target": "caption_context",
             "text": self.row["caption_context"].replace("Receitas e bulas", "Orientações sobre medicamentos")}]}
         result = self.run_rewrite()
         self.assertEqual(result["status"], "pending_independent_semantic_review", result)
         self.assertEqual(result["api_calls"], 1)
         revised = ed.build(result["candidate"], self.now)
+        self.assertEqual(revised["script_sha256"], self.plan["script_sha256"])
         self.assertEqual(revised["script"], self.plan["script"])
         self.assertNotEqual(revised["caption"], self.plan["caption"])
         self.assertNotEqual(revised["version"], self.plan["version"])
