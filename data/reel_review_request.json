@@ -1,11 +1,11 @@
 {
-  "run_id": 46882989180,
+  "run_id": 47359992321,
   "scope": "independent_final_media",
   "reviewer": "fatovia_supervisor",
-  "checked_at": "2026-12-02T20:42:36.623Z",
-  "video_sha256": "01889aa9cbae1eaf259a85304e997026dd9f7cf2be5f741616b9acf11ac82795",
-  "script_sha256": "e53f72e76f80588bbadfe52a9b526d657d7b0fad384eb3a3f6754e5cc82ee83c",
-  "caption_sha256": "c656638474fa1cdf1bc1f694a1e30bf53e3cf2d2248b7304bc8bc5e47db0a836",
+  "checked_at": "2026-12-04T15:05:02Z",
+  "video_sha256": "a836f64320d81f8cca1b2e8ef361d2ab6aa619bbdbf8460db33b51c03b58fab8",
+  "script_sha256": "c5df63acb87b3beb0741ed0737929e7aff6eb5b65aa24b49d2907202b5d1b0a9",
+  "caption_sha256": "8619807749f13b5b4a9890a466ac09010eadde62271948ed2f11ffe1e9a143b6",
   "logo_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
   "audio_review": "approved",
   "visual_review": "approved",
@@ -13,13 +13,14 @@
   "source_review": "approved",
   "closing_review": "approved",
   "technical_review": "approved",
+  "observation_run_id": 47360522756,
+  "observation_artifact_id": 15855546222,
   "review_evidence": {
-    "audio_review": "Observação cega do MP4 no run 46883904517: voz clara, sem cortes ou ruído; abertura Você já confirmada, pra/tá são variantes orais sem alteração de sentido.",
-    "visual_review": "Frames conferidos do início ao final; número correto do PL, lupa, telas, personagens e legenda legível. Monitores genéricos e repetidos são limitação estética.",
-    "editorial_review": "Segunda versão distingue proposta e vigência e explica suspensão de cobrança e retificação condicional, sem prometer resultado.",
-    "source_review": "Íntegra oficial Câmara codteor 3207949, artigos 3 e 4, PL 6043/2026; confronto com o roteiro e o número no quadro.",
-    "closing_review": "Quadro extraído do final exibe símbolo circular FatoVia no centro sobre fundo verde, confirmado na observação 00:56 até o fim.",
-    "technical_review": "Decodificação integral verificada com ffmpeg, H.264/AAC, 1080x1920, 24 fps, 57,708 s e hash do MP4 conferido."
-  },
-  "observation_run_id": 46883904517
+    "audio_review": "Observação independente vinculada ao mesmo MP4 confirma locução clara e sincronizada; alinhamento 0,993243 e idade de quatorze anos coincide exatamente, sem troca de quantidade.",
+    "visual_review": "Frames decodificados conferidos: celular e abertura (0–10 s), documento PL 6095 (10–23 s), contraste local/vídeo (23–37 s), primeiro plano sem agressão e dilema de privacidade (48–59 s). Legendas legíveis por frases.",
+    "editorial_review": "Roteiro e legenda correspondem à versão assistida 99248c19e9e57e revisada antes de renderizar; limita a lesão corporal a situações específicas e separa projeto de direito vigente. Fecha com pergunta aberta, sem apelo partidário.",
+    "source_review": "Íntegra oficial Câmara codteor 3210062, arts. 1–2, e Código Penal art. 121-A §2 III confrontados com o roteiro e com o PL no quadro.",
+    "closing_review": "Quadro extraído a 0,4 s do fim confirma símbolo circular FatoVia centralizado em verde escuro, sem legenda sobreposta.",
+    "technical_review": "ZIP e MP4 de produção verificados; decodificação integral sem erros, H.264 1080x1920 a 24 fps e AAC estéreo; 60,917 s e trilha presente."
+  }
 }
