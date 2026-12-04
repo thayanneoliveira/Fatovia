@@ -19,6 +19,15 @@ class GuidedCarouselTests(unittest.TestCase):
         quote=draft["cards"][0]["headline"]
         verdict=lambda q:{"quote":q,"reason":"Exemplo de revisão em teste, não aprovação editorial real.","decision":"approved"}
         return {**g.bind(self.item,draft),"reviewer":"fatovia_supervisor","contract":g.REVIEW,"checked_at":self.now.isoformat(),"publish_allowed":False,"decision":"approved","criteria":{k:{**verdict(quote),**({"applicability":draft["counterpoint"]["status"]} if k=="contextual_counterpoint" else {})} for k in g.CRITERIA},"cards":[{"card":i,**verdict(c["headline"])} for i,c in enumerate(draft["cards"],1)]}
+    def test_preview_prioritizes_unreviewed_automated_draft(self):
+        from unittest.mock import patch
+        from fatovia import carousel_private_previews as previews
+        items=[{"id":k,"version":"same","summary":k} for k in ("old","recovery","author")]
+        drafts=[{"id":p["id"],"source_sha256":g.sha(p),"author":("gemini_carousel_author" if p["id"]=="author" else "recovery")} for p in items]
+        result=lambda p,*a:"semantic_approved" if p["id"]=="old" else "pending_independent_semantic_review"
+        with patch.object(previews,"source",lambda p:p),patch.object(previews,"validate_candidate",return_value=False),patch.object(previews,"fresh_stage",return_value=True),patch.object(previews,"assessment",side_effect=result):
+            self.assertEqual([p["id"] for p,d in previews.pending_previews({"pending":items},drafts,[],self.now)],["author","recovery","old"])
+
     def test_render_all_seven_and_binding(self):
         item={**self.item,"guided_carousel":self.draft}
         self.assertEqual(g.assessment(self.item,self.draft,self.now,[]),"pending_independent_semantic_review")

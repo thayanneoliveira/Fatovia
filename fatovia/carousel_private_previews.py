@@ -11,14 +11,19 @@ def pending_previews(state,rows,reviews,now):
     tx=state.get("publishing") or {}
     held={(h.get("transaction",{}).get("id"),h.get("transaction",{}).get("version")) for h in state.get("publication_holds",[]) if h.get("resolution") is None}
     held.add((tx.get("id"),tx.get("version")))
+    queue=[]
     for p in state.get("pending",[]):
         if (p["id"],p["version"]) in published|held or p.get("template_revision")==REVISION or validate_candidate(p) or not fresh_stage(p,now):continue
         matches=[d for d in rows if d.get("source_sha256")==sha(source(p))]
         if not matches:continue
         d=matches[-1]
         try:
-            if assessment(p,d,now,reviews) in ("semantic_rejected","invalid_independent_review"):continue
+            verdict=assessment(p,d,now,reviews)
+            if verdict in ("semantic_rejected","invalid_independent_review"):continue
         except (ValueError,KeyError,TypeError):continue
+        priority=(verdict!="pending_independent_semantic_review", d.get("author")!="gemini_carousel_author")
+        queue.append((priority,p,d))
+    for _,p,d in sorted(queue,key=lambda x:x[0]):
         yield p,d
 
 def main():
