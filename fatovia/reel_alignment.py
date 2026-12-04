@@ -11,7 +11,24 @@ def norm(s):
                    if c.isalnum() and not unicodedata.combining(c))
 
 class AlignmentError(ValueError):
-    pass
+    def __init__(self,message,diagnostic=None):
+        super().__init__(message)
+        self.diagnostic=diagnostic
+
+def recovery_diagnostic(reason,attempt,accepted):
+    """Explain locally observed outcomes without authorizing an upstream call."""
+    causes={"invalid_plan":"invalid_plan","empty_transcription":"empty_transcription",
+            "invalid_timestamps":"invalid_timestamps","numeric disagreement":"numeric_disagreement",
+            "ASR disagreement":"transcript_disagreement","missing aligned shot":"missing_aligned_shot",
+            "shot overlap":"shot_overlap"}
+    next_action=("continue_media_checks" if accepted else
+                 "stop_invalid_plan" if reason=="invalid_plan" else
+                 "retry_local_asr_same_audio" if attempt==1 else
+                 "compare_script_and_audio" if reason=="numeric disagreement" else
+                 "review_alignment_before_rerender")
+    return {"stage":"audio_alignment","reason_code":"accepted" if accepted else causes[reason],
+            "next_action":next_action,"attempt":attempt,"attempt_limit":2,"external_calls":0,
+            "audio_reuse":True,"publication_authorized":False}
 
 def assess(script, shots, words, duration):
     reference, owners = [], []
@@ -35,7 +52,7 @@ def assess(script, shots, words, duration):
     raw_ratio=difflib.SequenceMatcher(a=[norm(w) for w in script.split() if norm(w)],b=[norm(w["text"]) for w in words if norm(w["text"])],autojunk=False).ratio()
     m=difflib.SequenceMatcher(a=reference,b=observed,autojunk=False)
     ratio=m.ratio()
-    result={"ratio":ratio,"raw_ratio":raw_ratio,"normalization":"pt-cardinal-v1","reference_words":len(reference),"recognized_words":len(observed),"expected_quantities":expected_numbers,"recognized_quantities":observed_numbers,
+    result={"ratio":ratio,"raw_ratio":raw_ratio,"normalization":"pt-cardinal-doc-v2","reference_words":len(reference),"recognized_words":len(observed),"expected_quantities":expected_numbers,"recognized_quantities":observed_numbers,
             "transcript":" ".join(w["text"] for w in words),"differences":[{"kind":k,"expected":reference[a:b],"recognized":observed[c:d]} for k,a,b,c,d in m.get_opcodes() if k!="equal"]}
     if expected_numbers!=observed_numbers:
         return {**result,"reason":"numeric disagreement"}
@@ -63,8 +80,12 @@ def recover(script, shots, duration, transcribe, record):
         words=transcribe(**options)
         result=assess(script,shots,words,duration)
         attempts.append({"pass":name,**result})
-        record({"status":"accepted" if result["reason"]=="accepted" else "rejected",
-                "minimum_match":MIN_MATCH,"attempts":attempts})
-        if result["reason"]=="accepted":
+        accepted=result["reason"]=="accepted"
+        diagnostic=recovery_diagnostic(result["reason"],len(attempts),accepted)
+        record({"status":"accepted" if accepted else "rejected",
+                "minimum_match":MIN_MATCH,"attempts":attempts,"diagnostic":diagnostic})
+        if accepted:
             return words,result["starts"],result["ratio"],name
-    raise AlignmentError("ASR alignment failed after two passes: "+attempts[-1]["reason"])
+        if result["reason"]=="invalid_plan":
+            raise AlignmentError("ASR alignment failed: invalid_plan",diagnostic)
+    raise AlignmentError("ASR alignment failed after two passes: "+attempts[-1]["reason"],diagnostic)

@@ -1,6 +1,6 @@
 """Conservative Portuguese numeric normalization with original word spans.
 
-Only exact cardinal/percentage equivalences are collapsed. No fuzzy number
+Only exact cardinal/percentage/document-ID equivalences are collapsed. No fuzzy number
 matching, no rounding, no conflation of scale words or negation.
 """
 import re,unicodedata
@@ -45,12 +45,25 @@ def written(t):
     if not re.fullmatch(r"(?:\d+|\d{1,3}(?:\.\d{3})+)(?:,\d+)?",t):return None
     return format(Decimal(t.replace(".","").replace(",","." )).normalize(),"f")
 
+DOCUMENT_ID = re.compile(r"(plp|pec|pdl|mpv|pl)([0-9]{1,8}(?:/[0-9]{4})?)")
+DOCUMENT_NUMBER = re.compile(r"[0-9]{1,8}(?:/[0-9]{4})?")
+DOCUMENT_PREFIXES = frozenset({"pl", "plp", "pec", "pdl", "mpv"})
+
 def tokens(raw):
     """Return (canonical token, first original index, last original index)."""
     ls=[lex(x) for x in raw];out=[];i=0
     while i<len(ls):
         val=None;end=i+1
         s=ls[i]
+        # Group an exact legislative identifier in one span so a fused ASR
+        # token and two editorial words share timestamps without overlap.
+        fused=DOCUMENT_ID.fullmatch(s)
+        if fused:
+            out.append(("D:"+fused[1]+":"+fused[2],i,i));i+=1;continue
+        if (s in DOCUMENT_PREFIXES and i+1<len(ls)
+                and not str(raw[i]).rstrip().endswith((".", "?", "!", ";", ",", ":"))
+                and DOCUMENT_NUMBER.fullmatch(ls[i+1])):
+            out.append(("D:"+s+":"+ls[i+1],i,i+1));i+=2;continue
         if s.endswith("%"):
             val=written(s[:-1])
             if val is not None:out.append(("N:"+val+"%",i,i));i+=1;continue
@@ -74,10 +87,12 @@ def tokens(raw):
         i+=1
     return out
 def quantities(seq):
-    # Keep scale words attached so 15 million != 15 billion.
+    # Keep scale words attached so 15 million != 15 billion; IDs stay exact.
     result=[]
     for i,(v,_,__) in enumerate(seq):
-        if v.startswith("N:"):
+        if v.startswith("D:"):
+            result.append((v,""))
+        elif v.startswith("N:"):
             suffix=seq[i+1][0] if i+1<len(seq) else ""
             if suffix in {"milhao","milhoes","bilhao","bilhoes","trilhao","trilhoes"}:
                 suffix={"milhoes":"milhao","bilhoes":"bilhao","trilhoes":"trilhao"}.get(suffix,suffix)

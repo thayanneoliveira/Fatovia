@@ -54,6 +54,71 @@ def scene_index(plan,i):
     from .adaptive_contract import adaptive
     return SCENE_INDEX[plan["shots"][i]["kind"]] if adaptive(plan) else i
 
+
+# Procedural, non-graphic visuals with fixed copy and no external assets.
+# These IDs are a safe, optional vocabulary; unrecognized prose cannot select
+# arbitrary code, external media, render-time claims, or labels.
+INTENT_KINDS=frozenset({"video_call","presence_comparison","privacy"})
+def intent_kind(intent):
+    if not isinstance(intent,str):
+        return None
+    from .reel_numbers import plain
+    description=plain(intent.split(" | unidade ",1)[0]).strip()
+    prefix=description.partition(":")
+    if prefix[0]=="intent":
+        return prefix[2].split(maxsplit=1)[0] if prefix[2].strip() and prefix[2].split(maxsplit=1)[0] in INTENT_KINDS else None
+    # Legacy plans bind visual direction as natural-language descriptions.
+    # Derive only high-signal combinations from the existing structured plan.
+    if description.startswith(("quadro ","diagrama ","comparacao ")) and "presenca" in description and ("video" in description or "virtual" in description):
+        return "presence_comparison"
+    if description.startswith(("celular ","telefone ","smartphone ")) and "chamada" in description and "video" in description:
+        return "video_call"
+    if description.startswith(("tela ","quadro ","icone ")) and "privacidade" in description and ("protecao" in description or "proteger" in description):
+        return "privacy"
+    return None
+
+class VisualIntentError(ValueError):
+    def __init__(self,index,reason,next_action):
+        super().__init__("Visual intent failed at shot "+str(index)+": "+reason)
+        self.diagnostic={"stage":"visual_render","shot":index,"reason_code":reason,
+                         "next_action":next_action,"external_calls":0,"publication_authorized":False}
+
+def intent_scene(kind,t):
+    a=v.A(Image.new("RGB",(1620,2880),D))
+    mint="#9ac7b3";panel="#416b5e";pulse=8*math.sin(t*2.4)
+    def panel_at(x,y,w,h):
+        a.box(x,y,w,h,panel,16,mint)
+    def camera(x,y):
+        a.box(x-38,y-23,58,46,C,8)
+        a.poly([(x+12,y-12),(x+42,y-25),(x+42,y+25),(x+12,y+12)],C)
+    if kind=="video_call":
+        a.text(270,240,"Chamada de vídeo",30,C)
+        panel_at(181,300+pulse,178,265)
+        a.box(202,320+pulse,136,205,D,10)
+        camera(270,415+pulse)
+        a.box(245,540+pulse,50,5,mint,2)
+    elif kind=="presence_comparison":
+        a.text(270,240,"Formas de presença",30,C)
+        panel_at(45,329,210,180)
+        panel_at(285,329,210,180)
+        a.e(128,352,44,44,C)
+        a.box(113,400,74,49,C,11)
+        camera(390,402)
+        a.text(150,481,"No local",20,C)
+        a.text(390,481,"Por vídeo",20,C)
+        a.line([(150,535),(270,599),(390,535)],mint,4)
+        a.e(261,581+pulse,18,18,Y)
+    elif kind=="privacy":
+        a.text(270,240,"Proteção da privacidade",30,C)
+        panel_at(162,326,216,225)
+        a.box(219,413,102,86,C,11)
+        a.box(238,373-pulse,64,45,D,14,mint)
+        a.e(260,439,20,20,G)
+        a.box(267,451,6,14,G,2)
+    else:
+        raise ValueError("unknown safe visual intent")
+    return a.im.resize((1080,1920),Image.Resampling.LANCZOS)
+
 def scene(plan,i,t):
     if (plan.get("id"),plan.get("version"))==("reel:editorial-camara-2662086","99248c19e9e57e"):
         from .reel_presence_art import scene as presence_scene
@@ -63,6 +128,17 @@ def scene(plan,i,t):
         return mineral_scene(plan,i,t)
     from .adaptive_contract import adaptive
     is_adaptive=adaptive(plan)
+    intents=plan.get("scene_intents")
+    if is_adaptive and isinstance(intents,list) and 0<=i<len(intents):
+        wanted=intents[i]
+        kind=intent_kind(wanted)
+        if kind:
+            try:
+                return intent_scene(kind,t)
+            except (OSError,ValueError) as exc:
+                raise VisualIntentError(i,"safe_renderer_failed","inspect_renderer_then_rerender_exact_plan") from exc
+        if isinstance(wanted,str) and wanted.strip().casefold().startswith("intent:"):
+            raise VisualIntentError(i,"explicit_intent_unsupported","revise_intent_and_review_new_plan")
     i=scene_index(plan,i)
     seed=plan["seed"];bg,accent,contrast=PALETTES[int(seed[:3],16)%len(PALETTES)]
     kind=PROPS[plan["topic"]];a=v.A(Image.new("RGB",(1620,2880),bg));q=min(1,t/2)
