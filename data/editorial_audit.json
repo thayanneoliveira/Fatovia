@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T06:11:31.963164-03:00",
+  "generated_at": "2026-12-04T11:23:51.933295-03:00",
   "limitations": "Legacy templates receive documentary-only review. Guided-carousel-v2 additionally requires independently bound semantic and actual visual review; mechanical reconstruction is not semantic approval.",
   "policy": "documentary-template-v4-didactic",
   "reviews": [
@@ -13,7 +13,7 @@
         "cc945ab07f9da873da558bbbf03219579812f3541fda5af582171b850527cc7b",
         "a325327e5212d0dbf83a87e6339014779929c470d7086fa2dde3e7089514e5ef"
       ],
-      "checked_at": "2026-12-04T06:11:31.963164-03:00",
+      "checked_at": "2026-12-04T11:23:51.933295-03:00",
       "claim_matrix": {
         "document_id": "camara:2658959",
         "entries": [
@@ -274,7 +274,7 @@
         "382db042319ecfc9675ad70e2fe167f866ad3eeecaef19d33857b08a3fb72374",
         "57c2805d201cfd2841a2aae43ea93118b3b931a2bb5b5c9a1027d5d49499f38a"
       ],
-      "checked_at": "2026-12-04T06:11:31.963164-03:00",
+      "checked_at": "2026-12-04T11:23:51.933295-03:00",
       "claim_matrix": {
         "document_id": "camara:2660487",
         "entries": [
@@ -436,180 +436,190 @@
     },
     {
       "card_sha256": [
-        "1912a622cafd8130c05b88e0636580879d1d8b9ea6897113bff4d101ad7720d0",
-        "72174ecd789448b7b991c90e044f5e1efb5beaf84b4ff609a33220ff76b01460",
-        "5a5176ab03e3a61e35c8cc4c65975ec622edf2dd05ff701f6e40fa29725a997c",
-        "8713cda3537a1c32f2639a7662ec001798f10ba8c064c50060d6416f90c69beb",
-        "d986a24470ecb9ffd35f67fc37478d0e9ea3917e82f5c596826c90920ae7a2e3",
-        "57869d9045fb7bac742c8a4212c3f5dfb061b50acbb4cdc5768eaeae58d8cdd6",
-        "4921fec100cebb24d0e4d6f93bf9ea8058783b402dab24f80e63fc0356be2dd6"
+        "c58519483aee64f7a7492f39521397a3316f6521471b330410f13f76b22ef04f",
+        "861fdf8c9258dbff93e0d8efc47b7cac11c63b670e3c10dea8510e34fbfaa0ff",
+        "5b1147a6add69062ea45733692d3ff4d7305f77ed4030168119186e47aa5875e",
+        "72e2c49e0b254c3bb7dfaf9b0772f6bdf3a7f7a297a3254e03fd82b9f19229c1",
+        "2648f056d8bb4d4996d6bb5789f4b32e64617a8031b565ca165dba385d2e43e4",
+        "0d2c61ab557ecc13c62130ea804a7119ed1897a3b93d6e4d43fbce1903592645",
+        "636d1d38fe0bd93654d5f296c81d4a853201e2a843634da74542e61c832bcebb"
       ],
-      "checked_at": "2026-12-04T06:11:31.963164-03:00",
+      "checked_at": "2026-12-04T11:23:51.933295-03:00",
       "claim_matrix": {
+        "caption": "E se você não tiver acompanhante?\n\nO PL 6044/2026 trata de autonomia do paciente, acompanhamento voluntário e deveres assistenciais. O registro de tramitação de 1º de dezembro não demonstra aprovação. Consulte a íntegra para avaliar as condições e eventuais responsabilidades previstas.\n\nSalve para acompanhar as próximas etapas do projeto. Compartilhe com quem quer entender os direitos em uma internação.\n\nFonte oficial: https://www.camara.leg.br/propostas-legislativas/2660956\nAPI: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660956\nPL 6044/2026 | Registro de 2026-12-01. Proposta não equivale a lei vigente.\nID editorial: camara:2660956/b5fcd74c2736e2/guided-carousel-v2\n#FatoVia #Cidadania #PoliticasPublicas",
         "document_id": "camara:2660956",
+        "draft_sha256": "81d12cb7b7b51b0e28824f198276f6077f78ef46f427a271794e6ebd0ba233f4",
         "entries": [
           {
-            "evidence": {
-              "end": 12,
-              "excerpt": "PL 6044/2026",
-              "field": "title",
-              "field_sha256": "dc1c423bbb517847c57006de01462b5b33e1932a27d33697c54ab1fc9760b722",
-              "start": 0,
-              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660956"
-            },
-            "limitation": "Identifica a proposição, não sua aprovação.",
+            "evidence": [
+              {
+                "excerpt": "Institui a Lei Acompanhante Livre, assegura a autonomia do paciente e o caráter não compulsório do acompanhamento durante",
+                "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660956"
+              },
+              {
+                "excerpt": "não compulsório do acompanhamento durante a internação hospitalar ou a permanência em observação, veda o condicionamento da assistência",
+                "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660956"
+              },
+              {
+                "excerpt": "veda o condicionamento da assistência à presença de acompanhante e a transferência indevida de responsabilidades assistenciais a familiares",
+                "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660956"
+              }
+            ],
             "location": "card_01",
-            "text": "PL 6044/2026",
-            "type": "document_identity"
+            "text": "E se você não tiver acompanhante? | Imagine precisar de internação sem alguém disponível para ficar com você. Um projeto na Câmara aborda essa situação.",
+            "visual": {
+              "kind": "none",
+              "labels": [],
+              "purpose": "Sem elemento adicional; o texto comunica uma ideia."
+            }
           },
           {
-            "evidence": {
-              "end": 320,
-              "excerpt": "Institui a Lei Acompanhante Livre, assegura a autonomia do paciente e o caráter não compulsório do acompanhamento durante a internação hospitalar ou a permanência em observação, veda o condicionamento da assistência à presença de acompanhante e a transferência indevida de responsabilidades assistenciais a familiares ou",
-              "field": "summary",
-              "field_sha256": "28445e67b74220998a3a96ca2c205b21fd136227c3cee8b720d1876d08affbdb",
-              "start": 0,
-              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660956"
-            },
-            "limitation": "Ementa oficial, não texto integral nem prova de impacto.",
+            "evidence": [
+              {
+                "excerpt": "Institui a Lei Acompanhante Livre, assegura a autonomia do paciente e o caráter não compulsório do acompanhamento durante",
+                "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660956"
+              },
+              {
+                "excerpt": "não compulsório do acompanhamento durante a internação hospitalar ou a permanência em observação, veda o condicionamento da assistência",
+                "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660956"
+              },
+              {
+                "excerpt": "PL 6044/2026 | 2026-12-01 | Apresentação de Proposição",
+                "kind": "procedural_record",
+                "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660956"
+              }
+            ],
             "location": "card_02",
-            "text": "Institui a Lei Acompanhante Livre, assegura a autonomia do paciente e o caráter não compulsório do acompanhamento durante a internação hospitalar ou a permanência em observação, veda o condicionamento da assistência à presença de acompanhante e a transferência indevida de responsabilidades assistenciais a familiares ou",
-            "type": "attributed_excerpt"
+            "text": "Acompanhar seria uma escolha. | O PL 6044/2026 propõe assegurar a autonomia do paciente e tornar não obrigatório o acompanhamento na internação ou observação.",
+            "visual": {
+              "kind": "none",
+              "labels": [],
+              "purpose": "Sem elemento adicional; o texto comunica uma ideia."
+            }
           },
           {
-            "evidence": {
-              "end": 441,
-              "excerpt": "cuidadores, e estabelece medidas de proteção, continuidade do cuidado e responsabilização dos estabelecimentos de saúde.",
-              "field": "summary",
-              "field_sha256": "28445e67b74220998a3a96ca2c205b21fd136227c3cee8b720d1876d08affbdb",
-              "start": 321,
-              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660956"
-            },
-            "limitation": "Continuação da ementa oficial.",
+            "evidence": [
+              {
+                "excerpt": "não compulsório do acompanhamento durante a internação hospitalar ou a permanência em observação, veda o condicionamento da assistência",
+                "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660956"
+              },
+              {
+                "excerpt": "veda o condicionamento da assistência à presença de acompanhante e a transferência indevida de responsabilidades assistenciais a familiares",
+                "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660956"
+              }
+            ],
             "location": "card_03",
-            "text": "cuidadores, e estabelece medidas de proteção, continuidade do cuidado e responsabilização dos estabelecimentos de saúde.",
-            "type": "attributed_excerpt"
+            "text": "Sem acompanhante, haveria assistência? | Se aprovado, o projeto vedaria condicionar a assistência à presença de um acompanhante.",
+            "visual": {
+              "kind": "none",
+              "labels": [],
+              "purpose": "Sem elemento adicional; o texto comunica uma ideia."
+            }
           },
           {
-            "evidence": {
-              "end": 26,
-              "excerpt": "Apresentação de Proposição",
-              "field": "stage",
-              "field_sha256": "7ad4f3a2409e2196a7e3ccc89d81061c388c76f096e8a3e5181944076982a9b7",
-              "start": 0,
-              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660956"
-            },
-            "limitation": "Registro de tramitação na data de referência.",
+            "evidence": [
+              {
+                "excerpt": "veda o condicionamento da assistência à presença de acompanhante e a transferência indevida de responsabilidades assistenciais a familiares",
+                "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660956"
+              },
+              {
+                "excerpt": "de responsabilidades assistenciais a familiares ou cuidadores, e estabelece medidas de proteção, continuidade do cuidado e responsabilização dos",
+                "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660956"
+              }
+            ],
             "location": "card_04",
-            "text": "Apresentação de Proposição",
-            "type": "procedural_record"
+            "text": "Acompanhar não é prestar assistência. | A proposta também veda a transferência indevida de responsabilidades assistenciais a familiares ou cuidadores.",
+            "visual": {
+              "kind": "comparison",
+              "labels": [
+                "Acompanhar",
+                "Prestar assistência"
+              ],
+              "purpose": "Distingue a presença do acompanhante da assistência de responsabilidade do estabelecimento, como abordada na proposta."
+            }
           },
           {
-            "evidence": {
-              "end": 10,
-              "excerpt": "2026-12-01",
-              "field": "stage_date",
-              "field_sha256": "6acf9310c02192cab48cdfeae19ab82af37f5c20d585b2916003e16d89ec701d",
-              "start": 0,
-              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660956"
-            },
-            "limitation": "Data do andamento, não da vigência.",
-            "location": "card_04",
-            "text": "2026-12-01",
-            "type": "record_date"
-          },
-          {
-            "evidence": null,
-            "limitation": "Não atribui impacto, vigência ou financiamento.",
+            "evidence": [
+              {
+                "excerpt": "de responsabilidades assistenciais a familiares ou cuidadores, e estabelece medidas de proteção, continuidade do cuidado e responsabilização dos",
+                "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660956"
+              },
+              {
+                "excerpt": "do cuidado e responsabilização dos estabelecimentos de saúde.",
+                "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660956"
+              }
+            ],
             "location": "card_05",
-            "text": "A existência de um projeto não comprova aprovação, entrada em vigor, financiamento ou resultados.",
-            "type": "scope_limitation"
+            "text": "O que o texto pretende proteger? | A ementa prevê medidas de proteção, continuidade do cuidado e responsabilização dos estabelecimentos de saúde.",
+            "visual": {
+              "kind": "none",
+              "labels": [],
+              "purpose": "Sem elemento adicional; o texto comunica uma ideia."
+            }
           },
           {
-            "evidence": null,
-            "limitation": "Questões para acompanhamento, não afirmações comprovadas.",
+            "evidence": [
+              {
+                "excerpt": "veda o condicionamento da assistência à presença de acompanhante e a transferência indevida de responsabilidades assistenciais a familiares",
+                "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660956"
+              },
+              {
+                "excerpt": "de responsabilidades assistenciais a familiares ou cuidadores, e estabelece medidas de proteção, continuidade do cuidado e responsabilização dos",
+                "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660956"
+              },
+              {
+                "excerpt": "do cuidado e responsabilização dos estabelecimentos de saúde.",
+                "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660956"
+              }
+            ],
             "location": "card_06",
-            "text": "Qual é o texto final?\n\nQuais órgãos respondem pela execução?\n\nHá custo previsto e indicadores de resultado?",
-            "type": "open_questions"
+            "text": "E na prática, como seria o cuidado? | O objetivo é separar acompanhamento e assistência. A ementa não detalha como as unidades organizariam equipes e recursos para aplicar as medidas.",
+            "visual": {
+              "kind": "none",
+              "labels": [],
+              "purpose": "Sem elemento adicional; o texto comunica uma ideia."
+            }
           },
           {
-            "evidence": {
-              "end": 12,
-              "excerpt": "PL 6044/2026",
-              "field": "title",
-              "field_sha256": "dc1c423bbb517847c57006de01462b5b33e1932a27d33697c54ab1fc9760b722",
-              "start": 0,
-              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660956"
-            },
-            "limitation": "Referência documental.",
+            "evidence": [
+              {
+                "excerpt": "Institui a Lei Acompanhante Livre, assegura a autonomia do paciente e o caráter não compulsório do acompanhamento durante",
+                "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660956"
+              },
+              {
+                "excerpt": "de responsabilidades assistenciais a familiares ou cuidadores, e estabelece medidas de proteção, continuidade do cuidado e responsabilização dos",
+                "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660956"
+              },
+              {
+                "excerpt": "PL 6044/2026 | 2026-12-01 | Apresentação de Proposição",
+                "kind": "procedural_record",
+                "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660956"
+              }
+            ],
             "location": "card_07",
-            "text": "PL 6044/2026",
-            "type": "source_reference"
-          },
-          {
-            "evidence": null,
-            "limitation": "Convite não factual.",
-            "location": "card_07",
-            "text": "Compartilhe com quem quer entender esta proposta antes de opinar.",
-            "type": "contextual_cta"
-          },
-          {
-            "evidence": null,
-            "limitation": "Convite não factual.",
-            "location": "caption",
-            "text": "Compartilhe com quem quer entender esta proposta antes de opinar.",
-            "type": "contextual_cta"
-          },
-          {
-            "evidence": {
-              "end": 12,
-              "excerpt": "PL 6044/2026",
-              "field": "title",
-              "field_sha256": "dc1c423bbb517847c57006de01462b5b33e1932a27d33697c54ab1fc9760b722",
-              "start": 0,
-              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660956"
-            },
-            "limitation": "Identifica a proposição.",
-            "location": "caption",
-            "text": "PL 6044/2026",
-            "type": "document_identity"
-          },
-          {
-            "evidence": {
-              "end": 10,
-              "excerpt": "2026-12-01",
-              "field": "stage_date",
-              "field_sha256": "6acf9310c02192cab48cdfeae19ab82af37f5c20d585b2916003e16d89ec701d",
-              "start": 0,
-              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660956"
-            },
-            "limitation": "Data registrada na fonte.",
-            "location": "caption",
-            "text": "2026-12-01",
-            "type": "record_date"
+            "text": "Presença voluntária, cuidado contínuo. | Essa é a proposta descrita pelo projeto, ainda em tramitação. Não é uma nova regra em vigor.",
+            "visual": {
+              "kind": "none",
+              "labels": [],
+              "purpose": "Sem elemento adicional; o texto comunica uma ideia."
+            }
           }
         ],
-        "limitation": "Mapeamento do modelo fixo; não valida narrativa livre, nem o conteúdo substantivo da ementa.",
-        "policy": "documentary-claims-v2-hooks",
-        "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660956",
-        "unverified_dimensions": [
-          "legal_effect",
-          "implementation",
-          "budget",
-          "causality",
-          "social_impact"
-        ],
+        "limitation": "Literal source binding is not entailment; independent semantic review required.",
+        "policy": "guided-carousel-v2",
         "version": "b5fcd74c2736e2"
       },
-      "claim_matrix_sha256": "31d70edc22b34640baeeb7c1d4c8f5658a5ae23e0d3e04ba93b4fe40f33f7044",
-      "closing_media_sha256": "4921fec100cebb24d0e4d6f93bf9ea8058783b402dab24f80e63fc0356be2dd6",
-      "content_sha256": "32e90abc0532f3b415d0eeac1781628cc18aa44a4a33e178c24fd62e57f5e242",
+      "claim_matrix_sha256": "6aa1a691ec4acde15bb04ade643d543275d6aee31be9a3b6116c78609911fafb",
+      "closing_media_sha256": "636d1d38fe0bd93654d5f296c81d4a853201e2a843634da74542e61c832bcebb",
+      "content_sha256": "3602abe1aee2e4dc20ce34f18efb2480555ec66ee828ae522ea36b0df03814db",
       "decision": "approved_documentary_only",
       "id": "camara:2660956",
       "issues": [],
       "logo_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
       "policy": "documentary-template-v4-didactic",
-      "version": "b5fcd74c2736e2"
+      "semantic_status": "semantic_approved",
+      "version": "b5fcd74c2736e2",
+      "visual_status": "visual_approved"
     },
     {
       "card_sha256": [
@@ -621,7 +631,7 @@
         "086bc098b08bd3e249a7e8be03083ed295802cb01bd9e29ee751e04b469b6f72",
         "bffb136f582ee9194341087d71930a5e2061b7ccc15f18b5fca963233bf0c5c7"
       ],
-      "checked_at": "2026-12-04T06:11:31.963164-03:00",
+      "checked_at": "2026-12-04T11:23:51.933295-03:00",
       "claim_matrix": {
         "document_id": "camara:2660889",
         "entries": [
@@ -798,7 +808,7 @@
         "e366b1f42245d20997e848448ce3913016911954b47cdf0a35cf0ac8ae3b92c8",
         "594d7a0cca07a801b5abdf0bbc57984ed3ba0461e23f1f5d99aebff3fc81da89"
       ],
-      "checked_at": "2026-12-04T06:11:31.963164-03:00",
+      "checked_at": "2026-12-04T11:23:51.933295-03:00",
       "claim_matrix": {
         "document_id": "camara:2660954",
         "entries": [
@@ -975,7 +985,7 @@
         "787b858f04eec079427d108cf9e44813ed3b8e74add4f93e60bb622fe5ce2da8",
         "40aa672d058fc43e1433284d147b849a63c1b0d5902b33838f0b7983154de7b6"
       ],
-      "checked_at": "2026-12-04T06:11:31.963164-03:00",
+      "checked_at": "2026-12-04T11:23:51.933295-03:00",
       "claim_matrix": {
         "document_id": "camara:2661127",
         "entries": [
@@ -1145,7 +1155,7 @@
         "6048380034a9bcf48f48961e6c7f1e9cf1fae5e9f274cdda6838be6583c548ca",
         "ab37197df150642def619a4932125bf2eb381f56e2c4bf4f4f262aa94b317b1f"
       ],
-      "checked_at": "2026-12-04T06:11:31.963164-03:00",
+      "checked_at": "2026-12-04T11:23:51.933295-03:00",
       "claim_matrix": {
         "document_id": "camara:2661729",
         "entries": [
@@ -1322,7 +1332,7 @@
         "d0a8e3b0f2e828f2f77f4dcd5a1395604061a56bdf7449930a048c008f28e694",
         "3b500f06aad6be0065f9b415a59aef69907d4d774d07040568a283c61b44d9fc"
       ],
-      "checked_at": "2026-12-04T06:11:31.963164-03:00",
+      "checked_at": "2026-12-04T11:23:51.933295-03:00",
       "claim_matrix": {
         "document_id": "camara:2661832",
         "entries": [
