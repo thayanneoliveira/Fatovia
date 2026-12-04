@@ -87,15 +87,8 @@ jobs:
         run: |
           set -euo pipefail
           out="$RUNNER_TEMP/editorial-repair"
-          jq '[{failure: {
-            schema:"recovery-event-v1", work_id:.bindings.id,
-            revision:.bindings.version, stage:"script",
-            reason: (if ([.targets[][]|.criterion] | index("factual_accuracy")) != null then "factual_scope"
-                     elif ([.targets[][]|.criterion] | index("source_context")) != null then "incomplete_policy_status"
-                     elif ([.targets[][]|.criterion] | index("balanced_questions")) != null then "missing_critical_reflection"
-                     else "verified_editorial_rejection" end),
-            evidence_sha256:.review_sha256, evidence_origin:"production"}}]' \
-              "$out/editorial_repair_request.json" > "$out/recovery_events.json"
+          python -m fatovia.recovery_control --editorial-request --origin production \
+            "$out/editorial_repair_request.json" > "$out/recovery_events.json"
       - uses: actions/upload-artifact@v4
         if: always() && steps.reserve.outputs.reserved == 'true'
         with:
