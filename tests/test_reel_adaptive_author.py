@@ -391,6 +391,24 @@ class AdaptiveAuthorTests(unittest.TestCase):
         self.assertEqual(plan,original)
         raw["perspectives"].pop()
         with self.assertRaisesRegex(ValueError,"paired perspectives required"):aa.dossier(raw,self.docs,self.now)
+    def test_structured_closing_preserves_question_and_optional_answer(self):
+        from fatovia.author_schema import reel_schema
+        raw=copy.deepcopy(self.raw);blocks=raw.pop("blocks");cp=raw.pop("counterpoint")
+        closing=blocks[-1];question,answer=closing["text"].split("? ",1)
+        closing={k:closing[k] for k in ("kind","evidence_ids","visual")} | {"question":question+"?","answer":answer}
+        raw.update(before=blocks[:3],perspectives=[{k:v for k,v in x.items() if k!="role"} for x in blocks[3:5]],
+                   after=[],closing_reflection=closing,counterpoint_reason=cp["reason"])
+        self.assertIn("closing_reflection",reel_schema()["properties"]["manuscripts"]["items"]["required"])
+        plan=ed.build(aa.dossier(raw,self.docs,self.now),self.now)
+        self.assertEqual(plan,ed.build(aa.dossier(self.raw,self.docs,self.now),self.now))
+        closing["answer"]=""
+        plan=ed.build(aa.dossier(raw,self.docs,self.now),self.now)
+        self.assertTrue(" ".join(plan["script"].split()).endswith(closing["question"]))
+        self.assertFalse(plan["publish_allowed"])
+        closing["question"]=question
+        with self.assertRaisesRegex(ValueError,"closing reflection requires one direct question"):
+            aa.dossier(raw,self.docs,self.now)
+
     def test_schema_is_sent_without_extra_provider_calls(self):
         import json
         from fatovia.author_schema import reel_schema
