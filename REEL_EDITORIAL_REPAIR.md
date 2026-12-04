@@ -26,3 +26,6 @@ Na main, job único, primeira execução do run, namespace de saída exclusivo:
 4. Atualizar a visão de main e executar `install --out reel-repair`: se apto, emite apenas `editorial_repair_docket.json`, sem escrever no original. Validar e aplicar somente após comparar HEAD; concorrência ou alteração da pauta interrompe. Não alterar `state.json`, ledgers de aprovação ou horários. A nova versão precisa do parecer independente normal antes de renderização; mantém-se a checagem técnica/audiovisual e a publicação já existentes.
 
 Não homologar produção por passar testes sintéticos. Registrar a prova somente quando um erro real for corrigido, revisado sob a nova versão e seguir pela janela regular com Media ID/permalink; isso não deve confundir execução assistida com autonomia de autoria.
+
+
+Após a publicação já enfileirada estar confirmada, revisar e habilitar a política para novos itens. O workflow recorda o limite em main antes de chamar o autor; falha na atualização concorrente bloqueia execução e nenhuma etapa altera a fila.
