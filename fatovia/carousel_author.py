@@ -77,12 +77,12 @@ def reserve(state,now,run_id,rows,drafts,reviews,live=verify_live,recovery=None)
         if len(selected)==(2 if retry else 4):break
     if not selected:return None
     return {"day":day,"run_id":run_id,"model":FALLBACK_MODEL,"max_calls":1,"documents":[source(p) for p in selected],"items":selected,"status":"reserved","publish_allowed":False,**({"recovery_of":prior[0]["run_id"]} if retry else {})}
-def generate(job,key,call=request_model):
+def generate(job,key,call=request_model,*,capture_path=None):
     items=job["items"];payload={"matrices":MATRICES,"documents":[{"document":source(p),"evidence":catalog(p)} for p in items]}
     out=call([],key,model=FALLBACK_MODEL,prompt=PROMPT,payload=payload,max_tokens=8192,schema=carousel_schema())
-    if os.getenv("GITHUB_ACTIONS")=="true":
+    if capture_path is not None:
         # Private workflow artifact only, useful for diagnosing transport errors without another API call.
-        save("carousel-production-preview/provider_response.json",out)
+        save(capture_path,out)
     if not isinstance(out,dict) or not isinstance(out.get("drafts"),list) or len(out["drafts"])>len(items):raise ValueError("invalid carousel response")
     by={(p["id"],p["version"]):p for p in items};drafts=[];rejected=[]
     requested={p["id"] for p in items};accounted=set()
@@ -133,7 +133,8 @@ def main():
     if len(jobs)!=1:return
     job=jobs[0]
     try:
-        result,rejected=generate(job,key);drafts.extend(result)
+        capture=Path("carousel-production-preview/provider_response.json") if os.getenv("GITHUB_ACTIONS")=="true" else None
+        result,rejected=generate(job,key,capture_path=capture);drafts.extend(result)
         job.update(status="completed",draft_count=len(result),rejected=rejected)
         save(DRAFTS,{"revision":REVISION,"drafts":drafts})
     except Exception as exc:job.update(status="failed",error_type=type(exc).__name__)

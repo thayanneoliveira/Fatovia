@@ -15,6 +15,18 @@ class GuidedCarouselTests(unittest.TestCase):
         bodies=["O índice nacional e sua cesta de compras podem variar de formas diferentes.","O IPCA mede a variação de uma cesta de bens e serviços.","Cada família compra uma combinação diferente de produtos e serviços.","O IPCA é referência do regime de metas de inflação.","A taxa mensal não é o acumulado em doze meses.","O IPCA sozinho não identifica a causa de cada aumento de preço.",""]
         roles=["hook","context","mechanism","policy","consequence","limit","closing"]
         self.draft={"revision":g.REVISION,"id":self.item["id"],"version":self.item["version"],"source_sha256":g.sha(g.source(self.item)),"publish_allowed":False,"matrix":"quebra_percepcao","matrix_reason":"Parte do cotidiano e explica diferenças entre indicador e despesa.","cards":[{"role":role,"label":"ENTENDA","headline":head,"body":body,"evidence_ids":["C"+str(i+1)],"visual":{"kind":"none","labels":[]}} for i,(role,head,body) in enumerate(zip(roles,heads,bodies))],"counterpoint":{"status":"not_applicable","reason":"Explica definição e limites de indicador sem atribuir controvérsia."},"save_cta":"Salve para comparar os indicadores.","share_cta":"Compartilhe com quem compara os preços no mercado.","caption_context":"O indicador é uma referência nacional; as despesas de cada família dependem da composição de sua cesta."}
+    def test_only_reserved_workflow_can_request_provider_capture(self):
+        from unittest.mock import patch
+        payload={"drafts":[self.draft],"rejected":[]}
+        job={"items":[self.item]}
+        with patch.dict("os.environ",{"GITHUB_ACTIONS":"true"}):
+            with patch.object(author,"save") as file_write:
+                author.generate(job,"fake",call=lambda *a,**kw:payload)
+                file_write.assert_not_called()
+                path=Path("explicit-private-capture.json")
+                author.generate(job,"fake",call=lambda *a,**kw:payload,capture_path=path)
+                file_write.assert_called_once_with(path,payload)
+
     def review(self,draft):
         quote=draft["cards"][0]["headline"]
         verdict=lambda q:{"quote":q,"reason":"Exemplo de revisão em teste, não aprovação editorial real.","decision":"approved"}
