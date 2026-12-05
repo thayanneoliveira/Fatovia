@@ -1,11 +1,45 @@
 {
-  "generated_at": "2026-12-05T07:35:26.966099-03:00",
+  "generated_at": "2026-12-05T17:22:22.546691-03:00",
   "note": "Topic co-occurrence is not corroboration of an individual claim or proof of virality.",
   "publication_authorized": false,
-  "signals": [],
+  "signals": [
+    {
+      "id": "d9566af9168046907a7b",
+      "published_at": "2026-12-05T15:27:00-03:00",
+      "source": "agencia_brasil",
+      "status": "discovery_only",
+      "title": "Moraes pede vista em julgamento sobre escola cívico-militar",
+      "topics": [
+        "educacao"
+      ],
+      "url": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/moraes-pede-vista-em-julgamento-sobre-escola-civico-militar"
+    },
+    {
+      "id": "7acaed65d9f4a3c8a379",
+      "published_at": "2026-12-05T14:34:00-03:00",
+      "source": "agencia_brasil",
+      "status": "discovery_only",
+      "title": "SUS: Mais Médicos Especialistas supera meta e chega a 2.036 contratos",
+      "topics": [
+        "saude"
+      ],
+      "url": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-12/sus-mais-medicos-especialistas-supera-meta-e-chega-2036-contratos"
+    },
+    {
+      "id": "6d28bccdba7f34424cd5",
+      "published_at": "2026-12-05T11:32:00-03:00",
+      "source": "agencia_brasil",
+      "status": "discovery_only",
+      "title": "Políticas integradas são fundamentais para formar gestores escolares",
+      "topics": [
+        "educacao"
+      ],
+      "url": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-12/politicas-integradas-sao-fundamentais-para-formar-gestores-escolares"
+    }
+  ],
   "sources": {
     "agencia_brasil": {
-      "eligible_signals": 0,
+      "eligible_signals": 3,
       "status": "ok"
     },
     "ibge": {
@@ -17,5 +51,26 @@
       "status": "ok"
     }
   },
-  "topic_groups": []
+  "topic_groups": [
+    {
+      "document_count": 2,
+      "explore_links": 0,
+      "source_count": 1,
+      "sources": [
+        "agencia_brasil"
+      ],
+      "status": "research_required",
+      "topic": "educacao"
+    },
+    {
+      "document_count": 1,
+      "explore_links": 0,
+      "source_count": 1,
+      "sources": [
+        "agencia_brasil"
+      ],
+      "status": "research_required",
+      "topic": "saude"
+    }
+  ]
 }
