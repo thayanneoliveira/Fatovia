@@ -1168,6 +1168,131 @@
       "share_cta": "Compartilhe para divulgar as novas diretrizes de acolhimento a crianças e adolescentes.",
       "source_sha256": "d18566c721a5128a6f793c757a4d94be84fc683a89326baa56801f044a8bc3ce",
       "version": "7ad65f9ebeeb44"
+    },
+    {
+      "author": "gemini_carousel_author",
+      "caption_context": "O PL 6087/2026 altera a Lei nº 11.445/2007 para exigir plano específico de drenagem urbana em municípios com alagamento recorrente, condicionando a isso o acesso a repasses federais.",
+      "cards": [
+        {
+          "body": "Moradores de áreas com alagamentos frequentes enfrentam prejuízos materiais e riscos constantes a cada temporal.",
+          "evidence_ids": [
+            "E2",
+            "E3"
+          ],
+          "headline": "E se a chuva forte paralisasse sua rua de novo?",
+          "label": "Alagamento recorrente",
+          "role": "hook",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Apresentar a situação real vivida por quem sofre com alagamentos."
+          }
+        },
+        {
+          "body": "Muitas cidades carecem de diretrizes unificadas para escoar o volume de chuva e evitar transbordamentos frequentes.",
+          "evidence_ids": [
+            "E1",
+            "E2"
+          ],
+          "headline": "Como a prefeitura lida com a água acumulada?",
+          "label": "Cenário municipal",
+          "role": "context",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Contextualizar a lacuna no planejamento urbano local."
+          }
+        },
+        {
+          "body": "O PL 6087/2026 propõe que municípios com alagamento recorrente criem planos específicos de drenagem e manejo de águas pluviais.",
+          "evidence_ids": [
+            "E1",
+            "E2"
+          ],
+          "headline": "Exigir um plano específico de drenagem urbana",
+          "label": "O que propõe o PL",
+          "role": "mechanism",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Explicar o mecanismo central da proposição legislativa."
+          }
+        },
+        {
+          "body": "A proposta vincula o acesso a transferências voluntárias e financiamentos federais à existência desse plano municipal.",
+          "evidence_ids": [
+            "E2",
+            "E3"
+          ],
+          "headline": "Condicionar repasses ao planejamento adequado",
+          "label": "Regra federal",
+          "role": "policy",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Mostrar como a política pública federal induz a ação local."
+          }
+        },
+        {
+          "body": "Se aprovado, o projeto poderia obrigar cidades a detalharem obras de escoamento antes de receberem novos aportes.",
+          "evidence_ids": [
+            "E2",
+            "E3"
+          ],
+          "headline": "Mais rigor técnico para liberar recursos federais",
+          "label": "Efeito prático",
+          "role": "consequence",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Indicar o impacto condicional da exigência legal."
+          }
+        },
+        {
+          "body": "A ementa estabelece a exigência do plano, mas não define cronogramas de obras nem fontes extras para custeio.",
+          "evidence_ids": [
+            "E1",
+            "E2"
+          ],
+          "headline": "O texto não detalha prazos de execução",
+          "label": "Limite da proposta",
+          "role": "limit",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Esclarecer o limite preciso da medida legislativa."
+          }
+        },
+        {
+          "body": "O projeto condiciona verbas federais a planos locais de drenagem. Acompanhe a tramitação para entender os rumos da regra.",
+          "evidence_ids": [
+            "E1",
+            "E3"
+          ],
+          "headline": "Planejamento e repasses unidos contra alagamentos",
+          "label": "Aprendizado e ação",
+          "role": "closing",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Concluir com síntese e chamadas para ação."
+          }
+        }
+      ],
+      "counterpoint": {
+        "reason": "A fonte traz apenas a exigência do plano e a condição de repasse, sem detalhar contrapontos de implementação na ementa.",
+        "status": "not_applicable"
+      },
+      "id": "camara:2661832",
+      "matrix": "cotidiano_politica",
+      "matrix_reason": "Relaciona a recorrência de alagamentos urbanos ao planejamento exigido dos municípios em proposta legislativa.",
+      "model": "gemini-3.5-flash-lite",
+      "publish_allowed": false,
+      "revision": "guided-carousel-v2",
+      "save_cta": "Salve para entender as novas regras de drenagem.",
+      "share_cta": "Compartilhe para debater o planejamento urbano.",
+      "source_sha256": "c510efda33b0a21b31f26e2fb03bdf4caa803d182f7e4227b38115f5a0767ca4",
+      "version": "5c26eea643b705"
     }
   ],
   "revision": "guided-carousel-v2"

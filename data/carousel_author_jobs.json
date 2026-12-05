@@ -1053,6 +1053,7 @@
           "version": "3b264e0622b4ec"
         }
       ],
+      "draft_count": 1,
       "items": [
         {
           "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
@@ -1275,8 +1276,22 @@
       "max_calls": 1,
       "model": "gemini-3.5-flash-lite",
       "publish_allowed": false,
+      "rejected": [
+        {
+          "id": "camara:2662086",
+          "reason": "Contexto insuficiente para detalhar todas as hipóteses de aumento de pena e reflexos práticos na segurança pública sem especulação."
+        },
+        {
+          "id": "camara:2662371",
+          "reason": "Faltam dados detalhados na ementa sobre como os recursos do FIIS serão distribuídos entre comunidades tradicionais e agricultura familiar."
+        },
+        {
+          "id": "camara:2660487",
+          "reason": "A ementa da Política Nacional Juventude Negra Viva é genérica e carece de etapas de execução para construir um passo a passo estruturado."
+        }
+      ],
       "run_id": "47501934051",
-      "status": "reserved"
+      "status": "completed"
     }
   ]
 }
