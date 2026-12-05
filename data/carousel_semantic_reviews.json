@@ -1082,6 +1082,105 @@
       "reviewer": "fatovia_supervisor",
       "source_sha256": "c510efda33b0a21b31f26e2fb03bdf4caa803d182f7e4227b38115f5a0767ca4",
       "version": "5c26eea643b705"
+    },
+    {
+      "id": "camara:2661832",
+      "version": "5c26eea643b705",
+      "draft_sha256": "4c4e580f681be5c161696ff435ccad16e9888ca7de1f5e97090e44319a9699c5",
+      "source_sha256": "c510efda33b0a21b31f26e2fb03bdf4caa803d182f7e4227b38115f5a0767ca4",
+      "checked_at": "2026-12-05T15:15:11.397569+00:00",
+      "reviewer": "fatovia_supervisor",
+      "artifact_id": 15925370238,
+      "publish_allowed": false,
+      "contract": "carousel-semantic-v1",
+      "decision": "rejected",
+      "cards": [
+        {
+          "card": 1,
+          "quote": "E se a chuva forte paralisasse sua rua de novo?",
+          "reason": "A abertura abre uma situação cotidiana hipotética ligada ao tema.",
+          "decision": "approved"
+        },
+        {
+          "card": 2,
+          "quote": "Muitas cidades carecem de diretrizes unificadas",
+          "reason": "Não há dados de prevalência no projeto que sustentem a generalização sobre muitas cidades.",
+          "decision": "rejected"
+        },
+        {
+          "card": 3,
+          "quote": "municípios com alagamento recorrente",
+          "reason": "Identifica corretamente o público municipal previsto nos arts. 1º e 19-A.",
+          "decision": "approved"
+        },
+        {
+          "card": 4,
+          "quote": "à existência desse plano municipal",
+          "reason": "Art. 19-B exige plano aprovado e publicado. A condição só vale para modalidades e destinos listados, com exceções.",
+          "decision": "rejected"
+        },
+        {
+          "card": 5,
+          "quote": "antes de receberem novos aportes",
+          "reason": "Generaliza a condição a novos aportes. Arts. 19-A e 19-B tratam do conteúdo do plano e restringem a condição a recursos e finalidades específicos; o art. 5º fixa efeitos em 1º de janeiro de 2030.",
+          "decision": "rejected"
+        },
+        {
+          "card": 6,
+          "quote": "O texto não detalha prazos de execução",
+          "reason": "O título induz a ler ausência no inteiro teor. O art. 4º prevê 24 meses para elaborar e publicar o plano, e o art. 19-A prevê cronograma anual de manutenção e cronograma físico-financeiro.",
+          "decision": "rejected"
+        },
+        {
+          "card": 7,
+          "quote": "condiciona verbas federais a planos locais de drenagem",
+          "reason": "Fechamento e legenda generalizam o alcance e repetem o ponto dos cards 4 e 5 sem voltar à situação do morador.",
+          "decision": "rejected"
+        }
+      ],
+      "criteria": {
+        "factual_accuracy": {
+          "quote": "O texto não detalha prazos de execução",
+          "reason": "O título induz a ler ausência no inteiro teor. O art. 4º prevê 24 meses para elaborar e publicar o plano, e o art. 19-A prevê cronograma anual de manutenção e cronograma físico-financeiro.",
+          "decision": "rejected"
+        },
+        "neutrality": {
+          "quote": "Muitas cidades carecem de diretrizes unificadas",
+          "reason": "Não há dados de prevalência no projeto que sustentem a generalização sobre muitas cidades.",
+          "decision": "rejected"
+        },
+        "continuity": {
+          "quote": "condiciona verbas federais a planos locais de drenagem",
+          "reason": "Os cards 4, 5 e 7 repetem a condição de repasse sem explicar como o plano incidiria no caso da abertura.",
+          "decision": "rejected"
+        },
+        "clarity": {
+          "quote": "à existência desse plano municipal",
+          "reason": "Art. 19-B exige plano aprovado e publicado. A condição só vale para modalidades e destinos listados, com exceções.",
+          "decision": "rejected"
+        },
+        "one_idea_per_card": {
+          "quote": "municípios com alagamento recorrente",
+          "reason": "Cada tela concentra uma ideia, apesar de repetir o mesmo eixo em telas diferentes.",
+          "decision": "approved"
+        },
+        "contextual_counterpoint": {
+          "quote": "municípios com alagamento recorrente",
+          "reason": "Não inventa controvérsia; o limite factual e as exceções devem ser apresentados na explicação documental.",
+          "decision": "approved",
+          "applicability": "not_applicable"
+        },
+        "visual_relevance": {
+          "quote": "E se a chuva forte paralisasse sua rua de novo?",
+          "reason": "A hierarquia tipográfica mantém a dúvida inicial e a progressão visíveis sem ilustração desconexa.",
+          "decision": "approved"
+        },
+        "closing": {
+          "quote": "condiciona verbas federais a planos locais de drenagem",
+          "reason": "Fechamento e legenda generalizam o alcance e repetem o ponto dos cards 4 e 5 sem voltar à situação do morador.",
+          "decision": "rejected"
+        }
+      }
     }
   ]
 }
