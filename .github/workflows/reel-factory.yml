@@ -312,8 +312,14 @@ jobs:
           FREE_OVERRIDE: ${{ vars.FATOVIA_GEMINI_FREE_TIER_VERIFIED }}
           FATOVIA_GEMINI_API_KEY: ${{ secrets.FATOVIA_GEMINI_API_KEY }}
         run: python -m fatovia.free_tier
+      - name: Find an exact existing draft awaiting review before another author call
+        id: waiting
+        if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && hashFiles('reel-draft/plan.json') == '' && steps.cost.outputs.verified == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m fatovia.reel_review_handoff --out reel-draft
       - name: Author original contextual manuscripts only if no pending or approved dossier
-        if: (github.event_name != 'push' || (needs.test.outputs.owner_recovery_20261204 == 'true' && github.run_attempt == 1)) && hashFiles('reel-draft/plan.json') == '' && steps.cost.outputs.verified == 'true'
+        if: (github.event_name != 'push' || (needs.test.outputs.owner_recovery_20261204 == 'true' && github.run_attempt == 1)) && hashFiles('reel-draft/plan.json') == '' && steps.cost.outputs.verified == 'true' && steps.waiting.outputs.waiting != 'true'
         env:
           FATOVIA_GEMINI_FREE_TIER_VERIFIED: ${{ steps.cost.outputs.verified }}
           FATOVIA_GEMINI_API_KEY: ${{ secrets.FATOVIA_GEMINI_API_KEY }}
