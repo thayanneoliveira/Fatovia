@@ -49,13 +49,13 @@ def get_bytes(session, url, limit):
 
 
 def excerpts(text):
-    start = ART.search(text)
-    if not start:
-        raise SourceUnavailable("operative_articles_not_extractable")
-    text=text[start.start():]
     end=END.search(text)
     if end:
         text=text[:end.start()]
+    start=ART.search(text)
+    if not start:
+        raise SourceUnavailable("operative_articles_not_extractable")
+    text=text[start.start():]
     # Remove only the Câmara digital signature/footer, not article headings.
     text=re.sub(r"(?im)^\s*\*CD\d+\*\s*$|^\s*(?:Assinado eletronicamente|Para verificar a assinatura).*?$","",text)
     words=text.split()

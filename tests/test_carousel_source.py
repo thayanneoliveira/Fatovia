@@ -49,6 +49,10 @@ class SourceTests(unittest.TestCase):
             with patch.object(cs,"get_bytes",return_value=json.dumps({"dados":{**self.live["dados"],"id":99}}).encode()):
                 cs.official_context(self.item)
 
+    def test_artigo_quoted_only_in_justification_is_not_operative(self):
+        with self.assertRaisesRegex(cs.SourceUnavailable,"not_extractable"):
+            cs.excerpts("PROPOSTA\nJUSTIFICAÇÃO\nArt. 19. Citação de lei em vigor.")
+
     def test_invalid_hosts_and_changed_excerpt_fail_closed(self):
         for url in (self.url.replace("www.camara.leg.br","api.example.com"),self.url.replace("https://","http://"),self.url+"&next=x"):
             with self.assertRaises(cs.SourceUnavailable):
