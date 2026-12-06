@@ -1293,6 +1293,256 @@
       "share_cta": "Compartilhe para debater o planejamento urbano.",
       "source_sha256": "c510efda33b0a21b31f26e2fb03bdf4caa803d182f7e4227b38115f5a0767ca4",
       "version": "5c26eea643b705"
+    },
+    {
+      "author": "gemini_carousel_author",
+      "caption_context": "Entenda o PL 6095/2026 e a discussão sobre o aumento de pena em crimes cometidos na presença de dependentes e menores.",
+      "cards": [
+        {
+          "body": "Crianças e dependentes que testemunham agressões físicas ou verbais sofrem impactos diretos, o que motiva novas discussões legislativas.",
+          "evidence_ids": [
+            "E3",
+            "E4"
+          ],
+          "headline": "E se a violência ocorrer diante de crianças?",
+          "label": "Violência vista de perto",
+          "role": "hook",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Apresentar a situação real e sensível que introduz a pauta."
+          }
+        },
+        {
+          "body": "O Código Penal pune lesões corporais e homicídios, mas a presença de menores ou dependentes no momento do crime ganha relevo normativo.",
+          "evidence_ids": [
+            "E1",
+            "E5"
+          ],
+          "headline": "O que diz a legislação sobre agresões",
+          "label": "Cenário jurídico atual",
+          "role": "context",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Contextualizar a base legal vigente antes da mudança."
+          }
+        },
+        {
+          "body": "O projeto propõe elevar a pena quando o crime ocorre na presença física ou virtual de descendentes ou dependentes.",
+          "evidence_ids": [
+            "E1",
+            "E4"
+          ],
+          "headline": "Como funciona o aumento de sanção",
+          "label": "Ajuste na pena",
+          "role": "mechanism",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Explicar o mecanismo de agravamento proposto no texto."
+          }
+        },
+        {
+          "body": "A medida busca uniformizar causas de aumento de pena aplicáveis a crimes de feminicídio e violência doméstica sob as mesmas regras.",
+          "evidence_ids": [
+            "E6",
+            "E7"
+          ],
+          "headline": "Abrangência em casos de feminicídio",
+          "label": "Escopo da proposta",
+          "role": "policy",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Conectar a alteração pontual à política pública mais ampla."
+          }
+        },
+        {
+          "body": "Se aprovado, o texto poderia tornar as penas mais severas quando dependentes ou menores de 14 anos presenciarem os atos.",
+          "evidence_ids": [
+            "E4",
+            "E5"
+          ],
+          "headline": "O impacto do agravante legal",
+          "label": "Efeito prático",
+          "role": "consequence",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Mostrar a consequência direta da aprovação da medida."
+          }
+        },
+        {
+          "body": "A alteração legislativa foca no endurecimento punitivo, sem detalhar ações de acolhimento psicológico imediato para as testemunhas.",
+          "evidence_ids": [
+            "E1",
+            "E7"
+          ],
+          "headline": "O que a proposta não resolve",
+          "label": "Limites da norma",
+          "role": "limit",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Esclarecer o limite do escopo da proposição analisada."
+          }
+        },
+        {
+          "body": "A proposta debate punições mais rigorosas para crimes presenciados por vulneráveis. Salve para reler e acompanhe a tramitação.",
+          "evidence_ids": [
+            "E4",
+            "E7"
+          ],
+          "headline": "Entenda e acompanhe os debates",
+          "label": "Síntese final",
+          "role": "closing",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Fechar o carrossel com aprendizado e CTAs."
+          }
+        }
+      ],
+      "counterpoint": {
+        "reason": "A fonte trata exclusivamente da tipificação e aumento de pena, sem apresentar contrapontos documentados sobre a eficácia do endurecimento penal.",
+        "status": "not_applicable"
+      },
+      "id": "camara:2662086",
+      "matrix": "cotidiano_politica",
+      "matrix_reason": "Conecta o impacto emocional da violência presenciada por dependentes a uma proposta concreta de alteração no Código Penal.",
+      "model": "gemini-3.5-flash-lite",
+      "publish_allowed": false,
+      "revision": "guided-carousel-v2",
+      "save_cta": "Salve para reler este resumo",
+      "share_cta": "Compartilhe para informar mais pessoas",
+      "source_sha256": "4617ec80480e4d7605add8a35abac27fb80ad4e883f51eedde704430cd568c36",
+      "version": "11f9f4a1d29a16"
+    },
+    {
+      "author": "gemini_carousel_author",
+      "caption_context": "Saiba como o PL 1087/2024 propõe destinar recursos de fundo social para ações de saneamento em áreas rurais.",
+      "cards": [
+        {
+          "body": "Moradores de áreas rurais e comunidades tradicionais enfrentam diáriamente desafios estruturais por falta de infraestrutura básica.",
+          "evidence_ids": [
+            "E3",
+            "E4"
+          ],
+          "headline": "E se faltasse saneamento na zona rural?",
+          "label": "Desafio no campo",
+          "role": "hook",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Introduzir a pauta a partir da realidade vivida no campo."
+          }
+        },
+        {
+          "body": "O Fundo de Investimento em Infraestrutura Social foi instituído para financiar projetos de melhoria social e urbana.",
+          "evidence_ids": [
+            "E1",
+            "E2"
+          ],
+          "headline": "De onde vêm os recursos",
+          "label": "Fundo de infraestrutura",
+          "role": "context",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Explicar o contexto institucional do fundo mencionado."
+          }
+        },
+        {
+          "body": "O projeto propõe permitir o uso desses recursos especificamente em ações de saneamento básico em regiões rurais.",
+          "evidence_ids": [
+            "E2",
+            "E3"
+          ],
+          "headline": "Como funcionaria a aplicação",
+          "label": "Novo direcionamento",
+          "role": "mechanism",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Detalhar o mecanismo proposto para o repasse de verbas."
+          }
+        },
+        {
+          "body": "A iniciativa estabelece foco no desenvolvimento da agricultura familiar, de pequenas propriedades e de povos tradicionais.",
+          "evidence_ids": [
+            "E3",
+            "E4"
+          ],
+          "headline": "Quem recebe a prioridade",
+          "label": "Público prioritário",
+          "role": "policy",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Ligar a medida aos grupos sociais beneficiados pelo texto."
+          }
+        },
+        {
+          "body": "Se aprovada, a norma poderá viabilizar investimentos direcionados que hoje encontram barreiras de financiamento específico.",
+          "evidence_ids": [
+            "E2",
+            "E4"
+          ],
+          "headline": "O que pode mudar no campo",
+          "label": "Efeito potencial",
+          "role": "consequence",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Apresentar a consequência plausível da mudança legislativa."
+          }
+        },
+        {
+          "body": "O texto define a possibilidade de aplicação dos recursos, mas não detalha cronogramas ou critérios técnicos de execução das obras.",
+          "evidence_ids": [
+            "E1",
+            "E2"
+          ],
+          "headline": "O que a proposta deixa em aberto",
+          "label": "Limites do projeto",
+          "role": "limit",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Destacar os limites e lacunas da ementa legislativa."
+          }
+        },
+        {
+          "body": "O projeto discute o uso de fundos sociais para saneamento rural. Salve para entender e acompanhe a tramitação.",
+          "evidence_ids": [
+            "E3",
+            "E4"
+          ],
+          "headline": "Acompanhe os rumos do saneamento",
+          "label": "Aprendizado prático",
+          "role": "closing",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Concluir com aprendizado e CTAs contextuais."
+          }
+        }
+      ],
+      "counterpoint": {
+        "reason": "A fonte traz apenas a autorização legal para uso de recursos, sem registrar divergências ou contrapontos documentados sobre a medida.",
+        "status": "not_applicable"
+      },
+      "id": "camara:2662371",
+      "matrix": "cotidiano_politica",
+      "matrix_reason": "Relata a necessidade de saneamento em áreas rurais à proposta de direcionamento de recursos federais específicos.",
+      "model": "gemini-3.5-flash-lite",
+      "publish_allowed": false,
+      "revision": "guided-carousel-v2",
+      "save_cta": "Salve para consultar depois",
+      "share_cta": "Compartilhe para debater o tema",
+      "source_sha256": "8e1f1620edff169397f53ed8ac246047ce180ab0c6f4e193811715568c60d24b",
+      "version": "cc25263dfd2329"
     }
   ],
   "revision": "guided-carousel-v2"
