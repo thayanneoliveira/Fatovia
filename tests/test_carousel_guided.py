@@ -111,10 +111,14 @@ class GuidedCarouselTests(unittest.TestCase):
     def test_omitted_source_is_reported_without_blocking_valid_sibling(self):
         from fatovia.engine import from_camara
         legislative=from_camara({"id":2660963,"siglaTipo":"PDL","numero":1293,"ano":2026,"ementa":"Susta os efeitos da Portaria nº 214, de 12 de novembro de 2026, do Instituto Brasileiro do Meio Ambiente e dos Recursos Naturais Renováveis – Ibama."},{"descricaoTramitacao":"Apresentação de Proposição","dataHora":"2026-12-01"})
-        result,rejected=author.generate({"items":[self.item,legislative]},"fake",call=lambda *a,**kw:{"drafts":[self.draft],"rejected":[]})
+        from fatovia.carousel_source import digest, REVISION
+        def context(p):
+            packet={"revision":REVISION,"id":p["id"],"version":p["version"],"url":"https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1234","pdf_sha256":"a"*64,"excerpts":["Art. 1º Texto de uma proposta sintética para testar o adaptador."]}
+            return dict(packet,sha256=digest(packet))
+        result,rejected=author.generate({"items":[self.item,legislative]},"fake",context_for=context,call=lambda *a,**kw:{"drafts":[self.draft],"rejected":[]})
         self.assertEqual(len(result),1)
         self.assertEqual(rejected,[{"id":legislative["id"],"reason":"provider omitted source without explanation"}])
-        result,rejected=author.generate({"items":[self.item,legislative]},"fake",call=lambda *a,**kw:{"drafts":[self.draft],"rejected":[{"id":legislative["id"],"reason":"Conteúdo da portaria ausente."}]})
+        result,rejected=author.generate({"items":[self.item,legislative]},"fake",context_for=context,call=lambda *a,**kw:{"drafts":[self.draft],"rejected":[{"id":legislative["id"],"reason":"Conteúdo da portaria ausente."}]})
         self.assertEqual(len(result),1);self.assertEqual(rejected[0]["reason"],"Conteúdo da portaria ausente.")
     def test_reference_only_source_is_deferred(self):
         from fatovia.editorial_source_scope import sufficient_for_author

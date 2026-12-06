@@ -26,7 +26,7 @@ def enabled(policy):
 def source(item):
     d={k:item.get(k) for k in ("id","version","title","summary","stage","stage_date","source_url","public_url","observation")}
     return d
-def catalog(item):
+def catalog(item, source_context=None):
     d={k:{"excerpt":v,"url":item["source_url"]} for k,v in source_spans(item).items()}
     if str(item["id"]).startswith("civic:"):
         from .civic import cards,METHODS,key
@@ -34,13 +34,16 @@ def catalog(item):
             d["C"+str(i)]={"excerpt":head+" | "+body,"url":METHODS[key(item)],"kind":"controlled_explanation"}
     else:
         d["S1"]={"excerpt":item["title"]+" | "+item["stage_date"]+" | "+item["stage"],"url":item["source_url"],"kind":"procedural_record"}
+    if source_context is not None:
+        from .carousel_source import evidence
+        d.update(evidence(item,source_context))
     return d
 def clean(x,lo,hi,words=None):
     return isinstance(x,str) and lo<=len(x)<=hi and x==x.strip() and not re.search(r"[\r\n]",x) and (words is None or len(x.split())<=words)
 def validate(item,draft):
     if not isinstance(draft,dict) or draft.get("revision")!=REVISION or draft.get("source_sha256")!=sha(source(item)) or draft.get("id")!=item["id"] or draft.get("version")!=item["version"] or draft.get("publish_allowed") is not False:raise ValueError("carousel source or revision mismatch")
     if draft.get("matrix") not in MATRICES or not clean(draft.get("matrix_reason"),12,300):raise ValueError("carousel matrix")
-    cards=draft.get("cards"); evidence=catalog(item)
+    cards=draft.get("cards"); context=draft.get("source_context"); evidence=catalog(item,context)
     if not isinstance(cards,list) or len(cards)!=7:raise ValueError("seven cards required")
     for i,c in enumerate(cards):
         if not isinstance(c,dict) or c.get("role") not in ROLES:raise ValueError("carousel role")
@@ -49,6 +52,8 @@ def validate(item,draft):
         ids=c.get("evidence_ids")
         if not isinstance(ids,list) or not 1<=len(ids)<=4 or any(not isinstance(k,str) or k not in evidence for k in ids) or len(set(ids))!=len(ids):raise ValueError("carousel evidence IDs")
         reject_unbound_attribution(c["headline"]+" "+c["body"],[evidence[k]["excerpt"] for k in ids])
+        if context is not None and c["role"] in ("mechanism","policy","consequence","limit") and not any(k.startswith("D") for k in ids):
+            raise ValueError("legislative explanation requires the operative text")
         if item["id"].startswith("civic:") and c["role"] in ("mechanism","policy","consequence","perspective") and not any(k.startswith("C") for k in ids):
             raise ValueError("civic explanation must reference specific controlled context, not just observation")
         visual=c.get("visual")
@@ -109,11 +114,13 @@ def caption(item,d):
     if civic:
         from .civic import METHODS,key
         context+="\nMetodologia: "+METHODS[key(item)]
-    else:context+="\n"+item["title"]+" | Registro de "+item["stage_date"]+". Proposta não equivale a lei vigente."
+    else:
+        if d.get("source_context") is not None: context+="\nInteiro teor: "+d["source_context"]["url"]
+        context+="\n"+item["title"]+" | Registro de "+item["stage_date"]+". Proposta não equivale a lei vigente."
     return d["cards"][0]["headline"]+"\n\n"+d["caption_context"]+"\n\n"+d["save_cta"]+" "+d["share_cta"]+"\n\n"+context+"\nID editorial: "+item["id"]+"/"+item["version"]+"/"+REVISION+"\n#FatoVia #Cidadania #PoliticasPublicas"
 def matrix(item,d):
     validate(item,d)
-    evidence=catalog(item)
+    evidence=catalog(item,d.get("source_context"))
     return {"policy":REVISION,"document_id":item["id"],"version":item["version"],"draft_sha256":sha(d),"entries":[{"location":"card_%02d"%i,"text":c["headline"]+" | "+c["body"],"visual":c["visual"],"evidence":[evidence[k] for k in c["evidence_ids"]]} for i,c in enumerate(d["cards"],1)],"caption":caption(item,d),"limitation":"Literal source binding is not entailment; independent semantic review required."}
 
 def media_assessment(item,hashes,now,reviews=None):
