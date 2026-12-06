@@ -3,7 +3,7 @@
 **Versão documental:** 1.0 · **Data-base:** 14/11/2026 · **Escopo:** motor editorial de @fato.via
 **Público:** engenharia, segurança, operações, revisão editorial e manutenção.
 
-> Documento de referência da implementação atual. Não é autorização para ampliar o piloto, nem certificação de segurança. Relatórios datados devem ser reconsultados antes de afirmar o estado operacional.
+> Retrato histórico da base de 14/11/2026. Horários, piloto e caminhos abaixo não são instruções para operar a cadeia atual. Consulte a seção de operação vigente no [README](README.md), os workflows ativos e a [governança](EDITORIAL_GOVERNANCE.md). Não constitui autorização de publicação nem certificação de segurança.
 
 ## 1. Propósito e fronteiras
 
@@ -93,7 +93,7 @@ Horários BRT (UTC-3); agendamento nominal, não SLA. Workflows de geração pod
 | [intelligence.yml](.github/workflows/intelligence.yml) | 03h43, 09h43, 15h43, 21h43; descoberta, insights, piloto |
 | [research.yml](.github/workflows/research.yml) | 10h25; BCB, RREO, IBGE e dossiês |
 | [meta-credentials.yml](.github/workflows/meta-credentials.yml) | 10h37; saúde e renovação dentro do limiar de 15 dias, se habilitada |
-| [local-ai.yml](.github/workflows/local-ai.yml) | Laboratório sob demanda ou alteração aplicável; pesos/runtime com SHA fixo |
+| [local-ai.yml](archive/workflows/2026-11-27/local-ai.yml) | Laboratório histórico arquivado, fora da execução |
 | [instagram-auth-check.yml](.github/workflows/instagram-auth-check.yml) | Checagem de conta, gate e quota, somente GET |
 | [explore-intake.yml](.github/workflows/explore-intake.yml) | Ingestão manual de sinais públicos |
 

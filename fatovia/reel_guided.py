@@ -4,6 +4,8 @@ Never writes narration, invents arguments, or approves a manuscript.
 import re
 from functools import lru_cache
 
+from .carousel_source import evidence as operative_evidence
+
 REVISION="guided-narrative-v1"
 MATRICES={
     "perspectives":"Problema concreto, perspectivas relevantes e consequências; comparar sem tomar partido.",
@@ -23,6 +25,7 @@ SHOTS={
     "consequence":("mechanism_detail","tradeoff","people"),
     "reflection":("reflection","context_detail","people"),
 }
+SOURCE_CONTEXT="source_context"
 TOPICS=("economia","saude","educacao","seguranca","ambiente","tecnologia","infraestrutura")
 def clean(s,minimum=8,maximum=1500):
     return isinstance(s,str) and minimum<=len(s.strip())<=maximum and s==s.strip() and not re.search(r"[\r\n]",s)
@@ -41,7 +44,18 @@ def source_spans(document):
                 result["E"+str(len(result)+1)]=quote
             if end==len(words):break
             start=end-5
+    if SOURCE_CONTEXT in document:
+        result.update({k: v["excerpt"] for k, v in operative_evidence(document, document[SOURCE_CONTEXT]).items()})
     return result
+
+def literal_source_anchor(document, anchor, catalog=None):
+    """Older dossiers used exact substrings of ementa; new D anchors are exact excerpts."""
+    if not clean(anchor,8,10000):
+        return False
+    if SOURCE_CONTEXT in document:
+        catalog = source_spans(document) if catalog is None else catalog
+        return anchor in set(catalog.values())
+    return anchor in document["summary"]
 
 def resolve_evidence(blocks,document):
     catalog=source_spans(document)
@@ -163,14 +177,19 @@ def compile_manuscript(raw,document):
     blocks=raw.get("blocks")
     if not isinstance(blocks,list) or not 4<=len(blocks)<=8:raise ValueError("guided blocks must number 4 to 8")
     blocks=resolve_evidence(blocks,document)
+    catalog=source_spans(document)
     for b in blocks:
         if not isinstance(b,dict) or b.get("role") not in ROLES or b.get("kind") not in KINDS:raise ValueError("guided block role or kind")
         if not clean(b.get("text"),12) or not clean(b.get("visual"),12,350):raise ValueError("guided block text or visual")
         anchors=b.get("anchors")
-        if not isinstance(anchors,list) or any(not clean(a,8,10000) or a not in document["summary"] for a in anchors):
+        if not isinstance(anchors,list) or any(not literal_source_anchor(document,a,catalog) for a in anchors):
             raise ValueError("source anchor not literal")
         if b["kind"] in ("documentary","interpretation","hypothetical") and not anchors:
             raise ValueError("grounded block requires literal anchor")
+        if (SOURCE_CONTEXT in document and b["role"]=="mechanism"
+                and b["kind"] in ("documentary","interpretation")
+                and not any(k.startswith("D") for k in b["evidence_ids"])):
+            raise ValueError("mechanism requires operative article evidence")
         reject_unbound_attribution(b["text"],anchors)
     if not any(b["role"]=="mechanism" and b["kind"] in ("documentary","interpretation") for b in blocks):
         raise ValueError("specific documented mechanism required")

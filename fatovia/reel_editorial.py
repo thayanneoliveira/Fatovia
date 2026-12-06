@@ -89,11 +89,21 @@ def probe(url,anchors,session):
 def verify_source(s,session=requests):
     if "document" in s:
         from .evidence import verify_live, source_ok
+        from .reel_guided import SOURCE_CONTEXT, literal_source_anchor, source_spans
+        from .carousel_source import SourceUnavailable, official_context
         doc=s["document"]
-        if not source_ok(doc) or s["url"]!=doc["source_url"] or not all(a in doc["summary"] for a in s["anchors"]):
-            return {"name":s["name"],"url":s["url"],"mode":"failed","reason":"source_snapshot_mismatch"}
-        if not verify_live(doc):
-            return {"name":s["name"],"url":s["url"],"mode":"failed","reason":"official_document_changed_or_unavailable"}
+        def failed(reason):
+            return {"name":s["name"],"url":s["url"],"mode":"failed","reason":reason}
+        try:
+            catalog=source_spans(doc)
+            if not source_ok(doc) or s["url"]!=doc["source_url"] or not all(literal_source_anchor(doc,a,catalog) for a in s["anchors"]):
+                return failed("source_snapshot_mismatch")
+            if not verify_live(doc):
+                return failed("official_document_changed_or_unavailable")
+            if SOURCE_CONTEXT in doc and official_context(doc,session=session)!=doc[SOURCE_CONTEXT]:
+                return failed("official_operative_document_changed")
+        except (SourceUnavailable, KeyError, TypeError, ValueError):
+            return failed("official_document_changed_or_unavailable")
         return {"name":s["name"],"url":s["url"],"mode":"live","verified_url":s["url"],"sha256":hash_text(canonical(doc)),"evidence_kind":"revalidated_document_snapshot_not_raw_http"}
     # A successful official mirror must independently contain every original anchor.
     # Never treat a missing anchor, 404, TLS error, or changed content as transient.
@@ -162,7 +172,14 @@ def build(row,now):
             raise ValueError("unrecognized social caption revision")
         validate_caption(row["caption_context"], script)
     elif row["questions"]:parts.append("\n".join(row["questions"])+"\nConte nos comentários o que você pensa.")
-    parts.extend(["Fontes: "+" | ".join(s["url"] for s in row["sources"]),"ID editorial: "+ident+"/"+version," ".join("#"+t for t in tags)])
+    source_urls=[s["url"] for s in row["sources"]]
+    if row.get("manuscript_origin")=="adaptive-contextual-v1":
+        from .reel_guided import SOURCE_CONTEXT, source_spans
+        doc=row["research_support"]["document"]
+        if SOURCE_CONTEXT in doc:
+            source_spans(doc)  # Do not expose a URL until the source binding is validated.
+            source_urls.append(doc[SOURCE_CONTEXT]["url"])
+    parts.extend(["Fontes: "+" | ".join(source_urls),"ID editorial: "+ident+"/"+version," ".join("#"+t for t in tags)])
     caption="\n\n".join(parts)
     if not 50<=len(caption)<=2200:raise ValueError("caption length")
     plan={"schema":1,"id":ident,"version":version,"scope":"editorial_draft","publish_allowed":False,"editorial_revision":REVISION,"dossier_sha256":dossier_hash,"relevance_score":score(row),"narrative_revision":"oral-story-v1","approach":row["approach"],"approach_reason":row["approach_reason"],"topic":row["topic"],"seed":seed,"hook":row["beats"][0],"questions":row["questions"],"source":{"id":"editorial:"+row["id"],"title":row["title"],"topics":[row["topic"]],"editorial_score":score(row)},"sources":row["sources"],"claim_sources":row["claim_sources"],"public_connection":row["public_connection"],"script":script,"script_sha256":hash_text(script),"caption":caption,"art_profile":row["art_profile"],"shots":[{"kind":k,"line":i,"art_seed":hash_text(seed+str(i)+k)[:16]} for i,k in enumerate(row["shot_kinds"])],"voice":"Algenib","visual_revision":"V6","status":"draft_requires_independent_review"}
