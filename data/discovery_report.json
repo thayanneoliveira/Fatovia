@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T00:11:32.610098-03:00",
+  "generated_at": "2026-12-06T10:18:43.109853-03:00",
   "note": "Topic co-occurrence is not corroboration of an individual claim or proof of virality.",
   "publication_authorized": false,
   "signals": [
@@ -13,22 +13,11 @@
         "educacao"
       ],
       "url": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/moraes-pede-vista-em-julgamento-sobre-escola-civico-militar"
-    },
-    {
-      "id": "7acaed65d9f4a3c8a379",
-      "published_at": "2026-12-05T14:34:00-03:00",
-      "source": "agencia_brasil",
-      "status": "discovery_only",
-      "title": "SUS: Mais Médicos Especialistas supera meta e chega a 2.036 contratos",
-      "topics": [
-        "saude"
-      ],
-      "url": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-12/sus-mais-medicos-especialistas-supera-meta-e-chega-2036-contratos"
     }
   ],
   "sources": {
     "agencia_brasil": {
-      "eligible_signals": 2,
+      "eligible_signals": 1,
       "status": "ok"
     },
     "ibge": {
@@ -50,16 +39,6 @@
       ],
       "status": "research_required",
       "topic": "educacao"
-    },
-    {
-      "document_count": 1,
-      "explore_links": 0,
-      "source_count": 1,
-      "sources": [
-        "agencia_brasil"
-      ],
-      "status": "research_required",
-      "topic": "saude"
     }
   ]
 }
