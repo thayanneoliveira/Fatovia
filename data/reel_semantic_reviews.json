@@ -404,6 +404,70 @@
           "perspectives_checked": []
         }
       }
+    },
+    {
+      "id": "reel:editorial-camara-2661951",
+      "version": "7c566c00225a4e",
+      "plan_sha256": "c1c1d96dade930c8bec9e3df8dfbc11e505e896a1f69d92eaf85ee5169ecbcf8",
+      "script_sha256": "f268456b4ffce0fe3bdde380897bc8c4068e8cc5e6d640a70ba22e49aa81d045",
+      "caption_sha256": "20fd0dd388433f40e71187c163a2e98800bea55ce998f2b8eba0694c3e64874f",
+      "source_sha256": "1deb29417c7a0056a1eab6c7c98ba948d91a218d377dab8f00ba888c39e52f4c",
+      "revision": "semantic-review-contract-v1",
+      "reviewer": "fatovia_supervisor",
+      "scope": "independent_pre_render",
+      "decision": "rejected",
+      "criteria": {
+        "factual_accuracy": {
+          "quote": "o repasse de recursos federais passa a ser vinculado a metas alcançadas",
+          "reason": "O art. 3º acrescenta prioridade na tramitação e aprovação de projetos custeados por uma modalidade específica; não condiciona genericamente o repasse federal ao alcance de metas.",
+          "decision": "rejected"
+        },
+        "neutrality": {
+          "quote": "muitas vezes cada corporação segue critérios próprios",
+          "reason": "O texto do projeto não contém demonstração da frequência nem prova de inexistência de diretriz nacional. A hipótese cotidiana precisa ser apresentada como tal.",
+          "decision": "rejected"
+        },
+        "specific_explanation": {
+          "quote": "mecanismo de indução financeira conectado a indicadores de desempenho",
+          "reason": "Precisa traduzir indução na prática: prioridade na tramitação e aprovação dos projetos para órgãos e entidades subnacionais com melhor desempenho aferido. O roteiro troca prioridade por condição ampla.",
+          "decision": "rejected"
+        },
+        "narrative_quality": {
+          "quote": "sem uma diretriz nacional unificada",
+          "reason": "O exemplo da compra de tecnologia não é retomado como situação concreta; vende uma premissa não demonstrada e vira sequência burocrática.",
+          "decision": "rejected"
+        },
+        "balanced_questions": {
+          "quote": "Como o cumprimento desses indicadores de desempenho será auditado na prática?",
+          "reason": "Pergunta verificável não deve esconder o que o texto já diz sobre publicidade das metas e resultados e parâmetros de aferição. A incerteza restante de fiscalização pode ficar aberta após esse contexto.",
+          "decision": "rejected"
+        },
+        "source_context": {
+          "quote": "atualmente em fase de apresentação de proposição",
+          "reason": "A narração identifica o estágio no artefato e não afirma que a medida já é lei.",
+          "decision": "approved"
+        },
+        "contextual_counterpoint": {
+          "quote": "propõe alterar as leis do Sistema Único de Segurança Pública",
+          "reason": "O inteiro teor prevê supervisão humana, revisão e limites ao uso de IA; cabia explicar a tensão real entre aproveitar dados e impedir decisão exclusivamente automatizada, sem inventar lados.",
+          "decision": "rejected",
+          "applicability": "not_applicable",
+          "perspectives_checked": []
+        },
+        "social_caption": {
+          "quote": "Quais critérios deveriam definir a liberação de verbas federais para forças de segurança locais baseadas em desempenho?",
+          "reason": "A pergunta supõe regra geral de liberação. A proposta descreve prioridade de tramitação e aprovação de projetos específicos; o texto também não acrescenta esse contexto concreto.",
+          "decision": "rejected"
+        }
+      },
+      "checked_at": "2026-12-06T14:10:41.998008+00:00",
+      "publish_allowed": false,
+      "review_provenance": {
+        "factory_run_id": 47519097159,
+        "artifact_id": 15932391849,
+        "full_document": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3209791",
+        "note": "Escopo do art. 3º indisponível nos recortes E da ementa. Sem reparo automático baseado em evidência insuficiente."
+      }
     }
   ]
 }

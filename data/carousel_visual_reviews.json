@@ -855,6 +855,178 @@
           "reason": "Texto integral conferido no JPEG de produção, com hierarquia, boa leitura e sem sobreposição."
         }
       ]
+    },
+    {
+      "id": "camara:2662086",
+      "version": "11f9f4a1d29a16",
+      "source_sha256": "4617ec80480e4d7605add8a35abac27fb80ad4e883f51eedde704430cd568c36",
+      "draft_sha256": "a7aed90aaf6071bbddc6cd59668e0815115cde54ec2c6afaf03a64901bc981e4",
+      "checked_at": "2026-12-06T14:10:41.998008+00:00",
+      "reviewer": "fatovia_supervisor",
+      "artifact_id": 15979577009,
+      "publish_allowed": false,
+      "contract": "carousel-visual-v1",
+      "decision": "approved",
+      "card_sha256": [
+        "7e56a4089f752146a1826d8fe5f7a1eb7b8f63cc06c9da7cf711ecf01f8e821c",
+        "34bc3ccfca4f9276f6da19f486bf75d5b24622dd3418955100bb5721b30f4163",
+        "56976407a5c41a0f4d9076b5de42ac96539a03f5cd09b3d0ec042f2dab0f5ee7",
+        "5606202132a0e97567590290644107e0a77d624727def6c7f04236e41d3a6128",
+        "206b8a4db78563ff5ada9861b186793040a945a23e21af8e8cb00c17cd4d4831",
+        "4bb4298a50e0d3f8160fb8370f02b1a7b38821dee254b87111b0fb962a97538f",
+        "c98a0e77de07e2119f34321f9429473f7676cca68aa1b22776f3997a1b4aee37"
+      ],
+      "cards": [
+        {
+          "card": 1,
+          "sha256": "7e56a4089f752146a1826d8fe5f7a1eb7b8f63cc06c9da7cf711ecf01f8e821c",
+          "complete_text": true,
+          "explanatory_visual": true,
+          "legible": true,
+          "no_overlap": true,
+          "reason": "JPEG conferido integralmente, com texto legível, título distinto e sem corte ou sobreposição. Parecer visual não aprova o conteúdo."
+        },
+        {
+          "card": 2,
+          "sha256": "34bc3ccfca4f9276f6da19f486bf75d5b24622dd3418955100bb5721b30f4163",
+          "complete_text": true,
+          "explanatory_visual": true,
+          "legible": true,
+          "no_overlap": true,
+          "reason": "JPEG conferido integralmente, com texto legível, título distinto e sem corte ou sobreposição. Parecer visual não aprova o conteúdo."
+        },
+        {
+          "card": 3,
+          "sha256": "56976407a5c41a0f4d9076b5de42ac96539a03f5cd09b3d0ec042f2dab0f5ee7",
+          "complete_text": true,
+          "explanatory_visual": true,
+          "legible": true,
+          "no_overlap": true,
+          "reason": "JPEG conferido integralmente, com texto legível, título distinto e sem corte ou sobreposição. Parecer visual não aprova o conteúdo."
+        },
+        {
+          "card": 4,
+          "sha256": "5606202132a0e97567590290644107e0a77d624727def6c7f04236e41d3a6128",
+          "complete_text": true,
+          "explanatory_visual": true,
+          "legible": true,
+          "no_overlap": true,
+          "reason": "JPEG conferido integralmente, com texto legível, título distinto e sem corte ou sobreposição. Parecer visual não aprova o conteúdo."
+        },
+        {
+          "card": 5,
+          "sha256": "206b8a4db78563ff5ada9861b186793040a945a23e21af8e8cb00c17cd4d4831",
+          "complete_text": true,
+          "explanatory_visual": true,
+          "legible": true,
+          "no_overlap": true,
+          "reason": "JPEG conferido integralmente, com texto legível, título distinto e sem corte ou sobreposição. Parecer visual não aprova o conteúdo."
+        },
+        {
+          "card": 6,
+          "sha256": "4bb4298a50e0d3f8160fb8370f02b1a7b38821dee254b87111b0fb962a97538f",
+          "complete_text": true,
+          "explanatory_visual": true,
+          "legible": true,
+          "no_overlap": true,
+          "reason": "JPEG conferido integralmente, com texto legível, título distinto e sem corte ou sobreposição. Parecer visual não aprova o conteúdo."
+        },
+        {
+          "card": 7,
+          "sha256": "c98a0e77de07e2119f34321f9429473f7676cca68aa1b22776f3997a1b4aee37",
+          "complete_text": true,
+          "explanatory_visual": true,
+          "legible": true,
+          "no_overlap": true,
+          "reason": "JPEG conferido integralmente, com texto legível, título distinto e sem corte ou sobreposição. Parecer visual não aprova o conteúdo."
+        }
+      ]
+    },
+    {
+      "id": "camara:2662371",
+      "version": "cc25263dfd2329",
+      "source_sha256": "8e1f1620edff169397f53ed8ac246047ce180ab0c6f4e193811715568c60d24b",
+      "draft_sha256": "521c85e6945f928a450a1af38f67cc8da3c4880c15b9921558e874df830ee35a",
+      "checked_at": "2026-12-06T14:10:41.998008+00:00",
+      "reviewer": "fatovia_supervisor",
+      "artifact_id": 15979577009,
+      "publish_allowed": false,
+      "contract": "carousel-visual-v1",
+      "decision": "approved",
+      "card_sha256": [
+        "621e3b74e18d129a4f9503b59be2da0df035e825af04b2334ce9f619c7d96ee8",
+        "05dab6f3d08768d662342c4a639972f96f581cda0666f94820cda6e9eeba07f3",
+        "dc4f775271530be145f4e0201f2c22bb1bb28b8fef8757c92812288d949ab904",
+        "c076569a9da1d6a43b6ba11b0afed29b682411c54a13a9069a131eacb785f786",
+        "f65dda25845025a26fbd116fce618b66792f9577af64edd4a7ba9c7c984eb94b",
+        "ee18df4ba38b2e4ddb31f557109d45db6d7551fcd72c0353d4a3c448a18826fe",
+        "3a0688e4a19f90ee0cd067407e744ca1c8f7e5c39f27df683038267f92393b1e"
+      ],
+      "cards": [
+        {
+          "card": 1,
+          "sha256": "621e3b74e18d129a4f9503b59be2da0df035e825af04b2334ce9f619c7d96ee8",
+          "complete_text": true,
+          "explanatory_visual": true,
+          "legible": true,
+          "no_overlap": true,
+          "reason": "JPEG conferido integralmente, com texto legível, título distinto e sem corte ou sobreposição. Parecer visual não aprova o conteúdo."
+        },
+        {
+          "card": 2,
+          "sha256": "05dab6f3d08768d662342c4a639972f96f581cda0666f94820cda6e9eeba07f3",
+          "complete_text": true,
+          "explanatory_visual": true,
+          "legible": true,
+          "no_overlap": true,
+          "reason": "JPEG conferido integralmente, com texto legível, título distinto e sem corte ou sobreposição. Parecer visual não aprova o conteúdo."
+        },
+        {
+          "card": 3,
+          "sha256": "dc4f775271530be145f4e0201f2c22bb1bb28b8fef8757c92812288d949ab904",
+          "complete_text": true,
+          "explanatory_visual": true,
+          "legible": true,
+          "no_overlap": true,
+          "reason": "JPEG conferido integralmente, com texto legível, título distinto e sem corte ou sobreposição. Parecer visual não aprova o conteúdo."
+        },
+        {
+          "card": 4,
+          "sha256": "c076569a9da1d6a43b6ba11b0afed29b682411c54a13a9069a131eacb785f786",
+          "complete_text": true,
+          "explanatory_visual": true,
+          "legible": true,
+          "no_overlap": true,
+          "reason": "JPEG conferido integralmente, com texto legível, título distinto e sem corte ou sobreposição. Parecer visual não aprova o conteúdo."
+        },
+        {
+          "card": 5,
+          "sha256": "f65dda25845025a26fbd116fce618b66792f9577af64edd4a7ba9c7c984eb94b",
+          "complete_text": true,
+          "explanatory_visual": true,
+          "legible": true,
+          "no_overlap": true,
+          "reason": "JPEG conferido integralmente, com texto legível, título distinto e sem corte ou sobreposição. Parecer visual não aprova o conteúdo."
+        },
+        {
+          "card": 6,
+          "sha256": "ee18df4ba38b2e4ddb31f557109d45db6d7551fcd72c0353d4a3c448a18826fe",
+          "complete_text": true,
+          "explanatory_visual": true,
+          "legible": true,
+          "no_overlap": true,
+          "reason": "JPEG conferido integralmente, com texto legível, título distinto e sem corte ou sobreposição. Parecer visual não aprova o conteúdo."
+        },
+        {
+          "card": 7,
+          "sha256": "3a0688e4a19f90ee0cd067407e744ca1c8f7e5c39f27df683038267f92393b1e",
+          "complete_text": true,
+          "explanatory_visual": true,
+          "legible": true,
+          "no_overlap": true,
+          "reason": "JPEG conferido integralmente, com texto legível, título distinto e sem corte ou sobreposição. Parecer visual não aprova o conteúdo."
+        }
+      ]
     }
   ]
 }

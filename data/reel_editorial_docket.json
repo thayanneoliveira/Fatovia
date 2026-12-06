@@ -48,6 +48,15 @@
       "scope": "revision",
       "reason": "retired_after_numeric_asr_disagreement_preserve_id_in_caption",
       "date": "2026-12-04"
+    },
+    {
+      "id": "reel:editorial-camara-2661951",
+      "version": "76c612245e594c",
+      "run_id": 47564723728,
+      "artifact_id": 15951601273,
+      "scope": "revision",
+      "reason": "noncanonical_duplicate_of_7c566c00225a4e_no_editorial_approval",
+      "date": "2026-12-06"
     }
   ],
   "candidates": [
@@ -554,6 +563,313 @@
           "narration_reason": "Número do projeto mantido na capa e na legenda; falha de segmentação numérica no run 47358092611."
         }
       }
+    },
+    {
+      "approach": "discovery",
+      "approach_reason": "Permite partir de uma situação cotidiana de gestão policial e revelar a conexão com novas regras federais propostas.",
+      "art_profile": "generic_documentary",
+      "author": "gemini_contextual_author",
+      "beat_evidence": [
+        {
+          "anchors": [
+            "a gestão baseada em evidências, a racionalização administrativa e a parametrização do uso de inteligência artificial no âmbito"
+          ],
+          "kind": "hypothetical",
+          "line": 0
+        },
+        {
+          "anchors": [
+            "a gestão baseada em evidências, a racionalização administrativa e a parametrização do uso de inteligência artificial no âmbito"
+          ],
+          "kind": "hypothetical",
+          "line": 1
+        },
+        {
+          "anchors": [
+            "a gestão baseada em evidências, a racionalização administrativa e a parametrização do uso de inteligência artificial no âmbito"
+          ],
+          "kind": "hypothetical",
+          "line": 2
+        },
+        {
+          "anchors": [
+            "a gestão baseada em evidências, a racionalização administrativa e a parametrização do uso de inteligência artificial no âmbito"
+          ],
+          "kind": "hypothetical",
+          "line": 3
+        },
+        {
+          "anchors": [
+            "Lei nº 13.756, de 12 de dezembro de 2018, para aprimorar a governança, a gestão baseada em evidências,",
+            "a gestão baseada em evidências, a racionalização administrativa e a parametrização do uso de inteligência artificial no âmbito",
+            "de inteligência artificial no âmbito do Sistema Único de Segurança Pública, bem como para estabelecer mecanismo de indução"
+          ],
+          "kind": "documentary",
+          "line": 4
+        },
+        {
+          "anchors": [
+            "Lei nº 13.756, de 12 de dezembro de 2018, para aprimorar a governança, a gestão baseada em evidências,",
+            "a gestão baseada em evidências, a racionalização administrativa e a parametrização do uso de inteligência artificial no âmbito",
+            "de inteligência artificial no âmbito do Sistema Único de Segurança Pública, bem como para estabelecer mecanismo de indução"
+          ],
+          "kind": "documentary",
+          "line": 5
+        },
+        {
+          "anchors": [
+            "Lei nº 13.756, de 12 de dezembro de 2018, para aprimorar a governança, a gestão baseada em evidências,",
+            "a gestão baseada em evidências, a racionalização administrativa e a parametrização do uso de inteligência artificial no âmbito",
+            "de inteligência artificial no âmbito do Sistema Único de Segurança Pública, bem como para estabelecer mecanismo de indução"
+          ],
+          "kind": "documentary",
+          "line": 6
+        },
+        {
+          "anchors": [
+            "Lei nº 13.756, de 12 de dezembro de 2018, para aprimorar a governança, a gestão baseada em evidências,",
+            "a gestão baseada em evidências, a racionalização administrativa e a parametrização do uso de inteligência artificial no âmbito",
+            "de inteligência artificial no âmbito do Sistema Único de Segurança Pública, bem como para estabelecer mecanismo de indução"
+          ],
+          "kind": "documentary",
+          "line": 7
+        },
+        {
+          "anchors": [
+            "de inteligência artificial no âmbito do Sistema Único de Segurança Pública, bem como para estabelecer mecanismo de indução",
+            "para estabelecer mecanismo de indução financeira conexo a indicadores de desempenho."
+          ],
+          "kind": "documentary",
+          "line": 8
+        },
+        {
+          "anchors": [
+            "de inteligência artificial no âmbito do Sistema Único de Segurança Pública, bem como para estabelecer mecanismo de indução",
+            "para estabelecer mecanismo de indução financeira conexo a indicadores de desempenho."
+          ],
+          "kind": "documentary",
+          "line": 9
+        },
+        {
+          "anchors": [
+            "de inteligência artificial no âmbito do Sistema Único de Segurança Pública, bem como para estabelecer mecanismo de indução",
+            "para estabelecer mecanismo de indução financeira conexo a indicadores de desempenho."
+          ],
+          "kind": "documentary",
+          "line": 10
+        },
+        {
+          "anchors": [
+            "para estabelecer mecanismo de indução financeira conexo a indicadores de desempenho."
+          ],
+          "kind": "hypothetical",
+          "line": 11
+        }
+      ],
+      "beats": [
+        "Quando uma guarda municipal ou polícia estadual compra um",
+        "sistema de reconhecimento facial ou decide com base em dados de ocorrências,",
+        "muitas vezes cada corporação segue critérios próprios,",
+        "sem uma diretriz nacional unificada.",
+        "Para mudar isso, o Projeto de Lei 6093 de 2026,",
+        "atualmente em fase de apresentação de proposição,",
+        "propõe alterar as leis do Sistema Único de Segurança Pública para",
+        "padronizar o uso de inteligência artificial e a gestão baseada em evidências.",
+        "Além de disciplinar a tecnologia,",
+        "a medida cria um mecanismo de indução financeira conectado a indicadores de desempenho,",
+        "o que significa que o repasse de recursos federais passa a ser vinculado a metas alcançadas pelas corporações.",
+        "Como o cumprimento desses indicadores de desempenho será auditado na prática?"
+      ],
+      "caption_context": "A discussão sobre o uso de inteligência artificial e repasses financeiros na segurança pública envolve diretamente a forma como estados e municípios prestam contas de suas operações e empregam tecnologias de monitoramento.\n\nA proposta está atualmente na etapa de apresentação de proposição na Câmara dos Deputados, o que significa que o texto ainda passará por comissões e debates antes de eventual deliberação.\n\nQuais critérios deveriam definir a liberação de verbas federais para forças de segurança locais baseadas em desempenho?",
+      "caption_revision": "reel-social-caption-v1",
+      "checked_at": "2026-12-05T09:21:08.373865-03:00",
+      "claim_sources": [
+        {
+          "lines": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "sources": [
+            "Câmara dos Deputados"
+          ]
+        }
+      ],
+      "creative_override": true,
+      "guided": {
+        "blocks": [
+          {
+            "anchors": [
+              "a gestão baseada em evidências, a racionalização administrativa e a parametrização do uso de inteligência artificial no âmbito"
+            ],
+            "evidence_ids": [
+              "E3"
+            ],
+            "kind": "hypothetical",
+            "role": "context",
+            "text": "Quando uma guarda municipal ou polícia estadual compra um sistema de reconhecimento facial ou decide com base em dados de ocorrências, muitas vezes cada corporação segue critérios próprios, sem uma diretriz nacional unificada.",
+            "visual": "Policial operando um painel de monitoramento digital em uma sala de controle."
+          },
+          {
+            "anchors": [
+              "Lei nº 13.756, de 12 de dezembro de 2018, para aprimorar a governança, a gestão baseada em evidências,",
+              "a gestão baseada em evidências, a racionalização administrativa e a parametrização do uso de inteligência artificial no âmbito",
+              "de inteligência artificial no âmbito do Sistema Único de Segurança Pública, bem como para estabelecer mecanismo de indução"
+            ],
+            "evidence_ids": [
+              "E2",
+              "E3",
+              "E4"
+            ],
+            "kind": "documentary",
+            "role": "mechanism",
+            "text": "Para mudar isso, o Projeto de Lei 6093 de 2026, atualmente em fase de apresentação de proposição, propõe alterar as leis do Sistema Único de Segurança Pública para padronizar o uso de inteligência artificial e a gestão baseada em evidências.",
+            "visual": "Close em um documento oficial digital com o número da proposta legislativa em destaque."
+          },
+          {
+            "anchors": [
+              "de inteligência artificial no âmbito do Sistema Único de Segurança Pública, bem como para estabelecer mecanismo de indução",
+              "para estabelecer mecanismo de indução financeira conexo a indicadores de desempenho."
+            ],
+            "evidence_ids": [
+              "E4",
+              "E5"
+            ],
+            "kind": "documentary",
+            "role": "consequence",
+            "text": "Além de disciplinar a tecnologia, a medida cria um mecanismo de indução financeira conectado a indicadores de desempenho, o que significa que o repasse de recursos federais passa a ser vinculado a metas alcançadas pelas corporações.",
+            "visual": "Gráfico de barras subindo em uma tela de tablet indicando cumprimento de metas."
+          },
+          {
+            "anchors": [
+              "para estabelecer mecanismo de indução financeira conexo a indicadores de desempenho."
+            ],
+            "evidence_ids": [
+              "E5"
+            ],
+            "kind": "hypothetical",
+            "role": "reflection",
+            "text": "Como o cumprimento desses indicadores de desempenho será auditado na prática?",
+            "visual": "Especialista analisando planilhas de indicadores em um escritório iluminado."
+          }
+        ],
+        "counterpoint": {
+          "reason": "A ementa oficial detalha o mecanismo de indução financeira e parametrização, mas não especifica custos detalhados ou posições de atores antagônicos.",
+          "status": "not_applicable",
+          "views": []
+        },
+        "evidence_scheme": "numbered-source-spans-v1",
+        "line_to_block": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          3
+        ],
+        "matrix": "discovery",
+        "perspective_policy": "contextual-counterpoint-v1",
+        "revision": "guided-narrative-v1",
+        "score_origin": "mechanical_routing_not_approval"
+      },
+      "id": "camara-2661951",
+      "manuscript_origin": "adaptive-contextual-v1",
+      "public_connection": "O projeto estabelece regras claras para parametrização de IA e indução financeira ligada a indicadores no SUSP.",
+      "questions": [],
+      "reason": "O projeto estabelece regras claras para parametrização de IA e indução financeira ligada a indicadores no SUSP.",
+      "research_support": {
+        "author_model": "gemini-3.5-flash-lite",
+        "document": {
+          "id": "camara:2661951",
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2661951",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2661951",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-03",
+          "summary": "Altera a Lei nº 13.675, de 11 de junho de 2018, e a Lei nº 13.756, de 12 de dezembro de 2018, para aprimorar a governança, a gestão baseada em evidências, a racionalização administrativa e a parametrização do uso de inteligência artificial no âmbito do Sistema Único de Segurança Pública, bem como para estabelecer mecanismo de indução financeira conexo a indicadores de desempenho.",
+          "title": "PL 6093/2026",
+          "topics": [
+            "seguranca",
+            "tecnologia"
+          ],
+          "version": "1894d6c792f8b0"
+        },
+        "scope": "complete_official_abstract_and_status_not_full_bill"
+      },
+      "scene_intents": [
+        "Policial operando um painel de monitoramento digital em uma sala de controle. | unidade 1 do bloco 1",
+        "Policial operando um painel de monitoramento digital em uma sala de controle. | unidade 2 do bloco 1",
+        "Policial operando um painel de monitoramento digital em uma sala de controle. | unidade 3 do bloco 1",
+        "Policial operando um painel de monitoramento digital em uma sala de controle. | unidade 4 do bloco 1",
+        "Close em um documento oficial digital com o número da proposta legislativa em destaque. | unidade 1 do bloco 2",
+        "Close em um documento oficial digital com o número da proposta legislativa em destaque. | unidade 2 do bloco 2",
+        "Close em um documento oficial digital com o número da proposta legislativa em destaque. | unidade 3 do bloco 2",
+        "Close em um documento oficial digital com o número da proposta legislativa em destaque. | unidade 4 do bloco 2",
+        "Gráfico de barras subindo em uma tela de tablet indicando cumprimento de metas. | unidade 1 do bloco 3",
+        "Gráfico de barras subindo em uma tela de tablet indicando cumprimento de metas. | unidade 2 do bloco 3",
+        "Gráfico de barras subindo em uma tela de tablet indicando cumprimento de metas. | unidade 3 do bloco 3",
+        "Especialista analisando planilhas de indicadores em um escritório iluminado. | unidade 1 do bloco 4"
+      ],
+      "scores": {
+        "curiosity": 4,
+        "daily_life": 4,
+        "reflection": 4,
+        "sharing": 3,
+        "timeliness": 4
+      },
+      "shot_kinds": [
+        "human_hook",
+        "context_detail",
+        "street",
+        "human_hook",
+        "document",
+        "document_detail",
+        "mechanism",
+        "mechanism_detail",
+        "mechanism_detail",
+        "tradeoff",
+        "people",
+        "reflection"
+      ],
+      "signals": {},
+      "sources": [
+        {
+          "anchors": [
+            "Lei nº 13.756, de 12 de dezembro de 2018, para aprimorar a governança, a gestão baseada em evidências,",
+            "a gestão baseada em evidências, a racionalização administrativa e a parametrização do uso de inteligência artificial no âmbito",
+            "de inteligência artificial no âmbito do Sistema Único de Segurança Pública, bem como para estabelecer mecanismo de indução",
+            "para estabelecer mecanismo de indução financeira conexo a indicadores de desempenho."
+          ],
+          "document": {
+            "id": "camara:2661951",
+            "public_url": "https://www.camara.leg.br/propostas-legislativas/2661951",
+            "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2661951",
+            "stage": "Apresentação de Proposição",
+            "stage_date": "2026-12-03",
+            "summary": "Altera a Lei nº 13.675, de 11 de junho de 2018, e a Lei nº 13.756, de 12 de dezembro de 2018, para aprimorar a governança, a gestão baseada em evidências, a racionalização administrativa e a parametrização do uso de inteligência artificial no âmbito do Sistema Único de Segurança Pública, bem como para estabelecer mecanismo de indução financeira conexo a indicadores de desempenho.",
+            "title": "PL 6093/2026",
+            "topics": [
+              "seguranca",
+              "tecnologia"
+            ],
+            "version": "1894d6c792f8b0"
+          },
+          "name": "Câmara dos Deputados",
+          "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2661951"
+        }
+      ],
+      "status": "candidate",
+      "title": "Uso de inteligência artificial e repasses na segurança pública",
+      "topic": "seguranca"
     }
   ],
   "research_note": "Initial migration carries one reconstructed source dossier. Do not claim three-way comparison or exact approved manuscript recovery. Supervisor expands and compares independently researched candidates, preserving versions and rejected history.",

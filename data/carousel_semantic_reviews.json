@@ -1181,6 +1181,204 @@
           "decision": "rejected"
         }
       }
+    },
+    {
+      "id": "camara:2662086",
+      "version": "11f9f4a1d29a16",
+      "source_sha256": "4617ec80480e4d7605add8a35abac27fb80ad4e883f51eedde704430cd568c36",
+      "draft_sha256": "a7aed90aaf6071bbddc6cd59668e0815115cde54ec2c6afaf03a64901bc981e4",
+      "checked_at": "2026-12-06T14:10:41.998008+00:00",
+      "reviewer": "fatovia_supervisor",
+      "artifact_id": 15979577009,
+      "publish_allowed": false,
+      "contract": "carousel-semantic-v1",
+      "decision": "rejected",
+      "cards": [
+        {
+          "card": 1,
+          "quote": "agressões físicas ou verbais",
+          "reason": "Generaliza o contexto a agressões verbais, mas o PL trata de circunstâncias precisas de homicídio doloso, lesão corporal qualificada pelo contexto e feminicídio. O impacto alegado tampouco foi medido na fonte.",
+          "decision": "rejected"
+        },
+        {
+          "card": 2,
+          "quote": "O que diz a legislação sobre agresões",
+          "reason": "Além de erro ortográfico, o card não diferencia as circunstâncias do Código Penal vigente das alterações propostas.",
+          "decision": "rejected"
+        },
+        {
+          "card": 3,
+          "quote": "quando o crime ocorre na presença física ou virtual",
+          "reason": "Apresenta o aumento como se valesse para crimes em geral; artigos 1º e 2º definem os tipos e os vínculos da testemunha com a vítima.",
+          "decision": "rejected"
+        },
+        {
+          "card": 4,
+          "quote": "feminicídio e violência doméstica sob as mesmas regras",
+          "reason": "O texto uniformiza a circunstância no feminicídio, mas não transforma violência doméstica em tipo genérico ao qual a medida se aplique; limita a lesões com contexto específico.",
+          "decision": "rejected"
+        },
+        {
+          "card": 5,
+          "quote": "quando dependentes ou menores de 14 anos presenciarem os atos",
+          "reason": "Vínculos e idade aparecem na proposta, mas a redação omite a que delitos e contextos esse aumento se aplica.",
+          "decision": "rejected"
+        },
+        {
+          "card": 6,
+          "quote": "sem detalhar ações de acolhimento psicológico imediato",
+          "reason": "Distingue alteração penal de serviço de acolhimento, que não é instituído pelos artigos do projeto.",
+          "decision": "approved"
+        },
+        {
+          "card": 7,
+          "quote": "crimes presenciados por vulneráveis",
+          "reason": "O fechamento e a legenda voltam a generalizar os crimes, sem explicar qual circunstância define cada caso.",
+          "decision": "rejected"
+        }
+      ],
+      "criteria": {
+        "factual_accuracy": {
+          "quote": "quando o crime ocorre na presença física ou virtual",
+          "reason": "Apresenta o aumento como se valesse para crimes em geral; artigos 1º e 2º definem os tipos e os vínculos da testemunha com a vítima.",
+          "decision": "rejected"
+        },
+        "neutrality": {
+          "quote": "agressões físicas ou verbais",
+          "reason": "Generaliza o contexto a agressões verbais, mas o PL trata de circunstâncias precisas de homicídio doloso, lesão corporal qualificada pelo contexto e feminicídio. O impacto alegado tampouco foi medido na fonte.",
+          "decision": "rejected"
+        },
+        "continuity": {
+          "quote": "crimes presenciados por vulneráveis",
+          "reason": "O fechamento e a legenda voltam a generalizar os crimes, sem explicar qual circunstância define cada caso.",
+          "decision": "rejected"
+        },
+        "clarity": {
+          "quote": "O que diz a legislação sobre agresões",
+          "reason": "Além de erro ortográfico, o card não diferencia as circunstâncias do Código Penal vigente das alterações propostas.",
+          "decision": "rejected"
+        },
+        "closing": {
+          "quote": "crimes presenciados por vulneráveis",
+          "reason": "O fechamento e a legenda voltam a generalizar os crimes, sem explicar qual circunstância define cada caso.",
+          "decision": "rejected"
+        },
+        "one_idea_per_card": {
+          "quote": "agressões físicas ou verbais",
+          "reason": "Cada imagem concentra uma ideia; a falha de precisão não é causada pelo leiaute.",
+          "decision": "approved"
+        },
+        "contextual_counterpoint": {
+          "quote": "sem detalhar ações de acolhimento psicológico imediato",
+          "reason": "O recorte documental não exige controvérsia inventada, mas deve declarar limites e cautelas reais.",
+          "decision": "approved",
+          "applicability": "not_applicable"
+        },
+        "visual_relevance": {
+          "quote": "agressões físicas ou verbais",
+          "reason": "A hierarquia tipográfica é suficiente para diferenciar títulos, corpo e chamada, sem imagem genérica.",
+          "decision": "approved"
+        }
+      }
+    },
+    {
+      "id": "camara:2662371",
+      "version": "cc25263dfd2329",
+      "source_sha256": "8e1f1620edff169397f53ed8ac246047ce180ab0c6f4e193811715568c60d24b",
+      "draft_sha256": "521c85e6945f928a450a1af38f67cc8da3c4880c15b9921558e874df830ee35a",
+      "checked_at": "2026-12-06T14:10:41.998008+00:00",
+      "reviewer": "fatovia_supervisor",
+      "artifact_id": 15979577009,
+      "publish_allowed": false,
+      "contract": "carousel-semantic-v1",
+      "decision": "rejected",
+      "cards": [
+        {
+          "card": 1,
+          "quote": "enfrentam diáriamente desafios estruturais",
+          "reason": "Generaliza frequência e extensão sem dado empírico, e a imagem reproduz a acentuação incorreta. A abertura hipotética seria suficiente.",
+          "decision": "rejected"
+        },
+        {
+          "card": 2,
+          "quote": "Fundo de Investimento em Infraestrutura Social",
+          "reason": "A denominação corresponde ao FIIS, mas o corpo reduz a descrição a melhoria social e urbana, sem deixar clara a ampliação de elegibilidade em jogo.",
+          "decision": "rejected"
+        },
+        {
+          "card": 3,
+          "quote": "permitir o uso desses recursos especificamente em ações de saneamento básico",
+          "reason": "É uma possibilidade, mas o card que deveria explicar a aplicação omite que o art. 2º prevê até 3% da dotação anual para programas específicos do plano nacional, não uma destinação geral do fundo.",
+          "decision": "rejected"
+        },
+        {
+          "card": 4,
+          "quote": "agricultura familiar, de pequenas propriedades e de povos tradicionais",
+          "reason": "As três prioridades correspondem à regra proposta, sem prometer acesso individual ou execução imediata.",
+          "decision": "approved"
+        },
+        {
+          "card": 5,
+          "quote": "hoje encontram barreiras de financiamento específico",
+          "reason": "A narrativa não apresenta dado que comprove a barreira atual. Descrever aprovação pelo Comitê Gestor e instrumentos de transferência daria consequência concreta sem esse salto.",
+          "decision": "rejected"
+        },
+        {
+          "card": 6,
+          "quote": "não detalha cronogramas ou critérios técnicos de execução das obras",
+          "reason": "Correto como limite de execução de obras; o texto ainda prevê diretrizes e aprovação do Comitê, que a narrativa não deve confundir com cronograma inexistente.",
+          "decision": "approved"
+        },
+        {
+          "card": 7,
+          "quote": "o uso de fundos sociais para saneamento rural",
+          "reason": "Fechamento e legenda chamam o FIIS genericamente de fundo social e repetem o assunto sem explicar o caráter opcional, o teto ou o critério que a pessoa pode acompanhar.",
+          "decision": "rejected"
+        }
+      ],
+      "criteria": {
+        "factual_accuracy": {
+          "quote": "permitir o uso desses recursos especificamente em ações de saneamento básico",
+          "reason": "É uma possibilidade, mas o card que deveria explicar a aplicação omite que o art. 2º prevê até 3% da dotação anual para programas específicos do plano nacional, não uma destinação geral do fundo.",
+          "decision": "rejected"
+        },
+        "neutrality": {
+          "quote": "enfrentam diáriamente desafios estruturais",
+          "reason": "Generaliza frequência e extensão sem dado empírico, e a imagem reproduz a acentuação incorreta. A abertura hipotética seria suficiente.",
+          "decision": "rejected"
+        },
+        "continuity": {
+          "quote": "o uso de fundos sociais para saneamento rural",
+          "reason": "Fechamento e legenda chamam o FIIS genericamente de fundo social e repetem o assunto sem explicar o caráter opcional, o teto ou o critério que a pessoa pode acompanhar.",
+          "decision": "rejected"
+        },
+        "clarity": {
+          "quote": "Fundo de Investimento em Infraestrutura Social",
+          "reason": "A denominação corresponde ao FIIS, mas o corpo reduz a descrição a melhoria social e urbana, sem deixar clara a ampliação de elegibilidade em jogo.",
+          "decision": "rejected"
+        },
+        "closing": {
+          "quote": "o uso de fundos sociais para saneamento rural",
+          "reason": "Fechamento e legenda chamam o FIIS genericamente de fundo social e repetem o assunto sem explicar o caráter opcional, o teto ou o critério que a pessoa pode acompanhar.",
+          "decision": "rejected"
+        },
+        "one_idea_per_card": {
+          "quote": "enfrentam diáriamente desafios estruturais",
+          "reason": "Cada imagem concentra uma ideia; a falha de precisão não é causada pelo leiaute.",
+          "decision": "approved"
+        },
+        "contextual_counterpoint": {
+          "quote": "não detalha cronogramas ou critérios técnicos de execução das obras",
+          "reason": "O recorte documental não exige controvérsia inventada, mas deve declarar limites e cautelas reais.",
+          "decision": "approved",
+          "applicability": "not_applicable"
+        },
+        "visual_relevance": {
+          "quote": "enfrentam diáriamente desafios estruturais",
+          "reason": "A hierarquia tipográfica é suficiente para diferenciar títulos, corpo e chamada, sem imagem genérica.",
+          "decision": "approved"
+        }
+      }
     }
   ]
 }
