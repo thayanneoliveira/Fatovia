@@ -468,6 +468,72 @@
         "full_document": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3209791",
         "note": "Escopo do art. 3º indisponível nos recortes E da ementa. Sem reparo automático baseado em evidência insuficiente."
       }
+    },
+    {
+      "id": "reel:editorial-camara-2662371",
+      "version": "8508fa84d2f1a5",
+      "plan_sha256": "9ba3ca99086482df0117367bc6eccbb7bb9a72a1687337f3b47a2aa138912e26",
+      "script_sha256": "80bc76ec7102dabe02c134dee85a828d4a861d10472f69bfed1b73f4e09c67cb",
+      "caption_sha256": "279243ebf78af8140bd7d44b7c747600d9f76f8520505ec6831c9c6ea0d4056e",
+      "source_sha256": "d84ad095e4088fd23eaf96346f8927b030ec868aa09400a874029d2d0d7e1984",
+      "revision": "semantic-review-contract-v1",
+      "reviewer": "fatovia_supervisor",
+      "scope": "independent_pre_render",
+      "decision": "rejected",
+      "checked_at": "2026-12-06T22:09:56.773Z",
+      "publish_allowed": false,
+      "criteria": {
+        "factual_accuracy": {
+          "decision": "rejected",
+          "quote": "o texto autoriza o direcionamento desse dinheiro para programas específicos de saneamento básico em áreas rurais.",
+          "reason": "O dispositivo é facultativo e prevê até 3% da dotação anual autorizada do FIIS para programas específicos integrantes do Plano Nacional de Saneamento Básico. O roteiro omite o teto e o recorte do plano."
+        },
+        "neutrality": {
+          "decision": "rejected",
+          "quote": "dependendo de soluções caseiras.",
+          "reason": "A abertura está marcada como hipotética no plano, mas a narração afirma frequência e dependência de soluções caseiras sem fonte. Use uma situação expressamente hipotética ou dados com universo definido."
+        },
+        "specific_explanation": {
+          "decision": "rejected",
+          "quote": "A medida define prioridade para o desenvolvimento da agricultura familiar e de povos e comunidades tradicionais.",
+          "reason": "A frase omite pequenas propriedades na enumeração e não explica o mecanismo: projetos aprovados pelo Comitê Gestor e aplicação direta ou por instrumentos previstos no texto."
+        },
+        "narrative_quality": {
+          "decision": "rejected",
+          "quote": "O Projeto de Lei 1087/2024 estabelece a possibilidade",
+          "reason": "A passagem da cena rural para a ementa não explica como uma obra entraria num programa, nem diferencia prioridade de recebimento automático."
+        },
+        "balanced_questions": {
+          "decision": "rejected",
+          "quote": "cheguem às pequenas propriedades prioritárias?",
+          "reason": "Pode deixar fiscalização em aberto, mas antes deve explicar a seleção prevista no texto e distinguir recursos para programas de pagamento direto a propriedades."
+        },
+        "source_context": {
+          "decision": "approved",
+          "quote": "na etapa de apresentação de proposição na Câmara dos Deputados",
+          "reason": "A etapa coincide com o cadastro consultado no ciclo, e a fala condicional distingue a proposta da lei vigente."
+        },
+        "contextual_counterpoint": {
+          "decision": "approved",
+          "quote": "para programas específicos de saneamento básico em áreas rurais.",
+          "reason": "A pauta documental não exige inventar uma disputa entre atores. É possível mostrar o limite real da autorização e o que fica em aberto.",
+          "applicability": "not_applicable",
+          "perspectives_checked": []
+        },
+        "social_caption": {
+          "decision": "rejected",
+          "quote": "em comparação a grandes obras centralizadas?",
+          "reason": "A comparação não está no texto oficial. A legenda também afirma obstáculos financeiros sem evidência e não acrescenta o teto, o papel do Comitê Gestor ou uma pergunta ancorada nesses critérios."
+        }
+      },
+      "review_provenance": {
+        "factory_run_id": 47697100336,
+        "artifact_id": 16007476958,
+        "artifact_sha256": "840c826b4bd25103224ec04c89a09948d82f1cf6db7d91bb72622d47e15a7e27",
+        "full_document": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3210763",
+        "full_text_sha256": "42f27e215ac8f07587901b52354eaa41f102d13a78f57078f9b0b4332e6b85c4",
+        "note": "Revisão independente assistida após a supervisão programada; sem autorização de recuperação ou publicação."
+      }
     }
   ]
 }
