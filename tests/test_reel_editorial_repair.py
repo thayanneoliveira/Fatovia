@@ -62,6 +62,40 @@ class EditorialRepairTests(unittest.TestCase):
                       call=Mock(return_value=self.response))
         return repair.rewrite(**{**inputs, **kwargs})
 
+    def use_operative_candidate(self):
+        doc, raw = self.f.operative_manuscript()
+        self.row = aa.dossier(raw,{doc["id"]:doc},self.now)
+        self.plan = ed.build(self.row,self.now)
+        self.docket["candidates"] = [self.row]
+        self.reviews[0].update(review.bindings(self.plan))
+        self.reviews[0]["criteria"]["factual_accuracy"]["repair"]["evidence_ids"] = ["D2"]
+        self.request = self.prep()
+        self.assertIsNotNone(self.request)
+        return doc
+
+    def test_repair_uses_same_operational_source_and_rejects_changed_pdf_before_consume(self):
+        from fatovia.carousel_source import SourceUnavailable
+        doc=self.use_operative_candidate()
+        for changed, reason in (
+            (Mock(return_value=self.f.operative_packet(suffix="b")), "official_operative_document_changed"),
+            (Mock(side_effect=SourceUnavailable("official_document_unavailable")), "official_operative_document_unavailable"),
+        ):
+            with self.subTest(reason=reason):
+                call, consume = Mock(), Mock()
+                result=self.run_rewrite(live=lambda d:True,context_loader=changed,call=call,consume=consume)
+                self.assertEqual(result["reason"],reason)
+                self.assertEqual(result["api_calls"],0)
+                call.assert_not_called()
+                consume.assert_not_called()
+        call=Mock(return_value=self.response)
+        result=self.run_rewrite(live=lambda d:True,context_loader=lambda d:doc["source_context"],call=call)
+        self.assertEqual(result["status"],"pending_independent_semantic_review",result)
+        self.assertEqual(result["api_calls"],1)
+        self.assertEqual(call.call_args.kwargs["payload"]["source_spans"]["D2"],doc["source_context"]["excerpts"][1])
+        revised=ed.build(result["candidate"],self.now)
+        self.assertNotEqual(revised["version"],self.plan["version"])
+        self.assertFalse(review.assess(revised,self.reviews,self.now)["render_allowed"])
+
     def test_recovery_changes_only_selected_narration_and_requires_new_review(self):
         call = Mock(return_value=self.response)
         result = self.run_rewrite(call=call)

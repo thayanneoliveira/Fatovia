@@ -2,9 +2,11 @@ import hashlib,json,tempfile,unittest
 from pathlib import Path
 from fatovia.reel_preview_guard import verify,EXPECTED_ID
 class PreviewRoutingTests(unittest.TestCase):
-    def test_workflows_are_separated(self):
+    def test_archived_preview_cannot_run_with_regular_factory(self):
         root=Path(".github/workflows")
-        preview=(root/"reel-private-preview.yml").read_text()
+        self.assertFalse((root/"reel-private-preview.yml").exists())
+        preview=Path("archive/workflows/2026-12-06/reel-private-preview.yml").read_text()
+        self.assertIn("if: ${{ false }}",preview)
         regular=(root/"reel-factory.yml").read_text()
         self.assertIn("python -m fatovia.reel_factory --out reel-draft --preview",preview)
         self.assertNotIn("head_commit",preview)

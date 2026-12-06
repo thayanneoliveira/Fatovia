@@ -6,7 +6,26 @@ O FatoVia coleta documentos públicos, identifica pautas, transforma registros e
 
 [Perfil demonstrador @fato.via](https://www.instagram.com/fato.via/) · [Documentação técnica](DOCUMENTACAO_TECNICA.md) · [Governança editorial](EDITORIAL_GOVERNANCE.md) · [Piloto](PILOT.md)
 
-## Estado do produto | 14/11/2026
+## Operação vigente
+
+- **Carrosséis:** o [autor de carrosséis](.github/workflows/carousel-author.yml)
+  prepara sete cards por pauta como prévia privada.
+  Em `guided-carousel-v2`, [artigos oficiais e pareceres exatos](CAROUSEL_SOURCE_EVIDENCE.md)
+  alimentam a autoria e, quando cabe, a recuperação. Revisão editorial e visual
+  independente é obrigatória; não há fallback para os modelos antigos.
+- **Reels V6:** a [fábrica](.github/workflows/reel-factory.yml) tem
+  [encaminhamento à revisão independente](REEL_REVIEW_HANDOFF.md) antes da
+  renderização e [recuperação editorial limitada](REEL_EDITORIAL_REPAIR.md).
+  A entrega requer aprovação independente da mídia real e confirmação dos bytes
+  hospedados antes de entrar na fila; não reutiliza prévias privadas antigas.
+- **Publicação:** o [publicador controlado](.github/workflows/publish.yml) separa
+  os dois formatos, aplica a [política versionada](data/multiformat_experiment.json)
+  e confirma o envio com os dados retornados pela Meta. Agenda, limites e condições
+  de envio vêm da configuração ativa, não do piloto histórico. Não existe mínimo
+  obrigatório de posts. A presença de etapas em produção não comprova uma execução
+  autônoma completa.
+
+## Retrato histórico | 14/11/2026
 
 **Protótipo funcional de conta única, com piloto documental autorizado e ainda sem publicações do piloto registradas.** A validação da credencial e da chave de publicação retornou sucesso. A primeira publicação programada está prevista para 15/11, condicionada aos controles e à disponibilidade da infraestrutura.
 
@@ -23,7 +42,7 @@ O FatoVia coleta documentos públicos, identifica pautas, transforma registros e
 
 Evidências de validação: [112 testes](https://github.com/thayanneoliveira/Fatovia/actions/runs/43640180366), [preflight de 8 carrosséis e 56 JPEGs](https://github.com/thayanneoliveira/Fatovia/actions/runs/43639559303), [autenticação e gate](https://github.com/thayanneoliveira/Fatovia/actions/runs/43639888649), [publicação experimental](https://github.com/thayanneoliveira/Fatovia/actions/runs/43631607079).
 
-## Como funciona
+## Como funcionava o piloto documental
 
 ```mermaid
 flowchart LR
@@ -39,7 +58,7 @@ flowchart LR
     J[Pesquisa econômica e IA local] --> K[Revisão experimental]
 ```
 
-A saída experimental **não** alimenta o publicador. O piloto admite até quatro carrosséis no total, dois por dia, 09h e 17h, entre 15 e 21/11/2026, estritamente vinculados aos hashes aprovados. O objetivo posterior de quatro publicações diárias por 30 dias não está autorizado pelo piloto.
+A saída experimental **não** alimentava o publicador. O piloto admitia até quatro carrosséis no total, dois por dia, 09h e 17h, entre 15 e 21/11/2026, estritamente vinculados aos hashes aprovados. O objetivo posterior de quatro publicações diárias por 30 dias não está autorizado pelo piloto.
 
 ## Executar em ambiente de desenvolvimento
 

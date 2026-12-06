@@ -74,13 +74,20 @@ Referência criativa aprovada pela proprietária: modelo editorial escuro do car
 - Fechamento com ícones de salvar e compartilhar e chamada contextual leve, quando apropriada. Em temas de violência, tragédia ou vulnerabilidade, usar tom respeitoso e sem humor. Legenda com pergunta pertinente e fontes rastreáveis.
 - Priorizar compartilhamentos, salvamentos e alcance em coortes comparáveis; não afirmar melhoria sem evidência suficiente. Manter custo financeiro adicional zero e autonomia, sem mudar limites ou rotina dos Reels.
 
-### Transição de carrosséis legados
+### Carrosséis vigentes e versões históricas
 
-Preservar posts publicados e histórico de mídia. Conteúdo legado pendente com urgência real pode continuar pelo fluxo vigente se passar todos os gates; os demais são candidatos à reformulação em revisão versionada. Rascunhos devem seguir o novo padrão. Não reusar aprovação de arte antiga: a revisão nova exige evidência atualizada, reconstrução determinística, hashes novos, preflight dos bytes hospedados e nova decisão de elegibilidade. Não alterar transação de publicação em curso, apagar histórico, relaxar gates, ou sobrescrever mídia já aprovada.
+O carrossel de produção usa `guided-carousel-v2` e sete cards. **Não há fallback
+para o desenho anterior, nem por urgência.** Preservar publicação, fila e
+pareceres históricos para auditoria, mas não reutilizar aprovações ou mídia
+deles para uma nova narrativa. Para uma pauta elegível da Câmara, usar os
+artigos oficiais vinculados à versão, a [revisão independente de texto e dos
+sete JPEGs reais](CAROUSEL_SOURCE_EVIDENCE.md) e os gates de hospedagem e
+publicação. Se faltar fonte essencial, adiar só a pauta. Um parecer anterior
+orienta uma nova tentativa já permitida; não vale como nova aprovação.
+Não sobrescrever mídias, transações em curso ou publicações anteriores.
 
-**Estado da implantação:** diretrizes aprovadas e registradas; renderer premium, seleção de pautas cotidianas e migração executável ainda precisam de implementação, testes e homologação. Até lá, renderer e gates legados permanecem inalterados. Sete cards seguem como contrato técnico atual; os cinco cards do protótipo não alteram esse contrato automaticamente.
+## Referência histórica: trilha inicial de autonomia cívica (28/11/2026)
 
-
-## Trilha de autonomia cívica (28/11/2026)
+> Registro histórico, não é alternativa à autoria e aos gates vigentes acima.
 
 O scanner prepara apenas a revisão premium em operação. Novas pautas legislativas sem revisão didática específica usam perguntas controladas, trechos atribuídos da ementa, estágio e limites explícitos, sem inferir efeitos. Falhas ficam bloqueadas. A trilha cívica inicial usa séries oficiais de Selic (BCB), IPCA e PNAD Contínua (IBGE) e acionamento de bandeiras (ANEEL), com campos, unidade, período, cobertura, identificação e URL fixados. Sem dado atual e verificável, não gerar publicação. Cada narrativa inclui contexto institucional, limites do dado e CTA contextual. Não há geração semântica livre nem inferência causal. Deduplicação por observação, intervalo editorial existente, cota compartilhada, reconstrução e hashes continuam obrigatórios. Fontes metodológicas: https://www.bcb.gov.br/controleinflacao/historicometas ; https://www.ibge.gov.br/explica/inflacao.php ; https://www.ibge.gov.br/estatisticas/sociais/trabalho/17270-pnad-continua.html ; https://www.gov.br/aneel/pt-br/assuntos/tarifas/bandeiras-tarifarias .

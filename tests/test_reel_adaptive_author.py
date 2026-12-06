@@ -2,10 +2,12 @@ import copy
 import hashlib
 import unittest
 from datetime import datetime, timezone
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 from fatovia.engine import from_camara
 from fatovia import reel_adaptive_author as aa
 from fatovia import reel_editorial as ed
+from fatovia import carousel_source as cs
+from fatovia import reel_guided as guided
 from fatovia.narration import MODEL as TTS, VOICE
 
 class AdaptiveAuthorTests(unittest.TestCase):
@@ -140,11 +142,77 @@ class AdaptiveAuthorTests(unittest.TestCase):
             self.assertTrue(ed.live_valid(ed.verify_source(source),source))
         with patch("fatovia.evidence.verify_live",return_value=False):
             self.assertFalse(ed.live_valid(ed.verify_source(source),source))
+    def operative_packet(self, doc=None, excerpts=None, suffix="a"):
+        doc = self.doc if doc is None else doc
+        packet = {
+            "revision": cs.REVISION, "id": doc["id"], "version": doc["version"],
+            "url": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3210763",
+            "pdf_sha256": suffix*64,
+            "excerpts": excerpts or [
+                "Art. 1º A conduta deverá ser verificada no contexto da condução.",
+                "Art. 2º A norma se aplica quando houver alteração da capacidade.",
+            ],
+        }
+        return {**packet, "sha256": cs.digest(packet)}
+
+    def operative_manuscript(self):
+        doc = {**self.doc, "source_context": self.operative_packet()}
+        raw = copy.deepcopy(self.raw)
+        raw["blocks"][1]["evidence_ids"] = ["D1"]
+        raw["blocks"][2]["evidence_ids"] = ["D2", "E3"]
+        return doc, raw
+
     def test_complete_packet_not_truncated(self):
         report={"candidates":[{"document":self.doc}]}
-        docs=aa.packet(report,self.now,live=lambda d:True)
+        docs=aa.packet(report,self.now,live=lambda d:True,context_loader=self.operative_packet)
         self.assertEqual(docs[0]["summary"],self.doc["summary"])
-        self.assertEqual(aa.packet(report,self.now,live=lambda d:True,excluded={self.doc["id"]}),[])
+        self.assertEqual(guided.source_spans(docs[0])["D1"],self.operative_packet()["excerpts"][0])
+        self.assertEqual(aa.packet(report,self.now,live=lambda d:True,excluded={self.doc["id"]},context_loader=self.operative_packet),[])
+
+    def test_context_failure_defers_only_one_pauta_and_does_not_call_provider_when_empty(self):
+        another = copy.deepcopy(self.doc)
+        another.update(id="camara:2660561", version="9876543210abcd",
+                       source_url="https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660561",
+                       public_url="https://www.camara.leg.br/propostas-legislativas/2660561")
+        def loader(doc):
+            if doc["id"] == self.doc["id"]:
+                raise cs.SourceUnavailable("official_document_requires_ocr")
+            return self.operative_packet(doc)
+        report = {"candidates":[{"document": self.doc}, {"document": another}]}
+        deferred = []
+        docs=aa.packet(report,self.now,live=lambda d:True,context_loader=loader,deferred=deferred)
+        self.assertEqual([d["id"] for d in docs],[another["id"]])
+        self.assertEqual(deferred,[{"id":self.doc["id"],"version":self.doc["version"],"reason":"official_document_requires_ocr"}])
+        docs=aa.packet({"candidates":report["candidates"][:1]},self.now,live=lambda d:True,context_loader=loader)
+        call=Mock()
+        out=aa.author(docs,self.now,self.attestation,self.env,call)
+        self.assertEqual(out["api_calls"],0)
+        call.assert_not_called()
+
+    def test_article_anchors_are_literal_in_dossier_review_and_revalidation(self):
+        doc, raw = self.operative_manuscript()
+        row = aa.dossier(raw,{doc["id"]:doc},self.now)
+        plan = ed.build(row,self.now)
+        self.assertTrue(guided.validate_plan(plan))
+        self.assertIn(doc["source_context"]["url"],plan["caption"])
+        self.assertIn(doc["source_context"]["excerpts"][0],row["sources"][0]["anchors"])
+        with patch("fatovia.evidence.verify_live",return_value=True):
+            with patch("fatovia.carousel_source.official_context",return_value=doc["source_context"]):
+                self.assertTrue(ed.live_valid(ed.verify_source(row["sources"][0]),row["sources"][0]))
+            with patch("fatovia.carousel_source.official_context",return_value=self.operative_packet(suffix="b")):
+                self.assertEqual(ed.verify_source(row["sources"][0])["reason"],"official_operative_document_changed")
+        raw["blocks"][1]["evidence_ids"]=["E1"]
+        with self.assertRaisesRegex(ValueError,"operative article evidence"):
+            aa.dossier(raw,{doc["id"]:doc},self.now)
+
+    def test_stale_or_tampered_context_cannot_create_article_catalog(self):
+        doc, raw = self.operative_manuscript()
+        doc["source_context"]["excerpts"][0] += " Fato fabricado."
+        with self.assertRaisesRegex(ValueError,"invalid_official_document_binding"):
+            aa.dossier(raw,{doc["id"]:doc},self.now)
+        doc["source_context"] = self.operative_packet(dict(doc,version="9876543210abce"))
+        with self.assertRaisesRegex(ValueError,"invalid_official_document_binding"):
+            aa.dossier(raw,{doc["id"]:doc},self.now)
 
     def test_real_legacy_docket_support_list(self):
         candidates=ed.load_docket()["candidates"]
@@ -167,7 +235,7 @@ class AdaptiveAuthorTests(unittest.TestCase):
             root=Path(tmp)
             (root/"research.json").write_text(json.dumps({"candidates":[{"document":self.doc}]}),encoding="utf-8")
             original=aa.packet
-            with patch.object(aa,"now_local",return_value=self.now), patch.object(aa,"packet",wraps=lambda report,now,excluded: original(report,now,live=lambda d:True,excluded=excluded)), patch.object(aa,"author",side_effect=AssertionError("packet-only must not invoke model")), patch("sys.argv",["reel_adaptive_author","--out",tmp,"--packet-only"]):
+            with patch.object(aa,"now_local",return_value=self.now), patch.object(aa,"packet",wraps=lambda report,now,**kwargs: original(report,now,live=lambda d:True,context_loader=self.operative_packet,**kwargs)), patch.object(aa,"author",side_effect=AssertionError("packet-only must not invoke model")), patch("sys.argv",["reel_adaptive_author","--out",tmp,"--packet-only"]):
                 aa.main()
             report=json.loads((root/"adaptive_author_packet.json").read_text())
             self.assertEqual(report["documents"][0]["id"],self.doc["id"])
