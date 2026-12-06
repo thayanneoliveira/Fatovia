@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T17:22:22.546691-03:00",
+  "generated_at": "2026-12-06T00:11:32.610098-03:00",
   "note": "Topic co-occurrence is not corroboration of an individual claim or proof of virality.",
   "publication_authorized": false,
   "signals": [
@@ -8,7 +8,7 @@
       "published_at": "2026-12-05T15:27:00-03:00",
       "source": "agencia_brasil",
       "status": "discovery_only",
-      "title": "Moraes pede vista em julgamento sobre escola cívico-militar",
+      "title": "Moraes pede vista em julgamento sobre escolas cívico-militares em SP",
       "topics": [
         "educacao"
       ],
@@ -24,22 +24,11 @@
         "saude"
       ],
       "url": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-12/sus-mais-medicos-especialistas-supera-meta-e-chega-2036-contratos"
-    },
-    {
-      "id": "6d28bccdba7f34424cd5",
-      "published_at": "2026-12-05T11:32:00-03:00",
-      "source": "agencia_brasil",
-      "status": "discovery_only",
-      "title": "Políticas integradas são fundamentais para formar gestores escolares",
-      "topics": [
-        "educacao"
-      ],
-      "url": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-12/politicas-integradas-sao-fundamentais-para-formar-gestores-escolares"
     }
   ],
   "sources": {
     "agencia_brasil": {
-      "eligible_signals": 3,
+      "eligible_signals": 2,
       "status": "ok"
     },
     "ibge": {
@@ -53,7 +42,7 @@
   },
   "topic_groups": [
     {
-      "document_count": 2,
+      "document_count": 1,
       "explore_links": 0,
       "source_count": 1,
       "sources": [
