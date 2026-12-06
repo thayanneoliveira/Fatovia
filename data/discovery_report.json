@@ -1,23 +1,11 @@
 {
-  "generated_at": "2026-12-06T10:18:43.109853-03:00",
+  "generated_at": "2026-12-06T18:47:50.255317-03:00",
   "note": "Topic co-occurrence is not corroboration of an individual claim or proof of virality.",
   "publication_authorized": false,
-  "signals": [
-    {
-      "id": "d9566af9168046907a7b",
-      "published_at": "2026-12-05T15:27:00-03:00",
-      "source": "agencia_brasil",
-      "status": "discovery_only",
-      "title": "Moraes pede vista em julgamento sobre escolas cívico-militares em SP",
-      "topics": [
-        "educacao"
-      ],
-      "url": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/moraes-pede-vista-em-julgamento-sobre-escola-civico-militar"
-    }
-  ],
+  "signals": [],
   "sources": {
     "agencia_brasil": {
-      "eligible_signals": 1,
+      "eligible_signals": 0,
       "status": "ok"
     },
     "ibge": {
@@ -29,16 +17,5 @@
       "status": "ok"
     }
   },
-  "topic_groups": [
-    {
-      "document_count": 1,
-      "explore_links": 0,
-      "source_count": 1,
-      "sources": [
-        "agencia_brasil"
-      ],
-      "status": "research_required",
-      "topic": "educacao"
-    }
-  ]
+  "topic_groups": []
 }
