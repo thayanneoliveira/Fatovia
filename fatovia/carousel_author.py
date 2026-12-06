@@ -5,7 +5,8 @@ from .engine import load,save,now_local,fresh_stage,validate_candidate
 from .evidence import verify_live
 from .editorial_source_scope import sufficient_for_author
 from .free_tier import permitted
-from .carousel_guided import REVISION,DRAFTS,REVIEWS,source,catalog,sha,validate,assessment,read,enabled,MATRICES,attempted
+from .carousel_guided import REVISION,DRAFTS,REVIEWS,source,catalog,sha,validate,bind,assessment,read,enabled,MATRICES,attempted
+from .carousel_source import official_context, SourceUnavailable
 from .carousel_provider import request_model,FALLBACK_MODEL
 from .author_schema import carousel_schema,canonical_carousel
 JOBS=Path("data/carousel_author_jobs.json")
@@ -42,10 +43,35 @@ Para limite ou contraponto, nomeie o que a fonte não detalha. Não deduza como 
 quem vai aderir mais rápido, como se fará a pactuação ou que implementação já ocorreu.
 Selecione 1–4 IDs que sustentem cada afirmação; um ID relacionado ao tema não basta. Se não puder explicar
 ator, ação e alcance com as fontes disponíveis, rejeite a pauta neste ciclo em vez de preencher lacunas.
+Em propostas da Câmara, IDs D citam o inteiro teor. Cite D em mecanismo, regra, consequência e limite.
+Não use a ausência de detalhe na ementa para inferir ausência no projeto. Confronte prazos, início de
+efeitos, condições, modalidades, exceções e público afetado antes de descrever uma regra ampla, mesmo
+na legenda. Diferencie prazo de elaboração do plano de prazo para executar obras. Parecer anterior é
+lista de problemas a corrigir, não evidência, não ordem para mudar o produto e não autorização.
+Se os trechos oficiais não permitirem corrigir um ponto, não reproduza a conclusão reprovada.
 Só use comparação ou fluxo se cada rótulo e a relação entre eles corresponderem à fonte; senão use none.
 Feche com o aprendizado da pauta e CTAs para entender, comparar ou acompanhar. Não peça apoio à proposta
 nem prometa que salvar o post dá acesso a um direito. Legenda complementar, sem aprovação editorial.
 Responda apenas o JSON do esquema."""
+def feedback(item,draft,now,reviews):
+    if assessment(item,draft,now,reviews)!="semantic_rejected":
+        return None
+    binding=bind(item,draft)
+    row=next(r for r in reviews if all(r.get(k)==v for k,v in binding.items()))
+    findings=[]; reasons=set()
+    order=("factual_accuracy","clarity","neutrality","continuity","closing","contextual_counterpoint","one_idea_per_card","visual_relevance")
+    for name in order:
+        v=row["criteria"][name]
+        if v["decision"]=="rejected" and v["reason"] not in reasons:
+            findings.append({"criterion":name,"quote":v["quote"],"reason":v["reason"]})
+            reasons.add(v["reason"])
+    for v in row["cards"]:
+        if v["decision"]=="rejected" and v["reason"] not in reasons and len(findings)<8:
+            findings.append({"card":v["card"],"quote":v["quote"],"reason":v["reason"]})
+            reasons.add(v["reason"])
+    return {**binding,"findings":findings}
+
+
 def reserve(state,now,run_id,rows,drafts,reviews,live=verify_live,recovery=None):
     day=now.date().isoformat()
     prior=[r for r in rows if r["day"]==day]
@@ -57,7 +83,7 @@ def reserve(state,now,run_id,rows,drafts,reviews,live=verify_live,recovery=None)
         if old.get("run_id")!=recovery.get("previous_run_id") or old.get("status")!="completed" or old.get("draft_count")!=0 or not old.get("rejected") or any(v.get("reason")!="carousel opening/closing" for v in old["rejected"]):return None
         retry=True
     published={(x["id"],x["version"]) for x in state.get("published",[])}
-    selected=[]
+    selected=[]; feedback_by_id={}
     pool=state.get("carousel_guided_backlog",[])+[p for p in state.get("pending",[]) if p.get("template_revision")!=REVISION]
     tx=state.get("publishing") or {}
     held={(x.get("transaction",{}).get("id"),x.get("transaction",{}).get("version")) for x in state.get("publication_holds",[]) if x.get("resolution") is None}
@@ -68,23 +94,46 @@ def reserve(state,now,run_id,rows,drafts,reviews,live=verify_live,recovery=None)
         if (p["id"],p["version"]) in published or validate_candidate(p) or not fresh_stage(p,now) or not sufficient_for_author(p):continue
         if any(x["id"]==p["id"] for x in selected):continue
         matching=[d for d in drafts if d.get("source_sha256")==sha(source(p))]
+        note=None
         if matching:
             try:
-                if assessment(p,matching[-1],now,reviews)!="semantic_rejected":continue
+                note=feedback(p,matching[-1],now,reviews)
+                if note is None:continue
             except (ValueError,KeyError,TypeError):continue
         if not live(p):continue
         selected.append(p)
+        if note is not None:feedback_by_id[p["id"]]=note
         if len(selected)==(2 if retry else 4):break
     if not selected:return None
-    return {"day":day,"run_id":run_id,"model":FALLBACK_MODEL,"max_calls":1,"documents":[source(p) for p in selected],"items":selected,"status":"reserved","publish_allowed":False,**({"recovery_of":prior[0]["run_id"]} if retry else {})}
-def generate(job,key,call=request_model,*,capture_path=None):
-    items=job["items"];payload={"matrices":MATRICES,"documents":[{"document":source(p),"evidence":catalog(p)} for p in items]}
+    return {"day":day,"run_id":run_id,"model":FALLBACK_MODEL,"max_calls":1,"documents":[source(p) for p in selected],"items":selected,"status":"reserved","publish_allowed":False,**({"recovery_of":prior[0]["run_id"]} if retry else {}),**({"previous_rejections":feedback_by_id} if feedback_by_id else {})}
+def generate(job,key,call=request_model,*,capture_path=None,context_for=official_context):
+    documents=[]; items=[]; contexts={}; unavailable=[]
+    for p in job["items"]:
+        context=None
+        try:
+            if p["id"].startswith("camara:"):
+                context=context_for(p)
+                if not isinstance(context,dict):
+                    raise SourceUnavailable("missing_official_document")
+            evidence=catalog(p,context)
+        except SourceUnavailable as exc:
+            unavailable.append({"id":p["id"],"reason":str(exc)})
+            continue
+        items.append(p); contexts[p["id"]]=context
+        entry={"document":source(p),"evidence":evidence}
+        note=job.get("previous_rejections",{}).get(p["id"])
+        if note and note.get("id")==p["id"] and note.get("version")==p["version"] and note.get("source_sha256")==sha(source(p)):
+            entry["previous_rejection"]=note["findings"]
+        documents.append(entry)
+    if not items:
+        return [],unavailable
+    payload={"matrices":MATRICES,"documents":documents}
     out=call([],key,model=FALLBACK_MODEL,prompt=PROMPT,payload=payload,max_tokens=8192,schema=carousel_schema())
     if capture_path is not None:
         # Private workflow artifact only, useful for diagnosing transport errors without another API call.
         save(capture_path,out)
     if not isinstance(out,dict) or not isinstance(out.get("drafts"),list) or len(out["drafts"])>len(items):raise ValueError("invalid carousel response")
-    by={(p["id"],p["version"]):p for p in items};drafts=[];rejected=[]
+    by={(p["id"],p["version"]):p for p in items};drafts=[];rejected=list(unavailable)
     requested={p["id"] for p in items};accounted=set()
     for raw in out["drafts"]:
         try:
@@ -96,6 +145,7 @@ def generate(job,key,call=request_model,*,capture_path=None):
             item=by.pop((ident,raw["version"]))
             accounted.add(item["id"])
             d={**canonical_carousel(raw),"revision":REVISION,"source_sha256":sha(source(item)),"publish_allowed":False,"author":"gemini_carousel_author","model":FALLBACK_MODEL}
+            if contexts[ident] is not None:d["source_context"]=contexts[ident]
             drafts.append(validate(item,d))
         except (ValueError,KeyError,TypeError,AttributeError) as exc:rejected.append({"id":raw.get("id") if isinstance(raw,dict) else None,"reason":str(exc)})
     # Record explicit deferrals and silent omissions without blocking valid siblings.
