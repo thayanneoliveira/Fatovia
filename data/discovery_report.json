@@ -1,11 +1,23 @@
 {
-  "generated_at": "2026-12-07T00:23:10.118609-03:00",
+  "generated_at": "2026-12-07T12:05:47.786234-03:00",
   "note": "Topic co-occurrence is not corroboration of an individual claim or proof of virality.",
   "publication_authorized": false,
-  "signals": [],
+  "signals": [
+    {
+      "id": "32fc4c38bdca85affd93",
+      "published_at": "2026-12-07T09:56:00-03:00",
+      "source": "agencia_brasil",
+      "status": "discovery_only",
+      "title": "Anvisa suspende venda e distribuição de lotes de dois antibióticos",
+      "topics": [
+        "saude"
+      ],
+      "url": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-12/anvisa-suspende-venda-e-distribuicao-de-lotes-de-dois-antibioticos"
+    }
+  ],
   "sources": {
     "agencia_brasil": {
-      "eligible_signals": 0,
+      "eligible_signals": 1,
       "status": "ok"
     },
     "ibge": {
@@ -17,5 +29,16 @@
       "status": "ok"
     }
   },
-  "topic_groups": []
+  "topic_groups": [
+    {
+      "document_count": 1,
+      "explore_links": 0,
+      "source_count": 1,
+      "sources": [
+        "agencia_brasil"
+      ],
+      "status": "research_required",
+      "topic": "saude"
+    }
+  ]
 }
