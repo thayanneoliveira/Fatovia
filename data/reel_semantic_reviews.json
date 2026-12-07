@@ -534,6 +534,116 @@
         "full_text_sha256": "42f27e215ac8f07587901b52354eaa41f102d13a78f57078f9b0b4332e6b85c4",
         "note": "Revisão independente assistida após a supervisão programada; sem autorização de recuperação ou publicação."
       }
+    },
+    {
+      "plan_sha256": "e06babd21f6f070a4048ae5362c7345c251825a1d8da73746cfc5921dae9433c",
+      "id": "reel:editorial-camara-2662371",
+      "version": "fad299bb13f601",
+      "script_sha256": "c3012943f3e9f3a4ca0699b95d4cd6d00856975a495aa193498307251fbe7768",
+      "caption_sha256": "9bfbbc0e9c64a919dd45b43d7c521fdaebe5d5905fb05c63ec473e3e51d99b48",
+      "source_sha256": "b9eed0018bb077ec269b82060582988bc8a0326c11cc82d0a500a323386f3b77",
+      "revision": "semantic-review-contract-v1",
+      "checked_at": "2026-12-07T22:06:15.524767+00:00",
+      "reviewer": "fatovia_supervisor",
+      "scope": "independent_pre_render",
+      "publish_allowed": false,
+      "decision": "rejected",
+      "criteria": {
+        "factual_accuracy": {
+          "decision": "rejected",
+          "quote": "poderá ser destinado a essas ações.",
+          "reason": "O texto cita corretamente o teto facultativo, mas omite que são programas especificamente integrantes do Plano Nacional de Saneamento Básico.",
+          "repair": {
+            "action": "restore_condition",
+            "evidence_ids": [
+              "D5"
+            ],
+            "instruction": "Mantenha a autorização facultativa e o teto de até 3% da dotação anual autorizada do FIIS; diga que os programas integram o Plano Nacional de Saneamento Básico."
+          }
+        },
+        "neutrality": {
+          "decision": "rejected",
+          "quote": "muitas vezes lida com a falta de saneamento básico adequado",
+          "reason": "A narração apresenta frequência como fato, embora os artigos não tragam dado sobre incidência ou prevalência.",
+          "repair": {
+            "action": "remove_unverified_attribution",
+            "evidence_ids": [
+              "E3"
+            ],
+            "instruction": "Use uma hipótese cotidiana claramente identificada, sem alegar frequência ou inventar caso real."
+          }
+        },
+        "specific_explanation": {
+          "decision": "rejected",
+          "quote": "Investimento em Infraestrutura Social em programas específicos",
+          "reason": "O roteiro não torna claro quem dá aval aos projetos de investimento ou como os recursos são aplicados ou transferidos segundo o texto.",
+          "repair": {
+            "action": "clarify_mechanism",
+            "evidence_ids": [
+              "D3"
+            ],
+            "instruction": "Explique de forma oral que os projetos de investimento precisam de aprovação do Comitê Gestor do FIIS e que o texto permite aplicação direta ou transferência pelos instrumentos previstos."
+          }
+        },
+        "narrative_quality": {
+          "decision": "rejected",
+          "quote": "Quem vive em pequenas propriedades rurais",
+          "reason": "A abertura é imprecisa e abstrata, não cria uma situação concreta para acompanhar até a explicação do mecanismo.",
+          "repair": {
+            "action": "clarify_narration",
+            "evidence_ids": [
+              "E3"
+            ],
+            "instruction": "Abra com uma situação hipotética cotidiana sobre saneamento em pequena propriedade, sem generalização ou promessa."
+          }
+        },
+        "balanced_questions": {
+          "decision": "rejected",
+          "quote": "definição de prioridades locais alterará",
+          "reason": "A pergunta sugere que o texto cria um critério local de priorização, mas os artigos estabelecem públicos prioritários e decisão conforme diretrizes do Comitê.",
+          "repair": {
+            "action": "replace_question",
+            "evidence_ids": [
+              "D3",
+              "D5"
+            ],
+            "instruction": "Formule um dilema aberto sobre como acompanhar se a seleção dos projetos atende aos públicos prioritários. Não presuma decisões locais ou dinheiro direto para famílias."
+          }
+        },
+        "source_context": {
+          "decision": "approved",
+          "quote": "em estágio de apresentação na Câmara",
+          "reason": "O roteiro distingue aprovação futura e identifica a pauta; a legenda remete ao registro e ao inteiro teor oficiais."
+        },
+        "contextual_counterpoint": {
+          "decision": "approved",
+          "quote": "O texto define um limite importante:",
+          "reason": "O recorte documental não exige inventar disputa ou atores. A autorização facultativa, seus limites e a seleção são os contrastes documentais pertinentes.",
+          "applicability": "not_applicable",
+          "perspectives_checked": []
+        },
+        "social_caption": {
+          "decision": "rejected",
+          "quote": "dependendo de iniciativas descentralizadas e recursos limitados.",
+          "reason": "A legenda introduz causalidade e dificuldade de financiamento sem evidência e repete sobretudo o teto, sem explicar um ponto concreto adicional.",
+          "repair": {
+            "action": "rewrite_social_caption",
+            "evidence_ids": [
+              "D3",
+              "D5"
+            ],
+            "instruction": "Troque a alegação sem fonte por contexto verificável do Comitê e das formas de aplicação; preserve a tramitação e feche com pergunta complementar, sem atribuir resultados ou garantir repasses."
+          }
+        }
+      },
+      "review_provenance": {
+        "factory_run_id": 47819013775,
+        "artifact_id": 16058688105,
+        "artifact_sha256": "ee1239c6a95879453a7559f9441ef23beeb836b420a85a09a6aca8a7ebb1eabc",
+        "full_document": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3210763",
+        "full_text_sha256": "42f27e215ac8f07587901b52354eaa41f102d13a78f57078f9b0b4332e6b85c4",
+        "note": "Revisão independente assistida; sem autorização para renderizar ou publicar."
+      }
     }
   ]
 }
