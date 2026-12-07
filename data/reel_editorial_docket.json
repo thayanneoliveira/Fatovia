@@ -1,120 +1,9 @@
 {
-  "schema": 1,
-  "revision": "editorial-docket-v1",
-  "weights": {
-    "reflection": 25,
-    "daily_life": 25,
-    "curiosity": 20,
-    "timeliness": 15,
-    "sharing": 15
-  },
-  "minimum_score": 70,
-  "max_age_hours": 72,
-  "rejected": [
-    {
-      "id": "reel:camara-2658959",
-      "version": "6a53e3ef9ef43c",
-      "run_id": 46261729303,
-      "artifact_id": 15309839960,
-      "reason": "owner_rejected_topic_and_selection_process",
-      "date": "2026-11-29"
-    },
-    {
-      "id": "reel:editorial-rare-earths-value-chain",
-      "version": "7ca5b71659427b",
-      "run_id": 46310353990,
-      "artifact_id": 15329219670,
-      "scope": "revision",
-      "reason": "owner_requested_rewrite_and_visual_correction",
-      "date": "2026-11-29"
-    },
-    {
-      "run_id": 46313412606,
-      "artifact_id": 15331001240,
-      "scope": "automatic_delivery_only",
-      "reason": "owner_manual_publication_not_editorial_rejection",
-      "date": "2026-11-29"
-    },
-    {
-      "id": "reel:editorial-camara-2660954",
-      "version": "b4c1f6c5eac3e6",
-      "scope": "revision",
-      "reason": "owner_requested_editorial_rewrite_with_concrete_case_and_grounded_critical_question",
-      "date": "2026-12-03"
-    },
-    {
-      "id": "reel:editorial-camara-2662086",
-      "version": "6ef2a4bc214b89",
-      "scope": "revision",
-      "reason": "retired_after_numeric_asr_disagreement_preserve_id_in_caption",
-      "date": "2026-12-04"
-    },
-    {
-      "id": "reel:editorial-camara-2661951",
-      "version": "76c612245e594c",
-      "run_id": 47564723728,
-      "artifact_id": 15951601273,
-      "scope": "revision",
-      "reason": "noncanonical_duplicate_of_7c566c00225a4e_no_editorial_approval",
-      "date": "2026-12-06"
-    }
-  ],
   "candidates": [
     {
-      "id": "rare-earths-value-chain",
-      "title": "O Brasil tem a riqueza. Mas quem ganha com ela?",
-      "topic": "economia",
-      "checked_at": "2026-11-28T21:45:12-03:00",
-      "status": "candidate",
-      "public_connection": "Política nacional de minerais críticos, industrialização e comércio exterior.",
-      "reason": "Contradição entre potencial mineral brasileiro e domínio industrial; conexão direta com eletrônicos e escolhas de política econômica.",
-      "scores": {
-        "reflection": 5,
-        "daily_life": 4,
-        "curiosity": 5,
-        "timeliness": 4,
-        "sharing": 4
-      },
       "approach": "discovery",
       "approach_reason": "Curiosidade progressiva, descoberta, quebra de expectativa e analogia econômica, conforme roteiro reconstruído na conversa e correção solicitada.",
-      "signals": {
-        "contradiction": 5,
-        "curiosity": 5,
-        "tradeoff": 5,
-        "evidence": 4,
-        "mechanism": 3
-      },
-      "source_status": "needs_live_revalidation",
-      "sources": [
-        {
-          "name": "ANM",
-          "url": "https://www.gov.br/anm/pt-br/assuntos/noticias/autorizacoes-de-pesquisa-para-terras-raras-tiveram-um-aumento-de-485-4-entre-2021-e-2025-veja-dados-no-portal-de-minerais-criticos-e-estrategicos/",
-          "anchors": [
-            "14,9",
-            "30,6",
-            "uma das maiores reservas mundiais"
-          ]
-        },
-        {
-          "name": "IEA",
-          "url": "https://www.iea.org/reports/rare-earth-elements/executive-summary",
-          "anchors": [
-            "sintered permanent magnets",
-            "94%",
-            "2024",
-            "wind turbines"
-          ]
-        },
-        {
-          "name": "Planalto",
-          "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15506.htm",
-          "anchors": [
-            "15.506",
-            "PNMCE",
-            "CIMCE"
-          ]
-        }
-      ],
+      "art_profile": "minerals_story_v2",
       "beats": [
         "O celular que você está usando agora pode conter elementos que existem em abundância no subsolo brasileiro.",
         "E é justamente por causa desses elementos que grandes potências estão disputando espaço no mercado mundial. São as chamadas terras raras.",
@@ -129,25 +18,8 @@
         "No fim, a pergunta não é só se o Brasil tem riqueza no subsolo. A pergunta é: o país vai apenas exportar a matéria-prima ou também disputar o valor gerado por ela?",
         "Qual estratégia você escolheria para o Brasil: exportar, industrializar ou combinar os dois caminhos?"
       ],
-      "questions": [
-        "Qual estratégia você escolheria para o Brasil: exportar, industrializar ou combinar os dois caminhos?"
-      ],
-      "shot_kinds": [
-        "phone_story",
-        "global_market",
-        "applications",
-        "deposit_level",
-        "cocoa_trade",
-        "value_capture",
-        "brazil_china",
-        "magnets_industry",
-        "processing_chain",
-        "strategy",
-        "economic_choice",
-        "closing_choice"
-      ],
-      "art_profile": "minerals_story_v2",
-      "manuscript_origin": "owner_requested_reconstruction_20261129_preserves_supplied_opening_not_exact_missing_historical_middle",
+      "caption_context": "Ter reservas minerais não equivale a dominar a tecnologia. O Brasil dispõe de grandes reservas de terras raras; a China concentra etapas industriais. Exportação e industrialização envolvem escolhas econômicas e tecnológicas.",
+      "checked_at": "2026-11-28T21:45:12-03:00",
       "claim_sources": [
         {
           "lines": [
@@ -185,35 +57,205 @@
           ]
         }
       ],
-      "caption_context": "Ter reservas minerais não equivale a dominar a tecnologia. O Brasil dispõe de grandes reservas de terras raras; a China concentra etapas industriais. Exportação e industrialização envolvem escolhas econômicas e tecnológicas.",
+      "id": "rare-earths-value-chain",
+      "manuscript_origin": "owner_requested_reconstruction_20261129_preserves_supplied_opening_not_exact_missing_historical_middle",
+      "public_connection": "Política nacional de minerais críticos, industrialização e comércio exterior.",
+      "questions": [
+        "Qual estratégia você escolheria para o Brasil: exportar, industrializar ou combinar os dois caminhos?"
+      ],
+      "reason": "Contradição entre potencial mineral brasileiro e domínio industrial; conexão direta com eletrônicos e escolhas de política econômica.",
       "research_support": [
         {
-          "url": "https://www.iea.org/reports/rare-earth-elements/executive-summary",
-          "note": "IEA confirms strategic applications including defence, concentrated processing and magnet production; independent live semantic review still required."
+          "note": "IEA confirms strategic applications including defence, concentrated processing and magnet production; independent live semantic review still required.",
+          "url": "https://www.iea.org/reports/rare-earth-elements/executive-summary"
         },
         {
-          "url": "https://www.usgs.gov/mission-areas/energy-and-minerals/science/minerals-and-american-energy",
-          "note": "USGS corroborates defence, renewable energy, cell phone and magnet applications. Supplemental editorial research, not a replacement for live production sources."
+          "note": "USGS corroborates defence, renewable energy, cell phone and magnet applications. Supplemental editorial research, not a replacement for live production sources.",
+          "url": "https://www.usgs.gov/mission-areas/energy-and-minerals/science/minerals-and-american-energy"
         }
       ],
+      "scores": {
+        "curiosity": 5,
+        "daily_life": 4,
+        "reflection": 5,
+        "sharing": 4,
+        "timeliness": 4
+      },
       "script_lock": "owner-reconstruction-20261129",
+      "shot_kinds": [
+        "phone_story",
+        "global_market",
+        "applications",
+        "deposit_level",
+        "cocoa_trade",
+        "value_capture",
+        "brazil_china",
+        "magnets_industry",
+        "processing_chain",
+        "strategy",
+        "economic_choice",
+        "closing_choice"
+      ],
+      "signals": {
+        "contradiction": 5,
+        "curiosity": 5,
+        "evidence": 4,
+        "mechanism": 3,
+        "tradeoff": 5
+      },
+      "source_status": "needs_live_revalidation",
+      "sources": [
+        {
+          "anchors": [
+            "14,9",
+            "30,6",
+            "uma das maiores reservas mundiais"
+          ],
+          "name": "ANM",
+          "url": "https://www.gov.br/anm/pt-br/assuntos/noticias/autorizacoes-de-pesquisa-para-terras-raras-tiveram-um-aumento-de-485-4-entre-2021-e-2025-veja-dados-no-portal-de-minerais-criticos-e-estrategicos/"
+        },
+        {
+          "anchors": [
+            "sintered permanent magnets",
+            "94%",
+            "2024",
+            "wind turbines"
+          ],
+          "name": "IEA",
+          "url": "https://www.iea.org/reports/rare-earth-elements/executive-summary"
+        },
+        {
+          "anchors": [
+            "15.506",
+            "PNMCE",
+            "CIMCE"
+          ],
+          "name": "Planalto",
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15506.htm"
+        }
+      ],
+      "status": "candidate",
+      "title": "O Brasil tem a riqueza. Mas quem ganha com ela?",
+      "topic": "economia",
       "visual_revision_detail": "minerals-story-v2-level-strata"
     },
     {
-      "title": "Quando presenciar um crime por vídeo pode contar?",
-      "topic": "seguranca",
-      "reason": "O projeto permite explicar claramente o mecanismo de aumento de pena no Código Penal quando crimes graves ocorrem na presença de dependentes ou menores.",
-      "public_connection": "O projeto permite explicar claramente o mecanismo de aumento de pena no Código Penal quando crimes graves ocorrem na presença de dependentes ou menores.",
-      "scores": {
-        "reflection": 4,
-        "daily_life": 4,
-        "curiosity": 4,
-        "timeliness": 4,
-        "sharing": 3
-      },
       "approach": "discovery",
       "approach_reason": "Permite partir de uma situação familiar sobre o impacto de crimes na presença de menores e revelar a alteração proposta no Código Penal.",
-      "signals": {},
+      "art_profile": "generic_documentary",
+      "author": "gemini_contextual_author",
+      "beat_evidence": [
+        {
+          "anchors": [
+            "doméstica ou por razões da condição do sexo feminino e no homicídio doloso, quando praticados na presença física",
+            "quando praticados na presença física ou virtual de descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade"
+          ],
+          "kind": "hypothetical",
+          "line": 0
+        },
+        {
+          "anchors": [
+            "doméstica ou por razões da condição do sexo feminino e no homicídio doloso, quando praticados na presença física",
+            "quando praticados na presença física ou virtual de descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade"
+          ],
+          "kind": "hypothetical",
+          "line": 1
+        },
+        {
+          "anchors": [
+            "doméstica ou por razões da condição do sexo feminino e no homicídio doloso, quando praticados na presença física",
+            "quando praticados na presença física ou virtual de descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade"
+          ],
+          "kind": "hypothetical",
+          "line": 2
+        },
+        {
+          "anchors": [
+            "Altera o Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), para estabelecer aumento de pena",
+            "para estabelecer aumento de pena na lesão corporal cometida no âmbito de violência doméstica ou por razões da",
+            "doméstica ou por razões da condição do sexo feminino e no homicídio doloso, quando praticados na presença física"
+          ],
+          "kind": "documentary",
+          "line": 3
+        },
+        {
+          "anchors": [
+            "Altera o Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), para estabelecer aumento de pena",
+            "para estabelecer aumento de pena na lesão corporal cometida no âmbito de violência doméstica ou por razões da",
+            "doméstica ou por razões da condição do sexo feminino e no homicídio doloso, quando praticados na presença física"
+          ],
+          "kind": "documentary",
+          "line": 4
+        },
+        {
+          "anchors": [
+            "doméstica ou por razões da condição do sexo feminino e no homicídio doloso, quando praticados na presença física",
+            "quando praticados na presença física ou virtual de descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade",
+            "pessoa sob guarda ou responsabilidade direta da vítima, ou de pessoa menor de 14 (quatorze) anos, e para",
+            "14 (quatorze) anos, e para uniformizar, no mesmo sentido, causa de aumento de pena aplicável ao crime de"
+          ],
+          "kind": "documentary",
+          "line": 5
+        },
+        {
+          "anchors": [
+            "doméstica ou por razões da condição do sexo feminino e no homicídio doloso, quando praticados na presença física",
+            "quando praticados na presença física ou virtual de descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade",
+            "pessoa sob guarda ou responsabilidade direta da vítima, ou de pessoa menor de 14 (quatorze) anos, e para",
+            "14 (quatorze) anos, e para uniformizar, no mesmo sentido, causa de aumento de pena aplicável ao crime de"
+          ],
+          "kind": "documentary",
+          "line": 6
+        },
+        {
+          "anchors": [
+            "quando praticados na presença física ou virtual de descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade",
+            "pessoa sob guarda ou responsabilidade direta da vítima, ou de pessoa menor de 14 (quatorze) anos, e para",
+            "14 (quatorze) anos, e para uniformizar, no mesmo sentido, causa de aumento de pena aplicável ao crime de",
+            "pena aplicável ao crime de feminicídio."
+          ],
+          "kind": "documentary",
+          "line": 7
+        },
+        {
+          "anchors": [
+            "quando praticados na presença física ou virtual de descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade",
+            "pessoa sob guarda ou responsabilidade direta da vítima, ou de pessoa menor de 14 (quatorze) anos, e para",
+            "14 (quatorze) anos, e para uniformizar, no mesmo sentido, causa de aumento de pena aplicável ao crime de",
+            "pena aplicável ao crime de feminicídio."
+          ],
+          "kind": "documentary",
+          "line": 8
+        },
+        {
+          "anchors": [
+            "quando praticados na presença física ou virtual de descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade",
+            "pessoa sob guarda ou responsabilidade direta da vítima, ou de pessoa menor de 14 (quatorze) anos, e para",
+            "14 (quatorze) anos, e para uniformizar, no mesmo sentido, causa de aumento de pena aplicável ao crime de",
+            "pena aplicável ao crime de feminicídio."
+          ],
+          "kind": "documentary",
+          "line": 9
+        },
+        {
+          "anchors": [
+            "doméstica ou por razões da condição do sexo feminino e no homicídio doloso, quando praticados na presença física",
+            "quando praticados na presença física ou virtual de descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade",
+            "pessoa sob guarda ou responsabilidade direta da vítima, ou de pessoa menor de 14 (quatorze) anos, e para"
+          ],
+          "kind": "hypothetical",
+          "line": 10
+        },
+        {
+          "anchors": [
+            "doméstica ou por razões da condição do sexo feminino e no homicídio doloso, quando praticados na presença física",
+            "quando praticados na presença física ou virtual de descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade",
+            "pessoa sob guarda ou responsabilidade direta da vítima, ou de pessoa menor de 14 (quatorze) anos, e para"
+          ],
+          "kind": "hypothetical",
+          "line": 11
+        }
+      ],
       "beats": [
         "Imagine que uma criança veja, por uma chamada de vídeo,",
         "um episódio de violência doméstica contra a mãe.",
@@ -228,242 +270,116 @@
         "Se for aprovado, presenciar por vídeo pode contar assim como a presença no local, nos casos previstos.",
         "Como verificar o que uma criança presenciou e preservar a privacidade dela?"
       ],
-      "questions": [],
-      "shot_kinds": [
-        "human_hook",
-        "context_detail",
-        "street",
-        "document",
-        "document_detail",
-        "document",
-        "document_detail",
-        "mechanism_detail",
-        "tradeoff",
-        "people",
-        "reflection",
-        "context_detail"
-      ],
       "caption_context": "O PL 6095/2026 propõe considerar a presença física ou virtual de determinadas pessoas no aumento de pena de crimes específicos. O projeto ainda tramita e a mudança não está em vigor.",
-      "scene_intents": [
-        "Celular sobre a mesa com ícone abstrato de chamada e duas janelas neutras, sem rostos nem reconstrução da violência. | unidade 1 do bloco 1",
-        "Celular sobre a mesa com ícone abstrato de chamada e duas janelas neutras, sem rostos nem reconstrução da violência. | unidade 2 do bloco 1",
-        "Celular sobre a mesa com ícone abstrato de chamada e duas janelas neutras, sem rostos nem reconstrução da violência. | unidade 3 do bloco 1",
-        "Documento oficial em mesa neutra, com destaque para a identificação da proposta sem dados pessoais. | unidade 1 do bloco 2",
-        "Documento oficial em mesa neutra, com destaque para a identificação da proposta sem dados pessoais. | unidade 2 do bloco 2",
-        "Quadro neutro compara presença no local e por vídeo, com ícones de local e câmera em dois lados. | unidade 1 do bloco 3",
-        "Quadro neutro compara presença no local e por vídeo, com ícones de local e câmera em dois lados. | unidade 2 do bloco 3",
-        "Página marca os dispositivos que o projeto quer alterar, com etiquetas discretas sem imagens de pessoas. | unidade 1 do bloco 4",
-        "Página marca os dispositivos que o projeto quer alterar, com etiquetas discretas sem imagens de pessoas. | unidade 2 do bloco 4",
-        "Página marca os dispositivos que o projeto quer alterar, com etiquetas discretas sem imagens de pessoas. | unidade 3 do bloco 4",
-        "Tela escura com ícones de registro digital e proteção da privacidade, sem menores ou cena de violência. | unidade 1 do bloco 5",
-        "Tela escura com ícones de registro digital e proteção da privacidade, sem menores ou cena de violência. | unidade 2 do bloco 5"
-      ],
-      "beat_evidence": [
+      "checked_at": "2026-12-04T14:53:28.458771+00:00",
+      "claim_sources": [
         {
-          "line": 0,
-          "kind": "hypothetical",
-          "anchors": [
-            "doméstica ou por razões da condição do sexo feminino e no homicídio doloso, quando praticados na presença física",
-            "quando praticados na presença física ou virtual de descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade"
-          ]
-        },
-        {
-          "line": 1,
-          "kind": "hypothetical",
-          "anchors": [
-            "doméstica ou por razões da condição do sexo feminino e no homicídio doloso, quando praticados na presença física",
-            "quando praticados na presença física ou virtual de descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade"
-          ]
-        },
-        {
-          "line": 2,
-          "kind": "hypothetical",
-          "anchors": [
-            "doméstica ou por razões da condição do sexo feminino e no homicídio doloso, quando praticados na presença física",
-            "quando praticados na presença física ou virtual de descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade"
-          ]
-        },
-        {
-          "line": 3,
-          "kind": "documentary",
-          "anchors": [
-            "Altera o Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), para estabelecer aumento de pena",
-            "para estabelecer aumento de pena na lesão corporal cometida no âmbito de violência doméstica ou por razões da",
-            "doméstica ou por razões da condição do sexo feminino e no homicídio doloso, quando praticados na presença física"
-          ]
-        },
-        {
-          "line": 4,
-          "kind": "documentary",
-          "anchors": [
-            "Altera o Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), para estabelecer aumento de pena",
-            "para estabelecer aumento de pena na lesão corporal cometida no âmbito de violência doméstica ou por razões da",
-            "doméstica ou por razões da condição do sexo feminino e no homicídio doloso, quando praticados na presença física"
-          ]
-        },
-        {
-          "line": 5,
-          "kind": "documentary",
-          "anchors": [
-            "doméstica ou por razões da condição do sexo feminino e no homicídio doloso, quando praticados na presença física",
-            "quando praticados na presença física ou virtual de descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade",
-            "pessoa sob guarda ou responsabilidade direta da vítima, ou de pessoa menor de 14 (quatorze) anos, e para",
-            "14 (quatorze) anos, e para uniformizar, no mesmo sentido, causa de aumento de pena aplicável ao crime de"
-          ]
-        },
-        {
-          "line": 6,
-          "kind": "documentary",
-          "anchors": [
-            "doméstica ou por razões da condição do sexo feminino e no homicídio doloso, quando praticados na presença física",
-            "quando praticados na presença física ou virtual de descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade",
-            "pessoa sob guarda ou responsabilidade direta da vítima, ou de pessoa menor de 14 (quatorze) anos, e para",
-            "14 (quatorze) anos, e para uniformizar, no mesmo sentido, causa de aumento de pena aplicável ao crime de"
-          ]
-        },
-        {
-          "line": 7,
-          "kind": "documentary",
-          "anchors": [
-            "quando praticados na presença física ou virtual de descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade",
-            "pessoa sob guarda ou responsabilidade direta da vítima, ou de pessoa menor de 14 (quatorze) anos, e para",
-            "14 (quatorze) anos, e para uniformizar, no mesmo sentido, causa de aumento de pena aplicável ao crime de",
-            "pena aplicável ao crime de feminicídio."
-          ]
-        },
-        {
-          "line": 8,
-          "kind": "documentary",
-          "anchors": [
-            "quando praticados na presença física ou virtual de descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade",
-            "pessoa sob guarda ou responsabilidade direta da vítima, ou de pessoa menor de 14 (quatorze) anos, e para",
-            "14 (quatorze) anos, e para uniformizar, no mesmo sentido, causa de aumento de pena aplicável ao crime de",
-            "pena aplicável ao crime de feminicídio."
-          ]
-        },
-        {
-          "line": 9,
-          "kind": "documentary",
-          "anchors": [
-            "quando praticados na presença física ou virtual de descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade",
-            "pessoa sob guarda ou responsabilidade direta da vítima, ou de pessoa menor de 14 (quatorze) anos, e para",
-            "14 (quatorze) anos, e para uniformizar, no mesmo sentido, causa de aumento de pena aplicável ao crime de",
-            "pena aplicável ao crime de feminicídio."
-          ]
-        },
-        {
-          "line": 10,
-          "kind": "hypothetical",
-          "anchors": [
-            "doméstica ou por razões da condição do sexo feminino e no homicídio doloso, quando praticados na presença física",
-            "quando praticados na presença física ou virtual de descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade",
-            "pessoa sob guarda ou responsabilidade direta da vítima, ou de pessoa menor de 14 (quatorze) anos, e para"
-          ]
-        },
-        {
-          "line": 11,
-          "kind": "hypothetical",
-          "anchors": [
-            "doméstica ou por razões da condição do sexo feminino e no homicídio doloso, quando praticados na presença física",
-            "quando praticados na presença física ou virtual de descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade",
-            "pessoa sob guarda ou responsabilidade direta da vítima, ou de pessoa menor de 14 (quatorze) anos, e para"
+          "lines": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "sources": [
+            "Câmara dos Deputados"
           ]
         }
       ],
+      "creative_override": true,
       "guided": {
-        "revision": "guided-narrative-v1",
-        "perspective_policy": "contextual-counterpoint-v1",
-        "evidence_scheme": "numbered-source-spans-v1",
-        "matrix": "discovery",
         "blocks": [
           {
-            "role": "context",
-            "kind": "hypothetical",
-            "text": "Imagine que uma criança veja, por uma chamada de vídeo, um episódio de violência doméstica contra a mãe. A distância mudaria o cálculo da pena?",
-            "visual": "Celular sobre a mesa com ícone abstrato de chamada e duas janelas neutras, sem rostos nem reconstrução da violência.",
+            "anchors": [
+              "doméstica ou por razões da condição do sexo feminino e no homicídio doloso, quando praticados na presença física",
+              "quando praticados na presença física ou virtual de descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade"
+            ],
             "evidence_ids": [
               "E3",
               "E4"
             ],
-            "anchors": [
-              "doméstica ou por razões da condição do sexo feminino e no homicídio doloso, quando praticados na presença física",
-              "quando praticados na presença física ou virtual de descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade"
-            ]
+            "kind": "hypothetical",
+            "role": "context",
+            "text": "Imagine que uma criança veja, por uma chamada de vídeo, um episódio de violência doméstica contra a mãe. A distância mudaria o cálculo da pena?",
+            "visual": "Celular sobre a mesa com ícone abstrato de chamada e duas janelas neutras, sem rostos nem reconstrução da violência."
           },
           {
-            "role": "mechanism",
-            "kind": "documentary",
-            "text": "Um projeto apresentado à Câmara propõe aumento de pena para lesão corporal em contexto de violência doméstica ou por razões da condição do sexo feminino. Também trata dos homicídios intencionais.",
-            "visual": "Documento oficial em mesa neutra, com destaque para a identificação da proposta sem dados pessoais.",
+            "anchors": [
+              "Altera o Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), para estabelecer aumento de pena",
+              "para estabelecer aumento de pena na lesão corporal cometida no âmbito de violência doméstica ou por razões da",
+              "doméstica ou por razões da condição do sexo feminino e no homicídio doloso, quando praticados na presença física"
+            ],
             "evidence_ids": [
               "E1",
               "E2",
               "E3"
             ],
-            "anchors": [
-              "Altera o Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), para estabelecer aumento de pena",
-              "para estabelecer aumento de pena na lesão corporal cometida no âmbito de violência doméstica ou por razões da",
-              "doméstica ou por razões da condição do sexo feminino e no homicídio doloso, quando praticados na presença física"
-            ]
+            "kind": "documentary",
+            "role": "mechanism",
+            "text": "Um projeto apresentado à Câmara propõe aumento de pena para lesão corporal em contexto de violência doméstica ou por razões da condição do sexo feminino. Também trata dos homicídios intencionais.",
+            "visual": "Documento oficial em mesa neutra, com destaque para a identificação da proposta sem dados pessoais."
           },
           {
-            "role": "mechanism",
-            "kind": "documentary",
-            "text": "Nesses casos, a regra proposta vale quando o crime ocorre na presença física ou virtual de certos familiares, dependentes, pessoas sob guarda ou responsabilidade direta da vítima, ou de alguém com menos de quatorze anos.",
-            "visual": "Quadro neutro compara presença no local e por vídeo, com ícones de local e câmera em dois lados.",
+            "anchors": [
+              "doméstica ou por razões da condição do sexo feminino e no homicídio doloso, quando praticados na presença física",
+              "quando praticados na presença física ou virtual de descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade",
+              "pessoa sob guarda ou responsabilidade direta da vítima, ou de pessoa menor de 14 (quatorze) anos, e para",
+              "14 (quatorze) anos, e para uniformizar, no mesmo sentido, causa de aumento de pena aplicável ao crime de"
+            ],
             "evidence_ids": [
               "E3",
               "E4",
               "E5",
               "E6"
             ],
-            "anchors": [
-              "doméstica ou por razões da condição do sexo feminino e no homicídio doloso, quando praticados na presença física",
-              "quando praticados na presença física ou virtual de descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade",
-              "pessoa sob guarda ou responsabilidade direta da vítima, ou de pessoa menor de 14 (quatorze) anos, e para",
-              "14 (quatorze) anos, e para uniformizar, no mesmo sentido, causa de aumento de pena aplicável ao crime de"
-            ]
+            "kind": "documentary",
+            "role": "mechanism",
+            "text": "Nesses casos, a regra proposta vale quando o crime ocorre na presença física ou virtual de certos familiares, dependentes, pessoas sob guarda ou responsabilidade direta da vítima, ou de alguém com menos de quatorze anos.",
+            "visual": "Quadro neutro compara presença no local e por vídeo, com ícones de local e câmera em dois lados."
           },
           {
-            "role": "consequence",
-            "kind": "documentary",
-            "text": "O projeto também altera a regra de aumento de pena que já existe para o feminicídio, ampliando o grupo de pessoas cuja presença seria considerada. Ainda não virou lei.",
-            "visual": "Página marca os dispositivos que o projeto quer alterar, com etiquetas discretas sem imagens de pessoas.",
+            "anchors": [
+              "quando praticados na presença física ou virtual de descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade",
+              "pessoa sob guarda ou responsabilidade direta da vítima, ou de pessoa menor de 14 (quatorze) anos, e para",
+              "14 (quatorze) anos, e para uniformizar, no mesmo sentido, causa de aumento de pena aplicável ao crime de",
+              "pena aplicável ao crime de feminicídio."
+            ],
             "evidence_ids": [
               "E4",
               "E5",
               "E6",
               "E7"
             ],
-            "anchors": [
-              "quando praticados na presença física ou virtual de descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade",
-              "pessoa sob guarda ou responsabilidade direta da vítima, ou de pessoa menor de 14 (quatorze) anos, e para",
-              "14 (quatorze) anos, e para uniformizar, no mesmo sentido, causa de aumento de pena aplicável ao crime de",
-              "pena aplicável ao crime de feminicídio."
-            ]
+            "kind": "documentary",
+            "role": "consequence",
+            "text": "O projeto também altera a regra de aumento de pena que já existe para o feminicídio, ampliando o grupo de pessoas cuja presença seria considerada. Ainda não virou lei.",
+            "visual": "Página marca os dispositivos que o projeto quer alterar, com etiquetas discretas sem imagens de pessoas."
           },
           {
-            "role": "reflection",
-            "kind": "hypothetical",
-            "text": "Se for aprovado, presenciar por vídeo pode contar assim como a presença no local, nos casos previstos. Como verificar o que uma criança presenciou e preservar a privacidade dela?",
-            "visual": "Tela escura com ícones de registro digital e proteção da privacidade, sem menores ou cena de violência.",
+            "anchors": [
+              "doméstica ou por razões da condição do sexo feminino e no homicídio doloso, quando praticados na presença física",
+              "quando praticados na presença física ou virtual de descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade",
+              "pessoa sob guarda ou responsabilidade direta da vítima, ou de pessoa menor de 14 (quatorze) anos, e para"
+            ],
             "evidence_ids": [
               "E3",
               "E4",
               "E5"
             ],
-            "anchors": [
-              "doméstica ou por razões da condição do sexo feminino e no homicídio doloso, quando praticados na presença física",
-              "quando praticados na presença física ou virtual de descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade",
-              "pessoa sob guarda ou responsabilidade direta da vítima, ou de pessoa menor de 14 (quatorze) anos, e para"
-            ]
+            "kind": "hypothetical",
+            "role": "reflection",
+            "text": "Se for aprovado, presenciar por vídeo pode contar assim como a presença no local, nos casos previstos. Como verificar o que uma criança presenciou e preservar a privacidade dela?",
+            "visual": "Tela escura com ícones de registro digital e proteção da privacidade, sem menores ou cena de violência."
           }
         ],
         "counterpoint": {
-          "status": "not_applicable",
           "reason": "O recorte explica os casos em que a presença conta para o aumento proposto. A ementa não documenta resultados da medida nem posições divergentes.",
+          "status": "not_applicable",
           "views": []
         },
+        "evidence_scheme": "numbered-source-spans-v1",
         "line_to_block": [
           0,
           0,
@@ -478,19 +394,86 @@
           4,
           4
         ],
+        "matrix": "discovery",
+        "perspective_policy": "contextual-counterpoint-v1",
+        "revision": "guided-narrative-v1",
         "score_origin": "mechanical_routing_not_approval"
       },
       "id": "camara-2662086",
-      "status": "candidate",
-      "checked_at": "2026-12-04T14:53:28.458771+00:00",
       "manuscript_origin": "adaptive-contextual-v1",
-      "author": "gemini_contextual_author",
-      "art_profile": "generic_documentary",
-      "creative_override": true,
+      "public_connection": "O projeto permite explicar claramente o mecanismo de aumento de pena no Código Penal quando crimes graves ocorrem na presença de dependentes ou menores.",
+      "questions": [],
+      "reason": "O projeto permite explicar claramente o mecanismo de aumento de pena no Código Penal quando crimes graves ocorrem na presença de dependentes ou menores.",
+      "research_support": {
+        "author_model": "gemini-3.5-flash-lite",
+        "document": {
+          "id": "camara:2662086",
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2662086",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662086",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-03",
+          "summary": "Altera o Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), para estabelecer aumento de pena na lesão corporal cometida no âmbito de violência doméstica ou por razões da condição do sexo feminino e no homicídio doloso, quando praticados na presença física ou virtual de descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade direta da vítima, ou de pessoa menor de 14 (quatorze) anos, e para uniformizar, no mesmo sentido, causa de aumento de pena aplicável ao crime de feminicídio.",
+          "title": "PL 6095/2026",
+          "topics": [
+            "seguranca"
+          ],
+          "version": "11f9f4a1d29a16"
+        },
+        "editorial_assistance": {
+          "autonomous_authorship_proven": false,
+          "corrections": [
+            "scope of bodily injury",
+            "legislative status",
+            "virtual presence and closing dilemma",
+            "non-graphic visual direction"
+          ],
+          "narration_reason": "Número do projeto mantido na capa e na legenda; falha de segmentação numérica no run 47358092611.",
+          "origin": "gemini_initial_draft_then_assisted_editorial_correction",
+          "original_artifact_id": 15852577736,
+          "original_run_id": 47357204364,
+          "original_version": "99035af61c2126",
+          "render_replaces_version": "6ef2a4bc214b89"
+        },
+        "scope": "complete_official_abstract_and_status_not_full_bill"
+      },
+      "scene_intents": [
+        "Celular sobre a mesa com ícone abstrato de chamada e duas janelas neutras, sem rostos nem reconstrução da violência. | unidade 1 do bloco 1",
+        "Celular sobre a mesa com ícone abstrato de chamada e duas janelas neutras, sem rostos nem reconstrução da violência. | unidade 2 do bloco 1",
+        "Celular sobre a mesa com ícone abstrato de chamada e duas janelas neutras, sem rostos nem reconstrução da violência. | unidade 3 do bloco 1",
+        "Documento oficial em mesa neutra, com destaque para a identificação da proposta sem dados pessoais. | unidade 1 do bloco 2",
+        "Documento oficial em mesa neutra, com destaque para a identificação da proposta sem dados pessoais. | unidade 2 do bloco 2",
+        "Quadro neutro compara presença no local e por vídeo, com ícones de local e câmera em dois lados. | unidade 1 do bloco 3",
+        "Quadro neutro compara presença no local e por vídeo, com ícones de local e câmera em dois lados. | unidade 2 do bloco 3",
+        "Página marca os dispositivos que o projeto quer alterar, com etiquetas discretas sem imagens de pessoas. | unidade 1 do bloco 4",
+        "Página marca os dispositivos que o projeto quer alterar, com etiquetas discretas sem imagens de pessoas. | unidade 2 do bloco 4",
+        "Página marca os dispositivos que o projeto quer alterar, com etiquetas discretas sem imagens de pessoas. | unidade 3 do bloco 4",
+        "Tela escura com ícones de registro digital e proteção da privacidade, sem menores ou cena de violência. | unidade 1 do bloco 5",
+        "Tela escura com ícones de registro digital e proteção da privacidade, sem menores ou cena de violência. | unidade 2 do bloco 5"
+      ],
+      "scores": {
+        "curiosity": 4,
+        "daily_life": 4,
+        "reflection": 4,
+        "sharing": 3,
+        "timeliness": 4
+      },
+      "shot_kinds": [
+        "human_hook",
+        "context_detail",
+        "street",
+        "document",
+        "document_detail",
+        "document",
+        "document_detail",
+        "mechanism_detail",
+        "tradeoff",
+        "people",
+        "reflection",
+        "context_detail"
+      ],
+      "signals": {},
       "sources": [
         {
-          "name": "Câmara dos Deputados",
-          "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662086",
           "anchors": [
             "Altera o Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), para estabelecer aumento de pena",
             "para estabelecer aumento de pena na lesão corporal cometida no âmbito de violência doméstica ou por razões da",
@@ -512,57 +495,14 @@
               "seguranca"
             ],
             "version": "11f9f4a1d29a16"
-          }
+          },
+          "name": "Câmara dos Deputados",
+          "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662086"
         }
       ],
-      "claim_sources": [
-        {
-          "lines": [
-            3,
-            4,
-            5,
-            6,
-            7,
-            8,
-            9
-          ],
-          "sources": [
-            "Câmara dos Deputados"
-          ]
-        }
-      ],
-      "research_support": {
-        "document": {
-          "id": "camara:2662086",
-          "public_url": "https://www.camara.leg.br/propostas-legislativas/2662086",
-          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662086",
-          "stage": "Apresentação de Proposição",
-          "stage_date": "2026-12-03",
-          "summary": "Altera o Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), para estabelecer aumento de pena na lesão corporal cometida no âmbito de violência doméstica ou por razões da condição do sexo feminino e no homicídio doloso, quando praticados na presença física ou virtual de descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade direta da vítima, ou de pessoa menor de 14 (quatorze) anos, e para uniformizar, no mesmo sentido, causa de aumento de pena aplicável ao crime de feminicídio.",
-          "title": "PL 6095/2026",
-          "topics": [
-            "seguranca"
-          ],
-          "version": "11f9f4a1d29a16"
-        },
-        "scope": "complete_official_abstract_and_status_not_full_bill",
-        "author_model": "gemini-3.5-flash-lite",
-        "editorial_assistance": {
-          "origin": "gemini_initial_draft_then_assisted_editorial_correction",
-          "original_run_id": 47357204364,
-          "original_artifact_id": 15852577736,
-          "original_version": "99035af61c2126",
-          "autonomous_authorship_proven": false,
-          "corrections": [
-            "scope of bodily injury",
-            "legislative status",
-            "virtual presence and closing dilemma",
-            "non-graphic visual direction"
-          ],
-          "render_replaces_version": "6ef2a4bc214b89",
-          "narration_reason": "Número do projeto mantido na capa e na legenda; falha de segmentação numérica no run 47358092611."
-        }
-      }
+      "status": "candidate",
+      "title": "Quando presenciar um crime por vídeo pode contar?",
+      "topic": "seguranca"
     },
     {
       "approach": "discovery",
@@ -869,6 +809,1310 @@
       ],
       "status": "candidate",
       "title": "Uso de inteligência artificial e repasses na segurança pública",
+      "topic": "seguranca"
+    },
+    {
+      "approach": "discovery",
+      "approach_reason": "Permite partir da situação cotidiana de falta de saneamento no campo e revelar como a nova regra orçamentária do FIIS viabiliza investimentos específicos.",
+      "art_profile": "generic_documentary",
+      "author": "gemini_contextual_author",
+      "beat_evidence": [
+        {
+          "anchors": [
+            "(FIIS) em programas específicos para ações de saneamento básico em áreas rurais, com prioridade para o desenvolvimento da"
+          ],
+          "kind": "hypothetical",
+          "line": 0
+        },
+        {
+          "anchors": [
+            "(FIIS) em programas específicos para ações de saneamento básico em áreas rurais, com prioridade para o desenvolvimento da"
+          ],
+          "kind": "hypothetical",
+          "line": 1
+        },
+        {
+          "anchors": [
+            "Art. 1º Esta Lei altera a Lei nº 14.947, de 2 de agosto de 2024, para estabelecer a possibilidade de aplicação de recursos do Fundo de Investimento em Infraestrutura Social (FIIS) em programas específicos para ações de saneamento básico em áreas rurais, com prioridade para o desenvolvimento da agricultura familiar, das pequenas propriedades rurais e dos povos e comunidades tradicionais. Art. 2º Os arts. 2º e 4º da Lei nº 14.947, de 2 de agosto de 2024, passam a vigorar com a seguinte redação: “Art. 2º ....................................................................................................",
+            "de investimento em educação, saúde, saneamento básico em áreas rurais e segurança pública, aprovados pelo Comitê Gestor do FIIS, conforme diretrizes do Comitê. .......................................................................................................................... § 2º Os recursos de que trata o inciso II do caput deste artigo podem ser aplicados diretamente pelos Ministérios da Educação, da Saúde, das Cidades e da Justiça e Segurança Pública ou transferidos mediante convênios, termos de parceria, acordos, ajustes ou outros instrumentos previstos em lei."
+          ],
+          "kind": "documentary",
+          "line": 2
+        },
+        {
+          "anchors": [
+            "Art. 1º Esta Lei altera a Lei nº 14.947, de 2 de agosto de 2024, para estabelecer a possibilidade de aplicação de recursos do Fundo de Investimento em Infraestrutura Social (FIIS) em programas específicos para ações de saneamento básico em áreas rurais, com prioridade para o desenvolvimento da agricultura familiar, das pequenas propriedades rurais e dos povos e comunidades tradicionais. Art. 2º Os arts. 2º e 4º da Lei nº 14.947, de 2 de agosto de 2024, passam a vigorar com a seguinte redação: “Art. 2º ....................................................................................................",
+            "de investimento em educação, saúde, saneamento básico em áreas rurais e segurança pública, aprovados pelo Comitê Gestor do FIIS, conforme diretrizes do Comitê. .......................................................................................................................... § 2º Os recursos de que trata o inciso II do caput deste artigo podem ser aplicados diretamente pelos Ministérios da Educação, da Saúde, das Cidades e da Justiça e Segurança Pública ou transferidos mediante convênios, termos de parceria, acordos, ajustes ou outros instrumentos previstos em lei."
+          ],
+          "kind": "documentary",
+          "line": 3
+        },
+        {
+          "anchors": [
+            "Art. 1º Esta Lei altera a Lei nº 14.947, de 2 de agosto de 2024, para estabelecer a possibilidade de aplicação de recursos do Fundo de Investimento em Infraestrutura Social (FIIS) em programas específicos para ações de saneamento básico em áreas rurais, com prioridade para o desenvolvimento da agricultura familiar, das pequenas propriedades rurais e dos povos e comunidades tradicionais. Art. 2º Os arts. 2º e 4º da Lei nº 14.947, de 2 de agosto de 2024, passam a vigorar com a seguinte redação: “Art. 2º ....................................................................................................",
+            "de investimento em educação, saúde, saneamento básico em áreas rurais e segurança pública, aprovados pelo Comitê Gestor do FIIS, conforme diretrizes do Comitê. .......................................................................................................................... § 2º Os recursos de que trata o inciso II do caput deste artigo podem ser aplicados diretamente pelos Ministérios da Educação, da Saúde, das Cidades e da Justiça e Segurança Pública ou transferidos mediante convênios, termos de parceria, acordos, ajustes ou outros instrumentos previstos em lei."
+          ],
+          "kind": "documentary",
+          "line": 4
+        },
+        {
+          "anchors": [
+            "e dos povos e comunidades tradicionais. .......................................................................................................................... § 6º O montante equivalente a até 3% (três por cento) da dotação anual autorizada para o FIIS na lei orçamentária anual poderá ser destinado a programas específicos para ações de saneamento básico em áreas rurais, integrantes do Plano Nacional de Saneamento Básico, previsto na Lei nº 11.445, de 5 de janeiro de 2007, com prioridade para o desenvolvimento da agricultura familiar, das pequenas propriedades rurais, conforme estabelecidas na Lei nº 8.629, de 25 de fevereiro de 1993, e dos povos e comunidades tradicionais.” (NR) Art. 3º"
+          ],
+          "kind": "documentary",
+          "line": 5
+        },
+        {
+          "anchors": [
+            "e dos povos e comunidades tradicionais. .......................................................................................................................... § 6º O montante equivalente a até 3% (três por cento) da dotação anual autorizada para o FIIS na lei orçamentária anual poderá ser destinado a programas específicos para ações de saneamento básico em áreas rurais, integrantes do Plano Nacional de Saneamento Básico, previsto na Lei nº 11.445, de 5 de janeiro de 2007, com prioridade para o desenvolvimento da agricultura familiar, das pequenas propriedades rurais, conforme estabelecidas na Lei nº 8.629, de 25 de fevereiro de 1993, e dos povos e comunidades tradicionais.” (NR) Art. 3º"
+          ],
+          "kind": "documentary",
+          "line": 6
+        },
+        {
+          "anchors": [
+            "e dos povos e comunidades tradicionais. .......................................................................................................................... § 6º O montante equivalente a até 3% (três por cento) da dotação anual autorizada para o FIIS na lei orçamentária anual poderá ser destinado a programas específicos para ações de saneamento básico em áreas rurais, integrantes do Plano Nacional de Saneamento Básico, previsto na Lei nº 11.445, de 5 de janeiro de 2007, com prioridade para o desenvolvimento da agricultura familiar, das pequenas propriedades rurais, conforme estabelecidas na Lei nº 8.629, de 25 de fevereiro de 1993, e dos povos e comunidades tradicionais.” (NR) Art. 3º"
+          ],
+          "kind": "documentary",
+          "line": 7
+        },
+        {
+          "anchors": [
+            "e dos povos e comunidades tradicionais. .......................................................................................................................... § 6º O montante equivalente a até 3% (três por cento) da dotação anual autorizada para o FIIS na lei orçamentária anual poderá ser destinado a programas específicos para ações de saneamento básico em áreas rurais, integrantes do Plano Nacional de Saneamento Básico, previsto na Lei nº 11.445, de 5 de janeiro de 2007, com prioridade para o desenvolvimento da agricultura familiar, das pequenas propriedades rurais, conforme estabelecidas na Lei nº 8.629, de 25 de fevereiro de 1993, e dos povos e comunidades tradicionais.” (NR) Art. 3º"
+          ],
+          "kind": "documentary",
+          "line": 8
+        },
+        {
+          "anchors": [
+            "outros instrumentos previstos em lei. .......................................................................................................................... § 4º .......................................................................................................... .......................................................................................................................... Autenticado Eletronicamente, após conferência com o original. 2 V – saneamento básico em áreas rurais, com prioridade para o desenvolvimento da agricultura familiar, das pequenas propriedades rurais, conforme estabelecidas na Lei nº 8.629, de 25 de fevereiro de 1993, e dos povos e comunidades"
+          ],
+          "kind": "documentary",
+          "line": 9
+        },
+        {
+          "anchors": [
+            "outros instrumentos previstos em lei. .......................................................................................................................... § 4º .......................................................................................................... .......................................................................................................................... Autenticado Eletronicamente, após conferência com o original. 2 V – saneamento básico em áreas rurais, com prioridade para o desenvolvimento da agricultura familiar, das pequenas propriedades rurais, conforme estabelecidas na Lei nº 8.629, de 25 de fevereiro de 1993, e dos povos e comunidades"
+          ],
+          "kind": "documentary",
+          "line": 10
+        },
+        {
+          "anchors": [
+            "e dos povos e comunidades tradicionais. .......................................................................................................................... § 6º O montante equivalente a até 3% (três por cento) da dotação anual autorizada para o FIIS na lei orçamentária anual poderá ser destinado a programas específicos para ações de saneamento básico em áreas rurais, integrantes do Plano Nacional de Saneamento Básico, previsto na Lei nº 11.445, de 5 de janeiro de 2007, com prioridade para o desenvolvimento da agricultura familiar, das pequenas propriedades rurais, conforme estabelecidas na Lei nº 8.629, de 25 de fevereiro de 1993, e dos povos e comunidades tradicionais.” (NR) Art. 3º",
+            "de investimento em educação, saúde, saneamento básico em áreas rurais e segurança pública, aprovados pelo Comitê Gestor do FIIS, conforme diretrizes do Comitê. .......................................................................................................................... § 2º Os recursos de que trata o inciso II do caput deste artigo podem ser aplicados diretamente pelos Ministérios da Educação, da Saúde, das Cidades e da Justiça e Segurança Pública ou transferidos mediante convênios, termos de parceria, acordos, ajustes ou outros instrumentos previstos em lei."
+          ],
+          "kind": "documentary",
+          "line": 11
+        }
+      ],
+      "beats": [
+        "Imagine uma pequena propriedade rural onde o acesso a redes de água tratada e esgoto depende de iniciativas próprias da família.",
+        "Essa situação diária ilustra o desafio do saneamento em áreas do campo.",
+        "Isso pode mudar com o Projeto de Lei 1087 de 2024,",
+        "que permite usar recursos do Fundo de Investimento em Infraestrutura Social em projetos de saneamento básico rural aprovados pelo Comitê Gestor do fundo,",
+        "com aplicação direta por ministérios ou via convênios e outros instrumentos.",
+        "O texto estabelece que até 3% da dotação anual autorizada para o fundo na lei orçamentária poderá ser destinado a esses programas específicos,",
+        "integrantes do Plano Nacional de Saneamento Básico,",
+        "com prioridade para a agricultura familiar,",
+        "pequenas propriedades e povos e comunidades tradicionais.",
+        "Esses recursos são direcionados com prioridade para o desenvolvimento da agricultura familiar,",
+        "das pequenas propriedades rurais e dos povos e comunidades tradicionais.",
+        "Como acompanhar se a seleção dos projetos conduzida pelas instâncias competentes atenderá efetivamente aos públicos prioritários definidos no texto?"
+      ],
+      "caption_context": "A expansão de redes de saneamento em áreas rurais envolve articulação entre diferentes níveis de governo e adesão a diretrizes federais específicas de planejamento.\n\nA proposição tramita no Congresso e prevê a alocação facultativa de até 3% da dotação anual do FIIS para programas que integrem o Plano Nacional de Saneamento Básico, sob as regras do Comitê Gestor.\n\nDe que maneira o acompanhamento dos projetos aprovados pode evidenciar se os limites de financiamento estão alcançando as prioridades estabelecidas?",
+      "caption_revision": "reel-social-caption-v1",
+      "checked_at": "2026-12-07T19:07:03.558155-03:00",
+      "claim_sources": [
+        {
+          "lines": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "sources": [
+            "Câmara dos Deputados"
+          ]
+        }
+      ],
+      "creative_override": true,
+      "guided": {
+        "blocks": [
+          {
+            "anchors": [
+              "(FIIS) em programas específicos para ações de saneamento básico em áreas rurais, com prioridade para o desenvolvimento da"
+            ],
+            "evidence_ids": [
+              "E3"
+            ],
+            "kind": "hypothetical",
+            "role": "context",
+            "text": "Imagine uma pequena propriedade rural onde o acesso a redes de água tratada e esgoto depende de iniciativas próprias da família. Essa situação diária ilustra o desafio do saneamento em áreas do campo.",
+            "visual": "Agricultor familiar analisando uma fonte de água improvisada na zona rural."
+          },
+          {
+            "anchors": [
+              "Art. 1º Esta Lei altera a Lei nº 14.947, de 2 de agosto de 2024, para estabelecer a possibilidade de aplicação de recursos do Fundo de Investimento em Infraestrutura Social (FIIS) em programas específicos para ações de saneamento básico em áreas rurais, com prioridade para o desenvolvimento da agricultura familiar, das pequenas propriedades rurais e dos povos e comunidades tradicionais. Art. 2º Os arts. 2º e 4º da Lei nº 14.947, de 2 de agosto de 2024, passam a vigorar com a seguinte redação: “Art. 2º ....................................................................................................",
+              "de investimento em educação, saúde, saneamento básico em áreas rurais e segurança pública, aprovados pelo Comitê Gestor do FIIS, conforme diretrizes do Comitê. .......................................................................................................................... § 2º Os recursos de que trata o inciso II do caput deste artigo podem ser aplicados diretamente pelos Ministérios da Educação, da Saúde, das Cidades e da Justiça e Segurança Pública ou transferidos mediante convênios, termos de parceria, acordos, ajustes ou outros instrumentos previstos em lei."
+            ],
+            "evidence_ids": [
+              "D1",
+              "D3"
+            ],
+            "kind": "documentary",
+            "role": "mechanism",
+            "text": "Isso pode mudar com o Projeto de Lei 1087 de 2024, que permite usar recursos do Fundo de Investimento em Infraestrutura Social em projetos de saneamento básico rural aprovados pelo Comitê Gestor do fundo, com aplicação direta por ministérios ou via convênios e outros instrumentos.",
+            "visual": "Gráfico explicativo destacando o Fundo de Investimento em Infraestrutura Social."
+          },
+          {
+            "anchors": [
+              "e dos povos e comunidades tradicionais. .......................................................................................................................... § 6º O montante equivalente a até 3% (três por cento) da dotação anual autorizada para o FIIS na lei orçamentária anual poderá ser destinado a programas específicos para ações de saneamento básico em áreas rurais, integrantes do Plano Nacional de Saneamento Básico, previsto na Lei nº 11.445, de 5 de janeiro de 2007, com prioridade para o desenvolvimento da agricultura familiar, das pequenas propriedades rurais, conforme estabelecidas na Lei nº 8.629, de 25 de fevereiro de 1993, e dos povos e comunidades tradicionais.” (NR) Art. 3º"
+            ],
+            "evidence_ids": [
+              "D5"
+            ],
+            "kind": "documentary",
+            "role": "mechanism",
+            "text": "O texto estabelece que até 3% da dotação anual autorizada para o fundo na lei orçamentária poderá ser destinado a esses programas específicos, integrantes do Plano Nacional de Saneamento Básico, com prioridade para a agricultura familiar, pequenas propriedades e povos e comunidades tradicionais.",
+            "visual": "Documento orçamentário em destaque mostrando o limite de 3%."
+          },
+          {
+            "anchors": [
+              "outros instrumentos previstos em lei. .......................................................................................................................... § 4º .......................................................................................................... .......................................................................................................................... Autenticado Eletronicamente, após conferência com o original. 2 V – saneamento básico em áreas rurais, com prioridade para o desenvolvimento da agricultura familiar, das pequenas propriedades rurais, conforme estabelecidas na Lei nº 8.629, de 25 de fevereiro de 1993, e dos povos e comunidades"
+            ],
+            "evidence_ids": [
+              "D4"
+            ],
+            "kind": "documentary",
+            "role": "consequence",
+            "text": "Esses recursos são direcionados com prioridade para o desenvolvimento da agricultura familiar, das pequenas propriedades rurais e dos povos e comunidades tradicionais.",
+            "visual": "Plantação de agricultura familiar com infraestrutura básica implementada."
+          },
+          {
+            "anchors": [
+              "e dos povos e comunidades tradicionais. .......................................................................................................................... § 6º O montante equivalente a até 3% (três por cento) da dotação anual autorizada para o FIIS na lei orçamentária anual poderá ser destinado a programas específicos para ações de saneamento básico em áreas rurais, integrantes do Plano Nacional de Saneamento Básico, previsto na Lei nº 11.445, de 5 de janeiro de 2007, com prioridade para o desenvolvimento da agricultura familiar, das pequenas propriedades rurais, conforme estabelecidas na Lei nº 8.629, de 25 de fevereiro de 1993, e dos povos e comunidades tradicionais.” (NR) Art. 3º",
+              "de investimento em educação, saúde, saneamento básico em áreas rurais e segurança pública, aprovados pelo Comitê Gestor do FIIS, conforme diretrizes do Comitê. .......................................................................................................................... § 2º Os recursos de que trata o inciso II do caput deste artigo podem ser aplicados diretamente pelos Ministérios da Educação, da Saúde, das Cidades e da Justiça e Segurança Pública ou transferidos mediante convênios, termos de parceria, acordos, ajustes ou outros instrumentos previstos em lei."
+            ],
+            "evidence_ids": [
+              "D5",
+              "D3"
+            ],
+            "kind": "documentary",
+            "role": "reflection",
+            "text": "Como acompanhar se a seleção dos projetos conduzida pelas instâncias competentes atenderá efetivamente aos públicos prioritários definidos no texto?",
+            "visual": "Representante de comunidade tradicional olhando para um documento de planejamento."
+          }
+        ],
+        "counterpoint": {
+          "reason": "A ementa e o texto operativo descrevem um mecanismo de alocação orçamentária sem registrar controvérsias ou posições antagônicas formais no documento.",
+          "status": "not_applicable",
+          "views": []
+        },
+        "evidence_scheme": "numbered-source-spans-v1",
+        "line_to_block": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          3,
+          3,
+          4
+        ],
+        "matrix": "discovery",
+        "perspective_policy": "contextual-counterpoint-v1",
+        "revision": "guided-narrative-v1",
+        "score_origin": "mechanical_routing_not_approval"
+      },
+      "id": "camara-2662371",
+      "manuscript_origin": "adaptive-contextual-v1",
+      "public_connection": "O projeto permite explicar o mecanismo de alocação de recursos federais do FIIS para saneamento básico rural de forma clara e ancorada na proposta.",
+      "questions": [],
+      "reason": "O projeto permite explicar o mecanismo de alocação de recursos federais do FIIS para saneamento básico rural de forma clara e ancorada na proposta.",
+      "research_support": {
+        "author_model": "gemini-3.5-flash-lite",
+        "document": {
+          "id": "camara:2662371",
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2662371",
+          "source_context": {
+            "excerpts": [
+              "Art. 1º Esta Lei altera a Lei nº 14.947, de 2 de agosto de 2024, para estabelecer a possibilidade de aplicação de recursos do Fundo de Investimento em Infraestrutura Social (FIIS) em programas específicos para ações de saneamento básico em áreas rurais, com prioridade para o desenvolvimento da agricultura familiar, das pequenas propriedades rurais e dos povos e comunidades tradicionais. Art. 2º Os arts. 2º e 4º da Lei nº 14.947, de 2 de agosto de 2024, passam a vigorar com a seguinte redação: “Art. 2º ....................................................................................................",
+              "seguinte redação: “Art. 2º .................................................................................................... .......................................................................................................................... VI – emendas parlamentares a serem aplicadas prioritariamente nos programas referidos no § 6º do art. 4º desta Lei.” (NR) “Art. 4º .................................................................................................... .......................................................................................................................... II – em apoio financeiro, não reembolsável, a projetos de investimento em educação, saúde,",
+              "de investimento em educação, saúde, saneamento básico em áreas rurais e segurança pública, aprovados pelo Comitê Gestor do FIIS, conforme diretrizes do Comitê. .......................................................................................................................... § 2º Os recursos de que trata o inciso II do caput deste artigo podem ser aplicados diretamente pelos Ministérios da Educação, da Saúde, das Cidades e da Justiça e Segurança Pública ou transferidos mediante convênios, termos de parceria, acordos, ajustes ou outros instrumentos previstos em lei.",
+              "outros instrumentos previstos em lei. .......................................................................................................................... § 4º .......................................................................................................... .......................................................................................................................... Autenticado Eletronicamente, após conferência com o original. 2 V – saneamento básico em áreas rurais, com prioridade para o desenvolvimento da agricultura familiar, das pequenas propriedades rurais, conforme estabelecidas na Lei nº 8.629, de 25 de fevereiro de 1993, e dos povos e comunidades",
+              "e dos povos e comunidades tradicionais. .......................................................................................................................... § 6º O montante equivalente a até 3% (três por cento) da dotação anual autorizada para o FIIS na lei orçamentária anual poderá ser destinado a programas específicos para ações de saneamento básico em áreas rurais, integrantes do Plano Nacional de Saneamento Básico, previsto na Lei nº 11.445, de 5 de janeiro de 2007, com prioridade para o desenvolvimento da agricultura familiar, das pequenas propriedades rurais, conforme estabelecidas na Lei nº 8.629, de 25 de fevereiro de 1993, e dos povos e comunidades tradicionais.” (NR) Art. 3º",
+              "comunidades tradicionais.” (NR) Art. 3º Esta Lei entra em vigor na data de sua publicação. Brasília, na data da assinatura. Senador Davi Alcolumbre Presidente do Senado Federal Autenticado Eletronicamente, após conferência com o original. 3 gsl/pl24-1087rev-t Autenticado Eletronicamente, após conferência com o original."
+            ],
+            "id": "camara:2662371",
+            "pdf_sha256": "42f27e215ac8f07587901b52354eaa41f102d13a78f57078f9b0b4332e6b85c4",
+            "revision": "camara-operative-text-v1",
+            "sha256": "5bfc91eab4c845905f656310c31abb3b1ff790a68d5ec25eadbfadafd68b8d13",
+            "url": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3210763",
+            "version": "cc25263dfd2329"
+          },
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662371",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-04",
+          "summary": "Altera a Lei nº 14.947, de 2 de agosto de 2024, para estabelecer a possibilidade de aplicação de recursos do Fundo de Investimento em Infraestrutura Social (FIIS) em programas específicos para ações de saneamento básico em áreas rurais, com prioridade para o desenvolvimento da agricultura familiar, das pequenas propriedades rurais e dos povos e comunidades tradicionais.",
+          "title": "PL 1087/2024",
+          "topics": [
+            "ambiente",
+            "infraestrutura"
+          ],
+          "version": "cc25263dfd2329"
+        },
+        "editorial_repair": {
+          "prior_review_sha256": "217c3f15af1e4e93eda88730c791f1a1e90688e9ac39932e19f3d3e849de7569",
+          "replaces_version": "fad299bb13f601",
+          "requires_new_independent_review": true,
+          "reservation_key": "3a7c632d12aaabf3fd3979ea41d074b179c46aa1e756348ce7bb5b91ee83dc53",
+          "revision": "reel-editorial-repair-v1",
+          "run_id": "47930404161",
+          "targets": [
+            "block_0",
+            "block_1",
+            "block_2",
+            "block_4",
+            "caption_context"
+          ]
+        },
+        "scope": "official_abstract_status_and_versioned_operative_excerpts"
+      },
+      "scene_intents": [
+        "Agricultor familiar analisando uma fonte de água improvisada na zona rural. | unidade 1 do bloco 1",
+        "Agricultor familiar analisando uma fonte de água improvisada na zona rural. | unidade 2 do bloco 1",
+        "Gráfico explicativo destacando o Fundo de Investimento em Infraestrutura Social. | unidade 1 do bloco 2",
+        "Gráfico explicativo destacando o Fundo de Investimento em Infraestrutura Social. | unidade 2 do bloco 2",
+        "Gráfico explicativo destacando o Fundo de Investimento em Infraestrutura Social. | unidade 3 do bloco 2",
+        "Documento orçamentário em destaque mostrando o limite de 3%. | unidade 1 do bloco 3",
+        "Documento orçamentário em destaque mostrando o limite de 3%. | unidade 2 do bloco 3",
+        "Documento orçamentário em destaque mostrando o limite de 3%. | unidade 3 do bloco 3",
+        "Documento orçamentário em destaque mostrando o limite de 3%. | unidade 4 do bloco 3",
+        "Plantação de agricultura familiar com infraestrutura básica implementada. | unidade 1 do bloco 4",
+        "Plantação de agricultura familiar com infraestrutura básica implementada. | unidade 2 do bloco 4",
+        "Representante de comunidade tradicional olhando para um documento de planejamento. | unidade 1 do bloco 5"
+      ],
+      "scores": {
+        "curiosity": 4,
+        "daily_life": 4,
+        "reflection": 4,
+        "sharing": 3,
+        "timeliness": 4
+      },
+      "shot_kinds": [
+        "human_hook",
+        "context_detail",
+        "document",
+        "document_detail",
+        "mechanism",
+        "document",
+        "document_detail",
+        "mechanism",
+        "mechanism_detail",
+        "mechanism_detail",
+        "tradeoff",
+        "reflection"
+      ],
+      "signals": {},
+      "sources": [
+        {
+          "anchors": [
+            "Art. 1º Esta Lei altera a Lei nº 14.947, de 2 de agosto de 2024, para estabelecer a possibilidade de aplicação de recursos do Fundo de Investimento em Infraestrutura Social (FIIS) em programas específicos para ações de saneamento básico em áreas rurais, com prioridade para o desenvolvimento da agricultura familiar, das pequenas propriedades rurais e dos povos e comunidades tradicionais. Art. 2º Os arts. 2º e 4º da Lei nº 14.947, de 2 de agosto de 2024, passam a vigorar com a seguinte redação: “Art. 2º ....................................................................................................",
+            "de investimento em educação, saúde, saneamento básico em áreas rurais e segurança pública, aprovados pelo Comitê Gestor do FIIS, conforme diretrizes do Comitê. .......................................................................................................................... § 2º Os recursos de que trata o inciso II do caput deste artigo podem ser aplicados diretamente pelos Ministérios da Educação, da Saúde, das Cidades e da Justiça e Segurança Pública ou transferidos mediante convênios, termos de parceria, acordos, ajustes ou outros instrumentos previstos em lei.",
+            "e dos povos e comunidades tradicionais. .......................................................................................................................... § 6º O montante equivalente a até 3% (três por cento) da dotação anual autorizada para o FIIS na lei orçamentária anual poderá ser destinado a programas específicos para ações de saneamento básico em áreas rurais, integrantes do Plano Nacional de Saneamento Básico, previsto na Lei nº 11.445, de 5 de janeiro de 2007, com prioridade para o desenvolvimento da agricultura familiar, das pequenas propriedades rurais, conforme estabelecidas na Lei nº 8.629, de 25 de fevereiro de 1993, e dos povos e comunidades tradicionais.” (NR) Art. 3º",
+            "outros instrumentos previstos em lei. .......................................................................................................................... § 4º .......................................................................................................... .......................................................................................................................... Autenticado Eletronicamente, após conferência com o original. 2 V – saneamento básico em áreas rurais, com prioridade para o desenvolvimento da agricultura familiar, das pequenas propriedades rurais, conforme estabelecidas na Lei nº 8.629, de 25 de fevereiro de 1993, e dos povos e comunidades"
+          ],
+          "document": {
+            "id": "camara:2662371",
+            "public_url": "https://www.camara.leg.br/propostas-legislativas/2662371",
+            "source_context": {
+              "excerpts": [
+                "Art. 1º Esta Lei altera a Lei nº 14.947, de 2 de agosto de 2024, para estabelecer a possibilidade de aplicação de recursos do Fundo de Investimento em Infraestrutura Social (FIIS) em programas específicos para ações de saneamento básico em áreas rurais, com prioridade para o desenvolvimento da agricultura familiar, das pequenas propriedades rurais e dos povos e comunidades tradicionais. Art. 2º Os arts. 2º e 4º da Lei nº 14.947, de 2 de agosto de 2024, passam a vigorar com a seguinte redação: “Art. 2º ....................................................................................................",
+                "seguinte redação: “Art. 2º .................................................................................................... .......................................................................................................................... VI – emendas parlamentares a serem aplicadas prioritariamente nos programas referidos no § 6º do art. 4º desta Lei.” (NR) “Art. 4º .................................................................................................... .......................................................................................................................... II – em apoio financeiro, não reembolsável, a projetos de investimento em educação, saúde,",
+                "de investimento em educação, saúde, saneamento básico em áreas rurais e segurança pública, aprovados pelo Comitê Gestor do FIIS, conforme diretrizes do Comitê. .......................................................................................................................... § 2º Os recursos de que trata o inciso II do caput deste artigo podem ser aplicados diretamente pelos Ministérios da Educação, da Saúde, das Cidades e da Justiça e Segurança Pública ou transferidos mediante convênios, termos de parceria, acordos, ajustes ou outros instrumentos previstos em lei.",
+                "outros instrumentos previstos em lei. .......................................................................................................................... § 4º .......................................................................................................... .......................................................................................................................... Autenticado Eletronicamente, após conferência com o original. 2 V – saneamento básico em áreas rurais, com prioridade para o desenvolvimento da agricultura familiar, das pequenas propriedades rurais, conforme estabelecidas na Lei nº 8.629, de 25 de fevereiro de 1993, e dos povos e comunidades",
+                "e dos povos e comunidades tradicionais. .......................................................................................................................... § 6º O montante equivalente a até 3% (três por cento) da dotação anual autorizada para o FIIS na lei orçamentária anual poderá ser destinado a programas específicos para ações de saneamento básico em áreas rurais, integrantes do Plano Nacional de Saneamento Básico, previsto na Lei nº 11.445, de 5 de janeiro de 2007, com prioridade para o desenvolvimento da agricultura familiar, das pequenas propriedades rurais, conforme estabelecidas na Lei nº 8.629, de 25 de fevereiro de 1993, e dos povos e comunidades tradicionais.” (NR) Art. 3º",
+                "comunidades tradicionais.” (NR) Art. 3º Esta Lei entra em vigor na data de sua publicação. Brasília, na data da assinatura. Senador Davi Alcolumbre Presidente do Senado Federal Autenticado Eletronicamente, após conferência com o original. 3 gsl/pl24-1087rev-t Autenticado Eletronicamente, após conferência com o original."
+              ],
+              "id": "camara:2662371",
+              "pdf_sha256": "42f27e215ac8f07587901b52354eaa41f102d13a78f57078f9b0b4332e6b85c4",
+              "revision": "camara-operative-text-v1",
+              "sha256": "5bfc91eab4c845905f656310c31abb3b1ff790a68d5ec25eadbfadafd68b8d13",
+              "url": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3210763",
+              "version": "cc25263dfd2329"
+            },
+            "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662371",
+            "stage": "Apresentação de Proposição",
+            "stage_date": "2026-12-04",
+            "summary": "Altera a Lei nº 14.947, de 2 de agosto de 2024, para estabelecer a possibilidade de aplicação de recursos do Fundo de Investimento em Infraestrutura Social (FIIS) em programas específicos para ações de saneamento básico em áreas rurais, com prioridade para o desenvolvimento da agricultura familiar, das pequenas propriedades rurais e dos povos e comunidades tradicionais.",
+            "title": "PL 1087/2024",
+            "topics": [
+              "ambiente",
+              "infraestrutura"
+            ],
+            "version": "cc25263dfd2329"
+          },
+          "name": "Câmara dos Deputados",
+          "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662371"
+        }
+      ],
+      "status": "candidate",
+      "title": "Saneamento Básico em Áreas Rurais pelo FIIS",
+      "topic": "infraestrutura"
+    }
+  ],
+  "manual_handoffs": [
+    {
+      "artifact_id": 15331001240,
+      "date": "2026-11-29",
+      "disposition": "manual_only_pending_confirmation",
+      "id": "reel:editorial-rare-earths-value-chain",
+      "run_id": 46313412606
+    }
+  ],
+  "max_age_hours": 72,
+  "minimum_score": 70,
+  "rejected": [
+    {
+      "artifact_id": 15309839960,
+      "date": "2026-11-29",
+      "id": "reel:camara-2658959",
+      "reason": "owner_rejected_topic_and_selection_process",
+      "run_id": 46261729303,
+      "version": "6a53e3ef9ef43c"
+    },
+    {
+      "artifact_id": 15329219670,
+      "date": "2026-11-29",
+      "id": "reel:editorial-rare-earths-value-chain",
+      "reason": "owner_requested_rewrite_and_visual_correction",
+      "run_id": 46310353990,
+      "scope": "revision",
+      "version": "7ca5b71659427b"
+    },
+    {
+      "artifact_id": 15331001240,
+      "date": "2026-11-29",
+      "reason": "owner_manual_publication_not_editorial_rejection",
+      "run_id": 46313412606,
+      "scope": "automatic_delivery_only"
+    },
+    {
+      "date": "2026-12-03",
+      "id": "reel:editorial-camara-2660954",
+      "reason": "owner_requested_editorial_rewrite_with_concrete_case_and_grounded_critical_question",
+      "scope": "revision",
+      "version": "b4c1f6c5eac3e6"
+    },
+    {
+      "date": "2026-12-04",
+      "id": "reel:editorial-camara-2662086",
+      "reason": "retired_after_numeric_asr_disagreement_preserve_id_in_caption",
+      "scope": "revision",
+      "version": "6ef2a4bc214b89"
+    },
+    {
+      "artifact_id": 15951601273,
+      "date": "2026-12-06",
+      "id": "reel:editorial-camara-2661951",
+      "reason": "noncanonical_duplicate_of_7c566c00225a4e_no_editorial_approval",
+      "run_id": 47564723728,
+      "scope": "revision",
+      "version": "76c612245e594c"
+    }
+  ],
+  "research_comparison": [
+    {
+      "date": "2026-11-29",
+      "entries": [
+        {
+          "decision": "production_candidate_subject_to_live_source_gate",
+          "id": "rare-earths-value-chain",
+          "reason": "Strong industrial value-chain contradiction, strategic technology and direct policy connection; authored manuscript and dedicated visual profile exist.",
+          "score": 89,
+          "scores": {
+            "curiosity": 5,
+            "daily_life": 4,
+            "reflection": 5,
+            "sharing": 4,
+            "timeliness": 4
+          },
+          "sources": [
+            "https://www.gov.br/anm/pt-br/assuntos/noticias/autorizacoes-de-pesquisa-para-terras-raras-tiveram-um-aumento-de-485-4-entre-2021-e-2025-veja-dados-no-portal-de-minerais-criticos-e-estrategicos/",
+            "https://www.iea.org/reports/rare-earth-elements/executive-summary",
+            "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15506.htm"
+          ]
+        },
+        {
+          "decision": "research_only_requires_manuscript_and_visual_plan",
+          "id": "energy-time-of-use",
+          "reason": "ANEEL technical proposal from 09/11/2026; same consumption can yield different costs depending on hour. Needs current regulatory status recheck, balanced script and dedicated scene plan; do not treat as approved rule.",
+          "score": 88,
+          "scores": {
+            "curiosity": 4,
+            "daily_life": 5,
+            "reflection": 4,
+            "sharing": 4,
+            "timeliness": 5
+          },
+          "sources": [
+            "https://www.gov.br/aneel/pt-br/assuntos/noticias/2026/tarifa-hora-certa-proposta-preve-enquadramento-automatico-de-consumidores-que-usam-mais-de-500-kwh-mes"
+          ],
+          "title": "Por que o horário de consumo pode mudar sua conta de luz?"
+        },
+        {
+          "decision": "research_only_requires_manuscript_and_visual_plan",
+          "id": "pix-automatico-control",
+          "reason": "Recurring payments through prior consent; strong everyday application but older launch and no new event verified. BCB pages require JavaScript for some clients; source gate must independently pass before production.",
+          "score": 74,
+          "scores": {
+            "curiosity": 4,
+            "daily_life": 5,
+            "reflection": 3,
+            "sharing": 4,
+            "timeliness": 2
+          },
+          "sources": [
+            "https://www.bcb.gov.br/meubc/faqs/p/pix-automatico",
+            "https://www.bcb.gov.br/estabilidadefinanceira/pix-automatico"
+          ],
+          "title": "Pix Automático: conveniência e controle dos pagamentos"
+        }
+      ],
+      "method": "owner_requested_research_cycle; editorial heuristic, not measured engagement; independent from carousel queue"
+    }
+  ],
+  "research_note": "Initial migration carries one reconstructed source dossier. Do not claim three-way comparison or exact approved manuscript recovery. Supervisor expands and compares independently researched candidates, preserving versions and rejected history.",
+  "revision": "editorial-docket-v1",
+  "schema": 1,
+  "superseded_manuscripts": [
+    {
+      "approach": "discovery",
+      "approach_reason": "A contradição entre recursos geológicos e domínio industrial explica o dilema.",
+      "art_profile": "minerals_value_chain",
+      "beats": [
+        "O celular que você está usando agora pode conter elementos que existem em abundância no subsolo brasileiro.",
+        "Ele pode conter terras raras. Esses elementos ajudam a fabricar ímãs usados em eletrônicos, motores elétricos e turbinas eólicas.",
+        "E o Brasil possui uma das maiores reservas do planeta. Então por que ter o minério não basta?",
+        "Imagine vender cacau e comprar de volta chocolate. Quem fica com o valor criado pela transformação?",
+        "Com as terras raras, a lógica é parecida. Entre a mina e o ímã, existem várias etapas industriais complexas.",
+        "Em dois mil e vinte e cinco, o Brasil exportou quase quinze milhões de dólares em concentrados de terras raras.",
+        "No mesmo ano, importou mais de trinta milhões em produtos da transformação desses elementos. São categorias diferentes, mas ajudam a entender o desafio.",
+        "A China, por sua vez, dominava a produção mundial de ímãs permanentes sinterizados, com noventa e quatro por cento em dois mil e vinte e quatro.",
+        "Em setembro de dois mil e vinte e seis, o Brasil instituiu uma política nacional para minerais críticos e estratégicos.",
+        "Exportar pode atrair investimentos e gerar receitas mais cedo. Industrializar pode agregar valor, mas exige capital, tecnologia, tempo e cuidado ambiental.",
+        "Parcerias internacionais com processamento local e transferência de tecnologia também podem fazer parte do caminho.",
+        "A questão não é só quanto minério temos. É quanto valor conseguimos gerar com ele. Exportar, industrializar ou combinar os dois caminhos?"
+      ],
+      "caption_context": "Ter reservas minerais é diferente de dominar o processamento industrial. Os dados de comércio de 2025 são categorias distintas, e a concentração chinesa citada refere-se a ímãs permanentes sinterizados em 2024.",
+      "checked_at": "2026-11-28T21:45:12-03:00",
+      "claim_sources": [
+        {
+          "lines": [
+            1,
+            2,
+            4
+          ],
+          "sources": [
+            "ANM",
+            "IEA"
+          ]
+        },
+        {
+          "lines": [
+            5,
+            6
+          ],
+          "sources": [
+            "ANM"
+          ]
+        },
+        {
+          "lines": [
+            7
+          ],
+          "sources": [
+            "IEA"
+          ]
+        },
+        {
+          "lines": [
+            8
+          ],
+          "sources": [
+            "Planalto"
+          ]
+        },
+        {
+          "lines": [
+            9,
+            10
+          ],
+          "sources": [
+            "ANM",
+            "IEA",
+            "Planalto"
+          ]
+        }
+      ],
+      "id": "rare-earths-value-chain",
+      "manuscript_origin": "reconstructed_from_previous_editorial_reference_not_exact_approved_original",
+      "public_connection": "Política nacional de minerais críticos, industrialização e comércio exterior.",
+      "questions": [
+        "Exportar, industrializar ou combinar os dois caminhos?"
+      ],
+      "reason": "Contradição entre potencial mineral brasileiro e domínio industrial; conexão direta com eletrônicos e escolhas de política econômica.",
+      "scores": {
+        "curiosity": 5,
+        "daily_life": 4,
+        "reflection": 5,
+        "sharing": 4,
+        "timeliness": 4
+      },
+      "shot_kinds": [
+        "phone",
+        "technologies",
+        "deposit",
+        "cocoa",
+        "chain",
+        "exports",
+        "imports",
+        "magnets",
+        "law",
+        "choices",
+        "partnership",
+        "reflection"
+      ],
+      "signals": {
+        "contradiction": 5,
+        "curiosity": 5,
+        "evidence": 4,
+        "mechanism": 3,
+        "tradeoff": 5
+      },
+      "source_status": "needs_live_revalidation",
+      "sources": [
+        {
+          "anchors": [
+            "14,9",
+            "30,6",
+            "uma das maiores reservas mundiais"
+          ],
+          "name": "ANM",
+          "url": "https://www.gov.br/anm/pt-br/assuntos/noticias/autorizacoes-de-pesquisa-para-terras-raras-tiveram-um-aumento-de-485-4-entre-2021-e-2025-veja-dados-no-portal-de-minerais-criticos-e-estrategicos/"
+        },
+        {
+          "anchors": [
+            "sintered permanent magnets",
+            "94%",
+            "2024",
+            "wind turbines"
+          ],
+          "name": "IEA",
+          "url": "https://www.iea.org/reports/rare-earth-elements/executive-summary"
+        },
+        {
+          "anchors": [
+            "15.506",
+            "PNMCE",
+            "CIMCE"
+          ],
+          "name": "Planalto",
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15506.htm"
+        }
+      ],
+      "status": "candidate",
+      "title": "O Brasil tem a riqueza. Mas quem ganha com ela?",
+      "topic": "economia"
+    },
+    {
+      "approach": "discovery",
+      "approach_reason": "Permite partir de uma situação familiar de contratações financeiras e revelar como a proposta atua na prevenção de fraudes com dados de menores.",
+      "art_profile": "generic_documentary",
+      "author": "gemini_contextual_author",
+      "beat_evidence": [
+        {
+          "anchors": [
+            "de crianças e adolescentes contra a utilização fraudulenta ou abusiva de seus dados pessoais em operações de crédito"
+          ],
+          "kind": "hypothetical",
+          "line": 0
+        },
+        {
+          "anchors": [
+            "de crianças e adolescentes contra a utilização fraudulenta ou abusiva de seus dados pessoais em operações de crédito",
+            "pessoais em operações de crédito e contratações financeiras, dispõe sobre a prevenção de fraudes, a suspensão de cobranças"
+          ],
+          "kind": "documentary",
+          "line": 1
+        },
+        {
+          "anchors": [
+            "Institui a Lei Infância sem Dívida, estabelece mecanismos de proteção patrimonial e financeira de crianças e adolescentes contra",
+            "de crianças e adolescentes contra a utilização fraudulenta ou abusiva de seus dados pessoais em operações de crédito"
+          ],
+          "kind": "documentary",
+          "line": 2
+        },
+        {
+          "anchors": [
+            "Institui a Lei Infância sem Dívida, estabelece mecanismos de proteção patrimonial e financeira de crianças e adolescentes contra",
+            "de crianças e adolescentes contra a utilização fraudulenta ou abusiva de seus dados pessoais em operações de crédito"
+          ],
+          "kind": "documentary",
+          "line": 3
+        },
+        {
+          "anchors": [
+            "Institui a Lei Infância sem Dívida, estabelece mecanismos de proteção patrimonial e financeira de crianças e adolescentes contra",
+            "de crianças e adolescentes contra a utilização fraudulenta ou abusiva de seus dados pessoais em operações de crédito"
+          ],
+          "kind": "documentary",
+          "line": 4
+        },
+        {
+          "anchors": [
+            "pessoais em operações de crédito e contratações financeiras, dispõe sobre a prevenção de fraudes, a suspensão de cobranças",
+            "fraudes, a suspensão de cobranças indevidas, a regularização cadastral e a responsabilização dos fornecedores, e dá outras providências."
+          ],
+          "kind": "documentary",
+          "line": 5
+        },
+        {
+          "anchors": [
+            "pessoais em operações de crédito e contratações financeiras, dispõe sobre a prevenção de fraudes, a suspensão de cobranças",
+            "fraudes, a suspensão de cobranças indevidas, a regularização cadastral e a responsabilização dos fornecedores, e dá outras providências."
+          ],
+          "kind": "documentary",
+          "line": 6
+        },
+        {
+          "anchors": [
+            "fraudes, a suspensão de cobranças indevidas, a regularização cadastral e a responsabilização dos fornecedores, e dá outras providências."
+          ],
+          "kind": "documentary",
+          "line": 7
+        },
+        {
+          "anchors": [
+            "fraudes, a suspensão de cobranças indevidas, a regularização cadastral e a responsabilização dos fornecedores, e dá outras providências."
+          ],
+          "kind": "documentary",
+          "line": 8
+        },
+        {
+          "anchors": [
+            "fraudes, a suspensão de cobranças indevidas, a regularização cadastral e a responsabilização dos fornecedores, e dá outras providências."
+          ],
+          "kind": "documentary",
+          "line": 9
+        },
+        {
+          "anchors": [
+            "fraudes, a suspensão de cobranças indevidas, a regularização cadastral e a responsabilização dos fornecedores, e dá outras providências."
+          ],
+          "kind": "documentary",
+          "line": 10
+        },
+        {
+          "anchors": [
+            "fraudes, a suspensão de cobranças indevidas, a regularização cadastral e a responsabilização dos fornecedores, e dá outras providências."
+          ],
+          "kind": "documentary",
+          "line": 11
+        }
+      ],
+      "beats": [
+        "Você já parou para pensar que os dados pessoais de crianças e adolescentes podem acabar sendo usados em operações de crédito e contratações financeiras sem que ninguém da família perceba?",
+        "Isso acontece porque a utilização fraudulenta ou abusiva dessas informações pode ocorrer antes mesmo que o jovem chegue à vida adulta, gerando surpresas desagradáveis.",
+        "Para mudar esse cenário,",
+        "foi apresentado o projeto que institui a Lei Infância sem Dívida,",
+        "criando mecanismos para barrar essa exposição patrimonial e financeira.",
+        "A proposta também foca na prevenção de fraudes,",
+        "na suspensão de cobranças indevidas e na responsabilização dos fornecedores envolvidos.",
+        "Se aprovado como está,",
+        "o projeto mudará o cenário inicial ao",
+        "obrigar a regularização cadastral e estabelecer regras claras de proteção.",
+        "Atualmente, a proposta está em fase de",
+        "apresentação de proposição na Câmara dos Deputados."
+      ],
+      "caption_context": "Entenda o PL 6043/2026 que institui a Lei Infância sem Dívida para proteger dados de crianças e adolescentes em operações de crédito.",
+      "checked_at": "2026-12-02T09:28:38.826191-03:00",
+      "claim_sources": [
+        {
+          "lines": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "sources": [
+            "Câmara dos Deputados"
+          ]
+        }
+      ],
+      "creative_override": true,
+      "guided": {
+        "blocks": [
+          {
+            "anchors": [
+              "de crianças e adolescentes contra a utilização fraudulenta ou abusiva de seus dados pessoais em operações de crédito"
+            ],
+            "evidence_ids": [
+              "E2"
+            ],
+            "kind": "hypothetical",
+            "role": "context",
+            "text": "Você já parou para pensar que os dados pessoais de crianças e adolescentes podem acabar sendo usados em operações de crédito e contratações financeiras sem que ninguém da família perceba?",
+            "visual": "Pessoa segurando um smartphone olhando preocupada para a tela."
+          },
+          {
+            "anchors": [
+              "de crianças e adolescentes contra a utilização fraudulenta ou abusiva de seus dados pessoais em operações de crédito",
+              "pessoais em operações de crédito e contratações financeiras, dispõe sobre a prevenção de fraudes, a suspensão de cobranças"
+            ],
+            "evidence_ids": [
+              "E2",
+              "E3"
+            ],
+            "kind": "documentary",
+            "role": "mechanism",
+            "text": "Isso acontece porque a utilização fraudulenta ou abusiva dessas informações pode ocorrer antes mesmo que o jovem chegue à vida adulta, gerando surpresas desagradáveis.",
+            "visual": "Gráfico simples na tela mostrando dados pessoais conectados a um sistema de crédito."
+          },
+          {
+            "anchors": [
+              "Institui a Lei Infância sem Dívida, estabelece mecanismos de proteção patrimonial e financeira de crianças e adolescentes contra",
+              "de crianças e adolescentes contra a utilização fraudulenta ou abusiva de seus dados pessoais em operações de crédito"
+            ],
+            "evidence_ids": [
+              "E1",
+              "E2"
+            ],
+            "kind": "documentary",
+            "role": "mechanism",
+            "text": "Para mudar esse cenário, foi apresentado o projeto que institui a Lei Infância sem Dívida, criando mecanismos para barrar essa exposição patrimonial e financeira.",
+            "visual": "Apresentação do texto oficial do projeto de lei na tela."
+          },
+          {
+            "anchors": [
+              "pessoais em operações de crédito e contratações financeiras, dispõe sobre a prevenção de fraudes, a suspensão de cobranças",
+              "fraudes, a suspensão de cobranças indevidas, a regularização cadastral e a responsabilização dos fornecedores, e dá outras providências."
+            ],
+            "evidence_ids": [
+              "E3",
+              "E4"
+            ],
+            "kind": "documentary",
+            "role": "consequence",
+            "text": "A proposta também foca na prevenção de fraudes, na suspensão de cobranças indevidas e na responsabilização dos fornecedores envolvidos.",
+            "visual": "Ícones de segurança digital aparecendo ao lado de documentos."
+          },
+          {
+            "anchors": [
+              "fraudes, a suspensão de cobranças indevidas, a regularização cadastral e a responsabilização dos fornecedores, e dá outras providências."
+            ],
+            "evidence_ids": [
+              "E4"
+            ],
+            "kind": "documentary",
+            "role": "reflection",
+            "text": "Se aprovado como está, o projeto mudará o cenário inicial ao obrigar a regularização cadastral e estabelecer regras claras de proteção. Atualmente, a proposta está em fase de apresentação de proposição na Câmara dos Deputados.",
+            "visual": "Pessoa acenando positivamente com a cabeça em frente ao computador."
+          }
+        ],
+        "counterpoint": {
+          "reason": "O documento oficial descreve os objetivos gerais da proposição em tramitação inicial, sem detalhar custos ou oposição material de atores específicos.",
+          "status": "not_applicable",
+          "views": []
+        },
+        "evidence_scheme": "numbered-source-spans-v1",
+        "line_to_block": [
+          0,
+          1,
+          2,
+          2,
+          2,
+          3,
+          3,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "matrix": "discovery",
+        "perspective_policy": "contextual-counterpoint-v1",
+        "revision": "guided-narrative-v1",
+        "score_origin": "mechanical_routing_not_approval"
+      },
+      "id": "camara-2660954",
+      "manuscript_origin": "adaptive-contextual-v1",
+      "public_connection": "O projeto estabelece mecanismos importantes de proteção patrimonial contra fraudes financieras usando dados de menores, permitindo explicar o mecanismo de forma clara.",
+      "questions": [],
+      "reason": "O projeto estabelece mecanismos importantes de proteção patrimonial contra fraudes financieras usando dados de menores, permitindo explicar o mecanismo de forma clara.",
+      "research_support": {
+        "author_model": "gemini-3.5-flash-lite",
+        "document": {
+          "id": "camara:2660954",
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2660954",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660954",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-01",
+          "summary": "Institui a Lei Infância sem Dívida, estabelece mecanismos de proteção patrimonial e financeira de crianças e adolescentes contra a utilização fraudulenta ou abusiva de seus dados pessoais em operações de crédito e contratações financeiras, dispõe sobre a prevenção de fraudes, a suspensão de cobranças indevidas, a regularização cadastral e a responsabilização dos fornecedores, e dá outras providências.",
+          "title": "PL 6043/2026",
+          "topics": [
+            "saude",
+            "tecnologia"
+          ],
+          "version": "910b247accf2b4"
+        },
+        "scope": "complete_official_abstract_and_status_not_full_bill"
+      },
+      "scene_intents": [
+        "Pessoa segurando um smartphone olhando preocupada para a tela. | unidade 1 do bloco 1",
+        "Gráfico simples na tela mostrando dados pessoais conectados a um sistema de crédito. | unidade 1 do bloco 2",
+        "Apresentação do texto oficial do projeto de lei na tela. | unidade 1 do bloco 3",
+        "Apresentação do texto oficial do projeto de lei na tela. | unidade 2 do bloco 3",
+        "Apresentação do texto oficial do projeto de lei na tela. | unidade 3 do bloco 3",
+        "Ícones de segurança digital aparecendo ao lado de documentos. | unidade 1 do bloco 4",
+        "Ícones de segurança digital aparecendo ao lado de documentos. | unidade 2 do bloco 4",
+        "Pessoa acenando positivamente com a cabeça em frente ao computador. | unidade 1 do bloco 5",
+        "Pessoa acenando positivamente com a cabeça em frente ao computador. | unidade 2 do bloco 5",
+        "Pessoa acenando positivamente com a cabeça em frente ao computador. | unidade 3 do bloco 5",
+        "Pessoa acenando positivamente com a cabeça em frente ao computador. | unidade 4 do bloco 5",
+        "Pessoa acenando positivamente com a cabeça em frente ao computador. | unidade 5 do bloco 5"
+      ],
+      "scores": {
+        "curiosity": 4,
+        "daily_life": 4,
+        "reflection": 4,
+        "sharing": 3,
+        "timeliness": 4
+      },
+      "shot_kinds": [
+        "human_hook",
+        "document",
+        "document",
+        "document_detail",
+        "mechanism",
+        "mechanism_detail",
+        "tradeoff",
+        "reflection",
+        "context_detail",
+        "people",
+        "reflection",
+        "context_detail"
+      ],
+      "signals": {},
+      "sources": [
+        {
+          "anchors": [
+            "de crianças e adolescentes contra a utilização fraudulenta ou abusiva de seus dados pessoais em operações de crédito",
+            "pessoais em operações de crédito e contratações financeiras, dispõe sobre a prevenção de fraudes, a suspensão de cobranças",
+            "Institui a Lei Infância sem Dívida, estabelece mecanismos de proteção patrimonial e financeira de crianças e adolescentes contra",
+            "fraudes, a suspensão de cobranças indevidas, a regularização cadastral e a responsabilização dos fornecedores, e dá outras providências."
+          ],
+          "document": {
+            "id": "camara:2660954",
+            "public_url": "https://www.camara.leg.br/propostas-legislativas/2660954",
+            "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660954",
+            "stage": "Apresentação de Proposição",
+            "stage_date": "2026-12-01",
+            "summary": "Institui a Lei Infância sem Dívida, estabelece mecanismos de proteção patrimonial e financeira de crianças e adolescentes contra a utilização fraudulenta ou abusiva de seus dados pessoais em operações de crédito e contratações financeiras, dispõe sobre a prevenção de fraudes, a suspensão de cobranças indevidas, a regularização cadastral e a responsabilização dos fornecedores, e dá outras providências.",
+            "title": "PL 6043/2026",
+            "topics": [
+              "saude",
+              "tecnologia"
+            ],
+            "version": "910b247accf2b4"
+          },
+          "name": "Câmara dos Deputados",
+          "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660954"
+        }
+      ],
+      "status": "candidate",
+      "title": "Lei Infância sem Dívida",
+      "topic": "tecnologia"
+    },
+    {
+      "approach": "discovery",
+      "approach_reason": "Permite partir de uma situação familiar sobre o impacto de crimes na presença de menores e revelar a alteração proposta no Código Penal.",
+      "art_profile": "generic_documentary",
+      "author": "gemini_contextual_author",
+      "beat_evidence": [
+        {
+          "anchors": [
+            "doméstica ou por razões da condição do sexo feminino e no homicídio doloso, quando praticados na presença física",
+            "quando praticados na presença física ou virtual de descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade"
+          ],
+          "kind": "hypothetical",
+          "line": 0
+        },
+        {
+          "anchors": [
+            "doméstica ou por razões da condição do sexo feminino e no homicídio doloso, quando praticados na presença física",
+            "quando praticados na presença física ou virtual de descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade"
+          ],
+          "kind": "hypothetical",
+          "line": 1
+        },
+        {
+          "anchors": [
+            "doméstica ou por razões da condição do sexo feminino e no homicídio doloso, quando praticados na presença física",
+            "quando praticados na presença física ou virtual de descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade"
+          ],
+          "kind": "hypothetical",
+          "line": 2
+        },
+        {
+          "anchors": [
+            "Altera o Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), para estabelecer aumento de pena",
+            "para estabelecer aumento de pena na lesão corporal cometida no âmbito de violência doméstica ou por razões da",
+            "doméstica ou por razões da condição do sexo feminino e no homicídio doloso, quando praticados na presença física"
+          ],
+          "kind": "documentary",
+          "line": 3
+        },
+        {
+          "anchors": [
+            "Altera o Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), para estabelecer aumento de pena",
+            "para estabelecer aumento de pena na lesão corporal cometida no âmbito de violência doméstica ou por razões da",
+            "doméstica ou por razões da condição do sexo feminino e no homicídio doloso, quando praticados na presença física"
+          ],
+          "kind": "documentary",
+          "line": 4
+        },
+        {
+          "anchors": [
+            "Altera o Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), para estabelecer aumento de pena",
+            "para estabelecer aumento de pena na lesão corporal cometida no âmbito de violência doméstica ou por razões da",
+            "doméstica ou por razões da condição do sexo feminino e no homicídio doloso, quando praticados na presença física"
+          ],
+          "kind": "documentary",
+          "line": 5
+        },
+        {
+          "anchors": [
+            "doméstica ou por razões da condição do sexo feminino e no homicídio doloso, quando praticados na presença física",
+            "quando praticados na presença física ou virtual de descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade",
+            "pessoa sob guarda ou responsabilidade direta da vítima, ou de pessoa menor de 14 (quatorze) anos, e para",
+            "14 (quatorze) anos, e para uniformizar, no mesmo sentido, causa de aumento de pena aplicável ao crime de"
+          ],
+          "kind": "documentary",
+          "line": 6
+        },
+        {
+          "anchors": [
+            "quando praticados na presença física ou virtual de descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade",
+            "pessoa sob guarda ou responsabilidade direta da vítima, ou de pessoa menor de 14 (quatorze) anos, e para",
+            "14 (quatorze) anos, e para uniformizar, no mesmo sentido, causa de aumento de pena aplicável ao crime de",
+            "pena aplicável ao crime de feminicídio."
+          ],
+          "kind": "documentary",
+          "line": 7
+        },
+        {
+          "anchors": [
+            "quando praticados na presença física ou virtual de descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade",
+            "pessoa sob guarda ou responsabilidade direta da vítima, ou de pessoa menor de 14 (quatorze) anos, e para",
+            "14 (quatorze) anos, e para uniformizar, no mesmo sentido, causa de aumento de pena aplicável ao crime de",
+            "pena aplicável ao crime de feminicídio."
+          ],
+          "kind": "documentary",
+          "line": 8
+        },
+        {
+          "anchors": [
+            "quando praticados na presença física ou virtual de descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade",
+            "pessoa sob guarda ou responsabilidade direta da vítima, ou de pessoa menor de 14 (quatorze) anos, e para",
+            "14 (quatorze) anos, e para uniformizar, no mesmo sentido, causa de aumento de pena aplicável ao crime de",
+            "pena aplicável ao crime de feminicídio."
+          ],
+          "kind": "documentary",
+          "line": 9
+        },
+        {
+          "anchors": [
+            "doméstica ou por razões da condição do sexo feminino e no homicídio doloso, quando praticados na presença física",
+            "quando praticados na presença física ou virtual de descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade",
+            "pessoa sob guarda ou responsabilidade direta da vítima, ou de pessoa menor de 14 (quatorze) anos, e para"
+          ],
+          "kind": "hypothetical",
+          "line": 10
+        },
+        {
+          "anchors": [
+            "doméstica ou por razões da condição do sexo feminino e no homicídio doloso, quando praticados na presença física",
+            "quando praticados na presença física ou virtual de descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade",
+            "pessoa sob guarda ou responsabilidade direta da vítima, ou de pessoa menor de 14 (quatorze) anos, e para"
+          ],
+          "kind": "hypothetical",
+          "line": 11
+        }
+      ],
+      "beats": [
+        "Imagine que uma criança veja, por uma chamada de vídeo,",
+        "um episódio de violência doméstica contra a mãe.",
+        "Isso entraria no cálculo da pena mesmo se ela estivesse longe?",
+        "O PL 6095 de 2026, apresentado à Câmara,",
+        "propõe aumento de pena para lesão corporal em contexto de violência doméstica ou por razões da condição do sexo feminino.",
+        "Também trata do homicídio doloso.",
+        "Nesses casos, a regra proposta vale quando o crime ocorre na presença física ou virtual de certos familiares, dependentes, pessoas sob guarda ou responsabilidade direta da vítima, ou de alguém com menos de quatorze anos.",
+        "O projeto também altera a regra de aumento de pena que já existe para o feminicídio,",
+        "ampliando o grupo de pessoas cuja presença seria considerada.",
+        "Ainda não virou lei.",
+        "Se for aprovado, presenciar por vídeo pode contar tanto quanto estar no local, nos casos previstos.",
+        "Como verificar o que uma criança presenciou sem expô-la além do necessário?"
+      ],
+      "caption_context": "O PL 6095/2026 propõe considerar a presença física ou virtual de determinadas pessoas no aumento de pena de crimes específicos. O projeto ainda tramita e a mudança não está em vigor.",
+      "checked_at": "2026-12-04T14:49:29.938473+00:00",
+      "claim_sources": [
+        {
+          "lines": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "sources": [
+            "Câmara dos Deputados"
+          ]
+        }
+      ],
+      "creative_override": true,
+      "guided": {
+        "blocks": [
+          {
+            "anchors": [
+              "doméstica ou por razões da condição do sexo feminino e no homicídio doloso, quando praticados na presença física",
+              "quando praticados na presença física ou virtual de descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade"
+            ],
+            "evidence_ids": [
+              "E3",
+              "E4"
+            ],
+            "kind": "hypothetical",
+            "role": "context",
+            "text": "Imagine que uma criança veja, por uma chamada de vídeo, um episódio de violência doméstica contra a mãe. Isso entraria no cálculo da pena mesmo se ela estivesse longe?",
+            "visual": "Celular sobre a mesa com ícone abstrato de chamada e duas janelas neutras, sem rostos nem reconstrução da violência."
+          },
+          {
+            "anchors": [
+              "Altera o Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), para estabelecer aumento de pena",
+              "para estabelecer aumento de pena na lesão corporal cometida no âmbito de violência doméstica ou por razões da",
+              "doméstica ou por razões da condição do sexo feminino e no homicídio doloso, quando praticados na presença física"
+            ],
+            "evidence_ids": [
+              "E1",
+              "E2",
+              "E3"
+            ],
+            "kind": "documentary",
+            "role": "mechanism",
+            "text": "O PL 6095 de 2026, apresentado à Câmara, propõe aumento de pena para lesão corporal em contexto de violência doméstica ou por razões da condição do sexo feminino. Também trata do homicídio doloso.",
+            "visual": "Documento oficial em mesa neutra, com destaque para a identificação da proposta sem dados pessoais."
+          },
+          {
+            "anchors": [
+              "doméstica ou por razões da condição do sexo feminino e no homicídio doloso, quando praticados na presença física",
+              "quando praticados na presença física ou virtual de descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade",
+              "pessoa sob guarda ou responsabilidade direta da vítima, ou de pessoa menor de 14 (quatorze) anos, e para",
+              "14 (quatorze) anos, e para uniformizar, no mesmo sentido, causa de aumento de pena aplicável ao crime de"
+            ],
+            "evidence_ids": [
+              "E3",
+              "E4",
+              "E5",
+              "E6"
+            ],
+            "kind": "documentary",
+            "role": "mechanism",
+            "text": "Nesses casos, a regra proposta vale quando o crime ocorre na presença física ou virtual de certos familiares, dependentes, pessoas sob guarda ou responsabilidade direta da vítima, ou de alguém com menos de quatorze anos.",
+            "visual": "Quadro neutro compara presença no local e por vídeo, com ícones de local e câmera em dois lados."
+          },
+          {
+            "anchors": [
+              "quando praticados na presença física ou virtual de descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade",
+              "pessoa sob guarda ou responsabilidade direta da vítima, ou de pessoa menor de 14 (quatorze) anos, e para",
+              "14 (quatorze) anos, e para uniformizar, no mesmo sentido, causa de aumento de pena aplicável ao crime de",
+              "pena aplicável ao crime de feminicídio."
+            ],
+            "evidence_ids": [
+              "E4",
+              "E5",
+              "E6",
+              "E7"
+            ],
+            "kind": "documentary",
+            "role": "consequence",
+            "text": "O projeto também altera a regra de aumento de pena que já existe para o feminicídio, ampliando o grupo de pessoas cuja presença seria considerada. Ainda não virou lei.",
+            "visual": "Página marca os dispositivos que o projeto quer alterar, com etiquetas discretas sem imagens de pessoas."
+          },
+          {
+            "anchors": [
+              "doméstica ou por razões da condição do sexo feminino e no homicídio doloso, quando praticados na presença física",
+              "quando praticados na presença física ou virtual de descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade",
+              "pessoa sob guarda ou responsabilidade direta da vítima, ou de pessoa menor de 14 (quatorze) anos, e para"
+            ],
+            "evidence_ids": [
+              "E3",
+              "E4",
+              "E5"
+            ],
+            "kind": "hypothetical",
+            "role": "reflection",
+            "text": "Se for aprovado, presenciar por vídeo pode contar tanto quanto estar no local, nos casos previstos. Como verificar o que uma criança presenciou sem expô-la além do necessário?",
+            "visual": "Tela escura com ícones de registro digital e proteção da privacidade, sem menores ou cena de violência."
+          }
+        ],
+        "counterpoint": {
+          "reason": "O recorte explica os casos em que a presença conta para o aumento proposto. A ementa não documenta resultados da medida nem posições divergentes.",
+          "status": "not_applicable",
+          "views": []
+        },
+        "evidence_scheme": "numbered-source-spans-v1",
+        "line_to_block": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          2,
+          3,
+          3,
+          3,
+          4,
+          4
+        ],
+        "matrix": "discovery",
+        "perspective_policy": "contextual-counterpoint-v1",
+        "revision": "guided-narrative-v1",
+        "score_origin": "mechanical_routing_not_approval"
+      },
+      "id": "camara-2662086",
+      "manuscript_origin": "adaptive-contextual-v1",
+      "public_connection": "O projeto permite explicar claramente o mecanismo de aumento de pena no Código Penal quando crimes graves ocorrem na presença de dependentes ou menores.",
+      "questions": [],
+      "reason": "O projeto permite explicar claramente o mecanismo de aumento de pena no Código Penal quando crimes graves ocorrem na presença de dependentes ou menores.",
+      "research_support": {
+        "author_model": "gemini-3.5-flash-lite",
+        "document": {
+          "id": "camara:2662086",
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2662086",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662086",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-03",
+          "summary": "Altera o Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), para estabelecer aumento de pena na lesão corporal cometida no âmbito de violência doméstica ou por razões da condição do sexo feminino e no homicídio doloso, quando praticados na presença física ou virtual de descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade direta da vítima, ou de pessoa menor de 14 (quatorze) anos, e para uniformizar, no mesmo sentido, causa de aumento de pena aplicável ao crime de feminicídio.",
+          "title": "PL 6095/2026",
+          "topics": [
+            "seguranca"
+          ],
+          "version": "11f9f4a1d29a16"
+        },
+        "editorial_assistance": {
+          "autonomous_authorship_proven": false,
+          "corrections": [
+            "scope of bodily injury",
+            "legislative status",
+            "virtual presence and closing dilemma",
+            "non-graphic visual direction"
+          ],
+          "origin": "gemini_initial_draft_then_assisted_editorial_correction",
+          "original_artifact_id": 15852577736,
+          "original_run_id": 47357204364,
+          "original_version": "99035af61c2126"
+        },
+        "scope": "complete_official_abstract_and_status_not_full_bill"
+      },
+      "scene_intents": [
+        "Celular sobre a mesa com ícone abstrato de chamada e duas janelas neutras, sem rostos nem reconstrução da violência. | unidade 1 do bloco 1",
+        "Celular sobre a mesa com ícone abstrato de chamada e duas janelas neutras, sem rostos nem reconstrução da violência. | unidade 2 do bloco 1",
+        "Celular sobre a mesa com ícone abstrato de chamada e duas janelas neutras, sem rostos nem reconstrução da violência. | unidade 3 do bloco 1",
+        "Documento oficial em mesa neutra, com destaque para a identificação da proposta sem dados pessoais. | unidade 1 do bloco 2",
+        "Documento oficial em mesa neutra, com destaque para a identificação da proposta sem dados pessoais. | unidade 2 do bloco 2",
+        "Documento oficial em mesa neutra, com destaque para a identificação da proposta sem dados pessoais. | unidade 3 do bloco 2",
+        "Quadro neutro compara presença no local e por vídeo, com ícones de local e câmera em dois lados. | unidade 1 do bloco 3",
+        "Página marca os dispositivos que o projeto quer alterar, com etiquetas discretas sem imagens de pessoas. | unidade 1 do bloco 4",
+        "Página marca os dispositivos que o projeto quer alterar, com etiquetas discretas sem imagens de pessoas. | unidade 2 do bloco 4",
+        "Página marca os dispositivos que o projeto quer alterar, com etiquetas discretas sem imagens de pessoas. | unidade 3 do bloco 4",
+        "Tela escura com ícones de registro digital e proteção da privacidade, sem menores ou cena de violência. | unidade 1 do bloco 5",
+        "Tela escura com ícones de registro digital e proteção da privacidade, sem menores ou cena de violência. | unidade 2 do bloco 5"
+      ],
+      "scores": {
+        "curiosity": 4,
+        "daily_life": 4,
+        "reflection": 4,
+        "sharing": 3,
+        "timeliness": 4
+      },
+      "shot_kinds": [
+        "human_hook",
+        "context_detail",
+        "street",
+        "document",
+        "document_detail",
+        "mechanism",
+        "document",
+        "mechanism_detail",
+        "tradeoff",
+        "people",
+        "reflection",
+        "context_detail"
+      ],
+      "signals": {},
+      "sources": [
+        {
+          "anchors": [
+            "Altera o Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), para estabelecer aumento de pena",
+            "para estabelecer aumento de pena na lesão corporal cometida no âmbito de violência doméstica ou por razões da",
+            "doméstica ou por razões da condição do sexo feminino e no homicídio doloso, quando praticados na presença física",
+            "quando praticados na presença física ou virtual de descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade",
+            "pessoa sob guarda ou responsabilidade direta da vítima, ou de pessoa menor de 14 (quatorze) anos, e para",
+            "14 (quatorze) anos, e para uniformizar, no mesmo sentido, causa de aumento de pena aplicável ao crime de",
+            "pena aplicável ao crime de feminicídio."
+          ],
+          "document": {
+            "id": "camara:2662086",
+            "public_url": "https://www.camara.leg.br/propostas-legislativas/2662086",
+            "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662086",
+            "stage": "Apresentação de Proposição",
+            "stage_date": "2026-12-03",
+            "summary": "Altera o Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), para estabelecer aumento de pena na lesão corporal cometida no âmbito de violência doméstica ou por razões da condição do sexo feminino e no homicídio doloso, quando praticados na presença física ou virtual de descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade direta da vítima, ou de pessoa menor de 14 (quatorze) anos, e para uniformizar, no mesmo sentido, causa de aumento de pena aplicável ao crime de feminicídio.",
+            "title": "PL 6095/2026",
+            "topics": [
+              "seguranca"
+            ],
+            "version": "11f9f4a1d29a16"
+          },
+          "name": "Câmara dos Deputados",
+          "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662086"
+        }
+      ],
+      "status": "candidate",
+      "title": "Quando presenciar um crime por vídeo pode contar?",
       "topic": "seguranca"
     },
     {
@@ -1209,895 +2453,11 @@
       "topic": "infraestrutura"
     }
   ],
-  "research_note": "Initial migration carries one reconstructed source dossier. Do not claim three-way comparison or exact approved manuscript recovery. Supervisor expands and compares independently researched candidates, preserving versions and rejected history.",
-  "research_comparison": [
-    {
-      "date": "2026-11-29",
-      "method": "owner_requested_research_cycle; editorial heuristic, not measured engagement; independent from carousel queue",
-      "entries": [
-        {
-          "id": "rare-earths-value-chain",
-          "scores": {
-            "reflection": 5,
-            "daily_life": 4,
-            "curiosity": 5,
-            "timeliness": 4,
-            "sharing": 4
-          },
-          "score": 89,
-          "decision": "production_candidate_subject_to_live_source_gate",
-          "reason": "Strong industrial value-chain contradiction, strategic technology and direct policy connection; authored manuscript and dedicated visual profile exist.",
-          "sources": [
-            "https://www.gov.br/anm/pt-br/assuntos/noticias/autorizacoes-de-pesquisa-para-terras-raras-tiveram-um-aumento-de-485-4-entre-2021-e-2025-veja-dados-no-portal-de-minerais-criticos-e-estrategicos/",
-            "https://www.iea.org/reports/rare-earth-elements/executive-summary",
-            "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15506.htm"
-          ]
-        },
-        {
-          "id": "energy-time-of-use",
-          "title": "Por que o horário de consumo pode mudar sua conta de luz?",
-          "scores": {
-            "reflection": 4,
-            "daily_life": 5,
-            "curiosity": 4,
-            "timeliness": 5,
-            "sharing": 4
-          },
-          "score": 88,
-          "decision": "research_only_requires_manuscript_and_visual_plan",
-          "reason": "ANEEL technical proposal from 09/11/2026; same consumption can yield different costs depending on hour. Needs current regulatory status recheck, balanced script and dedicated scene plan; do not treat as approved rule.",
-          "sources": [
-            "https://www.gov.br/aneel/pt-br/assuntos/noticias/2026/tarifa-hora-certa-proposta-preve-enquadramento-automatico-de-consumidores-que-usam-mais-de-500-kwh-mes"
-          ]
-        },
-        {
-          "id": "pix-automatico-control",
-          "title": "Pix Automático: conveniência e controle dos pagamentos",
-          "scores": {
-            "reflection": 3,
-            "daily_life": 5,
-            "curiosity": 4,
-            "timeliness": 2,
-            "sharing": 4
-          },
-          "score": 74,
-          "decision": "research_only_requires_manuscript_and_visual_plan",
-          "reason": "Recurring payments through prior consent; strong everyday application but older launch and no new event verified. BCB pages require JavaScript for some clients; source gate must independently pass before production.",
-          "sources": [
-            "https://www.bcb.gov.br/meubc/faqs/p/pix-automatico",
-            "https://www.bcb.gov.br/estabilidadefinanceira/pix-automatico"
-          ]
-        }
-      ]
-    }
-  ],
-  "superseded_manuscripts": [
-    {
-      "id": "rare-earths-value-chain",
-      "title": "O Brasil tem a riqueza. Mas quem ganha com ela?",
-      "topic": "economia",
-      "checked_at": "2026-11-28T21:45:12-03:00",
-      "status": "candidate",
-      "public_connection": "Política nacional de minerais críticos, industrialização e comércio exterior.",
-      "reason": "Contradição entre potencial mineral brasileiro e domínio industrial; conexão direta com eletrônicos e escolhas de política econômica.",
-      "scores": {
-        "reflection": 5,
-        "daily_life": 4,
-        "curiosity": 5,
-        "timeliness": 4,
-        "sharing": 4
-      },
-      "approach": "discovery",
-      "approach_reason": "A contradição entre recursos geológicos e domínio industrial explica o dilema.",
-      "signals": {
-        "contradiction": 5,
-        "curiosity": 5,
-        "tradeoff": 5,
-        "evidence": 4,
-        "mechanism": 3
-      },
-      "source_status": "needs_live_revalidation",
-      "sources": [
-        {
-          "name": "ANM",
-          "url": "https://www.gov.br/anm/pt-br/assuntos/noticias/autorizacoes-de-pesquisa-para-terras-raras-tiveram-um-aumento-de-485-4-entre-2021-e-2025-veja-dados-no-portal-de-minerais-criticos-e-estrategicos/",
-          "anchors": [
-            "14,9",
-            "30,6",
-            "uma das maiores reservas mundiais"
-          ]
-        },
-        {
-          "name": "IEA",
-          "url": "https://www.iea.org/reports/rare-earth-elements/executive-summary",
-          "anchors": [
-            "sintered permanent magnets",
-            "94%",
-            "2024",
-            "wind turbines"
-          ]
-        },
-        {
-          "name": "Planalto",
-          "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15506.htm",
-          "anchors": [
-            "15.506",
-            "PNMCE",
-            "CIMCE"
-          ]
-        }
-      ],
-      "beats": [
-        "O celular que você está usando agora pode conter elementos que existem em abundância no subsolo brasileiro.",
-        "Ele pode conter terras raras. Esses elementos ajudam a fabricar ímãs usados em eletrônicos, motores elétricos e turbinas eólicas.",
-        "E o Brasil possui uma das maiores reservas do planeta. Então por que ter o minério não basta?",
-        "Imagine vender cacau e comprar de volta chocolate. Quem fica com o valor criado pela transformação?",
-        "Com as terras raras, a lógica é parecida. Entre a mina e o ímã, existem várias etapas industriais complexas.",
-        "Em dois mil e vinte e cinco, o Brasil exportou quase quinze milhões de dólares em concentrados de terras raras.",
-        "No mesmo ano, importou mais de trinta milhões em produtos da transformação desses elementos. São categorias diferentes, mas ajudam a entender o desafio.",
-        "A China, por sua vez, dominava a produção mundial de ímãs permanentes sinterizados, com noventa e quatro por cento em dois mil e vinte e quatro.",
-        "Em setembro de dois mil e vinte e seis, o Brasil instituiu uma política nacional para minerais críticos e estratégicos.",
-        "Exportar pode atrair investimentos e gerar receitas mais cedo. Industrializar pode agregar valor, mas exige capital, tecnologia, tempo e cuidado ambiental.",
-        "Parcerias internacionais com processamento local e transferência de tecnologia também podem fazer parte do caminho.",
-        "A questão não é só quanto minério temos. É quanto valor conseguimos gerar com ele. Exportar, industrializar ou combinar os dois caminhos?"
-      ],
-      "questions": [
-        "Exportar, industrializar ou combinar os dois caminhos?"
-      ],
-      "shot_kinds": [
-        "phone",
-        "technologies",
-        "deposit",
-        "cocoa",
-        "chain",
-        "exports",
-        "imports",
-        "magnets",
-        "law",
-        "choices",
-        "partnership",
-        "reflection"
-      ],
-      "art_profile": "minerals_value_chain",
-      "manuscript_origin": "reconstructed_from_previous_editorial_reference_not_exact_approved_original",
-      "claim_sources": [
-        {
-          "lines": [
-            1,
-            2,
-            4
-          ],
-          "sources": [
-            "ANM",
-            "IEA"
-          ]
-        },
-        {
-          "lines": [
-            5,
-            6
-          ],
-          "sources": [
-            "ANM"
-          ]
-        },
-        {
-          "lines": [
-            7
-          ],
-          "sources": [
-            "IEA"
-          ]
-        },
-        {
-          "lines": [
-            8
-          ],
-          "sources": [
-            "Planalto"
-          ]
-        },
-        {
-          "lines": [
-            9,
-            10
-          ],
-          "sources": [
-            "ANM",
-            "IEA",
-            "Planalto"
-          ]
-        }
-      ],
-      "caption_context": "Ter reservas minerais é diferente de dominar o processamento industrial. Os dados de comércio de 2025 são categorias distintas, e a concentração chinesa citada refere-se a ímãs permanentes sinterizados em 2024."
-    },
-    {
-      "approach": "discovery",
-      "approach_reason": "Permite partir de uma situação familiar de contratações financeiras e revelar como a proposta atua na prevenção de fraudes com dados de menores.",
-      "art_profile": "generic_documentary",
-      "author": "gemini_contextual_author",
-      "beat_evidence": [
-        {
-          "anchors": [
-            "de crianças e adolescentes contra a utilização fraudulenta ou abusiva de seus dados pessoais em operações de crédito"
-          ],
-          "kind": "hypothetical",
-          "line": 0
-        },
-        {
-          "anchors": [
-            "de crianças e adolescentes contra a utilização fraudulenta ou abusiva de seus dados pessoais em operações de crédito",
-            "pessoais em operações de crédito e contratações financeiras, dispõe sobre a prevenção de fraudes, a suspensão de cobranças"
-          ],
-          "kind": "documentary",
-          "line": 1
-        },
-        {
-          "anchors": [
-            "Institui a Lei Infância sem Dívida, estabelece mecanismos de proteção patrimonial e financeira de crianças e adolescentes contra",
-            "de crianças e adolescentes contra a utilização fraudulenta ou abusiva de seus dados pessoais em operações de crédito"
-          ],
-          "kind": "documentary",
-          "line": 2
-        },
-        {
-          "anchors": [
-            "Institui a Lei Infância sem Dívida, estabelece mecanismos de proteção patrimonial e financeira de crianças e adolescentes contra",
-            "de crianças e adolescentes contra a utilização fraudulenta ou abusiva de seus dados pessoais em operações de crédito"
-          ],
-          "kind": "documentary",
-          "line": 3
-        },
-        {
-          "anchors": [
-            "Institui a Lei Infância sem Dívida, estabelece mecanismos de proteção patrimonial e financeira de crianças e adolescentes contra",
-            "de crianças e adolescentes contra a utilização fraudulenta ou abusiva de seus dados pessoais em operações de crédito"
-          ],
-          "kind": "documentary",
-          "line": 4
-        },
-        {
-          "anchors": [
-            "pessoais em operações de crédito e contratações financeiras, dispõe sobre a prevenção de fraudes, a suspensão de cobranças",
-            "fraudes, a suspensão de cobranças indevidas, a regularização cadastral e a responsabilização dos fornecedores, e dá outras providências."
-          ],
-          "kind": "documentary",
-          "line": 5
-        },
-        {
-          "anchors": [
-            "pessoais em operações de crédito e contratações financeiras, dispõe sobre a prevenção de fraudes, a suspensão de cobranças",
-            "fraudes, a suspensão de cobranças indevidas, a regularização cadastral e a responsabilização dos fornecedores, e dá outras providências."
-          ],
-          "kind": "documentary",
-          "line": 6
-        },
-        {
-          "anchors": [
-            "fraudes, a suspensão de cobranças indevidas, a regularização cadastral e a responsabilização dos fornecedores, e dá outras providências."
-          ],
-          "kind": "documentary",
-          "line": 7
-        },
-        {
-          "anchors": [
-            "fraudes, a suspensão de cobranças indevidas, a regularização cadastral e a responsabilização dos fornecedores, e dá outras providências."
-          ],
-          "kind": "documentary",
-          "line": 8
-        },
-        {
-          "anchors": [
-            "fraudes, a suspensão de cobranças indevidas, a regularização cadastral e a responsabilização dos fornecedores, e dá outras providências."
-          ],
-          "kind": "documentary",
-          "line": 9
-        },
-        {
-          "anchors": [
-            "fraudes, a suspensão de cobranças indevidas, a regularização cadastral e a responsabilização dos fornecedores, e dá outras providências."
-          ],
-          "kind": "documentary",
-          "line": 10
-        },
-        {
-          "anchors": [
-            "fraudes, a suspensão de cobranças indevidas, a regularização cadastral e a responsabilização dos fornecedores, e dá outras providências."
-          ],
-          "kind": "documentary",
-          "line": 11
-        }
-      ],
-      "beats": [
-        "Você já parou para pensar que os dados pessoais de crianças e adolescentes podem acabar sendo usados em operações de crédito e contratações financeiras sem que ninguém da família perceba?",
-        "Isso acontece porque a utilização fraudulenta ou abusiva dessas informações pode ocorrer antes mesmo que o jovem chegue à vida adulta, gerando surpresas desagradáveis.",
-        "Para mudar esse cenário,",
-        "foi apresentado o projeto que institui a Lei Infância sem Dívida,",
-        "criando mecanismos para barrar essa exposição patrimonial e financeira.",
-        "A proposta também foca na prevenção de fraudes,",
-        "na suspensão de cobranças indevidas e na responsabilização dos fornecedores envolvidos.",
-        "Se aprovado como está,",
-        "o projeto mudará o cenário inicial ao",
-        "obrigar a regularização cadastral e estabelecer regras claras de proteção.",
-        "Atualmente, a proposta está em fase de",
-        "apresentação de proposição na Câmara dos Deputados."
-      ],
-      "caption_context": "Entenda o PL 6043/2026 que institui a Lei Infância sem Dívida para proteger dados de crianças e adolescentes em operações de crédito.",
-      "checked_at": "2026-12-02T09:28:38.826191-03:00",
-      "claim_sources": [
-        {
-          "lines": [
-            1,
-            2,
-            3,
-            4,
-            5,
-            6,
-            7,
-            8,
-            9,
-            10,
-            11
-          ],
-          "sources": [
-            "Câmara dos Deputados"
-          ]
-        }
-      ],
-      "creative_override": true,
-      "guided": {
-        "blocks": [
-          {
-            "anchors": [
-              "de crianças e adolescentes contra a utilização fraudulenta ou abusiva de seus dados pessoais em operações de crédito"
-            ],
-            "evidence_ids": [
-              "E2"
-            ],
-            "kind": "hypothetical",
-            "role": "context",
-            "text": "Você já parou para pensar que os dados pessoais de crianças e adolescentes podem acabar sendo usados em operações de crédito e contratações financeiras sem que ninguém da família perceba?",
-            "visual": "Pessoa segurando um smartphone olhando preocupada para a tela."
-          },
-          {
-            "anchors": [
-              "de crianças e adolescentes contra a utilização fraudulenta ou abusiva de seus dados pessoais em operações de crédito",
-              "pessoais em operações de crédito e contratações financeiras, dispõe sobre a prevenção de fraudes, a suspensão de cobranças"
-            ],
-            "evidence_ids": [
-              "E2",
-              "E3"
-            ],
-            "kind": "documentary",
-            "role": "mechanism",
-            "text": "Isso acontece porque a utilização fraudulenta ou abusiva dessas informações pode ocorrer antes mesmo que o jovem chegue à vida adulta, gerando surpresas desagradáveis.",
-            "visual": "Gráfico simples na tela mostrando dados pessoais conectados a um sistema de crédito."
-          },
-          {
-            "anchors": [
-              "Institui a Lei Infância sem Dívida, estabelece mecanismos de proteção patrimonial e financeira de crianças e adolescentes contra",
-              "de crianças e adolescentes contra a utilização fraudulenta ou abusiva de seus dados pessoais em operações de crédito"
-            ],
-            "evidence_ids": [
-              "E1",
-              "E2"
-            ],
-            "kind": "documentary",
-            "role": "mechanism",
-            "text": "Para mudar esse cenário, foi apresentado o projeto que institui a Lei Infância sem Dívida, criando mecanismos para barrar essa exposição patrimonial e financeira.",
-            "visual": "Apresentação do texto oficial do projeto de lei na tela."
-          },
-          {
-            "anchors": [
-              "pessoais em operações de crédito e contratações financeiras, dispõe sobre a prevenção de fraudes, a suspensão de cobranças",
-              "fraudes, a suspensão de cobranças indevidas, a regularização cadastral e a responsabilização dos fornecedores, e dá outras providências."
-            ],
-            "evidence_ids": [
-              "E3",
-              "E4"
-            ],
-            "kind": "documentary",
-            "role": "consequence",
-            "text": "A proposta também foca na prevenção de fraudes, na suspensão de cobranças indevidas e na responsabilização dos fornecedores envolvidos.",
-            "visual": "Ícones de segurança digital aparecendo ao lado de documentos."
-          },
-          {
-            "anchors": [
-              "fraudes, a suspensão de cobranças indevidas, a regularização cadastral e a responsabilização dos fornecedores, e dá outras providências."
-            ],
-            "evidence_ids": [
-              "E4"
-            ],
-            "kind": "documentary",
-            "role": "reflection",
-            "text": "Se aprovado como está, o projeto mudará o cenário inicial ao obrigar a regularização cadastral e estabelecer regras claras de proteção. Atualmente, a proposta está em fase de apresentação de proposição na Câmara dos Deputados.",
-            "visual": "Pessoa acenando positivamente com a cabeça em frente ao computador."
-          }
-        ],
-        "counterpoint": {
-          "reason": "O documento oficial descreve os objetivos gerais da proposição em tramitação inicial, sem detalhar custos ou oposição material de atores específicos.",
-          "status": "not_applicable",
-          "views": []
-        },
-        "evidence_scheme": "numbered-source-spans-v1",
-        "line_to_block": [
-          0,
-          1,
-          2,
-          2,
-          2,
-          3,
-          3,
-          4,
-          4,
-          4,
-          4,
-          4
-        ],
-        "matrix": "discovery",
-        "perspective_policy": "contextual-counterpoint-v1",
-        "revision": "guided-narrative-v1",
-        "score_origin": "mechanical_routing_not_approval"
-      },
-      "id": "camara-2660954",
-      "manuscript_origin": "adaptive-contextual-v1",
-      "public_connection": "O projeto estabelece mecanismos importantes de proteção patrimonial contra fraudes financieras usando dados de menores, permitindo explicar o mecanismo de forma clara.",
-      "questions": [],
-      "reason": "O projeto estabelece mecanismos importantes de proteção patrimonial contra fraudes financieras usando dados de menores, permitindo explicar o mecanismo de forma clara.",
-      "research_support": {
-        "author_model": "gemini-3.5-flash-lite",
-        "document": {
-          "id": "camara:2660954",
-          "public_url": "https://www.camara.leg.br/propostas-legislativas/2660954",
-          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660954",
-          "stage": "Apresentação de Proposição",
-          "stage_date": "2026-12-01",
-          "summary": "Institui a Lei Infância sem Dívida, estabelece mecanismos de proteção patrimonial e financeira de crianças e adolescentes contra a utilização fraudulenta ou abusiva de seus dados pessoais em operações de crédito e contratações financeiras, dispõe sobre a prevenção de fraudes, a suspensão de cobranças indevidas, a regularização cadastral e a responsabilização dos fornecedores, e dá outras providências.",
-          "title": "PL 6043/2026",
-          "topics": [
-            "saude",
-            "tecnologia"
-          ],
-          "version": "910b247accf2b4"
-        },
-        "scope": "complete_official_abstract_and_status_not_full_bill"
-      },
-      "scene_intents": [
-        "Pessoa segurando um smartphone olhando preocupada para a tela. | unidade 1 do bloco 1",
-        "Gráfico simples na tela mostrando dados pessoais conectados a um sistema de crédito. | unidade 1 do bloco 2",
-        "Apresentação do texto oficial do projeto de lei na tela. | unidade 1 do bloco 3",
-        "Apresentação do texto oficial do projeto de lei na tela. | unidade 2 do bloco 3",
-        "Apresentação do texto oficial do projeto de lei na tela. | unidade 3 do bloco 3",
-        "Ícones de segurança digital aparecendo ao lado de documentos. | unidade 1 do bloco 4",
-        "Ícones de segurança digital aparecendo ao lado de documentos. | unidade 2 do bloco 4",
-        "Pessoa acenando positivamente com a cabeça em frente ao computador. | unidade 1 do bloco 5",
-        "Pessoa acenando positivamente com a cabeça em frente ao computador. | unidade 2 do bloco 5",
-        "Pessoa acenando positivamente com a cabeça em frente ao computador. | unidade 3 do bloco 5",
-        "Pessoa acenando positivamente com a cabeça em frente ao computador. | unidade 4 do bloco 5",
-        "Pessoa acenando positivamente com a cabeça em frente ao computador. | unidade 5 do bloco 5"
-      ],
-      "scores": {
-        "curiosity": 4,
-        "daily_life": 4,
-        "reflection": 4,
-        "sharing": 3,
-        "timeliness": 4
-      },
-      "shot_kinds": [
-        "human_hook",
-        "document",
-        "document",
-        "document_detail",
-        "mechanism",
-        "mechanism_detail",
-        "tradeoff",
-        "reflection",
-        "context_detail",
-        "people",
-        "reflection",
-        "context_detail"
-      ],
-      "signals": {},
-      "sources": [
-        {
-          "anchors": [
-            "de crianças e adolescentes contra a utilização fraudulenta ou abusiva de seus dados pessoais em operações de crédito",
-            "pessoais em operações de crédito e contratações financeiras, dispõe sobre a prevenção de fraudes, a suspensão de cobranças",
-            "Institui a Lei Infância sem Dívida, estabelece mecanismos de proteção patrimonial e financeira de crianças e adolescentes contra",
-            "fraudes, a suspensão de cobranças indevidas, a regularização cadastral e a responsabilização dos fornecedores, e dá outras providências."
-          ],
-          "document": {
-            "id": "camara:2660954",
-            "public_url": "https://www.camara.leg.br/propostas-legislativas/2660954",
-            "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660954",
-            "stage": "Apresentação de Proposição",
-            "stage_date": "2026-12-01",
-            "summary": "Institui a Lei Infância sem Dívida, estabelece mecanismos de proteção patrimonial e financeira de crianças e adolescentes contra a utilização fraudulenta ou abusiva de seus dados pessoais em operações de crédito e contratações financeiras, dispõe sobre a prevenção de fraudes, a suspensão de cobranças indevidas, a regularização cadastral e a responsabilização dos fornecedores, e dá outras providências.",
-            "title": "PL 6043/2026",
-            "topics": [
-              "saude",
-              "tecnologia"
-            ],
-            "version": "910b247accf2b4"
-          },
-          "name": "Câmara dos Deputados",
-          "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660954"
-        }
-      ],
-      "status": "candidate",
-      "title": "Lei Infância sem Dívida",
-      "topic": "tecnologia"
-    },
-    {
-      "title": "Quando presenciar um crime por vídeo pode contar?",
-      "topic": "seguranca",
-      "reason": "O projeto permite explicar claramente o mecanismo de aumento de pena no Código Penal quando crimes graves ocorrem na presença de dependentes ou menores.",
-      "public_connection": "O projeto permite explicar claramente o mecanismo de aumento de pena no Código Penal quando crimes graves ocorrem na presença de dependentes ou menores.",
-      "scores": {
-        "reflection": 4,
-        "daily_life": 4,
-        "curiosity": 4,
-        "timeliness": 4,
-        "sharing": 3
-      },
-      "approach": "discovery",
-      "approach_reason": "Permite partir de uma situação familiar sobre o impacto de crimes na presença de menores e revelar a alteração proposta no Código Penal.",
-      "signals": {},
-      "beats": [
-        "Imagine que uma criança veja, por uma chamada de vídeo,",
-        "um episódio de violência doméstica contra a mãe.",
-        "Isso entraria no cálculo da pena mesmo se ela estivesse longe?",
-        "O PL 6095 de 2026, apresentado à Câmara,",
-        "propõe aumento de pena para lesão corporal em contexto de violência doméstica ou por razões da condição do sexo feminino.",
-        "Também trata do homicídio doloso.",
-        "Nesses casos, a regra proposta vale quando o crime ocorre na presença física ou virtual de certos familiares, dependentes, pessoas sob guarda ou responsabilidade direta da vítima, ou de alguém com menos de quatorze anos.",
-        "O projeto também altera a regra de aumento de pena que já existe para o feminicídio,",
-        "ampliando o grupo de pessoas cuja presença seria considerada.",
-        "Ainda não virou lei.",
-        "Se for aprovado, presenciar por vídeo pode contar tanto quanto estar no local, nos casos previstos.",
-        "Como verificar o que uma criança presenciou sem expô-la além do necessário?"
-      ],
-      "questions": [],
-      "shot_kinds": [
-        "human_hook",
-        "context_detail",
-        "street",
-        "document",
-        "document_detail",
-        "mechanism",
-        "document",
-        "mechanism_detail",
-        "tradeoff",
-        "people",
-        "reflection",
-        "context_detail"
-      ],
-      "caption_context": "O PL 6095/2026 propõe considerar a presença física ou virtual de determinadas pessoas no aumento de pena de crimes específicos. O projeto ainda tramita e a mudança não está em vigor.",
-      "scene_intents": [
-        "Celular sobre a mesa com ícone abstrato de chamada e duas janelas neutras, sem rostos nem reconstrução da violência. | unidade 1 do bloco 1",
-        "Celular sobre a mesa com ícone abstrato de chamada e duas janelas neutras, sem rostos nem reconstrução da violência. | unidade 2 do bloco 1",
-        "Celular sobre a mesa com ícone abstrato de chamada e duas janelas neutras, sem rostos nem reconstrução da violência. | unidade 3 do bloco 1",
-        "Documento oficial em mesa neutra, com destaque para a identificação da proposta sem dados pessoais. | unidade 1 do bloco 2",
-        "Documento oficial em mesa neutra, com destaque para a identificação da proposta sem dados pessoais. | unidade 2 do bloco 2",
-        "Documento oficial em mesa neutra, com destaque para a identificação da proposta sem dados pessoais. | unidade 3 do bloco 2",
-        "Quadro neutro compara presença no local e por vídeo, com ícones de local e câmera em dois lados. | unidade 1 do bloco 3",
-        "Página marca os dispositivos que o projeto quer alterar, com etiquetas discretas sem imagens de pessoas. | unidade 1 do bloco 4",
-        "Página marca os dispositivos que o projeto quer alterar, com etiquetas discretas sem imagens de pessoas. | unidade 2 do bloco 4",
-        "Página marca os dispositivos que o projeto quer alterar, com etiquetas discretas sem imagens de pessoas. | unidade 3 do bloco 4",
-        "Tela escura com ícones de registro digital e proteção da privacidade, sem menores ou cena de violência. | unidade 1 do bloco 5",
-        "Tela escura com ícones de registro digital e proteção da privacidade, sem menores ou cena de violência. | unidade 2 do bloco 5"
-      ],
-      "beat_evidence": [
-        {
-          "line": 0,
-          "kind": "hypothetical",
-          "anchors": [
-            "doméstica ou por razões da condição do sexo feminino e no homicídio doloso, quando praticados na presença física",
-            "quando praticados na presença física ou virtual de descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade"
-          ]
-        },
-        {
-          "line": 1,
-          "kind": "hypothetical",
-          "anchors": [
-            "doméstica ou por razões da condição do sexo feminino e no homicídio doloso, quando praticados na presença física",
-            "quando praticados na presença física ou virtual de descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade"
-          ]
-        },
-        {
-          "line": 2,
-          "kind": "hypothetical",
-          "anchors": [
-            "doméstica ou por razões da condição do sexo feminino e no homicídio doloso, quando praticados na presença física",
-            "quando praticados na presença física ou virtual de descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade"
-          ]
-        },
-        {
-          "line": 3,
-          "kind": "documentary",
-          "anchors": [
-            "Altera o Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), para estabelecer aumento de pena",
-            "para estabelecer aumento de pena na lesão corporal cometida no âmbito de violência doméstica ou por razões da",
-            "doméstica ou por razões da condição do sexo feminino e no homicídio doloso, quando praticados na presença física"
-          ]
-        },
-        {
-          "line": 4,
-          "kind": "documentary",
-          "anchors": [
-            "Altera o Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), para estabelecer aumento de pena",
-            "para estabelecer aumento de pena na lesão corporal cometida no âmbito de violência doméstica ou por razões da",
-            "doméstica ou por razões da condição do sexo feminino e no homicídio doloso, quando praticados na presença física"
-          ]
-        },
-        {
-          "line": 5,
-          "kind": "documentary",
-          "anchors": [
-            "Altera o Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), para estabelecer aumento de pena",
-            "para estabelecer aumento de pena na lesão corporal cometida no âmbito de violência doméstica ou por razões da",
-            "doméstica ou por razões da condição do sexo feminino e no homicídio doloso, quando praticados na presença física"
-          ]
-        },
-        {
-          "line": 6,
-          "kind": "documentary",
-          "anchors": [
-            "doméstica ou por razões da condição do sexo feminino e no homicídio doloso, quando praticados na presença física",
-            "quando praticados na presença física ou virtual de descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade",
-            "pessoa sob guarda ou responsabilidade direta da vítima, ou de pessoa menor de 14 (quatorze) anos, e para",
-            "14 (quatorze) anos, e para uniformizar, no mesmo sentido, causa de aumento de pena aplicável ao crime de"
-          ]
-        },
-        {
-          "line": 7,
-          "kind": "documentary",
-          "anchors": [
-            "quando praticados na presença física ou virtual de descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade",
-            "pessoa sob guarda ou responsabilidade direta da vítima, ou de pessoa menor de 14 (quatorze) anos, e para",
-            "14 (quatorze) anos, e para uniformizar, no mesmo sentido, causa de aumento de pena aplicável ao crime de",
-            "pena aplicável ao crime de feminicídio."
-          ]
-        },
-        {
-          "line": 8,
-          "kind": "documentary",
-          "anchors": [
-            "quando praticados na presença física ou virtual de descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade",
-            "pessoa sob guarda ou responsabilidade direta da vítima, ou de pessoa menor de 14 (quatorze) anos, e para",
-            "14 (quatorze) anos, e para uniformizar, no mesmo sentido, causa de aumento de pena aplicável ao crime de",
-            "pena aplicável ao crime de feminicídio."
-          ]
-        },
-        {
-          "line": 9,
-          "kind": "documentary",
-          "anchors": [
-            "quando praticados na presença física ou virtual de descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade",
-            "pessoa sob guarda ou responsabilidade direta da vítima, ou de pessoa menor de 14 (quatorze) anos, e para",
-            "14 (quatorze) anos, e para uniformizar, no mesmo sentido, causa de aumento de pena aplicável ao crime de",
-            "pena aplicável ao crime de feminicídio."
-          ]
-        },
-        {
-          "line": 10,
-          "kind": "hypothetical",
-          "anchors": [
-            "doméstica ou por razões da condição do sexo feminino e no homicídio doloso, quando praticados na presença física",
-            "quando praticados na presença física ou virtual de descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade",
-            "pessoa sob guarda ou responsabilidade direta da vítima, ou de pessoa menor de 14 (quatorze) anos, e para"
-          ]
-        },
-        {
-          "line": 11,
-          "kind": "hypothetical",
-          "anchors": [
-            "doméstica ou por razões da condição do sexo feminino e no homicídio doloso, quando praticados na presença física",
-            "quando praticados na presença física ou virtual de descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade",
-            "pessoa sob guarda ou responsabilidade direta da vítima, ou de pessoa menor de 14 (quatorze) anos, e para"
-          ]
-        }
-      ],
-      "guided": {
-        "revision": "guided-narrative-v1",
-        "perspective_policy": "contextual-counterpoint-v1",
-        "evidence_scheme": "numbered-source-spans-v1",
-        "matrix": "discovery",
-        "blocks": [
-          {
-            "role": "context",
-            "kind": "hypothetical",
-            "text": "Imagine que uma criança veja, por uma chamada de vídeo, um episódio de violência doméstica contra a mãe. Isso entraria no cálculo da pena mesmo se ela estivesse longe?",
-            "visual": "Celular sobre a mesa com ícone abstrato de chamada e duas janelas neutras, sem rostos nem reconstrução da violência.",
-            "evidence_ids": [
-              "E3",
-              "E4"
-            ],
-            "anchors": [
-              "doméstica ou por razões da condição do sexo feminino e no homicídio doloso, quando praticados na presença física",
-              "quando praticados na presença física ou virtual de descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade"
-            ]
-          },
-          {
-            "role": "mechanism",
-            "kind": "documentary",
-            "text": "O PL 6095 de 2026, apresentado à Câmara, propõe aumento de pena para lesão corporal em contexto de violência doméstica ou por razões da condição do sexo feminino. Também trata do homicídio doloso.",
-            "visual": "Documento oficial em mesa neutra, com destaque para a identificação da proposta sem dados pessoais.",
-            "evidence_ids": [
-              "E1",
-              "E2",
-              "E3"
-            ],
-            "anchors": [
-              "Altera o Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), para estabelecer aumento de pena",
-              "para estabelecer aumento de pena na lesão corporal cometida no âmbito de violência doméstica ou por razões da",
-              "doméstica ou por razões da condição do sexo feminino e no homicídio doloso, quando praticados na presença física"
-            ]
-          },
-          {
-            "role": "mechanism",
-            "kind": "documentary",
-            "text": "Nesses casos, a regra proposta vale quando o crime ocorre na presença física ou virtual de certos familiares, dependentes, pessoas sob guarda ou responsabilidade direta da vítima, ou de alguém com menos de quatorze anos.",
-            "visual": "Quadro neutro compara presença no local e por vídeo, com ícones de local e câmera em dois lados.",
-            "evidence_ids": [
-              "E3",
-              "E4",
-              "E5",
-              "E6"
-            ],
-            "anchors": [
-              "doméstica ou por razões da condição do sexo feminino e no homicídio doloso, quando praticados na presença física",
-              "quando praticados na presença física ou virtual de descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade",
-              "pessoa sob guarda ou responsabilidade direta da vítima, ou de pessoa menor de 14 (quatorze) anos, e para",
-              "14 (quatorze) anos, e para uniformizar, no mesmo sentido, causa de aumento de pena aplicável ao crime de"
-            ]
-          },
-          {
-            "role": "consequence",
-            "kind": "documentary",
-            "text": "O projeto também altera a regra de aumento de pena que já existe para o feminicídio, ampliando o grupo de pessoas cuja presença seria considerada. Ainda não virou lei.",
-            "visual": "Página marca os dispositivos que o projeto quer alterar, com etiquetas discretas sem imagens de pessoas.",
-            "evidence_ids": [
-              "E4",
-              "E5",
-              "E6",
-              "E7"
-            ],
-            "anchors": [
-              "quando praticados na presença física ou virtual de descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade",
-              "pessoa sob guarda ou responsabilidade direta da vítima, ou de pessoa menor de 14 (quatorze) anos, e para",
-              "14 (quatorze) anos, e para uniformizar, no mesmo sentido, causa de aumento de pena aplicável ao crime de",
-              "pena aplicável ao crime de feminicídio."
-            ]
-          },
-          {
-            "role": "reflection",
-            "kind": "hypothetical",
-            "text": "Se for aprovado, presenciar por vídeo pode contar tanto quanto estar no local, nos casos previstos. Como verificar o que uma criança presenciou sem expô-la além do necessário?",
-            "visual": "Tela escura com ícones de registro digital e proteção da privacidade, sem menores ou cena de violência.",
-            "evidence_ids": [
-              "E3",
-              "E4",
-              "E5"
-            ],
-            "anchors": [
-              "doméstica ou por razões da condição do sexo feminino e no homicídio doloso, quando praticados na presença física",
-              "quando praticados na presença física ou virtual de descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade",
-              "pessoa sob guarda ou responsabilidade direta da vítima, ou de pessoa menor de 14 (quatorze) anos, e para"
-            ]
-          }
-        ],
-        "counterpoint": {
-          "status": "not_applicable",
-          "reason": "O recorte explica os casos em que a presença conta para o aumento proposto. A ementa não documenta resultados da medida nem posições divergentes.",
-          "views": []
-        },
-        "line_to_block": [
-          0,
-          0,
-          0,
-          1,
-          1,
-          1,
-          2,
-          3,
-          3,
-          3,
-          4,
-          4
-        ],
-        "score_origin": "mechanical_routing_not_approval"
-      },
-      "id": "camara-2662086",
-      "status": "candidate",
-      "checked_at": "2026-12-04T14:49:29.938473+00:00",
-      "manuscript_origin": "adaptive-contextual-v1",
-      "author": "gemini_contextual_author",
-      "art_profile": "generic_documentary",
-      "creative_override": true,
-      "sources": [
-        {
-          "name": "Câmara dos Deputados",
-          "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662086",
-          "anchors": [
-            "Altera o Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), para estabelecer aumento de pena",
-            "para estabelecer aumento de pena na lesão corporal cometida no âmbito de violência doméstica ou por razões da",
-            "doméstica ou por razões da condição do sexo feminino e no homicídio doloso, quando praticados na presença física",
-            "quando praticados na presença física ou virtual de descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade",
-            "pessoa sob guarda ou responsabilidade direta da vítima, ou de pessoa menor de 14 (quatorze) anos, e para",
-            "14 (quatorze) anos, e para uniformizar, no mesmo sentido, causa de aumento de pena aplicável ao crime de",
-            "pena aplicável ao crime de feminicídio."
-          ],
-          "document": {
-            "id": "camara:2662086",
-            "public_url": "https://www.camara.leg.br/propostas-legislativas/2662086",
-            "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662086",
-            "stage": "Apresentação de Proposição",
-            "stage_date": "2026-12-03",
-            "summary": "Altera o Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), para estabelecer aumento de pena na lesão corporal cometida no âmbito de violência doméstica ou por razões da condição do sexo feminino e no homicídio doloso, quando praticados na presença física ou virtual de descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade direta da vítima, ou de pessoa menor de 14 (quatorze) anos, e para uniformizar, no mesmo sentido, causa de aumento de pena aplicável ao crime de feminicídio.",
-            "title": "PL 6095/2026",
-            "topics": [
-              "seguranca"
-            ],
-            "version": "11f9f4a1d29a16"
-          }
-        }
-      ],
-      "claim_sources": [
-        {
-          "lines": [
-            3,
-            4,
-            5,
-            6,
-            7,
-            8,
-            9
-          ],
-          "sources": [
-            "Câmara dos Deputados"
-          ]
-        }
-      ],
-      "research_support": {
-        "document": {
-          "id": "camara:2662086",
-          "public_url": "https://www.camara.leg.br/propostas-legislativas/2662086",
-          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662086",
-          "stage": "Apresentação de Proposição",
-          "stage_date": "2026-12-03",
-          "summary": "Altera o Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), para estabelecer aumento de pena na lesão corporal cometida no âmbito de violência doméstica ou por razões da condição do sexo feminino e no homicídio doloso, quando praticados na presença física ou virtual de descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade direta da vítima, ou de pessoa menor de 14 (quatorze) anos, e para uniformizar, no mesmo sentido, causa de aumento de pena aplicável ao crime de feminicídio.",
-          "title": "PL 6095/2026",
-          "topics": [
-            "seguranca"
-          ],
-          "version": "11f9f4a1d29a16"
-        },
-        "scope": "complete_official_abstract_and_status_not_full_bill",
-        "author_model": "gemini-3.5-flash-lite",
-        "editorial_assistance": {
-          "origin": "gemini_initial_draft_then_assisted_editorial_correction",
-          "original_run_id": 47357204364,
-          "original_artifact_id": 15852577736,
-          "original_version": "99035af61c2126",
-          "autonomous_authorship_proven": false,
-          "corrections": [
-            "scope of bodily injury",
-            "legislative status",
-            "virtual presence and closing dilemma",
-            "non-graphic visual direction"
-          ]
-        }
-      }
-    }
-  ],
-  "manual_handoffs": [
-    {
-      "id": "reel:editorial-rare-earths-value-chain",
-      "run_id": 46313412606,
-      "artifact_id": 15331001240,
-      "disposition": "manual_only_pending_confirmation",
-      "date": "2026-11-29"
-    }
-  ]
+  "weights": {
+    "curiosity": 20,
+    "daily_life": 25,
+    "reflection": 25,
+    "sharing": 15,
+    "timeliness": 15
+  }
 }
