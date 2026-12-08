@@ -2,7 +2,7 @@
   "already_published": 39,
   "errors": [],
   "found": 28,
-  "pending": 8,
+  "pending": 5,
   "publication": "DISABLED",
   "recommended_daily_limit": 4,
   "recommended_hours": [
@@ -12,8 +12,52 @@
     21
   ],
   "scan_diagnostics": {
+    "carousel_discovery_exclusions": [
+      {
+        "id": "camara:2662371",
+        "reason": "source_attempt_limit",
+        "version": "cc25263dfd2329"
+      }
+    ],
+    "carousel_retired": [
+      {
+        "id": "camara:2660487",
+        "reason": "source_attempt_limit",
+        "version": "3b264e0622b4ec"
+      },
+      {
+        "id": "camara:2660889",
+        "reason": "source_attempt_limit",
+        "version": "7ad65f9ebeeb44"
+      },
+      {
+        "id": "camara:2660954",
+        "reason": "source_attempt_limit",
+        "version": "910b247accf2b4"
+      },
+      {
+        "id": "camara:2661729",
+        "reason": "source_attempt_limit",
+        "version": "26e00dbd3aac00"
+      },
+      {
+        "id": "camara:2661832",
+        "reason": "source_attempt_limit",
+        "version": "5c26eea643b705"
+      },
+      {
+        "id": "camara:2662086",
+        "reason": "source_attempt_limit",
+        "version": "11f9f4a1d29a16"
+      },
+      {
+        "id": "camara:2662371",
+        "reason": "source_attempt_limit",
+        "version": "cc25263dfd2329"
+      }
+    ],
     "civic_sources": {
-      "energia": "ConnectTimeout"
+      "energia": "ValueError"
     },
     "detail_status_used": 25,
     "expired_or_unsealed_removed": 0,
@@ -27,7 +71,32 @@
     "topic_matches": 26,
     "verified": 25
   },
-  "selected": [],
-  "staged": 0,
-  "timestamp": "2026-12-07T14:03:49.628091-03:00"
+  "selected": [
+    {
+      "discover_sources": 0,
+      "explore": 0,
+      "id": "camara:2662614",
+      "score": 74
+    },
+    {
+      "discover_sources": 0,
+      "explore": 0,
+      "id": "camara:2662639",
+      "score": 72
+    },
+    {
+      "discover_sources": 1,
+      "explore": 0,
+      "id": "camara:2662428",
+      "score": 67
+    },
+    {
+      "discover_sources": 0,
+      "explore": 0,
+      "id": "camara:2662601",
+      "score": 67
+    }
+  ],
+  "staged": 4,
+  "timestamp": "2026-12-07T22:09:01.333291-03:00"
 }
