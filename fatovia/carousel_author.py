@@ -1,5 +1,5 @@
 """Bounded carousel author. Daily reservation committed BEFORE provider use."""
-import argparse,os,json
+import argparse,os,json,re
 from pathlib import Path
 from .engine import load,save,now_local,fresh_stage,validate_candidate
 from .evidence import verify_live
@@ -53,8 +53,8 @@ Só use comparação ou fluxo se cada rótulo e a relação entre eles correspon
 Feche com o aprendizado da pauta e CTAs para entender, comparar ou acompanhar. Não peça apoio à proposta
 nem prometa que salvar o post dá acesso a um direito. Legenda complementar, sem aprovação editorial.
 Responda apenas o JSON do esquema."""
-def feedback(item,draft,now,reviews):
-    if assessment(item,draft,now,reviews)!="semantic_rejected":
+def feedback(item,draft,now,reviews,*,review_state=None):
+    if (review_state if review_state is not None else assessment(item,draft,now,reviews))!="semantic_rejected":
         return None
     binding=bind(item,draft)
     row=next(r for r in reviews if all(r.get(k)==v for k,v in binding.items()))
@@ -72,40 +72,99 @@ def feedback(item,draft,now,reviews):
     return {**binding,"findings":findings}
 
 
-def reserve(state,now,run_id,rows,drafts,reviews,live=verify_live,recovery=None):
+def _diagnostic_line(stage, status, **fields):
+    # Structured Actions log, not an eligibility proof, ledger write or provider trace.
+    print(json.dumps({"diagnostic":"carousel-author-selection-v1","stage":stage,
+                      "status":status,**fields,"publish_allowed":False},ensure_ascii=False))
+
+
+def reserve(state,now,run_id,rows,drafts,reviews,live=verify_live,recovery=None,*,diagnostics=None):
     day=now.date().isoformat()
+    if diagnostics is not None:
+        diagnostics.update(day=day,prior_reservation_count=0,candidates=[])
     prior=[r for r in rows if r["day"]==day]
+    if diagnostics is not None:
+        diagnostics["prior_reservation_count"]=len(prior)
     retry=False
     if prior:
         # One expressly scoped recovery after an exact compiler failure; never a blind retry.
-        if len(prior)!=1 or not isinstance(recovery,dict) or recovery.get("day")!=day:return None
+        if len(prior)!=1 or not isinstance(recovery,dict) or recovery.get("day")!=day:
+            if diagnostics is not None: diagnostics["status"]="daily_reservation_exists"
+            return None
         old=prior[0]
-        if old.get("run_id")!=recovery.get("previous_run_id") or old.get("status")!="completed" or old.get("draft_count")!=0 or not old.get("rejected") or any(v.get("reason")!="carousel opening/closing" for v in old["rejected"]):return None
+        if old.get("run_id")!=recovery.get("previous_run_id") or old.get("status")!="completed" or old.get("draft_count")!=0 or not old.get("rejected") or any(v.get("reason")!="carousel opening/closing" for v in old["rejected"]):
+            if diagnostics is not None: diagnostics["status"]="daily_reservation_exists"
+            return None
         retry=True
+    reported={}
+    def report(p,code,*,live_checked=False):
+        if diagnostics is None:
+            return
+        ident,version=p.get("id"),p.get("version")
+        # Log public source identifiers and their exact version only. Never log source content,
+        # malformed/untrusted field values, provider error messages or credentials.
+        identity=(ident if isinstance(ident,str) and re.fullmatch(r"(?:camara:[0-9]{1,16}|civic:[a-z][a-z0-9_-]{0,48})",ident) else None,
+                  version if isinstance(version,str) and re.fullmatch(r"[0-9a-f]{14}",version) else None)
+        if code=="selected" or identity not in reported:
+            reported[identity]={"id":identity[0],"version":identity[1],"code":code,"live_checked":live_checked}
+
     published={(x["id"],x["version"]) for x in state.get("published",[])}
     selected=[]; feedback_by_id={}
-    pool=state.get("carousel_guided_backlog",[])+[p for p in state.get("pending",[]) if p.get("template_revision")!=REVISION]
+    backlog=state.get("carousel_guided_backlog",[])
+    pending=state.get("pending",[])
+    pool=backlog+[p for p in pending if p.get("template_revision")!=REVISION]
     tx=state.get("publishing") or {}
     held={(x.get("transaction",{}).get("id"),x.get("transaction",{}).get("version")) for x in state.get("publication_holds",[]) if x.get("resolution") is None}
     held.add((tx.get("id"),tx.get("version")))
+    if diagnostics is not None:
+        for p in pool:
+            if (p["id"],p["version"]) in held: report(p,"publication_in_progress_or_held")
     pool=[p for p in pool if (p["id"],p["version"]) not in held]
-    for p in sorted(pool,key=lambda p:(-len(p.get("summary","").split()),attempted(p,rows)) if retry else (attempted(p,rows),-len(p.get("summary","").split()))):
-        if attempted(p,rows)>=2:continue
-        if (p["id"],p["version"]) in published or validate_candidate(p) or not fresh_stage(p,now) or not sufficient_for_author(p):continue
-        if any(x["id"]==p["id"] for x in selected):continue
+    limit=2 if retry else 4
+    ordered=sorted(pool,key=lambda p:(-len(p.get("summary","").split()),attempted(p,rows)) if retry else (attempted(p,rows),-len(p.get("summary","").split())))
+    for i,p in enumerate(ordered):
+        if attempted(p,rows)>=2:
+            report(p,"source_attempt_limit");continue
+        if (p["id"],p["version"]) in published:
+            report(p,"already_published");continue
+        if validate_candidate(p):
+            report(p,"invalid_candidate");continue
+        if not fresh_stage(p,now):
+            report(p,"stale_or_future_stage");continue
+        if not sufficient_for_author(p):
+            report(p,"reference_only_summary");continue
+        if any(x["id"]==p["id"] for x in selected):
+            report(p,"document_already_selected");continue
         matching=[d for d in drafts if d.get("source_sha256")==sha(source(p))]
         note=None
         if matching:
             try:
-                note=feedback(p,matching[-1],now,reviews)
-                if note is None:continue
-            except (ValueError,KeyError,TypeError):continue
-        if not live(p):continue
-        selected.append(p)
+                verdict=assessment(p,matching[-1],now,reviews)
+                note=feedback(p,matching[-1],now,reviews,review_state=verdict)
+                if note is None:
+                    report(p,{"semantic_approved":"existing_draft_approved",
+                              "pending_independent_semantic_review":"existing_draft_awaiting_review",
+                              "invalid_independent_review":"existing_draft_review_invalid"
+                              }.get(verdict,"existing_draft_not_retryable"))
+                    continue
+            except (ValueError,KeyError,TypeError):
+                report(p,"existing_draft_review_invalid");continue
+        if not live(p):
+            report(p,"live_source_not_verified",live_checked=True);continue
+        selected.append(p);report(p,"selected",live_checked=True)
         if note is not None:feedback_by_id[p["id"]]=note
-        if len(selected)==(2 if retry else 4):break
+        if len(selected)==limit:
+            if diagnostics is not None:
+                for skipped in ordered[i+1:]: report(skipped,"not_evaluated_capacity")
+            break
+    if diagnostics is not None:
+        for p in pending:
+            if p.get("template_revision")==REVISION:report(p,"already_guided_queue")
+        diagnostics.update(status="selected" if selected else "no_eligible_source",
+                           candidates=list(reported.values()))
     if not selected:return None
     return {"day":day,"run_id":run_id,"model":FALLBACK_MODEL,"max_calls":1,"documents":[source(p) for p in selected],"items":selected,"status":"reserved","publish_allowed":False,**({"recovery_of":prior[0]["run_id"]} if retry else {}),**({"previous_rejections":feedback_by_id} if feedback_by_id else {})}
+
 def generate(job,key,call=request_model,*,capture_path=None,context_for=official_context):
     documents=[]; items=[]; contexts={}; unavailable=[]
     for p in job["items"]:
@@ -165,19 +224,25 @@ def main():
     p=argparse.ArgumentParser();p.add_argument("stage",choices=("reserve","produce"));a=p.parse_args();now=now_local()
     run_id=os.environ["GITHUB_RUN_ID"]
     policy=load("data/multiformat_experiment.json")
-    if not enabled(policy) or os.getenv("GITHUB_RUN_ATTEMPT","1")!="1":
-        print("Carousel author deferred: disabled policy or repeated workflow attempt.")
+    if not enabled(policy):
+        _diagnostic_line(a.stage,"policy_disabled")
+        return
+    if os.getenv("GITHUB_RUN_ATTEMPT","1")!="1":
+        _diagnostic_line(a.stage,"repeat_workflow_attempt")
         return
     key=os.getenv("FATOVIA_GEMINI_API_KEY","").strip()
     if not permitted(load("data/gemini_free_tier.json"),key,os.getenv("FREE_OVERRIDE","")):
-        print("Carousel author deferred: free-tier evidence not verified.")
+        _diagnostic_line(a.stage,"free_tier_unverified")
         return
     rows=load(JOBS)["jobs"] if JOBS.is_file() else []
     drafts=read(DRAFTS,"drafts");reviews=read(REVIEWS,"reviews")
     if a.stage=="reserve":
-        job=reserve(load("data/state.json"),now,run_id,rows,drafts,reviews,recovery=policy.get("autonomy_contract",{}).get("carousel_narrative",{}).get("one_time_recovery"))
-        if job:rows.append(job);save(JOBS,{"jobs":rows})
-        else:print("Carousel author deferred: daily reservation already recorded or no eligible verified source.")
+        report={}
+        job=reserve(load("data/state.json"),now,run_id,rows,drafts,reviews,recovery=policy.get("autonomy_contract",{}).get("carousel_narrative",{}).get("one_time_recovery"),diagnostics=report)
+        if job:
+            rows.append(job);save(JOBS,{"jobs":rows})
+            report["status"]="reserved"
+        _diagnostic_line("reserve",**report)
         return
     jobs=[r for r in rows if r["run_id"]==run_id and r["status"]=="reserved" and r["day"]==now.date().isoformat()]
     if len(jobs)!=1:return
