@@ -1170,6 +1170,368 @@
       "status": "candidate",
       "title": "Saneamento Básico em Áreas Rurais pelo FIIS",
       "topic": "infraestrutura"
+    },
+    {
+      "title": "Menopausa no trabalho: o que mudaria?",
+      "topic": "saude",
+      "reason": "Explica uma hipótese concreta de acompanhamento de saúde no expediente e a proteção da intimidade na proposta.",
+      "public_connection": "Explica uma hipótese concreta de acompanhamento de saúde no expediente e a proteção da intimidade na proposta.",
+      "scores": {
+        "reflection": 4,
+        "daily_life": 4,
+        "curiosity": 4,
+        "timeliness": 4,
+        "sharing": 3
+      },
+      "approach": "investigation",
+      "approach_reason": "Parte de uma consulta no expediente, distingue a proposta da legislação atual e encerra com uma dúvida sobre como seria a comprovação.",
+      "signals": {},
+      "beats": [
+        "Imagine conseguir uma consulta de acompanhamento da menopausa,",
+        "mas só no meio do expediente.",
+        "Como conciliar o atendimento e o trabalho sem perder parte do salário?",
+        "Um projeto apresentado à Câmara propõe mudar a CLT.",
+        "Se virar lei como está,",
+        "a empregada poderia se ausentar sem desconto no salário por até três dias a cada doze meses.",
+        "A proposta vale para consulta, exame ou acompanhamento do climatério ou da menopausa, com comprovação.",
+        "O projeto ainda não virou lei nem especifica qual documento bastaria como prova.",
+        "No trabalho, o projeto também manda preservar a intimidade e os dados de saúde.",
+        "Uma coisa é comprovar que houve atendimento.",
+        "Outra é expor detalhes da saúde de alguém.",
+        "Se essa regra avançar, qual seria uma forma justa de comprovar o atendimento e respeitar a privacidade de quem trabalha?"
+      ],
+      "questions": [],
+      "shot_kinds": [
+        "human_hook",
+        "context_detail",
+        "street",
+        "document",
+        "document_detail",
+        "mechanism",
+        "document",
+        "document_detail",
+        "mechanism_detail",
+        "tradeoff",
+        "people",
+        "reflection"
+      ],
+      "caption_context": "O Auxílio Menopausa é uma parte diferente da proposta. O texto dá prioridade às mulheres em situação de vulnerabilidade socioeconômica, com critérios a regulamentar.\n\nO projeto está na Câmara. Além de eventual transferência, o texto prevê outras formas de apoio e condiciona a concessão à disponibilidade orçamentária e financeira.\n\nQual critério deveria pesar mais para definir quem recebe prioridade nesse auxílio?",
+      "scene_intents": [
+        "Trabalhadora compara o agendamento da consulta com a escala no calendário, sem identificar ninguém. | unidade 1 do bloco 1",
+        "Trabalhadora compara o agendamento da consulta com a escala no calendário, sem identificar ninguém. | unidade 2 do bloco 1",
+        "Trabalhadora compara o agendamento da consulta com a escala no calendário, sem identificar ninguém. | unidade 3 do bloco 1",
+        "Calendário vertical destaca três dias de atendimento separados da escala de trabalho. | unidade 1 do bloco 2",
+        "Calendário vertical destaca três dias de atendimento separados da escala de trabalho. | unidade 2 do bloco 2",
+        "Calendário vertical destaca três dias de atendimento separados da escala de trabalho. | unidade 3 do bloco 2",
+        "Ícones de consulta e comprovante aparecem ao lado de uma proposta legislativa. | unidade 1 do bloco 3",
+        "Ícones de consulta e comprovante aparecem ao lado de uma proposta legislativa. | unidade 2 do bloco 3",
+        "Comprovante com dados sensíveis cobertos entra em uma pasta ao lado do calendário. | unidade 1 do bloco 4",
+        "Comprovante com dados sensíveis cobertos entra em uma pasta ao lado do calendário. | unidade 2 do bloco 4",
+        "Comprovante com dados sensíveis cobertos entra em uma pasta ao lado do calendário. | unidade 3 do bloco 4",
+        "Duas trabalhadoras conversam, com um calendário e símbolo de privacidade ao fundo. | unidade 1 do bloco 5"
+      ],
+      "beat_evidence": [
+        {
+          "line": 0,
+          "kind": "hypothetical",
+          "anchors": [
+            "de saúde. Art. 6º A Consolidação das Leis do Trabalho, aprovada pelo Decreto-Lei nº 5.452, de 1º de maio de 1943, passa a vigorar acrescida do seguinte art. 473-A: “Art. 473-A. A empregada poderá deixar de comparecer ao serviço, sem prejuízo do salário, por até 3 (três) dias a cada período de 12 (doze) meses, para realização de consulta, exame ou acompanhamento relacionado ao climatério ou à menopausa, mediante comprovação na forma estabelecida na legislação aplicável. Parágrafo único. A ausência prevista no caput não será considerada falta para quaisquer efeitos legais.” Art. 7º As medidas previstas nesta Lei deverão observar, no que couber, as normas de saúde e segurança do trabalho e as"
+          ]
+        },
+        {
+          "line": 1,
+          "kind": "hypothetical",
+          "anchors": [
+            "de saúde. Art. 6º A Consolidação das Leis do Trabalho, aprovada pelo Decreto-Lei nº 5.452, de 1º de maio de 1943, passa a vigorar acrescida do seguinte art. 473-A: “Art. 473-A. A empregada poderá deixar de comparecer ao serviço, sem prejuízo do salário, por até 3 (três) dias a cada período de 12 (doze) meses, para realização de consulta, exame ou acompanhamento relacionado ao climatério ou à menopausa, mediante comprovação na forma estabelecida na legislação aplicável. Parágrafo único. A ausência prevista no caput não será considerada falta para quaisquer efeitos legais.” Art. 7º As medidas previstas nesta Lei deverão observar, no que couber, as normas de saúde e segurança do trabalho e as"
+          ]
+        },
+        {
+          "line": 2,
+          "kind": "hypothetical",
+          "anchors": [
+            "de saúde. Art. 6º A Consolidação das Leis do Trabalho, aprovada pelo Decreto-Lei nº 5.452, de 1º de maio de 1943, passa a vigorar acrescida do seguinte art. 473-A: “Art. 473-A. A empregada poderá deixar de comparecer ao serviço, sem prejuízo do salário, por até 3 (três) dias a cada período de 12 (doze) meses, para realização de consulta, exame ou acompanhamento relacionado ao climatério ou à menopausa, mediante comprovação na forma estabelecida na legislação aplicável. Parágrafo único. A ausência prevista no caput não será considerada falta para quaisquer efeitos legais.” Art. 7º As medidas previstas nesta Lei deverão observar, no que couber, as normas de saúde e segurança do trabalho e as"
+          ]
+        },
+        {
+          "line": 3,
+          "kind": "documentary",
+          "anchors": [
+            "de saúde. Art. 6º A Consolidação das Leis do Trabalho, aprovada pelo Decreto-Lei nº 5.452, de 1º de maio de 1943, passa a vigorar acrescida do seguinte art. 473-A: “Art. 473-A. A empregada poderá deixar de comparecer ao serviço, sem prejuízo do salário, por até 3 (três) dias a cada período de 12 (doze) meses, para realização de consulta, exame ou acompanhamento relacionado ao climatério ou à menopausa, mediante comprovação na forma estabelecida na legislação aplicável. Parágrafo único. A ausência prevista no caput não será considerada falta para quaisquer efeitos legais.” Art. 7º As medidas previstas nesta Lei deverão observar, no que couber, as normas de saúde e segurança do trabalho e as"
+          ]
+        },
+        {
+          "line": 4,
+          "kind": "documentary",
+          "anchors": [
+            "de saúde. Art. 6º A Consolidação das Leis do Trabalho, aprovada pelo Decreto-Lei nº 5.452, de 1º de maio de 1943, passa a vigorar acrescida do seguinte art. 473-A: “Art. 473-A. A empregada poderá deixar de comparecer ao serviço, sem prejuízo do salário, por até 3 (três) dias a cada período de 12 (doze) meses, para realização de consulta, exame ou acompanhamento relacionado ao climatério ou à menopausa, mediante comprovação na forma estabelecida na legislação aplicável. Parágrafo único. A ausência prevista no caput não será considerada falta para quaisquer efeitos legais.” Art. 7º As medidas previstas nesta Lei deverão observar, no que couber, as normas de saúde e segurança do trabalho e as"
+          ]
+        },
+        {
+          "line": 5,
+          "kind": "documentary",
+          "anchors": [
+            "de saúde. Art. 6º A Consolidação das Leis do Trabalho, aprovada pelo Decreto-Lei nº 5.452, de 1º de maio de 1943, passa a vigorar acrescida do seguinte art. 473-A: “Art. 473-A. A empregada poderá deixar de comparecer ao serviço, sem prejuízo do salário, por até 3 (três) dias a cada período de 12 (doze) meses, para realização de consulta, exame ou acompanhamento relacionado ao climatério ou à menopausa, mediante comprovação na forma estabelecida na legislação aplicável. Parágrafo único. A ausência prevista no caput não será considerada falta para quaisquer efeitos legais.” Art. 7º As medidas previstas nesta Lei deverão observar, no que couber, as normas de saúde e segurança do trabalho e as"
+          ]
+        },
+        {
+          "line": 6,
+          "kind": "documentary",
+          "anchors": [
+            "de saúde. Art. 6º A Consolidação das Leis do Trabalho, aprovada pelo Decreto-Lei nº 5.452, de 1º de maio de 1943, passa a vigorar acrescida do seguinte art. 473-A: “Art. 473-A. A empregada poderá deixar de comparecer ao serviço, sem prejuízo do salário, por até 3 (três) dias a cada período de 12 (doze) meses, para realização de consulta, exame ou acompanhamento relacionado ao climatério ou à menopausa, mediante comprovação na forma estabelecida na legislação aplicável. Parágrafo único. A ausência prevista no caput não será considerada falta para quaisquer efeitos legais.” Art. 7º As medidas previstas nesta Lei deverão observar, no que couber, as normas de saúde e segurança do trabalho e as",
+            "à adoção, pelos empregadores, de medidas de apoio às trabalhadoras no climatério e na menopausa, observada a legislação orçamentária, tributária e fiscal aplicável. Art. 12. A implementação das medidas previstas nesta Lei poderá ocorrer de forma escalonada, observados critérios de disponibilidade orçamentária, capacidade administrativa e prioridade às mulheres em situação de maior vulnerabilidade. Art. 13. O Poder Executivo regulamentará, no que couber, esta Lei. Art. 14. Esta Lei entra em vigor após decorridos cento e oitenta dias de sua publicação."
+          ]
+        },
+        {
+          "line": 7,
+          "kind": "documentary",
+          "anchors": [
+            "de saúde. Art. 6º A Consolidação das Leis do Trabalho, aprovada pelo Decreto-Lei nº 5.452, de 1º de maio de 1943, passa a vigorar acrescida do seguinte art. 473-A: “Art. 473-A. A empregada poderá deixar de comparecer ao serviço, sem prejuízo do salário, por até 3 (três) dias a cada período de 12 (doze) meses, para realização de consulta, exame ou acompanhamento relacionado ao climatério ou à menopausa, mediante comprovação na forma estabelecida na legislação aplicável. Parágrafo único. A ausência prevista no caput não será considerada falta para quaisquer efeitos legais.” Art. 7º As medidas previstas nesta Lei deverão observar, no que couber, as normas de saúde e segurança do trabalho e as",
+            "à adoção, pelos empregadores, de medidas de apoio às trabalhadoras no climatério e na menopausa, observada a legislação orçamentária, tributária e fiscal aplicável. Art. 12. A implementação das medidas previstas nesta Lei poderá ocorrer de forma escalonada, observados critérios de disponibilidade orçamentária, capacidade administrativa e prioridade às mulheres em situação de maior vulnerabilidade. Art. 13. O Poder Executivo regulamentará, no que couber, esta Lei. Art. 14. Esta Lei entra em vigor após decorridos cento e oitenta dias de sua publicação."
+          ]
+        },
+        {
+          "line": 8,
+          "kind": "interpretation",
+          "anchors": [
+            "de saúde. Art. 6º A Consolidação das Leis do Trabalho, aprovada pelo Decreto-Lei nº 5.452, de 1º de maio de 1943, passa a vigorar acrescida do seguinte art. 473-A: “Art. 473-A. A empregada poderá deixar de comparecer ao serviço, sem prejuízo do salário, por até 3 (três) dias a cada período de 12 (doze) meses, para realização de consulta, exame ou acompanhamento relacionado ao climatério ou à menopausa, mediante comprovação na forma estabelecida na legislação aplicável. Parágrafo único. A ausência prevista no caput não será considerada falta para quaisquer efeitos legais.” Art. 7º As medidas previstas nesta Lei deverão observar, no que couber, as normas de saúde e segurança do trabalho e as",
+            "segurança do trabalho e as disposições relativas à proteção da saúde da trabalhadora. Parágrafo único. A adoção de medidas de apoio no ambiente de trabalho deverá observar os princípios da não discriminação, da preservação da intimidade e da proteção dos dados pessoais relativos à saúde. Art. 8º A Lei nº 9.656, de 3 de junho de 1998, passa a vigorar acrescida do seguinte art. 10-A: “Art. 10-A. A Agência Nacional de Saúde Suplementar – ANS, no exercício de suas competências legais, considerará as necessidades de atenção à saúde relacionadas ao climatério e à menopausa nos processos de avaliação e atualização do Rol de Procedimentos e Eventos em Saúde, observados os critérios técnicos,"
+          ]
+        },
+        {
+          "line": 9,
+          "kind": "interpretation",
+          "anchors": [
+            "de saúde. Art. 6º A Consolidação das Leis do Trabalho, aprovada pelo Decreto-Lei nº 5.452, de 1º de maio de 1943, passa a vigorar acrescida do seguinte art. 473-A: “Art. 473-A. A empregada poderá deixar de comparecer ao serviço, sem prejuízo do salário, por até 3 (três) dias a cada período de 12 (doze) meses, para realização de consulta, exame ou acompanhamento relacionado ao climatério ou à menopausa, mediante comprovação na forma estabelecida na legislação aplicável. Parágrafo único. A ausência prevista no caput não será considerada falta para quaisquer efeitos legais.” Art. 7º As medidas previstas nesta Lei deverão observar, no que couber, as normas de saúde e segurança do trabalho e as",
+            "segurança do trabalho e as disposições relativas à proteção da saúde da trabalhadora. Parágrafo único. A adoção de medidas de apoio no ambiente de trabalho deverá observar os princípios da não discriminação, da preservação da intimidade e da proteção dos dados pessoais relativos à saúde. Art. 8º A Lei nº 9.656, de 3 de junho de 1998, passa a vigorar acrescida do seguinte art. 10-A: “Art. 10-A. A Agência Nacional de Saúde Suplementar – ANS, no exercício de suas competências legais, considerará as necessidades de atenção à saúde relacionadas ao climatério e à menopausa nos processos de avaliação e atualização do Rol de Procedimentos e Eventos em Saúde, observados os critérios técnicos,"
+          ]
+        },
+        {
+          "line": 10,
+          "kind": "interpretation",
+          "anchors": [
+            "de saúde. Art. 6º A Consolidação das Leis do Trabalho, aprovada pelo Decreto-Lei nº 5.452, de 1º de maio de 1943, passa a vigorar acrescida do seguinte art. 473-A: “Art. 473-A. A empregada poderá deixar de comparecer ao serviço, sem prejuízo do salário, por até 3 (três) dias a cada período de 12 (doze) meses, para realização de consulta, exame ou acompanhamento relacionado ao climatério ou à menopausa, mediante comprovação na forma estabelecida na legislação aplicável. Parágrafo único. A ausência prevista no caput não será considerada falta para quaisquer efeitos legais.” Art. 7º As medidas previstas nesta Lei deverão observar, no que couber, as normas de saúde e segurança do trabalho e as",
+            "segurança do trabalho e as disposições relativas à proteção da saúde da trabalhadora. Parágrafo único. A adoção de medidas de apoio no ambiente de trabalho deverá observar os princípios da não discriminação, da preservação da intimidade e da proteção dos dados pessoais relativos à saúde. Art. 8º A Lei nº 9.656, de 3 de junho de 1998, passa a vigorar acrescida do seguinte art. 10-A: “Art. 10-A. A Agência Nacional de Saúde Suplementar – ANS, no exercício de suas competências legais, considerará as necessidades de atenção à saúde relacionadas ao climatério e à menopausa nos processos de avaliação e atualização do Rol de Procedimentos e Eventos em Saúde, observados os critérios técnicos,"
+          ]
+        },
+        {
+          "line": 11,
+          "kind": "interpretation",
+          "anchors": [
+            "segurança do trabalho e as disposições relativas à proteção da saúde da trabalhadora. Parágrafo único. A adoção de medidas de apoio no ambiente de trabalho deverá observar os princípios da não discriminação, da preservação da intimidade e da proteção dos dados pessoais relativos à saúde. Art. 8º A Lei nº 9.656, de 3 de junho de 1998, passa a vigorar acrescida do seguinte art. 10-A: “Art. 10-A. A Agência Nacional de Saúde Suplementar – ANS, no exercício de suas competências legais, considerará as necessidades de atenção à saúde relacionadas ao climatério e à menopausa nos processos de avaliação e atualização do Rol de Procedimentos e Eventos em Saúde, observados os critérios técnicos,"
+          ]
+        }
+      ],
+      "guided": {
+        "revision": "guided-narrative-v1",
+        "perspective_policy": "contextual-counterpoint-v1",
+        "evidence_scheme": "numbered-source-spans-v1",
+        "matrix": "investigation",
+        "blocks": [
+          {
+            "role": "context",
+            "kind": "hypothetical",
+            "text": "Imagine conseguir uma consulta de acompanhamento da menopausa, mas só no meio do expediente. Como conciliar o atendimento e o trabalho sem perder parte do salário?",
+            "evidence_ids": [
+              "D5"
+            ],
+            "visual": "Trabalhadora compara o agendamento da consulta com a escala no calendário, sem identificar ninguém.",
+            "anchors": [
+              "de saúde. Art. 6º A Consolidação das Leis do Trabalho, aprovada pelo Decreto-Lei nº 5.452, de 1º de maio de 1943, passa a vigorar acrescida do seguinte art. 473-A: “Art. 473-A. A empregada poderá deixar de comparecer ao serviço, sem prejuízo do salário, por até 3 (três) dias a cada período de 12 (doze) meses, para realização de consulta, exame ou acompanhamento relacionado ao climatério ou à menopausa, mediante comprovação na forma estabelecida na legislação aplicável. Parágrafo único. A ausência prevista no caput não será considerada falta para quaisquer efeitos legais.” Art. 7º As medidas previstas nesta Lei deverão observar, no que couber, as normas de saúde e segurança do trabalho e as"
+            ]
+          },
+          {
+            "role": "mechanism",
+            "kind": "documentary",
+            "text": "Um projeto apresentado à Câmara propõe mudar a CLT. Se virar lei como está, a empregada poderia se ausentar sem desconto no salário por até três dias a cada doze meses.",
+            "evidence_ids": [
+              "D5"
+            ],
+            "visual": "Calendário vertical destaca três dias de atendimento separados da escala de trabalho.",
+            "anchors": [
+              "de saúde. Art. 6º A Consolidação das Leis do Trabalho, aprovada pelo Decreto-Lei nº 5.452, de 1º de maio de 1943, passa a vigorar acrescida do seguinte art. 473-A: “Art. 473-A. A empregada poderá deixar de comparecer ao serviço, sem prejuízo do salário, por até 3 (três) dias a cada período de 12 (doze) meses, para realização de consulta, exame ou acompanhamento relacionado ao climatério ou à menopausa, mediante comprovação na forma estabelecida na legislação aplicável. Parágrafo único. A ausência prevista no caput não será considerada falta para quaisquer efeitos legais.” Art. 7º As medidas previstas nesta Lei deverão observar, no que couber, as normas de saúde e segurança do trabalho e as"
+            ]
+          },
+          {
+            "role": "mechanism",
+            "kind": "documentary",
+            "text": "A proposta vale para consulta, exame ou acompanhamento do climatério ou da menopausa, com comprovação. O projeto ainda não virou lei nem especifica qual documento bastaria como prova.",
+            "evidence_ids": [
+              "D5",
+              "D8"
+            ],
+            "visual": "Ícones de consulta e comprovante aparecem ao lado de uma proposta legislativa.",
+            "anchors": [
+              "de saúde. Art. 6º A Consolidação das Leis do Trabalho, aprovada pelo Decreto-Lei nº 5.452, de 1º de maio de 1943, passa a vigorar acrescida do seguinte art. 473-A: “Art. 473-A. A empregada poderá deixar de comparecer ao serviço, sem prejuízo do salário, por até 3 (três) dias a cada período de 12 (doze) meses, para realização de consulta, exame ou acompanhamento relacionado ao climatério ou à menopausa, mediante comprovação na forma estabelecida na legislação aplicável. Parágrafo único. A ausência prevista no caput não será considerada falta para quaisquer efeitos legais.” Art. 7º As medidas previstas nesta Lei deverão observar, no que couber, as normas de saúde e segurança do trabalho e as",
+              "à adoção, pelos empregadores, de medidas de apoio às trabalhadoras no climatério e na menopausa, observada a legislação orçamentária, tributária e fiscal aplicável. Art. 12. A implementação das medidas previstas nesta Lei poderá ocorrer de forma escalonada, observados critérios de disponibilidade orçamentária, capacidade administrativa e prioridade às mulheres em situação de maior vulnerabilidade. Art. 13. O Poder Executivo regulamentará, no que couber, esta Lei. Art. 14. Esta Lei entra em vigor após decorridos cento e oitenta dias de sua publicação."
+            ]
+          },
+          {
+            "role": "consequence",
+            "kind": "interpretation",
+            "text": "No trabalho, o projeto também manda preservar a intimidade e os dados de saúde. Uma coisa é comprovar que houve atendimento. Outra é expor detalhes da saúde de alguém.",
+            "evidence_ids": [
+              "D5",
+              "D6"
+            ],
+            "visual": "Comprovante com dados sensíveis cobertos entra em uma pasta ao lado do calendário.",
+            "anchors": [
+              "de saúde. Art. 6º A Consolidação das Leis do Trabalho, aprovada pelo Decreto-Lei nº 5.452, de 1º de maio de 1943, passa a vigorar acrescida do seguinte art. 473-A: “Art. 473-A. A empregada poderá deixar de comparecer ao serviço, sem prejuízo do salário, por até 3 (três) dias a cada período de 12 (doze) meses, para realização de consulta, exame ou acompanhamento relacionado ao climatério ou à menopausa, mediante comprovação na forma estabelecida na legislação aplicável. Parágrafo único. A ausência prevista no caput não será considerada falta para quaisquer efeitos legais.” Art. 7º As medidas previstas nesta Lei deverão observar, no que couber, as normas de saúde e segurança do trabalho e as",
+              "segurança do trabalho e as disposições relativas à proteção da saúde da trabalhadora. Parágrafo único. A adoção de medidas de apoio no ambiente de trabalho deverá observar os princípios da não discriminação, da preservação da intimidade e da proteção dos dados pessoais relativos à saúde. Art. 8º A Lei nº 9.656, de 3 de junho de 1998, passa a vigorar acrescida do seguinte art. 10-A: “Art. 10-A. A Agência Nacional de Saúde Suplementar – ANS, no exercício de suas competências legais, considerará as necessidades de atenção à saúde relacionadas ao climatério e à menopausa nos processos de avaliação e atualização do Rol de Procedimentos e Eventos em Saúde, observados os critérios técnicos,"
+            ]
+          },
+          {
+            "role": "reflection",
+            "kind": "interpretation",
+            "text": "Se essa regra avançar, qual seria uma forma justa de comprovar o atendimento e respeitar a privacidade de quem trabalha?",
+            "evidence_ids": [
+              "D6"
+            ],
+            "visual": "Duas trabalhadoras conversam, com um calendário e símbolo de privacidade ao fundo.",
+            "anchors": [
+              "segurança do trabalho e as disposições relativas à proteção da saúde da trabalhadora. Parágrafo único. A adoção de medidas de apoio no ambiente de trabalho deverá observar os princípios da não discriminação, da preservação da intimidade e da proteção dos dados pessoais relativos à saúde. Art. 8º A Lei nº 9.656, de 3 de junho de 1998, passa a vigorar acrescida do seguinte art. 10-A: “Art. 10-A. A Agência Nacional de Saúde Suplementar – ANS, no exercício de suas competências legais, considerará as necessidades de atenção à saúde relacionadas ao climatério e à menopausa nos processos de avaliação e atualização do Rol de Procedimentos e Eventos em Saúde, observados os critérios técnicos,"
+            ]
+          }
+        ],
+        "counterpoint": {
+          "status": "not_applicable",
+          "reason": "O recorte explica o mecanismo e a questão de privacidade sem atribuir posições a grupos não documentados.",
+          "views": []
+        },
+        "line_to_block": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          2,
+          2,
+          3,
+          3,
+          3,
+          4
+        ],
+        "score_origin": "mechanical_routing_not_approval"
+      },
+      "caption_evidence": [
+        "D2",
+        "D3",
+        "D4",
+        "S1"
+      ],
+      "id": "camara-2662614",
+      "status": "candidate",
+      "checked_at": "2026-12-08T12:00:29.937364+00:00",
+      "manuscript_origin": "adaptive-contextual-v1",
+      "author": "dot_assisted_editorial",
+      "art_profile": "generic_documentary",
+      "creative_override": true,
+      "caption_revision": "reel-social-caption-v1",
+      "sources": [
+        {
+          "name": "Câmara dos Deputados",
+          "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662614",
+          "anchors": [
+            "de saúde. Art. 6º A Consolidação das Leis do Trabalho, aprovada pelo Decreto-Lei nº 5.452, de 1º de maio de 1943, passa a vigorar acrescida do seguinte art. 473-A: “Art. 473-A. A empregada poderá deixar de comparecer ao serviço, sem prejuízo do salário, por até 3 (três) dias a cada período de 12 (doze) meses, para realização de consulta, exame ou acompanhamento relacionado ao climatério ou à menopausa, mediante comprovação na forma estabelecida na legislação aplicável. Parágrafo único. A ausência prevista no caput não será considerada falta para quaisquer efeitos legais.” Art. 7º As medidas previstas nesta Lei deverão observar, no que couber, as normas de saúde e segurança do trabalho e as",
+            "à adoção, pelos empregadores, de medidas de apoio às trabalhadoras no climatério e na menopausa, observada a legislação orçamentária, tributária e fiscal aplicável. Art. 12. A implementação das medidas previstas nesta Lei poderá ocorrer de forma escalonada, observados critérios de disponibilidade orçamentária, capacidade administrativa e prioridade às mulheres em situação de maior vulnerabilidade. Art. 13. O Poder Executivo regulamentará, no que couber, esta Lei. Art. 14. Esta Lei entra em vigor após decorridos cento e oitenta dias de sua publicação.",
+            "segurança do trabalho e as disposições relativas à proteção da saúde da trabalhadora. Parágrafo único. A adoção de medidas de apoio no ambiente de trabalho deverá observar os princípios da não discriminação, da preservação da intimidade e da proteção dos dados pessoais relativos à saúde. Art. 8º A Lei nº 9.656, de 3 de junho de 1998, passa a vigorar acrescida do seguinte art. 10-A: “Art. 10-A. A Agência Nacional de Saúde Suplementar – ANS, no exercício de suas competências legais, considerará as necessidades de atenção à saúde relacionadas ao climatério e à menopausa nos processos de avaliação e atualização do Rol de Procedimentos e Eventos em Saúde, observados os critérios técnicos,"
+          ],
+          "document": {
+            "id": "camara:2662614",
+            "version": "e216ef37952a41",
+            "title": "PL 6150/2026",
+            "summary": "Institui o Auxílio Menopausa e estabelece medidas de apoio às mulheres no climatério e na menopausa, e altera a Consolidação das Leis do Trabalho e a Lei nº 9.656, de 3 de junho de 1998.",
+            "summary_hash": "b8353a7f7f6c7c",
+            "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662614",
+            "public_url": "https://www.camara.leg.br/propostas-legislativas/2662614",
+            "source_name": "Câmara dos Deputados",
+            "stage": "Apresentação de Proposição",
+            "stage_date": "2026-12-07",
+            "topics": [
+              "ambiente"
+            ],
+            "status": "discovered",
+            "source_context": {
+              "revision": "camara-operative-text-v1",
+              "id": "camara:2662614",
+              "version": "e216ef37952a41",
+              "url": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211278",
+              "pdf_sha256": "44014ec7909e639923b4203057ed5836a99853998ba9b69eb94dc0f6839ac05a",
+              "excerpts": [
+                "Art. 1º Esta Lei institui o Auxílio Menopausa e estabelece medidas destinadas a promover condições adequadas de apoio às mulheres no período do climatério e da menopausa, especialmente quanto ao acesso a cuidados de saúde, à permanência no trabalho e à conciliação entre vida profissional e necessidades relacionadas à saúde. Art. 2º Para os fins desta Lei, considera-se: I – climatério: período de transição entre a fase reprodutiva e a não reprodutiva da mulher, caracterizado por alterações fisiológicas e hormonais que podem ocorrer antes, durante e após a menopausa; II – menopausa: marco clínico caracterizado pela cessação permanente da menstruação, reconhecido após doze meses consecutivos de",
+                "após doze meses consecutivos de amenorreia, quando não houver outra causa fisiológica ou patológica; III – Auxílio Menopausa: benefício ou medida de apoio destinada a contribuir para o custeio de despesas relacionadas às necessidades decorrentes do climatério e da menopausa, na forma estabelecida nesta Lei e em regulamento. Art. 3º O Auxílio Menopausa será destinado prioritariamente às mulheres em situação de vulnerabilidade socioeconômica, observados os critérios estabelecidos em regulamento. § 1º A concessão do benefício observará critérios objetivos de elegibilidade, inclusive de renda e de composição familiar, quando cabíveis. § 2º A regulamentação poderá estabelecer critérios de",
+                "regulamentação poderá estabelecer critérios de priorização para situações de maior vulnerabilidade social ou de maior impacto das condições relacionadas ao climatério e à menopausa sobre a vida profissional e familiar. Art. 4º O Auxílio Menopausa poderá ser concedido mediante: I – transferência de recursos, nos casos e condições definidos em lei e regulamento; II – disponibilização ou custeio de benefícios destinados à aquisição de bens ou serviços relacionados às necessidades decorrentes do climatério e da menopausa; ou III – outras modalidades de apoio compatíveis com a finalidade desta Lei. Parágrafo único. A concessão do benefício observará a disponibilidade orçamentária e financeira e",
+                "disponibilidade orçamentária e financeira e os critérios estabelecidos na legislação aplicável. Art. 5º O Auxílio Menopausa, quando concedido pelo empregador, poderá consistir em benefício destinado ao custeio, total ou parcial, de despesas relacionadas às necessidades decorrentes do climatério e da menopausa, observado o disposto na legislação trabalhista e tributária. § 1º O benefício previsto no caput não terá natureza salarial quando concedido nas condições estabelecidas no art. 458, § 2º, da Consolidação das Leis do Trabalho. § 2º A concessão do benefício pelo empregador não poderá implicar discriminação ou prejuízo à trabalhadora em razão de sua condição de saúde. Art. 6º A",
+                "de saúde. Art. 6º A Consolidação das Leis do Trabalho, aprovada pelo Decreto-Lei nº 5.452, de 1º de maio de 1943, passa a vigorar acrescida do seguinte art. 473-A: “Art. 473-A. A empregada poderá deixar de comparecer ao serviço, sem prejuízo do salário, por até 3 (três) dias a cada período de 12 (doze) meses, para realização de consulta, exame ou acompanhamento relacionado ao climatério ou à menopausa, mediante comprovação na forma estabelecida na legislação aplicável. Parágrafo único. A ausência prevista no caput não será considerada falta para quaisquer efeitos legais.” Art. 7º As medidas previstas nesta Lei deverão observar, no que couber, as normas de saúde e segurança do trabalho e as",
+                "segurança do trabalho e as disposições relativas à proteção da saúde da trabalhadora. Parágrafo único. A adoção de medidas de apoio no ambiente de trabalho deverá observar os princípios da não discriminação, da preservação da intimidade e da proteção dos dados pessoais relativos à saúde. Art. 8º A Lei nº 9.656, de 3 de junho de 1998, passa a vigorar acrescida do seguinte art. 10-A: “Art. 10-A. A Agência Nacional de Saúde Suplementar – ANS, no exercício de suas competências legais, considerará as necessidades de atenção à saúde relacionadas ao climatério e à menopausa nos processos de avaliação e atualização do Rol de Procedimentos e Eventos em Saúde, observados os critérios técnicos,",
+                "Saúde, observados os critérios técnicos, científicos e regulatórios aplicáveis.” Art. 9º A União poderá promover ações de informação e conscientização destinadas a empregadores e trabalhadoras sobre o climatério e a menopausa, especialmente quanto à prevenção de discriminação, à preservação da saúde e à conciliação entre as necessidades de saúde e as atividades profissionais. Art. 10. A implementação das medidas que impliquem aumento de despesa pública observará a legislação orçamentária e financeira aplicável e será precedida, quando exigível, da estimativa do impacto orçamentário e financeiro. Art. 11. A União poderá instituir mecanismos de incentivo à adoção, pelos empregadores, de",
+                "à adoção, pelos empregadores, de medidas de apoio às trabalhadoras no climatério e na menopausa, observada a legislação orçamentária, tributária e fiscal aplicável. Art. 12. A implementação das medidas previstas nesta Lei poderá ocorrer de forma escalonada, observados critérios de disponibilidade orçamentária, capacidade administrativa e prioridade às mulheres em situação de maior vulnerabilidade. Art. 13. O Poder Executivo regulamentará, no que couber, esta Lei. Art. 14. Esta Lei entra em vigor após decorridos cento e oitenta dias de sua publicação."
+              ],
+              "sha256": "ba33d27d991bb88431ffb06f9682ea6b2ecd0c84c71d2f3912dec43def6b11be"
+            }
+          }
+        }
+      ],
+      "claim_sources": [
+        {
+          "lines": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "sources": [
+            "Câmara dos Deputados"
+          ]
+        }
+      ],
+      "research_support": {
+        "document": {
+          "id": "camara:2662614",
+          "version": "e216ef37952a41",
+          "title": "PL 6150/2026",
+          "summary": "Institui o Auxílio Menopausa e estabelece medidas de apoio às mulheres no climatério e na menopausa, e altera a Consolidação das Leis do Trabalho e a Lei nº 9.656, de 3 de junho de 1998.",
+          "summary_hash": "b8353a7f7f6c7c",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662614",
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2662614",
+          "source_name": "Câmara dos Deputados",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-07",
+          "topics": [
+            "ambiente"
+          ],
+          "status": "discovered",
+          "source_context": {
+            "revision": "camara-operative-text-v1",
+            "id": "camara:2662614",
+            "version": "e216ef37952a41",
+            "url": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211278",
+            "pdf_sha256": "44014ec7909e639923b4203057ed5836a99853998ba9b69eb94dc0f6839ac05a",
+            "excerpts": [
+              "Art. 1º Esta Lei institui o Auxílio Menopausa e estabelece medidas destinadas a promover condições adequadas de apoio às mulheres no período do climatério e da menopausa, especialmente quanto ao acesso a cuidados de saúde, à permanência no trabalho e à conciliação entre vida profissional e necessidades relacionadas à saúde. Art. 2º Para os fins desta Lei, considera-se: I – climatério: período de transição entre a fase reprodutiva e a não reprodutiva da mulher, caracterizado por alterações fisiológicas e hormonais que podem ocorrer antes, durante e após a menopausa; II – menopausa: marco clínico caracterizado pela cessação permanente da menstruação, reconhecido após doze meses consecutivos de",
+              "após doze meses consecutivos de amenorreia, quando não houver outra causa fisiológica ou patológica; III – Auxílio Menopausa: benefício ou medida de apoio destinada a contribuir para o custeio de despesas relacionadas às necessidades decorrentes do climatério e da menopausa, na forma estabelecida nesta Lei e em regulamento. Art. 3º O Auxílio Menopausa será destinado prioritariamente às mulheres em situação de vulnerabilidade socioeconômica, observados os critérios estabelecidos em regulamento. § 1º A concessão do benefício observará critérios objetivos de elegibilidade, inclusive de renda e de composição familiar, quando cabíveis. § 2º A regulamentação poderá estabelecer critérios de",
+              "regulamentação poderá estabelecer critérios de priorização para situações de maior vulnerabilidade social ou de maior impacto das condições relacionadas ao climatério e à menopausa sobre a vida profissional e familiar. Art. 4º O Auxílio Menopausa poderá ser concedido mediante: I – transferência de recursos, nos casos e condições definidos em lei e regulamento; II – disponibilização ou custeio de benefícios destinados à aquisição de bens ou serviços relacionados às necessidades decorrentes do climatério e da menopausa; ou III – outras modalidades de apoio compatíveis com a finalidade desta Lei. Parágrafo único. A concessão do benefício observará a disponibilidade orçamentária e financeira e",
+              "disponibilidade orçamentária e financeira e os critérios estabelecidos na legislação aplicável. Art. 5º O Auxílio Menopausa, quando concedido pelo empregador, poderá consistir em benefício destinado ao custeio, total ou parcial, de despesas relacionadas às necessidades decorrentes do climatério e da menopausa, observado o disposto na legislação trabalhista e tributária. § 1º O benefício previsto no caput não terá natureza salarial quando concedido nas condições estabelecidas no art. 458, § 2º, da Consolidação das Leis do Trabalho. § 2º A concessão do benefício pelo empregador não poderá implicar discriminação ou prejuízo à trabalhadora em razão de sua condição de saúde. Art. 6º A",
+              "de saúde. Art. 6º A Consolidação das Leis do Trabalho, aprovada pelo Decreto-Lei nº 5.452, de 1º de maio de 1943, passa a vigorar acrescida do seguinte art. 473-A: “Art. 473-A. A empregada poderá deixar de comparecer ao serviço, sem prejuízo do salário, por até 3 (três) dias a cada período de 12 (doze) meses, para realização de consulta, exame ou acompanhamento relacionado ao climatério ou à menopausa, mediante comprovação na forma estabelecida na legislação aplicável. Parágrafo único. A ausência prevista no caput não será considerada falta para quaisquer efeitos legais.” Art. 7º As medidas previstas nesta Lei deverão observar, no que couber, as normas de saúde e segurança do trabalho e as",
+              "segurança do trabalho e as disposições relativas à proteção da saúde da trabalhadora. Parágrafo único. A adoção de medidas de apoio no ambiente de trabalho deverá observar os princípios da não discriminação, da preservação da intimidade e da proteção dos dados pessoais relativos à saúde. Art. 8º A Lei nº 9.656, de 3 de junho de 1998, passa a vigorar acrescida do seguinte art. 10-A: “Art. 10-A. A Agência Nacional de Saúde Suplementar – ANS, no exercício de suas competências legais, considerará as necessidades de atenção à saúde relacionadas ao climatério e à menopausa nos processos de avaliação e atualização do Rol de Procedimentos e Eventos em Saúde, observados os critérios técnicos,",
+              "Saúde, observados os critérios técnicos, científicos e regulatórios aplicáveis.” Art. 9º A União poderá promover ações de informação e conscientização destinadas a empregadores e trabalhadoras sobre o climatério e a menopausa, especialmente quanto à prevenção de discriminação, à preservação da saúde e à conciliação entre as necessidades de saúde e as atividades profissionais. Art. 10. A implementação das medidas que impliquem aumento de despesa pública observará a legislação orçamentária e financeira aplicável e será precedida, quando exigível, da estimativa do impacto orçamentário e financeiro. Art. 11. A União poderá instituir mecanismos de incentivo à adoção, pelos empregadores, de",
+              "à adoção, pelos empregadores, de medidas de apoio às trabalhadoras no climatério e na menopausa, observada a legislação orçamentária, tributária e fiscal aplicável. Art. 12. A implementação das medidas previstas nesta Lei poderá ocorrer de forma escalonada, observados critérios de disponibilidade orçamentária, capacidade administrativa e prioridade às mulheres em situação de maior vulnerabilidade. Art. 13. O Poder Executivo regulamentará, no que couber, esta Lei. Art. 14. Esta Lei entra em vigor após decorridos cento e oitenta dias de sua publicação."
+            ],
+            "sha256": "ba33d27d991bb88431ffb06f9682ea6b2ecd0c84c71d2f3912dec43def6b11be"
+          }
+        },
+        "scope": "official_abstract_status_and_versioned_operative_excerpts",
+        "author_model": "gemini-3.5-flash-lite",
+        "editorial_assistance": {
+          "mode": "owner_authorized_same_day_diagnostic",
+          "provider_calls": 0
+        }
+      }
     }
   ],
   "manual_handoffs": [

@@ -710,6 +710,71 @@
         "full_text_sha256": "42f27e215ac8f07587901b52354eaa41f102d13a78f57078f9b0b4332e6b85c4",
         "note": "Adjudicação assistida da nova redação; reutiliza o PDF oficial exato conferido na revisão anterior. A reserva de recuperação desta fonte já foi usada."
       }
+    },
+    {
+      "plan_sha256": "0b1a283049a5f8c25b70e8d666e231c7004e396b94c734405ce89afd684a77f0",
+      "id": "reel:editorial-camara-2662614",
+      "version": "1a9c4cfce5ed17",
+      "script_sha256": "c139fb7e9259138b3478d41ea7201a3ecd823968fd09d59045e7e70e46ed31c6",
+      "caption_sha256": "8aa16161bf8a7a0bbe69fc9b54789189c46b681327f24d8e9ae9d5e3d76a7efc",
+      "source_sha256": "735c95b9244830edc31024264415cd112c2cdaf90f2b0f54de01e985279846f2",
+      "reviewer": "fatovia_supervisor",
+      "revision": "semantic-review-contract-v1",
+      "scope": "independent_pre_render",
+      "checked_at": "2026-12-08T12:01:06.508537+00:00",
+      "decision": "approved",
+      "publish_allowed": false,
+      "criteria": {
+        "factual_accuracy": {
+          "decision": "approved",
+          "quote": "sem desconto no salário por até três dias a cada doze meses.",
+          "reason": "O art. 6º, ao propor incluir o art. 473-A na CLT, condiciona a ausência sem prejuízo do salário a atendimento de climatério ou menopausa, comprovação e teto de três dias por período de doze meses; o roteiro não promete vigor imediato."
+        },
+        "neutrality": {
+          "decision": "approved",
+          "quote": "Imagine conseguir uma consulta de acompanhamento da menopausa,",
+          "reason": "O roteiro abre com uma situação expressamente hipotética. Não presume prevalência, atribui posições não documentadas, promete resultado médico ou apresenta a aprovação como consumada."
+        },
+        "specific_explanation": {
+          "decision": "approved",
+          "quote": "A proposta vale para consulta, exame ou acompanhamento do climatério ou da menopausa, com comprovação.",
+          "reason": "O art. 6º delimita os tipos de atendimento e exige comprovação nos termos da legislação aplicável. A narração não inventa atestado ou outra forma documental obrigatória definida no próprio projeto."
+        },
+        "narrative_quality": {
+          "decision": "approved",
+          "quote": "Outra é expor detalhes da saúde de alguém.",
+          "reason": "A situação inicial da consulta no expediente é retomada com a regra de ausência e depois com o dilema distinto da forma de comprovação, sem repetição do mesmo efeito jurídico."
+        },
+        "balanced_questions": {
+          "decision": "approved",
+          "quote": "qual seria uma forma justa de comprovar o atendimento e respeitar a privacidade de quem trabalha?",
+          "reason": "A pergunta parte da comprovação prevista no art. 6º e da proteção de intimidade e dados de saúde no art. 7º, sem sugerir que a confirmação necessariamente revela diagnóstico ou que uma resposta já foi imposta."
+        },
+        "source_context": {
+          "decision": "approved",
+          "quote": "O projeto ainda não virou lei nem especifica qual documento bastaria como prova.",
+          "reason": "O cadastro oficial registra Apresentação de Proposição em 7 de dezembro de 2026. O roteiro e a legenda falam de projeto e não tratam a medida proposta como direito vigente."
+        },
+        "contextual_counterpoint": {
+          "decision": "approved",
+          "quote": "Uma coisa é comprovar que houve atendimento.",
+          "reason": "O recorte não precisa imputar posições a trabalhadores ou empregadores. A distinção entre uma comprovação de atendimento e o acesso a dados de saúde é contextualizada pelos arts. 6º e 7º.",
+          "applicability": "not_applicable",
+          "perspectives_checked": []
+        },
+        "social_caption": {
+          "decision": "approved",
+          "quote": "o texto prevê outras formas de apoio e condiciona a concessão à disponibilidade orçamentária e financeira.",
+          "reason": "A legenda complementa a focada ausência trabalhista com o auxílio distinto, as prioridades e critérios a regulamentar (art. 3º) e as modalidades e condições orçamentárias do art. 4º. A pergunta final discute elegibilidade sem copiar a fala."
+        }
+      },
+      "review_provenance": {
+        "review_mode": "independent_assisted_exact_draft",
+        "full_document": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211278",
+        "full_text_sha256": "44014ec7909e639923b4203057ed5836a99853998ba9b69eb94dc0f6839ac05a",
+        "source_stage": "Apresentação de Proposição",
+        "source_stage_date": "2026-12-07"
+      }
     }
   ]
 }
