@@ -1437,6 +1437,279 @@
       "rejected": [],
       "run_id": "47630765884",
       "status": "completed"
+    },
+    {
+      "day": "2026-12-08",
+      "documents": [
+        {
+          "id": "camara:2662639",
+          "observation": null,
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2662639",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662639",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-07",
+          "summary": "Institui a Contribuição de Intervenção no Domínio Econômico devida por agentes econômicos de grande porte da economia digital que realizam serviços digitais de exploração da atenção digital, intermediação digital de bens, serviços ou conteúdos ou exploração econômica de dados (CIDE-Digital), com fundamento no art. 149, caput e § 5º, da Constituição Federal, dispõe sobre o tratamento das diferenças temporárias oriundas de perdas relativas aos créditos inadimplidos, a que se refere o art. 6º da Lei nº 14.467, de 16 de novembro de 2022; e altera a legislação tributária.",
+          "title": "PL 6155/2026",
+          "version": "3abaff82d6ad64"
+        },
+        {
+          "id": "camara:2662428",
+          "observation": null,
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2662428",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662428",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-07",
+          "summary": "Susta o § 3º do art. 2º e os arts. 2º-A e 2º-B da Resolução CMN nº 5.004, de 24 de março de 2022, com a redação dada e incluídos pelo art. 1º da Resolução CMN nº 5.350, de 25 de novembro de 2026, do Conselho Monetário Nacional, que restringem os meios de contratação de operações de crédito e vedam a concessão de novo crédito a clientes inadimplentes.",
+          "title": "PDL 1355/2026",
+          "version": "f7eb1002c372ce"
+        },
+        {
+          "id": "camara:2662427",
+          "observation": null,
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2662427",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662427",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-07",
+          "summary": "Susta a Resolução BCB nº 610, de 25 de novembro de 2026, da Diretoria Colegiada do Banco Central do Brasil, que altera a Resolução BCB nº 96, de 19 de maio de 2021, para obrigar as instituições emissoras de cartão de crédito a reduzir gradualmente o limite de crédito de titulares que utilizem o crédito rotativo.",
+          "title": "PDL 1354/2026",
+          "version": "a06be1a0efb531"
+        },
+        {
+          "id": "camara:2662601",
+          "observation": null,
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2662601",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662601",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-07",
+          "summary": "Altera a Lei nº 9.394, de 20 de dezembro de 1996 (Lei de Diretrizes e Bases da Educação Nacional), para dispor sobre a produção e a divulgação de dados sobre profissionais do magistério contratados por tempo determinado na educação básica pública e sobre a continuidade desses contratos durante o recesso e as férias escolares.",
+          "title": "PL 6149/2026",
+          "version": "75112fb3b822de"
+        }
+      ],
+      "items": [
+        {
+          "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+          "caption": "O que está previsto nesta proposta?\n\nPL 6155/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-12-07. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2662639\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662639\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2662639/3abaff82d6ad64/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
+          "cards": [
+            "docs/media/camara-2662639/3abaff82d6ad64/premium-editorial-v1/01.jpg",
+            "docs/media/camara-2662639/3abaff82d6ad64/premium-editorial-v1/02.jpg",
+            "docs/media/camara-2662639/3abaff82d6ad64/premium-editorial-v1/03.jpg",
+            "docs/media/camara-2662639/3abaff82d6ad64/premium-editorial-v1/04.jpg",
+            "docs/media/camara-2662639/3abaff82d6ad64/premium-editorial-v1/05.jpg",
+            "docs/media/camara-2662639/3abaff82d6ad64/premium-editorial-v1/06.jpg",
+            "docs/media/camara-2662639/3abaff82d6ad64/premium-editorial-v1/07.jpg"
+          ],
+          "discovery_source_count": 0,
+          "editorial_score": 72,
+          "evidence": {
+            "checked_at": "2026-12-07T22:09:01.333291-03:00",
+            "claims": [
+              {
+                "basis": "identificacao_da_proposicao",
+                "field": "title"
+              },
+              {
+                "basis": "ementa_oficial_atribuida",
+                "field": "summary"
+              },
+              {
+                "basis": "registro_de_tramitacao",
+                "field": "stage"
+              }
+            ],
+            "content_sha256": "01a73e64ff07f3999af40b0d0a70da66ffe801a732ac541d878faa160c642287",
+            "kind": "official_document_attribution",
+            "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
+            "record_date": "2026-12-07",
+            "schema": 1,
+            "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662639"
+          },
+          "explore_signal_count": 0,
+          "id": "camara:2662639",
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2662639",
+          "source_name": "Câmara dos Deputados",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662639",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-07",
+          "status": "ready",
+          "summary": "Institui a Contribuição de Intervenção no Domínio Econômico devida por agentes econômicos de grande porte da economia digital que realizam serviços digitais de exploração da atenção digital, intermediação digital de bens, serviços ou conteúdos ou exploração econômica de dados (CIDE-Digital), com fundamento no art. 149, caput e § 5º, da Constituição Federal, dispõe sobre o tratamento das diferenças temporárias oriundas de perdas relativas aos créditos inadimplidos, a que se refere o art. 6º da Lei nº 14.467, de 16 de novembro de 2022; e altera a legislação tributária.",
+          "summary_hash": "edbf60e7de95a0",
+          "template_revision": "premium-editorial-v1",
+          "title": "PL 6155/2026",
+          "topics": [
+            "economia",
+            "tecnologia"
+          ],
+          "version": "3abaff82d6ad64"
+        },
+        {
+          "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+          "caption": "O que está previsto nesta proposta?\n\nPDL 1355/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-12-07. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2662428\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662428\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2662428/f7eb1002c372ce/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
+          "cards": [
+            "docs/media/camara-2662428/f7eb1002c372ce/premium-editorial-v1/01.jpg",
+            "docs/media/camara-2662428/f7eb1002c372ce/premium-editorial-v1/02.jpg",
+            "docs/media/camara-2662428/f7eb1002c372ce/premium-editorial-v1/03.jpg",
+            "docs/media/camara-2662428/f7eb1002c372ce/premium-editorial-v1/04.jpg",
+            "docs/media/camara-2662428/f7eb1002c372ce/premium-editorial-v1/05.jpg",
+            "docs/media/camara-2662428/f7eb1002c372ce/premium-editorial-v1/06.jpg",
+            "docs/media/camara-2662428/f7eb1002c372ce/premium-editorial-v1/07.jpg"
+          ],
+          "discovery_source_count": 1,
+          "editorial_score": 67,
+          "evidence": {
+            "checked_at": "2026-12-07T22:09:01.333291-03:00",
+            "claims": [
+              {
+                "basis": "identificacao_da_proposicao",
+                "field": "title"
+              },
+              {
+                "basis": "ementa_oficial_atribuida",
+                "field": "summary"
+              },
+              {
+                "basis": "registro_de_tramitacao",
+                "field": "stage"
+              }
+            ],
+            "content_sha256": "4c246fb39a063409c3cee559860751c85ea0a56891ba0e407e58cc342e3f2865",
+            "kind": "official_document_attribution",
+            "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
+            "record_date": "2026-12-07",
+            "schema": 1,
+            "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662428"
+          },
+          "explore_signal_count": 0,
+          "id": "camara:2662428",
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2662428",
+          "source_name": "Câmara dos Deputados",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662428",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-07",
+          "status": "ready",
+          "summary": "Susta o § 3º do art. 2º e os arts. 2º-A e 2º-B da Resolução CMN nº 5.004, de 24 de março de 2022, com a redação dada e incluídos pelo art. 1º da Resolução CMN nº 5.350, de 25 de novembro de 2026, do Conselho Monetário Nacional, que restringem os meios de contratação de operações de crédito e vedam a concessão de novo crédito a clientes inadimplentes.",
+          "summary_hash": "633cd830922bea",
+          "template_revision": "premium-editorial-v1",
+          "title": "PDL 1355/2026",
+          "topics": [
+            "saude"
+          ],
+          "version": "f7eb1002c372ce"
+        },
+        {
+          "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+          "caption": "O que está previsto nesta proposta?\n\nPDL 1354/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-12-07. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2662427\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662427\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2662427/a06be1a0efb531/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
+          "cards": [
+            "docs/media/camara-2662427/a06be1a0efb531/premium-editorial-v1/01.jpg",
+            "docs/media/camara-2662427/a06be1a0efb531/premium-editorial-v1/02.jpg",
+            "docs/media/camara-2662427/a06be1a0efb531/premium-editorial-v1/03.jpg",
+            "docs/media/camara-2662427/a06be1a0efb531/premium-editorial-v1/04.jpg",
+            "docs/media/camara-2662427/a06be1a0efb531/premium-editorial-v1/05.jpg",
+            "docs/media/camara-2662427/a06be1a0efb531/premium-editorial-v1/06.jpg",
+            "docs/media/camara-2662427/a06be1a0efb531/premium-editorial-v1/07.jpg"
+          ],
+          "discovery_source_count": 1,
+          "editorial_score": 63,
+          "evidence": {
+            "checked_at": "2026-12-08T02:41:29.712752-03:00",
+            "claims": [
+              {
+                "basis": "identificacao_da_proposicao",
+                "field": "title"
+              },
+              {
+                "basis": "ementa_oficial_atribuida",
+                "field": "summary"
+              },
+              {
+                "basis": "registro_de_tramitacao",
+                "field": "stage"
+              }
+            ],
+            "content_sha256": "b4208601f72aff66de25cd73b01db5bc14191575c8009e11a4a2da4b0234f1bd",
+            "kind": "official_document_attribution",
+            "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
+            "record_date": "2026-12-07",
+            "schema": 1,
+            "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662427"
+          },
+          "explore_signal_count": 0,
+          "id": "camara:2662427",
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2662427",
+          "source_name": "Câmara dos Deputados",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662427",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-07",
+          "status": "ready",
+          "summary": "Susta a Resolução BCB nº 610, de 25 de novembro de 2026, da Diretoria Colegiada do Banco Central do Brasil, que altera a Resolução BCB nº 96, de 19 de maio de 2021, para obrigar as instituições emissoras de cartão de crédito a reduzir gradualmente o limite de crédito de titulares que utilizem o crédito rotativo.",
+          "summary_hash": "3c84f7639e5d48",
+          "template_revision": "premium-editorial-v1",
+          "title": "PDL 1354/2026",
+          "topics": [
+            "saude"
+          ],
+          "version": "a06be1a0efb531"
+        },
+        {
+          "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+          "caption": "O que está previsto nesta proposta?\n\nPL 6149/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-12-07. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2662601\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662601\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2662601/75112fb3b822de/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
+          "cards": [
+            "docs/media/camara-2662601/75112fb3b822de/premium-editorial-v1/01.jpg",
+            "docs/media/camara-2662601/75112fb3b822de/premium-editorial-v1/02.jpg",
+            "docs/media/camara-2662601/75112fb3b822de/premium-editorial-v1/03.jpg",
+            "docs/media/camara-2662601/75112fb3b822de/premium-editorial-v1/04.jpg",
+            "docs/media/camara-2662601/75112fb3b822de/premium-editorial-v1/05.jpg",
+            "docs/media/camara-2662601/75112fb3b822de/premium-editorial-v1/06.jpg",
+            "docs/media/camara-2662601/75112fb3b822de/premium-editorial-v1/07.jpg"
+          ],
+          "discovery_source_count": 0,
+          "editorial_score": 67,
+          "evidence": {
+            "checked_at": "2026-12-07T22:09:01.333291-03:00",
+            "claims": [
+              {
+                "basis": "identificacao_da_proposicao",
+                "field": "title"
+              },
+              {
+                "basis": "ementa_oficial_atribuida",
+                "field": "summary"
+              },
+              {
+                "basis": "registro_de_tramitacao",
+                "field": "stage"
+              }
+            ],
+            "content_sha256": "36f8a318ba0e2fa514dcee50f31e74bcbc5ab82f2d1926bcbea4bea96d6eb34c",
+            "kind": "official_document_attribution",
+            "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
+            "record_date": "2026-12-07",
+            "schema": 1,
+            "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662601"
+          },
+          "explore_signal_count": 0,
+          "id": "camara:2662601",
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2662601",
+          "source_name": "Câmara dos Deputados",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662601",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-07",
+          "status": "ready",
+          "summary": "Altera a Lei nº 9.394, de 20 de dezembro de 1996 (Lei de Diretrizes e Bases da Educação Nacional), para dispor sobre a produção e a divulgação de dados sobre profissionais do magistério contratados por tempo determinado na educação básica pública e sobre a continuidade desses contratos durante o recesso e as férias escolares.",
+          "summary_hash": "7c041f0aaeb165",
+          "template_revision": "premium-editorial-v1",
+          "title": "PL 6149/2026",
+          "topics": [
+            "educacao"
+          ],
+          "version": "75112fb3b822de"
+        }
+      ],
+      "max_calls": 1,
+      "model": "gemini-3.5-flash-lite",
+      "publish_allowed": false,
+      "run_id": "48024948597",
+      "status": "reserved"
     }
   ]
 }
