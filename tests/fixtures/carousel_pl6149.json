@@ -1,0 +1,149 @@
+{
+  "origin": "PL 6149/2026, Câmara codteor 3211267, exact previously rejected guided draft and pinned official text",
+  "source": {
+    "id": "camara:2662601",
+    "version": "75112fb3b822de",
+    "title": "PL 6149/2026",
+    "summary": "Altera a Lei nº 9.394, de 20 de dezembro de 1996 (Lei de Diretrizes e Bases da Educação Nacional), para dispor sobre a produção e a divulgação de dados sobre profissionais do magistério contratados por tempo determinado na educação básica pública e sobre a continuidade desses contratos durante o recesso e as férias escolares.",
+    "stage": "Apresentação de Proposição",
+    "stage_date": "2026-12-07",
+    "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662601",
+    "public_url": "https://www.camara.leg.br/propostas-legislativas/2662601"
+  },
+  "draft": {
+    "author": "gemini_carousel_author",
+    "caption_context": "O PL 6149/2026 propõe alterações na LDB para dispor sobre contratos temporários de professores e a divulgação de dados pelo poder público.",
+    "cards": [
+      {
+        "body": "E se o vínculo do professor da rede pública for interrompido justamente no período de recesso escolar?",
+        "evidence_ids": [
+          "E4"
+        ],
+        "headline": "O contrato do professor temporário para antes das férias?",
+        "label": "Contrato e férias",
+        "role": "hook",
+        "visual": {
+          "kind": "none",
+          "labels": [],
+          "purpose": "Apresentar a dúvida cotidiana sobre a interrupção do contrato de professores temporários."
+        }
+      },
+      {
+        "body": "Professores contratados por tempo determinado integram a educação básica, mas enfrentam dúvidas sobre a continuidade do vínculo no recesso.",
+        "evidence_ids": [
+          "E3",
+          "E4"
+        ],
+        "headline": "Contratos temporários e o ano letivo",
+        "label": "Cenário da rede",
+        "role": "context",
+        "visual": {
+          "kind": "none",
+          "labels": [],
+          "purpose": "Contextualizar a presença de docentes temporários na educação básica pública."
+        }
+      },
+      {
+        "body": "Se aprovado, o projeto propõe que contratos para todo o ano letivo abranjam também as férias e o recesso escolar.",
+        "evidence_ids": [
+          "D2",
+          "D3"
+        ],
+        "headline": "Garantia de vigência no recesso",
+        "label": "O que propõe o PL",
+        "role": "mechanism",
+        "visual": {
+          "kind": "none",
+          "labels": [],
+          "purpose": "Explicar a regra proposta para estender o vínculo contratual durante os períodos sem aulas."
+        }
+      },
+      {
+        "body": "A proposta altera a Lei de Diretrizes e Bases da Educação Nacional para exigir coleta e divulgação anual de dados sobre esses profissionais.",
+        "evidence_ids": [
+          "E1",
+          "E2",
+          "D1"
+        ],
+        "headline": "Alteração na LDB e dados públicos",
+        "label": "Diretrizes e Bases",
+        "role": "policy",
+        "visual": {
+          "kind": "none",
+          "labels": [],
+          "purpose": "Conectar a medida à legislação educacional e à transparência de informações."
+        }
+      },
+      {
+        "body": "O texto veda a rescisão ou o término do contrato motivados exclusivamente pela ocorrência de férias e recessos escolares.",
+        "evidence_ids": [
+          "D3"
+        ],
+        "headline": "Proibição de rescisão por recesso",
+        "label": "Efeito prático",
+        "role": "consequence",
+        "visual": {
+          "kind": "none",
+          "labels": [],
+          "purpose": "Mostrar a consequência direta da norma para evitar demissões baseadas apenas no calendário de descanso."
+        }
+      },
+      {
+        "body": "A norma não impede a extinção do contrato se a necessidade que lhe deu causa for encerrada, conforme a legislação local.",
+        "evidence_ids": [
+          "D3"
+        ],
+        "headline": "Extinção quando cessar a necessidade",
+        "label": "Limites da medida",
+        "role": "limit",
+        "visual": {
+          "kind": "none",
+          "labels": [],
+          "purpose": "Explicar os limites exatos e exceções previstos na proposta legislativa."
+        }
+      },
+      {
+        "body": "O projeto debate a continuidade de vínculos docentes e a coleta de dados educacionais pela União. Entenda, compare ou acompanhe.",
+        "evidence_ids": [
+          "D1",
+          "D3"
+        ],
+        "headline": "Transparência e regras para temporários",
+        "label": "Para acompanhar",
+        "role": "closing",
+        "visual": {
+          "kind": "none",
+          "labels": [],
+          "purpose": "Concluir com aprendizado concreto e CTAs leves."
+        }
+      }
+    ],
+    "counterpoint": {
+      "reason": "A proposição estabelece regras sobre contratos temporários e transparência de dados sem apresentar contrapontos textuais diretos na ementa.",
+      "status": "not_applicable"
+    },
+    "id": "camara:2662601",
+    "matrix": "cotidiano_politica",
+    "matrix_reason": "Relata a situação cotidiana de professores temporários durante as férias e o recesso escolar para introduzir uma proposta de alteração na LDB.",
+    "model": "gemini-3.5-flash-lite",
+    "publish_allowed": false,
+    "revision": "guided-carousel-v2",
+    "save_cta": "Salve para entender as regras dos contratos temporários na educação.",
+    "share_cta": "Compartilhe para debater a situação dos professores da rede pública.",
+    "source_context": {
+      "excerpts": [
+        "Art. 1º O art. 9º da Lei nº 9.394, de 20 de dezembro de 1996, passa a vigorar acrescido do seguinte § 4º: “Art. 9º ............................................................................... ............................................................................................. § 4º No cumprimento do disposto no inciso V do caput, a União coletará e divulgará anualmente, em formato aberto e desagregado por rede de ensino, informações sobre os profissionais do magistério da educação básica pública contratados por tempo determinado, contendo, no mínimo: I - o quantitativo desses profissionais e a sua proporção em relação aos ocupantes de cargo efetivo, por etapa e modalidade de",
+        "por etapa e modalidade de ensino; II - o tempo de permanência na condição de contratado por tempo determinado e o número de contratos sucessivos firmados com o mesmo profissional; III - a duração dos contratos e a ocorrência de encerramento ou interrupção do vínculo durante os períodos de recesso e de férias escolares.” (NR) Art. 2º O art. 67 da Lei nº 9.394, de 20 de dezembro de 1996, passa a vigorar acrescido dos seguintes §§ 4º e 5º: “Art. 67. ............................................................................... ............................................................................................. § 4º O contrato por tempo determinado de profissional do magistério da",
+        "de profissional do magistério da educação básica pública, firmado nos termos do inciso IX do caput do art. 37 da Constituição Federal para necessidade que se estenda por todo o ano letivo, abrangerá os períodos de recesso e de férias escolares compreendidos nesse ano, vedados a rescisão ou o término do contrato motivados exclusivamente pela ocorrência desses períodos. § 5º O disposto no § 4º não impede a extinção do contrato quando cessada a necessidade que lhe deu causa, nos termos da legislação de cada ente federado.” (NR) Art. 3º Esta Lei entra em vigor após decorridos 90 (noventa) dias de sua publicação oficial."
+      ],
+      "id": "camara:2662601",
+      "pdf_sha256": "adcf48fddb6f26edbf724bb2e8752783b2689f566334515046dcc68f548d5f98",
+      "revision": "camara-operative-text-v1",
+      "sha256": "0bbdb8966447ae3eb6df953bb48fed91e669e22965eb159bb27e2bc829534125",
+      "url": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211267",
+      "version": "75112fb3b822de"
+    },
+    "source_sha256": "0f5b8ebb759b8ed1ad6820511dca500031cbcf2959ac206374c742cb8586128a",
+    "version": "75112fb3b822de"
+  }
+}

@@ -6,13 +6,18 @@ def obj(**props):
     return {"type":"object","properties":props,"required":list(props)}
 def arr(item,lo=None,hi=None):
     return {"type":"array","items":item,**({"minItems":lo} if lo is not None else {}),**({"maxItems":hi} if hi is not None else {})}
-def reel_schema():
+def reel_schema(operative=False):
     # The author does not duplicate actor labels and role/status flags.
     normal=obj(text=string(),role=string(("context","mechanism","consequence")),kind=string(sorted(KINDS)),evidence_ids=arr(string()),visual=string())
     perspective=obj(text=string(),actor=string(),kind=string(("documentary","interpretation","hypothetical")),evidence_ids=arr(string()),visual=string())
     reflection=obj(question=string(),answer=string(),kind=string(sorted(KINDS)),evidence_ids=arr(string()),visual=string())
     draft=obj(source_id=string(),title=string(),topic=string(TOPICS),reason=string(),matrix=string(MATRICES),matrix_reason=string(),caption_context=string(),before=arr(normal),perspectives=arr(perspective),after=arr(normal),closing_reflection=reflection,counterpoint_reason=string())
+    if operative:
+        draft["properties"]["caption_evidence"]=reel_caption_evidence_schema()
+        draft["required"].append("caption_evidence")
     return obj(manuscripts=arr(draft,0,1),rejected=arr(obj(source_id=string(),reason=string()),0,3))
+def reel_caption_evidence_schema():
+    return arr(obj(quote=string(),evidence_ids=arr(string(),1,4)),3,12)
 def canonical_reel(raw):
     """Only transform transport fields; never generate, rewrite or omit narrative."""
     if not isinstance(raw,dict):raise ValueError("manuscript shape")
@@ -45,7 +50,7 @@ def carousel_schema():
     from .carousel_guided import MATRICES as C,ROLES
     visual=obj(kind=string(("none","comparison","flow")),labels=arr(string()),purpose=string())
     card=obj(role=string(ROLES),label=string(),headline=string(),body=string(),evidence_ids=arr(string()),visual=visual)
-    draft=obj(id=string(),version=string(),matrix=string(C),matrix_reason=string(),cards=arr(card,7,7),counterpoint=obj(status=string(("applicable","not_applicable")),reason=string()),save_cta=string(),share_cta=string(),caption_context=string())
+    draft=obj(id=string(),version=string(),matrix=string(C),matrix_reason=string(),cards=arr(card,7,7),counterpoint=obj(status=string(("applicable","not_applicable")),reason=string()),save_cta=string(),share_cta=string(),caption_context=string(),caption_evidence=arr(obj(quote=string(),evidence_ids=arr(string(),1,4)),1,8))
     # Keep schemas small: per-source accounting and distinct IDs are local checks.
     return obj(drafts=arr(draft),rejected=arr(obj(id=string(),reason=string())))
 

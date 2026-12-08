@@ -1,12 +1,13 @@
 """FatoVia clean, continuous carousel contract. Author does not approve.
 Seven cards, versioned private narrative, independent semantic and exact JPEG gates.
 """
-import json,hashlib,copy,re
+import json,hashlib,copy,re,unicodedata
 from datetime import datetime
 from pathlib import Path
 from .reel_guided import source_spans,reject_unbound_attribution
 REVISION="guided-carousel-v2"
 REVIEW="carousel-semantic-v1"
+OPERATIVE_CAPTION_CONTRACT="carousel-operative-caption-v1"
 MATRICES=("cotidiano_politica","quebra_percepcao","perspectivas","descoberta","explicacao_legislativa")
 ROLES=("hook","context","mechanism","policy","consequence","perspective","limit","reflection","closing")
 CRITERIA=("factual_accuracy","neutrality","continuity","clarity","one_idea_per_card","contextual_counterpoint","visual_relevance","closing")
@@ -40,10 +41,47 @@ def catalog(item, source_context=None):
     return d
 def clean(x,lo,hi,words=None):
     return isinstance(x,str) and lo<=len(x)<=hi and x==x.strip() and not re.search(r"[\r\n]",x) and (words is None or len(x.split())<=words)
+def _guard_annual_need(text):
+    """The source makes the annual condition about the need, not contract term."""
+    folded="".join(c for c in unicodedata.normalize("NFKD",text.casefold()) if not unicodedata.combining(c))
+    if re.search(r"contratos?(?: temporarios?)?\s+(?:para|por|de|com prazo de)\s+todo o ano letivo\b",folded):
+        raise ValueError("annual_need_is_not_nominal_contract_term")
+
+def _caption_refs(item,draft,context,evidence,annual_need):
+    contract=draft.get("operative_caption_contract")
+    if contract is None:
+        return None   # Historical draft bytes, matrices, and independent reviews remain exact.
+    if contract!=OPERATIVE_CAPTION_CONTRACT or context is None or not item["id"].startswith("camara:"):
+        raise ValueError("carousel caption evidence contract")
+    from .reel_social_caption import numerals, sentence_units
+    units=sentence_units(draft["caption_context"])
+    rows=draft.get("caption_evidence")
+    if not isinstance(rows,list) or not 1<=len(units)<=8 or len(rows)!=len(units):
+        raise ValueError("carousel caption needs one exact evidence row per sentence")
+    for unit,row in zip(units,rows):
+        if not isinstance(row,dict) or set(row)!={"quote","evidence_ids"} or row["quote"]!=unit:
+            raise ValueError("carousel caption quote does not cover final text")
+        ids=row["evidence_ids"]
+        if (not isinstance(ids,list) or not 1<=len(ids)<=4
+                or any(not isinstance(k,str) or k not in evidence for k in ids)
+                or len(set(ids))!=len(ids) or not any(k.startswith("D") for k in ids)):
+            raise ValueError("legislative caption requires operative evidence IDs")
+        excerpts=[evidence[k]["excerpt"] for k in ids]
+        reject_unbound_attribution(unit,excerpts)
+        # Token matching flags unsupported explicit numbers; it cannot prove entailment.
+        if numerals(unit)-numerals(" ".join([item["title"],*excerpts])):
+            raise ValueError("caption numeric claim missing from cited evidence")
+    if annual_need:_guard_annual_need(draft["caption_context"])
+    return rows
+
 def validate(item,draft):
     if not isinstance(draft,dict) or draft.get("revision")!=REVISION or draft.get("source_sha256")!=sha(source(item)) or draft.get("id")!=item["id"] or draft.get("version")!=item["version"] or draft.get("publish_allowed") is not False:raise ValueError("carousel source or revision mismatch")
     if draft.get("matrix") not in MATRICES or not clean(draft.get("matrix_reason"),12,300):raise ValueError("carousel matrix")
     cards=draft.get("cards"); context=draft.get("source_context"); evidence=catalog(item,context)
+    annual_need=(draft.get("operative_caption_contract")==OPERATIVE_CAPTION_CONTRACT
+                 and item["id"].startswith("camara:") and any(
+                     "necessidade que se estenda por todo o ano letivo" in v["excerpt"].casefold()
+                     for k,v in evidence.items() if k.startswith("D")))
     if not isinstance(cards,list) or len(cards)!=7:raise ValueError("seven cards required")
     for i,c in enumerate(cards):
         if not isinstance(c,dict) or c.get("role") not in ROLES:raise ValueError("carousel role")
@@ -51,7 +89,9 @@ def validate(item,draft):
         if not clean(c.get("label"),3,32,5) or not clean(c.get("headline"),8,90,15) or not clean(c.get("body"),0 if i==6 else 12,210,32):raise ValueError("carousel text budget")
         ids=c.get("evidence_ids")
         if not isinstance(ids,list) or not 1<=len(ids)<=4 or any(not isinstance(k,str) or k not in evidence for k in ids) or len(set(ids))!=len(ids):raise ValueError("carousel evidence IDs")
-        reject_unbound_attribution(c["headline"]+" "+c["body"],[evidence[k]["excerpt"] for k in ids])
+        authored=c["headline"]+" "+c["body"]
+        reject_unbound_attribution(authored,[evidence[k]["excerpt"] for k in ids])
+        if annual_need:_guard_annual_need(authored)
         if context is not None and c["role"] in ("mechanism","policy","consequence","limit") and not any(k.startswith("D") for k in ids):
             raise ValueError("legislative explanation requires the operative text")
         if item["id"].startswith("civic:") and c["role"] in ("mechanism","policy","consequence","perspective") and not any(k.startswith("C") for k in ids):
@@ -74,6 +114,7 @@ def validate(item,draft):
     for k in ("save_cta","share_cta"):
         if not clean(draft.get(k),12,115,19):raise ValueError("CTA budget")
     if not clean(draft.get("caption_context"),30,650,100):raise ValueError("complementary caption required")
+    _caption_refs(item,draft,context,evidence,annual_need)
     return draft
 def bind(item,draft):
     validate(item,draft)
@@ -121,7 +162,10 @@ def caption(item,d):
 def matrix(item,d):
     validate(item,d)
     evidence=catalog(item,d.get("source_context"))
-    return {"policy":REVISION,"document_id":item["id"],"version":item["version"],"draft_sha256":sha(d),"entries":[{"location":"card_%02d"%i,"text":c["headline"]+" | "+c["body"],"visual":c["visual"],"evidence":[evidence[k] for k in c["evidence_ids"]]} for i,c in enumerate(d["cards"],1)],"caption":caption(item,d),"limitation":"Literal source binding is not entailment; independent semantic review required."}
+    result={"policy":REVISION,"document_id":item["id"],"version":item["version"],"draft_sha256":sha(d),"entries":[{"location":"card_%02d"%i,"text":c["headline"]+" | "+c["body"],"visual":c["visual"],"evidence":[evidence[k] for k in c["evidence_ids"]]} for i,c in enumerate(d["cards"],1)],"caption":caption(item,d),"limitation":"Literal source binding is not entailment; independent semantic review required."}
+    if d.get("operative_caption_contract")==OPERATIVE_CAPTION_CONTRACT:
+        result["caption_evidence"]=[{"quote":row["quote"],"evidence":[evidence[k] for k in row["evidence_ids"]]} for row in d["caption_evidence"]]
+    return result
 
 def media_assessment(item,hashes,now,reviews=None):
     """Independent review of actual card bytes, not a claim that reconstruction proves quality."""

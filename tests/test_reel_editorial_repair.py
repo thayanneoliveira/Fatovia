@@ -96,6 +96,49 @@ class EditorialRepairTests(unittest.TestCase):
         self.assertNotEqual(revised["version"],self.plan["version"])
         self.assertFalse(review.assess(revised,self.reviews,self.now)["render_allowed"])
 
+    def test_assembly_detects_actual_style_of_duplicate_priority_after_scoped_repair(self):
+        blocks=[{"text":
+                 "Podem destinar até 3% aos programas específicos, com prioridade para a agricultura familiar, pequenas propriedades e povos e comunidades tradicionais."},
+                {"text":
+                 "Esses recursos são direcionados com prioridade para o desenvolvimento da agricultura familiar, das pequenas propriedades rurais e dos povos e comunidades tradicionais."},
+                {"text":
+                 "Como acompanhar se os projetos atendem aos públicos prioritários definidos no texto?"}]
+        with self.assertRaisesRegex(ValueError,"repeats the same qualification"):
+            repair.require_nonrepetitive_assembly(blocks)
+        blocks[1]["text"]="O comitê gestor aprovaria cada projeto antes da aplicação, que pode ser direta ou por convênio."
+        repair.require_nonrepetitive_assembly(blocks)
+        self.response={"edits":[{"target":"block_2","text":self.row["guided"]["blocks"][1]["text"]+" A nova regra poderia ter consequências em um caso concreto."}]}
+        out=self.run_rewrite()
+        self.assertEqual(out["reason"],"invalid_or_unusable_repair")
+        self.assertEqual(out["api_calls"],1)
+
+    def test_caption_repair_maintains_exact_bindings_and_cannot_add_unreviewed_id(self):
+        doc,raw=self.f.operative_manuscript()
+        raw["caption_evidence"]=self.f.caption_bindings(raw)
+        self.row=aa.dossier(raw,{doc["id"]:doc},self.now,new_author=True)
+        self.plan=ed.build(self.row,self.now)
+        self.docket["candidates"]=[self.row]
+        self.reviews[0].update(review.bindings(self.plan))
+        criteria=self.reviews[0]["criteria"]
+        criteria["factual_accuracy"].update(decision="approved")
+        criteria["social_caption"]={
+            "decision":"rejected","quote":self.plan["caption"].split("\n\n")[1],
+            "reason":"A legenda precisa explicar melhor a condição documentada no artigo.",
+            "repair":{"action":"rewrite_social_caption","evidence_ids":["D1"],"instruction":"Explique concretamente a condição do artigo."}}
+        self.request=self.prep()
+        self.assertIsNotNone(self.request)
+        new_text=self.row["caption_context"].replace("Receitas e bulas", "Orientações sobre medicamentos")
+        self.response={"edits":[{"target":"caption_context","text":new_text}],
+                       "caption_evidence":self.f.caption_bindings({"caption_context":new_text})}
+        call=Mock(return_value=self.response)
+        run=lambda **extra: self.run_rewrite(live=lambda d:True,context_loader=lambda d:doc["source_context"],**extra)
+        correct=run(call=call)
+        self.assertEqual(correct["status"],"pending_independent_semantic_review",correct)
+        self.assertEqual(correct["candidate"]["caption_evidence"],self.response["caption_evidence"])
+        self.assertIn("caption_evidence",call.call_args.kwargs["schema"]["properties"])
+        self.response["caption_evidence"][0]["evidence_ids"]=["E1"]
+        self.assertEqual(run()["reason"],"invalid_or_unusable_repair")
+
     def test_recovery_changes_only_selected_narration_and_requires_new_review(self):
         call = Mock(return_value=self.response)
         result = self.run_rewrite(call=call)

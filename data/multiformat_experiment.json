@@ -99,7 +99,7 @@
       ],
       "reviewer": "independent supervisor; author cannot approve",
       "revision": "adaptive-contextual-v1",
-      "source_scope": "complete official ementa and status; defer if full bill or other sources are necessary; non-legislative docket retains official-source gate",
+      "source_scope": "Official ementa and current stage plus bounded versioned operative Câmara excerpts with exact PDF SHA-256. Defer a source that lacks a verified sufficient packet; non-legislative docket keeps its official-source gate.",
       "source_selection": "Up to three live verified alternative packets per existing inference; select one exact document, never blend. On missing necessary perspectives choose another; document limitations do not mandate debate. All rejections accounted.",
       "status": "guided_implementation_pending_real_proof",
       "technical_segmentation": "model authors 4–8 flexible blocks, code compiles twelve alignment units without changing words; no aggregate editorial word-count band; actual duration <=120s and independent editorial/AV gates"
