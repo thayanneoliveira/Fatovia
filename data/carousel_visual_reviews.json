@@ -1027,6 +1027,92 @@
           "reason": "JPEG conferido integralmente, com texto legível, título distinto e sem corte ou sobreposição. Parecer visual não aprova o conteúdo."
         }
       ]
+    },
+    {
+      "id": "camara:2662601",
+      "version": "75112fb3b822de",
+      "draft_sha256": "8e5993c88b4c2e5b123aaca952b6eb4ef79aa454fba08d18b10cbe9a52e94408",
+      "source_sha256": "0f5b8ebb759b8ed1ad6820511dca500031cbcf2959ac206374c742cb8586128a",
+      "checked_at": "2026-12-08T11:09:22.082275+00:00",
+      "reviewer": "fatovia_supervisor",
+      "artifact_id": 16150484506,
+      "publish_allowed": false,
+      "contract": "carousel-visual-v1",
+      "decision": "approved",
+      "card_sha256": [
+        "c532a47259cce2010beebdcb8c1353080e82cf1297ba116cbe77d25cbb2110b6",
+        "089342c66e63ebc8c5597ae63c67cc4a14c8fc70b00523b1c6345e4019eda8be",
+        "4b94047902c2b78896602c185fbf0ccb161bc429d33ef76784d80c9503f044ea",
+        "f82898405f295cf8aa3db9aa06ce8497750e8b99692c548fb45d2efe1ed0cd98",
+        "15c14c716f90f6263ba9ffdf0f27bc4c29c5ca362001c63df754c96c71e4e14c",
+        "4f7af45cc315ea062652fa951d94938bc39faaa984482ca77395f5e98b53b604",
+        "c1e1e5fc8d25430d5acba845106f5d33424cbaf7d64c0e82553373228913cd73"
+      ],
+      "cards": [
+        {
+          "card": 1,
+          "sha256": "c532a47259cce2010beebdcb8c1353080e82cf1297ba116cbe77d25cbb2110b6",
+          "complete_text": true,
+          "legible": true,
+          "no_overlap": true,
+          "explanatory_visual": true,
+          "reason": "Pergunta principal e cenário preservados integralmente na capa, com contraste, respiro e separação de rodapé."
+        },
+        {
+          "card": 2,
+          "sha256": "089342c66e63ebc8c5597ae63c67cc4a14c8fc70b00523b1c6345e4019eda8be",
+          "complete_text": true,
+          "legible": true,
+          "no_overlap": true,
+          "explanatory_visual": true,
+          "reason": "Título e parágrafo de contexto legíveis e íntegros; não há corte, colisão ou elemento decorativo concorrente."
+        },
+        {
+          "card": 3,
+          "sha256": "4b94047902c2b78896602c185fbf0ccb161bc429d33ef76784d80c9503f044ea",
+          "complete_text": true,
+          "legible": true,
+          "no_overlap": true,
+          "explanatory_visual": true,
+          "reason": "Regra em foco com boa hierarquia e quebra de linhas; sem corte ou sobreposição no JPEG."
+        },
+        {
+          "card": 4,
+          "sha256": "f82898405f295cf8aa3db9aa06ce8497750e8b99692c548fb45d2efe1ed0cd98",
+          "complete_text": true,
+          "legible": true,
+          "no_overlap": true,
+          "explanatory_visual": true,
+          "reason": "Título e corpo sobre dados públicos estão completos, legíveis e separados pelo traço, sem sobreposição."
+        },
+        {
+          "card": 5,
+          "sha256": "15c14c716f90f6263ba9ffdf0f27bc4c29c5ca362001c63df754c96c71e4e14c",
+          "complete_text": true,
+          "legible": true,
+          "no_overlap": true,
+          "explanatory_visual": true,
+          "reason": "O efeito prático está destacado; título e condição inteira são legíveis e não invadem o rodapé."
+        },
+        {
+          "card": 6,
+          "sha256": "4f7af45cc315ea062652fa951d94938bc39faaa984482ca77395f5e98b53b604",
+          "complete_text": true,
+          "legible": true,
+          "no_overlap": true,
+          "explanatory_visual": true,
+          "reason": "Título em três linhas e exceção no corpo preservam a leitura e não colidem com os elementos de marca."
+        },
+        {
+          "card": 7,
+          "sha256": "c1e1e5fc8d25430d5acba845106f5d33424cbaf7d64c0e82553373228913cd73",
+          "complete_text": true,
+          "legible": true,
+          "no_overlap": true,
+          "explanatory_visual": true,
+          "reason": "Fechamento, duas chamadas e fonte aparecem completos e hierarquizados; texto pequeno do rodapé é legível na imagem original."
+        }
+      ]
     }
   ]
 }

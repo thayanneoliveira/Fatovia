@@ -644,6 +644,72 @@
         "full_text_sha256": "42f27e215ac8f07587901b52354eaa41f102d13a78f57078f9b0b4332e6b85c4",
         "note": "Revisão independente assistida; sem autorização para renderizar ou publicar."
       }
+    },
+    {
+      "plan_sha256": "253c299ee191d1a19817d274585e40130f6a0cb8cf57d506e000f08714b2555b",
+      "id": "reel:editorial-camara-2662371",
+      "version": "110ccef8c40360",
+      "script_sha256": "c78a610c3343a7bcb5c1dfc0a773fe0a654612a1f9f5dfba97c8c2b1a568dea7",
+      "caption_sha256": "7b2850e89c4728ef34a0838cbfd64fa8a888df7ffa96c33428fb05a78797d62c",
+      "source_sha256": "606b2c4bae74c74c047f73063178fb6002b0e973910d5e014635e2b1e8675ecc",
+      "revision": "semantic-review-contract-v1",
+      "reviewer": "fatovia_supervisor",
+      "scope": "independent_pre_render",
+      "checked_at": "2026-12-08T11:09:12.882821+00:00",
+      "decision": "rejected",
+      "publish_allowed": false,
+      "criteria": {
+        "factual_accuracy": {
+          "decision": "approved",
+          "quote": "integrantes do Plano Nacional de Saneamento Básico",
+          "reason": "O teto facultativo e a condição do § 6º constam com o mesmo sentido do documento oficial já validado; o roteiro fala de um projeto de lei."
+        },
+        "neutrality": {
+          "decision": "approved",
+          "quote": "Imagine uma pequena propriedade rural",
+          "reason": "A abertura começa com uma hipótese, sem atribuir um dado de prevalência a uma população real. A alegação extratextual da legenda recebe julgamento próprio."
+        },
+        "specific_explanation": {
+          "decision": "approved",
+          "quote": "com aplicação direta por ministérios ou via convênios e outros instrumentos.",
+          "reason": "O art. 4º, II e § 2º, prevê aprovação pelo Comitê Gestor e aplicação ministerial direta ou instrumentos de transferência."
+        },
+        "narrative_quality": {
+          "decision": "rejected",
+          "quote": "Esses recursos são direcionados com prioridade",
+          "reason": "A narração volta a enumerar os mesmos três públicos logo depois de já enumerá-los. A repetição tira espaço para explicar o que a família da abertura observaria na prática e deixa a hipótese inicial sem retorno."
+        },
+        "balanced_questions": {
+          "decision": "approved",
+          "quote": "atenderá efetivamente aos públicos prioritários definidos no texto?",
+          "reason": "Depois de explicar quem aprova os projetos e como podem receber recursos, a pergunta convida a pensar em fiscalização sem presumir um critério local não previsto."
+        },
+        "source_context": {
+          "decision": "approved",
+          "quote": "A proposição tramita no Congresso",
+          "reason": "A legenda e o roteiro distinguem a proposta de uma regra em vigor e identificam a fonte oficial que contém a condição do plano nacional."
+        },
+        "contextual_counterpoint": {
+          "decision": "approved",
+          "quote": "O texto estabelece que até 3%",
+          "reason": "O recorte factual não atribui posições a atores nem exige inventar debate; o teto facultativo e as condições do mecanismo dão o contraste real.",
+          "applicability": "not_applicable",
+          "perspectives_checked": []
+        },
+        "social_caption": {
+          "decision": "rejected",
+          "quote": "envolve articulação entre diferentes níveis de governo",
+          "reason": "Afirma que a expansão exige articulação entre níveis de governo como regra geral não comprovada pelo documento. A parte verificável volta a repetir teto, plano e Comitê, sem acrescentar contexto específico distinto."
+        }
+      },
+      "review_provenance": {
+        "factory_run_id": 47930404161,
+        "artifact_id": 16107009939,
+        "artifact_sha256": "d9200d1580efd839ccb360906bfb2df2fe08e4cc77b41abacab82bf93fb20bc2",
+        "full_document": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3210763",
+        "full_text_sha256": "42f27e215ac8f07587901b52354eaa41f102d13a78f57078f9b0b4332e6b85c4",
+        "note": "Adjudicação assistida da nova redação; reutiliza o PDF oficial exato conferido na revisão anterior. A reserva de recuperação desta fonte já foi usada."
+      }
     }
   ]
 }

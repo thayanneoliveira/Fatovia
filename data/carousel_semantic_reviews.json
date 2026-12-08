@@ -1379,6 +1379,105 @@
           "decision": "approved"
         }
       }
+    },
+    {
+      "id": "camara:2662601",
+      "version": "75112fb3b822de",
+      "draft_sha256": "8e5993c88b4c2e5b123aaca952b6eb4ef79aa454fba08d18b10cbe9a52e94408",
+      "source_sha256": "0f5b8ebb759b8ed1ad6820511dca500031cbcf2959ac206374c742cb8586128a",
+      "checked_at": "2026-12-08T11:09:22.082275+00:00",
+      "reviewer": "fatovia_supervisor",
+      "artifact_id": 16150484506,
+      "publish_allowed": false,
+      "contract": "carousel-semantic-v1",
+      "decision": "rejected",
+      "cards": [
+        {
+          "card": 1,
+          "decision": "approved",
+          "quote": "O contrato do professor temporário para antes das férias?",
+          "reason": "O título coloca a dúvida de forma hipotética, sem transformar a regra proposta em direito já vigente."
+        },
+        {
+          "card": 2,
+          "decision": "rejected",
+          "quote": "enfrentam dúvidas sobre a continuidade do vínculo no recesso.",
+          "reason": "O texto atribui um estado subjetivo a todo o grupo sem base; a justificação sustenta problema concreto de encerramentos no recesso, não uma afirmação sobre o que docentes pensam."
+        },
+        {
+          "card": 3,
+          "decision": "rejected",
+          "quote": "contratos para todo o ano letivo",
+          "reason": "O art. 2º vincula expressamente a proteção à necessidade que se estenda pelo ano letivo, não ao prazo nominal escrito no contrato; aplica-se à contratação temporária do magistério da educação básica pública na hipótese constitucional indicada."
+        },
+        {
+          "card": 4,
+          "decision": "approved",
+          "quote": "exigir coleta e divulgação anual de dados sobre esses profissionais.",
+          "reason": "O art. 1º realmente impõe à União coleta e divulgação anual em formato aberto por rede; uma frase com esse exemplo fortaleceria a explicação."
+        },
+        {
+          "card": 5,
+          "decision": "approved",
+          "quote": "motivados exclusivamente pela ocorrência de férias e recessos escolares.",
+          "reason": "A exclusividade do motivo está expressa no art. 2º, no parágrafo que também delimita o público e a necessidade que dura o ano letivo."
+        },
+        {
+          "card": 6,
+          "decision": "approved",
+          "quote": "conforme a legislação local.",
+          "reason": "O art. 2º preserva a possibilidade de extinguir o contrato quando cessa a necessidade, conforme legislação do ente federado; neste contexto 'A norma' refere-se à norma proposta."
+        },
+        {
+          "card": 7,
+          "decision": "rejected",
+          "quote": "Entenda, compare ou acompanhe.",
+          "reason": "O desfecho não fecha a pergunta do início, não enuncia a distinção entre calendário e fim da necessidade, nem oferece uma pergunta específica para discussão; chamadas genéricas não substituem a síntese."
+        }
+      ],
+      "criteria": {
+        "factual_accuracy": {
+          "decision": "rejected",
+          "quote": "contratos para todo o ano letivo",
+          "reason": "O art. 2º vincula expressamente a proteção à necessidade que se estenda pelo ano letivo, não ao prazo nominal escrito no contrato; aplica-se à contratação temporária do magistério da educação básica pública na hipótese constitucional indicada."
+        },
+        "neutrality": {
+          "decision": "rejected",
+          "quote": "enfrentam dúvidas sobre a continuidade do vínculo no recesso.",
+          "reason": "O texto atribui um estado subjetivo a todo o grupo sem base; a justificação sustenta problema concreto de encerramentos no recesso, não uma afirmação sobre o que docentes pensam."
+        },
+        "continuity": {
+          "decision": "rejected",
+          "quote": "Entenda, compare ou acompanhe.",
+          "reason": "A sequência explica regra e exceção, mas o desfecho abandona a comparação e não conecta essas condições de volta à situação apresentada."
+        },
+        "clarity": {
+          "decision": "rejected",
+          "quote": "contratos para todo o ano letivo",
+          "reason": "Em linguagem cotidiana, o público precisa distinguir duração da necessidade de duração formal do contrato; a frase introduz outro critério."
+        },
+        "one_idea_per_card": {
+          "decision": "approved",
+          "quote": "Alteração na LDB e dados públicos",
+          "reason": "O card trata de uma obrigação de transparência; o restante separa regra, efeito e exceção sem dois tópicos concorrentes."
+        },
+        "contextual_counterpoint": {
+          "decision": "approved",
+          "quote": "Extinção quando cessar a necessidade",
+          "reason": "O art. 2º já fornece a distinção relevante entre recesso e fim da necessidade; uma controvérsia atribuída a atores não é necessária neste recorte factual e não deve ser inventada.",
+          "applicability": "not_applicable"
+        },
+        "visual_relevance": {
+          "decision": "approved",
+          "quote": "Proibição de rescisão por recesso",
+          "reason": "A peça tipográfica delimita a explicação de cada card com hierarquia e alto contraste, sem elementos decorativos que confundam a regra."
+        },
+        "closing": {
+          "decision": "rejected",
+          "quote": "Entenda, compare ou acompanhe.",
+          "reason": "O desfecho não fecha a pergunta do início, não enuncia a distinção entre calendário e fim da necessidade, nem oferece uma pergunta específica para discussão; chamadas genéricas não substituem a síntese."
+        }
+      }
     }
   ]
 }
