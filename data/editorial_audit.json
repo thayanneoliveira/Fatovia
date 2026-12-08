@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T22:09:34.212148-03:00",
+  "generated_at": "2026-12-08T02:42:10.142527-03:00",
   "limitations": "Legacy templates receive documentary-only review. Guided-carousel-v2 additionally requires independently bound semantic and actual visual review; mechanical reconstruction is not semantic approval.",
   "policy": "documentary-template-v4-didactic",
   "reviews": [
@@ -13,7 +13,7 @@
         "cc945ab07f9da873da558bbbf03219579812f3541fda5af582171b850527cc7b",
         "a325327e5212d0dbf83a87e6339014779929c470d7086fa2dde3e7089514e5ef"
       ],
-      "checked_at": "2026-12-07T22:09:34.212148-03:00",
+      "checked_at": "2026-12-08T02:42:10.142527-03:00",
       "claim_matrix": {
         "document_id": "camara:2658959",
         "entries": [
@@ -274,7 +274,7 @@
         "7a43e760c7bb1950768f87ef41690a3d3c32165713e7a8e4b6207074011581aa",
         "ea56cf57e258ae41c6a94b6ff32f300cd6196016e3dd3bd80d0cf40eee07e4f4"
       ],
-      "checked_at": "2026-12-07T22:09:34.212148-03:00",
+      "checked_at": "2026-12-08T02:42:10.142527-03:00",
       "claim_matrix": {
         "document_id": "camara:2662614",
         "entries": [
@@ -444,7 +444,7 @@
         "08da466a253e235fd2b77c90f706fcbb38e863b0db6828870fda7dba6d24753a",
         "9fbf26f9455156bccc28214f3dd2abc8a9786a06ee49791ca2e15e84cb2f1ee5"
       ],
-      "checked_at": "2026-12-07T22:09:34.212148-03:00",
+      "checked_at": "2026-12-08T02:42:10.142527-03:00",
       "claim_matrix": {
         "document_id": "camara:2662639",
         "entries": [
@@ -621,7 +621,7 @@
         "574d82e86e5e1288d78cfcbf3f34d83f96c2c389fe77d1a2d89e10c89583bc6c",
         "f1f291874bdd95104c8152f14557b696b9f08afd322d5983ccbe97c66113d70e"
       ],
-      "checked_at": "2026-12-07T22:09:34.212148-03:00",
+      "checked_at": "2026-12-08T02:42:10.142527-03:00",
       "claim_matrix": {
         "document_id": "camara:2662428",
         "entries": [
@@ -798,7 +798,7 @@
         "ef46f6a99f247fece29e61b8054f6d6b14954171169179967934e25b54f82a5f",
         "aefe78e9300c671797573a98fffd4546cc2d36f415a5dc4b26f7f71206f80e70"
       ],
-      "checked_at": "2026-12-07T22:09:34.212148-03:00",
+      "checked_at": "2026-12-08T02:42:10.142527-03:00",
       "claim_matrix": {
         "document_id": "camara:2662601",
         "entries": [
@@ -957,6 +957,516 @@
       "logo_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
       "policy": "documentary-template-v4-didactic",
       "version": "75112fb3b822de"
+    },
+    {
+      "card_sha256": [
+        "27ce325e47a80d54cf3d4ace64841f2ccdfe7dbb4cf586ef97b2237c12de8386",
+        "57f469e1364e0787962c33638caaf1f359630c7a0de09d16cc14499cffecb632",
+        "83a71b924ec70557905bbed8417f199370cd85232cc8247ef839d6ec16787977",
+        "695ea12df58c4f229a4ff83179f360ac8b8c926df1a4e64f31c3ce44f4dc1449",
+        "511015afdfa821b89f01372135702d7db821cb135bf6040a4e992e12cae4634f",
+        "1498b6742b922de81eb73d0ff21088aa953ca968d7b41a6adb5f2b0735a442fe",
+        "43c6184161f2b75dd902d312444fb54296928a82ee91d109d918042009902e1e"
+      ],
+      "checked_at": "2026-12-08T02:42:10.142527-03:00",
+      "claim_matrix": {
+        "document_id": "camara:2662427",
+        "entries": [
+          {
+            "evidence": {
+              "end": 13,
+              "excerpt": "PDL 1354/2026",
+              "field": "title",
+              "field_sha256": "a5732b431cd13f7c7a93c5f7d42f994e4b709c5e1dc377935ee37436afa340c4",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662427"
+            },
+            "limitation": "Identifica a proposição, não sua aprovação.",
+            "location": "card_01",
+            "text": "PDL 1354/2026",
+            "type": "document_identity"
+          },
+          {
+            "evidence": {
+              "end": 313,
+              "excerpt": "Susta a Resolução BCB nº 610, de 25 de novembro de 2026, da Diretoria Colegiada do Banco Central do Brasil, que altera a Resolução BCB nº 96, de 19 de maio de 2021, para obrigar as instituições emissoras de cartão de crédito a reduzir gradualmente o limite de crédito de titulares que utilizem o crédito rotativo.",
+              "field": "summary",
+              "field_sha256": "3bb9a62fad4d9753b2ed4ece10f9141ff24d53765ae1ef10f39f3b2be0e75fc7",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662427"
+            },
+            "limitation": "Ementa oficial, não texto integral nem prova de impacto.",
+            "location": "card_02",
+            "text": "Susta a Resolução BCB nº 610, de 25 de novembro de 2026, da Diretoria Colegiada do Banco Central do Brasil, que altera a Resolução BCB nº 96, de 19 de maio de 2021, para obrigar as instituições emissoras de cartão de crédito a reduzir gradualmente o limite de crédito de titulares que utilizem o crédito rotativo.",
+            "type": "attributed_excerpt"
+          },
+          {
+            "evidence": null,
+            "limitation": "Não acrescenta fatos externos.",
+            "location": "card_03",
+            "text": "A ementa resume o tema. Para conhecer condições, exceções e detalhes, consulte o texto integral.",
+            "type": "template_explanation"
+          },
+          {
+            "evidence": {
+              "end": 26,
+              "excerpt": "Apresentação de Proposição",
+              "field": "stage",
+              "field_sha256": "7ad4f3a2409e2196a7e3ccc89d81061c388c76f096e8a3e5181944076982a9b7",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662427"
+            },
+            "limitation": "Registro de tramitação na data de referência.",
+            "location": "card_04",
+            "text": "Apresentação de Proposição",
+            "type": "procedural_record"
+          },
+          {
+            "evidence": {
+              "end": 10,
+              "excerpt": "2026-12-07",
+              "field": "stage_date",
+              "field_sha256": "4ad672c2f9ff454deb3b7f9bf8481d990c5544f9a2fdc6fb8b524de4f652e556",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662427"
+            },
+            "limitation": "Data do andamento, não da vigência.",
+            "location": "card_04",
+            "text": "2026-12-07",
+            "type": "record_date"
+          },
+          {
+            "evidence": null,
+            "limitation": "Não atribui impacto, vigência ou financiamento.",
+            "location": "card_05",
+            "text": "A existência de um projeto não comprova aprovação, entrada em vigor, financiamento ou resultados.",
+            "type": "scope_limitation"
+          },
+          {
+            "evidence": null,
+            "limitation": "Questões para acompanhamento, não afirmações comprovadas.",
+            "location": "card_06",
+            "text": "Qual é o texto final?\n\nQuais órgãos respondem pela execução?\n\nHá custo previsto e indicadores de resultado?",
+            "type": "open_questions"
+          },
+          {
+            "evidence": {
+              "end": 13,
+              "excerpt": "PDL 1354/2026",
+              "field": "title",
+              "field_sha256": "a5732b431cd13f7c7a93c5f7d42f994e4b709c5e1dc377935ee37436afa340c4",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662427"
+            },
+            "limitation": "Referência documental.",
+            "location": "card_07",
+            "text": "PDL 1354/2026",
+            "type": "source_reference"
+          },
+          {
+            "evidence": null,
+            "limitation": "Convite não factual.",
+            "location": "card_07",
+            "text": "Compartilhe com quem quer entender esta proposta antes de opinar.",
+            "type": "contextual_cta"
+          },
+          {
+            "evidence": null,
+            "limitation": "Convite não factual.",
+            "location": "caption",
+            "text": "Compartilhe com quem quer entender esta proposta antes de opinar.",
+            "type": "contextual_cta"
+          },
+          {
+            "evidence": {
+              "end": 13,
+              "excerpt": "PDL 1354/2026",
+              "field": "title",
+              "field_sha256": "a5732b431cd13f7c7a93c5f7d42f994e4b709c5e1dc377935ee37436afa340c4",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662427"
+            },
+            "limitation": "Identifica a proposição.",
+            "location": "caption",
+            "text": "PDL 1354/2026",
+            "type": "document_identity"
+          },
+          {
+            "evidence": {
+              "end": 10,
+              "excerpt": "2026-12-07",
+              "field": "stage_date",
+              "field_sha256": "4ad672c2f9ff454deb3b7f9bf8481d990c5544f9a2fdc6fb8b524de4f652e556",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662427"
+            },
+            "limitation": "Data registrada na fonte.",
+            "location": "caption",
+            "text": "2026-12-07",
+            "type": "record_date"
+          }
+        ],
+        "limitation": "Mapeamento do modelo fixo; não valida narrativa livre, nem o conteúdo substantivo da ementa.",
+        "policy": "documentary-claims-v2-hooks",
+        "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662427",
+        "unverified_dimensions": [
+          "legal_effect",
+          "implementation",
+          "budget",
+          "causality",
+          "social_impact"
+        ],
+        "version": "a06be1a0efb531"
+      },
+      "claim_matrix_sha256": "0e6db2c02a800372f6759b42d6eaa7299c2ab465a9b4ffbafe036cc2c072a880",
+      "closing_media_sha256": "43c6184161f2b75dd902d312444fb54296928a82ee91d109d918042009902e1e",
+      "content_sha256": "b4208601f72aff66de25cd73b01db5bc14191575c8009e11a4a2da4b0234f1bd",
+      "decision": "approved_documentary_only",
+      "id": "camara:2662427",
+      "issues": [],
+      "logo_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+      "policy": "documentary-template-v4-didactic",
+      "version": "a06be1a0efb531"
+    },
+    {
+      "card_sha256": [
+        "6b56efdd6f7fa00dc5f5f4b77df3f4f5fff53cff5d65c98f5f077a5624944cae",
+        "2cfcc123f79c3449a898d5e270dfa0a3bd90e6c9dad333f2514eb7c9bd5b343a",
+        "dae76c72bb4f4e5e7bf098bf66a2e81bbdb4f85243b9bf62f1ceb2aa5155ed29",
+        "bc737ef55c3d6f18196f7a8b45f947439b6d79e6c2276b23b4c3b13634220817",
+        "5b4309a494aaff4b60f1773c35a8515e5d541ba1c7d9c9cedace3f2a178bd85f",
+        "924d71cf40f849bf3f03c677f4766149237a3923d796d9af8c36dd6c02d8a190",
+        "f3e5f03da4109ea95d309064528a78602e7f056746fc2b6338e78e48fa1d0ddb"
+      ],
+      "checked_at": "2026-12-08T02:42:10.142527-03:00",
+      "claim_matrix": {
+        "document_id": "camara:2662539",
+        "entries": [
+          {
+            "evidence": {
+              "end": 12,
+              "excerpt": "PL 6139/2026",
+              "field": "title",
+              "field_sha256": "78dc3d48168411508499c09cfd3577aa5f2530771a5622d52b3337b66e7cb3ee",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662539"
+            },
+            "limitation": "Identifica a proposição, não sua aprovação.",
+            "location": "card_01",
+            "text": "PL 6139/2026",
+            "type": "document_identity"
+          },
+          {
+            "evidence": {
+              "end": 311,
+              "excerpt": "Altera as Leis nº 13.431, de 4 de abril de 2017, e nº 12.845, de 1º de agosto de 2013, para fortalecer a prevenção da violência sexual contra crianças e adolescentes, assegurar o acompanhamento integrado dos casos e estabelecer proteção integral às meninas menores de 18 anos, inclusive em situação de gravidez.",
+              "field": "summary",
+              "field_sha256": "37f4a560f96bf496e349fdcd628832888c8101e672e36cfe3d777393c7770f67",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662539"
+            },
+            "limitation": "Ementa oficial, não texto integral nem prova de impacto.",
+            "location": "card_02",
+            "text": "Altera as Leis nº 13.431, de 4 de abril de 2017, e nº 12.845, de 1º de agosto de 2013, para fortalecer a prevenção da violência sexual contra crianças e adolescentes, assegurar o acompanhamento integrado dos casos e estabelecer proteção integral às meninas menores de 18 anos, inclusive em situação de gravidez.",
+            "type": "attributed_excerpt"
+          },
+          {
+            "evidence": null,
+            "limitation": "Não acrescenta fatos externos.",
+            "location": "card_03",
+            "text": "A ementa resume o tema. Para conhecer condições, exceções e detalhes, consulte o texto integral.",
+            "type": "template_explanation"
+          },
+          {
+            "evidence": {
+              "end": 26,
+              "excerpt": "Apresentação de Proposição",
+              "field": "stage",
+              "field_sha256": "7ad4f3a2409e2196a7e3ccc89d81061c388c76f096e8a3e5181944076982a9b7",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662539"
+            },
+            "limitation": "Registro de tramitação na data de referência.",
+            "location": "card_04",
+            "text": "Apresentação de Proposição",
+            "type": "procedural_record"
+          },
+          {
+            "evidence": {
+              "end": 10,
+              "excerpt": "2026-12-07",
+              "field": "stage_date",
+              "field_sha256": "4ad672c2f9ff454deb3b7f9bf8481d990c5544f9a2fdc6fb8b524de4f652e556",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662539"
+            },
+            "limitation": "Data do andamento, não da vigência.",
+            "location": "card_04",
+            "text": "2026-12-07",
+            "type": "record_date"
+          },
+          {
+            "evidence": null,
+            "limitation": "Não atribui impacto, vigência ou financiamento.",
+            "location": "card_05",
+            "text": "A existência de um projeto não comprova aprovação, entrada em vigor, financiamento ou resultados.",
+            "type": "scope_limitation"
+          },
+          {
+            "evidence": null,
+            "limitation": "Questões para acompanhamento, não afirmações comprovadas.",
+            "location": "card_06",
+            "text": "Qual é o texto final?\n\nQuais órgãos respondem pela execução?\n\nHá custo previsto e indicadores de resultado?",
+            "type": "open_questions"
+          },
+          {
+            "evidence": {
+              "end": 12,
+              "excerpt": "PL 6139/2026",
+              "field": "title",
+              "field_sha256": "78dc3d48168411508499c09cfd3577aa5f2530771a5622d52b3337b66e7cb3ee",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662539"
+            },
+            "limitation": "Referência documental.",
+            "location": "card_07",
+            "text": "PL 6139/2026",
+            "type": "source_reference"
+          },
+          {
+            "evidence": null,
+            "limitation": "Convite não factual.",
+            "location": "card_07",
+            "text": "Compartilhe com quem quer entender esta proposta antes de opinar.",
+            "type": "contextual_cta"
+          },
+          {
+            "evidence": null,
+            "limitation": "Convite não factual.",
+            "location": "caption",
+            "text": "Compartilhe com quem quer entender esta proposta antes de opinar.",
+            "type": "contextual_cta"
+          },
+          {
+            "evidence": {
+              "end": 12,
+              "excerpt": "PL 6139/2026",
+              "field": "title",
+              "field_sha256": "78dc3d48168411508499c09cfd3577aa5f2530771a5622d52b3337b66e7cb3ee",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662539"
+            },
+            "limitation": "Identifica a proposição.",
+            "location": "caption",
+            "text": "PL 6139/2026",
+            "type": "document_identity"
+          },
+          {
+            "evidence": {
+              "end": 10,
+              "excerpt": "2026-12-07",
+              "field": "stage_date",
+              "field_sha256": "4ad672c2f9ff454deb3b7f9bf8481d990c5544f9a2fdc6fb8b524de4f652e556",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662539"
+            },
+            "limitation": "Data registrada na fonte.",
+            "location": "caption",
+            "text": "2026-12-07",
+            "type": "record_date"
+          }
+        ],
+        "limitation": "Mapeamento do modelo fixo; não valida narrativa livre, nem o conteúdo substantivo da ementa.",
+        "policy": "documentary-claims-v2-hooks",
+        "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662539",
+        "unverified_dimensions": [
+          "legal_effect",
+          "implementation",
+          "budget",
+          "causality",
+          "social_impact"
+        ],
+        "version": "7607bde827551b"
+      },
+      "claim_matrix_sha256": "2ac50b41eafb601add787a4522ea8e502ec82402239fdaadd513900ce7a40ba0",
+      "closing_media_sha256": "f3e5f03da4109ea95d309064528a78602e7f056746fc2b6338e78e48fa1d0ddb",
+      "content_sha256": "b5883f035563436f872609b957b37d40d2a3dea88c4c277141da012b5e0e5532",
+      "decision": "approved_documentary_only",
+      "id": "camara:2662539",
+      "issues": [],
+      "logo_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+      "policy": "documentary-template-v4-didactic",
+      "version": "7607bde827551b"
+    },
+    {
+      "card_sha256": [
+        "4cbdc4e369bb3d859305cf151c8d5bc3d70a823460b5293f647e2f0f54e4edc6",
+        "36a7fcc2f7ea30883fa1becb86493e3f7817b7a80c12e0d1db41beac6fdf9db6",
+        "90fca5f439e0e5f8bd834bec88fb62f1af8d47733c502e5c79f3719232565ee1",
+        "95b9304043f6f80589e94f4822f06532d72275dc26b02f8232309053cc916406",
+        "e8fc846609acb2ffb8d3b2fe14d50d63bb1e5ff4f2755360349353578fa92465",
+        "04e6ce9745bc0ef7f87b824507da8b2482c8c403a41b50969eca3993a4f82850",
+        "12db1f4074e058b8f7bbd4af60adb85829218e4b19afb6458b76824aaaa5ed29"
+      ],
+      "checked_at": "2026-12-08T02:42:10.142527-03:00",
+      "claim_matrix": {
+        "document_id": "camara:2662554",
+        "entries": [
+          {
+            "evidence": {
+              "end": 12,
+              "excerpt": "PL 6145/2026",
+              "field": "title",
+              "field_sha256": "42e99816cfa446d7e1eec57099671aab9a6503da138f44d0bb7c4ad0ce43a621",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662554"
+            },
+            "limitation": "Identifica a proposição, não sua aprovação.",
+            "location": "card_01",
+            "text": "PL 6145/2026",
+            "type": "document_identity"
+          },
+          {
+            "evidence": {
+              "end": 310,
+              "excerpt": "Altera a Lei nº 10.826, de 22 de dezembro de 2003, para assegurar a equiparação das condições de aquisição de armas de fogo de uso particular entre os integrantes em atividade e os integrantes da reserva remunerada, reformados ou aposentados dos órgãos e instituições de segurança pública e das Forças Armadas.",
+              "field": "summary",
+              "field_sha256": "56d3a1f7537caea79382a8cdd53b124afd51c0444530b9e8639510e84ed1dd77",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662554"
+            },
+            "limitation": "Ementa oficial, não texto integral nem prova de impacto.",
+            "location": "card_02",
+            "text": "Altera a Lei nº 10.826, de 22 de dezembro de 2003, para assegurar a equiparação das condições de aquisição de armas de fogo de uso particular entre os integrantes em atividade e os integrantes da reserva remunerada, reformados ou aposentados dos órgãos e instituições de segurança pública e das Forças Armadas.",
+            "type": "attributed_excerpt"
+          },
+          {
+            "evidence": null,
+            "limitation": "Não acrescenta fatos externos.",
+            "location": "card_03",
+            "text": "A ementa resume o tema. Para conhecer condições, exceções e detalhes, consulte o texto integral.",
+            "type": "template_explanation"
+          },
+          {
+            "evidence": {
+              "end": 26,
+              "excerpt": "Apresentação de Proposição",
+              "field": "stage",
+              "field_sha256": "7ad4f3a2409e2196a7e3ccc89d81061c388c76f096e8a3e5181944076982a9b7",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662554"
+            },
+            "limitation": "Registro de tramitação na data de referência.",
+            "location": "card_04",
+            "text": "Apresentação de Proposição",
+            "type": "procedural_record"
+          },
+          {
+            "evidence": {
+              "end": 10,
+              "excerpt": "2026-12-07",
+              "field": "stage_date",
+              "field_sha256": "4ad672c2f9ff454deb3b7f9bf8481d990c5544f9a2fdc6fb8b524de4f652e556",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662554"
+            },
+            "limitation": "Data do andamento, não da vigência.",
+            "location": "card_04",
+            "text": "2026-12-07",
+            "type": "record_date"
+          },
+          {
+            "evidence": null,
+            "limitation": "Não atribui impacto, vigência ou financiamento.",
+            "location": "card_05",
+            "text": "A existência de um projeto não comprova aprovação, entrada em vigor, financiamento ou resultados.",
+            "type": "scope_limitation"
+          },
+          {
+            "evidence": null,
+            "limitation": "Questões para acompanhamento, não afirmações comprovadas.",
+            "location": "card_06",
+            "text": "Qual é o texto final?\n\nQuais órgãos respondem pela execução?\n\nHá custo previsto e indicadores de resultado?",
+            "type": "open_questions"
+          },
+          {
+            "evidence": {
+              "end": 12,
+              "excerpt": "PL 6145/2026",
+              "field": "title",
+              "field_sha256": "42e99816cfa446d7e1eec57099671aab9a6503da138f44d0bb7c4ad0ce43a621",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662554"
+            },
+            "limitation": "Referência documental.",
+            "location": "card_07",
+            "text": "PL 6145/2026",
+            "type": "source_reference"
+          },
+          {
+            "evidence": null,
+            "limitation": "Convite não factual.",
+            "location": "card_07",
+            "text": "Compartilhe com quem quer entender esta proposta antes de opinar.",
+            "type": "contextual_cta"
+          },
+          {
+            "evidence": null,
+            "limitation": "Convite não factual.",
+            "location": "caption",
+            "text": "Compartilhe com quem quer entender esta proposta antes de opinar.",
+            "type": "contextual_cta"
+          },
+          {
+            "evidence": {
+              "end": 12,
+              "excerpt": "PL 6145/2026",
+              "field": "title",
+              "field_sha256": "42e99816cfa446d7e1eec57099671aab9a6503da138f44d0bb7c4ad0ce43a621",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662554"
+            },
+            "limitation": "Identifica a proposição.",
+            "location": "caption",
+            "text": "PL 6145/2026",
+            "type": "document_identity"
+          },
+          {
+            "evidence": {
+              "end": 10,
+              "excerpt": "2026-12-07",
+              "field": "stage_date",
+              "field_sha256": "4ad672c2f9ff454deb3b7f9bf8481d990c5544f9a2fdc6fb8b524de4f652e556",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662554"
+            },
+            "limitation": "Data registrada na fonte.",
+            "location": "caption",
+            "text": "2026-12-07",
+            "type": "record_date"
+          }
+        ],
+        "limitation": "Mapeamento do modelo fixo; não valida narrativa livre, nem o conteúdo substantivo da ementa.",
+        "policy": "documentary-claims-v2-hooks",
+        "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662554",
+        "unverified_dimensions": [
+          "legal_effect",
+          "implementation",
+          "budget",
+          "causality",
+          "social_impact"
+        ],
+        "version": "10a9055ed3ee71"
+      },
+      "claim_matrix_sha256": "7740ee64c0b7ee8c344e353933ff23cd397275328de4949ec0dd96ca61b4998d",
+      "closing_media_sha256": "12db1f4074e058b8f7bbd4af60adb85829218e4b19afb6458b76824aaaa5ed29",
+      "content_sha256": "54d86124adf56dec404f258a9a3292416eaf5a38cb52e40990c99927b8dbf552",
+      "decision": "approved_documentary_only",
+      "id": "camara:2662554",
+      "issues": [],
+      "logo_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+      "policy": "documentary-template-v4-didactic",
+      "version": "10a9055ed3ee71"
     }
   ]
 }
