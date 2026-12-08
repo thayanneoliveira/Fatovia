@@ -1999,7 +1999,41 @@
     }
   ],
   "publishing": null,
-  "reel_pending": [],
+  "reel_pending": [
+    {
+      "adaptive_handoff": {
+        "caption_sha256": "8aa16161bf8a7a0bbe69fc9b54789189c46b681327f24d8e9ae9d5e3d76a7efc",
+        "evidence_scheme": "numbered-source-spans-v1",
+        "guided_revision": "guided-narrative-v1",
+        "id": "reel:editorial-camara-2662614",
+        "plan_sha256": "0b1a283049a5f8c25b70e8d666e231c7004e396b94c734405ce89afd684a77f0",
+        "review_sha256": "8b912ef71ae88864ff150dca02334fec7748f8fa47dc6fd0aa1f9fc889ff794a",
+        "revision": "adaptive-chain-v2",
+        "script_sha256": "c139fb7e9259138b3478d41ea7201a3ecd823968fd09d59045e7e70e46ed31c6",
+        "source_sha256": "735c95b9244830edc31024264415cd112c2cdaf90f2b0f54de01e985279846f2",
+        "version": "1a9c4cfce5ed17"
+      },
+      "caption": "Menopausa no trabalho: o que mudaria?\n\nO Auxílio Menopausa é uma parte diferente da proposta. O texto dá prioridade às mulheres em situação de vulnerabilidade socioeconômica, com critérios a regulamentar.\n\nO projeto está na Câmara. Além de eventual transferência, o texto prevê outras formas de apoio e condiciona a concessão à disponibilidade orçamentária e financeira.\n\nQual critério deveria pesar mais para definir quem recebe prioridade nesse auxílio?\n\nFontes: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662614 | https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211278\n\nID editorial: reel:editorial-camara-2662614/1a9c4cfce5ed17\n\n#FatoVia #SaudePublica #SUS #DireitoASaude #PoliticasPublicas",
+      "editorial_score": 77.0,
+      "format": "reel",
+      "id": "reel:editorial-camara-2662614",
+      "manuscript_origin": "adaptive-contextual-v1",
+      "script_sha256": "c139fb7e9259138b3478d41ea7201a3ecd823968fd09d59045e7e70e46ed31c6",
+      "source_urls": [
+        "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662614"
+      ],
+      "status": "ready",
+      "title": "Imagine conseguir uma consulta de acompanhamento da menopausa,",
+      "topics": [
+        "saude"
+      ],
+      "version": "1a9c4cfce5ed17",
+      "video_path": "docs/media/reels/reel-editorial-camara-2662614-1a9c4cfce5ed17.mp4",
+      "video_sha256": "9211d88c607dcf050515573c251edb28f4d4cf3eb0ccbf03e9258a6361d667f7",
+      "visual_revision": "V6",
+      "voice": "Algenib"
+    }
+  ],
   "rejected_candidates": [
     {
       "audit": {

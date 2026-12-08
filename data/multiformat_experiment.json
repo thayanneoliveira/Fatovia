@@ -45,6 +45,34 @@
       "version": "99248c19e9e57e",
       "video_sha256": "a836f64320d81f8cca1b2e8ef361d2ab6aa619bbdbf8460db33b51c03b58fab8",
       "visual_review": "approved"
+    },
+    {
+      "adaptive_handoff": {
+        "caption_sha256": "8aa16161bf8a7a0bbe69fc9b54789189c46b681327f24d8e9ae9d5e3d76a7efc",
+        "evidence_scheme": "numbered-source-spans-v1",
+        "guided_revision": "guided-narrative-v1",
+        "id": "reel:editorial-camara-2662614",
+        "plan_sha256": "0b1a283049a5f8c25b70e8d666e231c7004e396b94c734405ce89afd684a77f0",
+        "review_sha256": "8b912ef71ae88864ff150dca02334fec7748f8fa47dc6fd0aa1f9fc889ff794a",
+        "revision": "adaptive-chain-v2",
+        "script_sha256": "c139fb7e9259138b3478d41ea7201a3ecd823968fd09d59045e7e70e46ed31c6",
+        "source_sha256": "735c95b9244830edc31024264415cd112c2cdaf90f2b0f54de01e985279846f2",
+        "version": "1a9c4cfce5ed17"
+      },
+      "audio_review": "approved",
+      "checked_at": "2026-12-08T12:10:24.233479Z",
+      "closing_media_sha256": "9211d88c607dcf050515573c251edb28f4d4cf3eb0ccbf03e9258a6361d667f7",
+      "closing_review": "approved",
+      "content_sha256": "8c53c1f476574281870cbf2f78973ea72df21550d3cada3092ab89487dfc93d8",
+      "editorial_review": "approved",
+      "format": "reel",
+      "id": "reel:editorial-camara-2662614",
+      "logo_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+      "source_review": "approved",
+      "technical_review": "approved",
+      "version": "1a9c4cfce5ed17",
+      "video_sha256": "9211d88c607dcf050515573c251edb28f4d4cf3eb0ccbf03e9258a6361d667f7",
+      "visual_review": "approved"
     }
   ],
   "approved_logo": {
@@ -59,13 +87,6 @@
     "source_sha256": "89b88cb9182576dc3336964295baaf322985d9bc43be61cc2425b8f3e082ca56"
   },
   "autonomy_contract": {
-    "reel_editorial_repair": {
-      "revision": "reel-editorial-repair-v1",
-      "enabled": true,
-      "max_spend_brl": 0,
-      "max_daily_calls": 1,
-      "max_attempts_per_source": 1
-    },
     "adaptive_narrative": {
       "approaches": "one of five guided matrices, original oral narrative, contextual counterpoint across all matrices; no false equivalence",
       "author": "Gemini 3.5 Flash-Lite primary; Gemini 3.8 Flash contingency only after explicit HTTP 503; same attested unbilled project; no paid fallback or automatic retries on quota or invalid response",
@@ -147,6 +168,13 @@
     },
     "max_spend_brl": 0,
     "no_minimum_count": true,
+    "reel_editorial_repair": {
+      "enabled": true,
+      "max_attempts_per_source": 1,
+      "max_daily_calls": 1,
+      "max_spend_brl": 0,
+      "revision": "reel-editorial-repair-v1"
+    },
     "revision": "2026-12-02.reel.13",
     "stages": {
       "carousel": "guided-carousel-v2, seven continuous concise cards, optional explanatory diagrams; independent semantic and byte review",
