@@ -11,8 +11,7 @@ import test_carousel_guided as fixtures
 
 
 def caption_refs(raw, ids):
-    from fatovia.reel_social_caption import sentence_units
-    raw["caption_evidence"]=[{"quote":q,"evidence_ids":list(ids)} for q in sentence_units(raw["caption_context"])]
+    raw["caption_evidence"]=list(ids)
 
 
 class SourceTests(unittest.TestCase):
@@ -134,16 +133,18 @@ class SourceTests(unittest.TestCase):
         vals,reasons=generate()
         self.assertEqual(reasons,[])
         self.assertEqual(vals[0]["operative_caption_contract"],g.OPERATIVE_CAPTION_CONTRACT)
-        self.assertEqual(g.matrix(item,vals[0])["caption_evidence"][0]["evidence"],[g.catalog(item,context)[k] for k in ("D1","D3")])
+        self.assertEqual(g.matrix(item,vals[0])["caption_evidence"],[g.catalog(item,context)[k] for k in ("D1","D3")])
         self.assertEqual(g.assessment(item,vals[0],self.now,[]),"pending_independent_semantic_review")
         self.assertFalse(vals[0]["publish_allowed"])
-        raw["caption_evidence"].pop()
-        self.assertIn("one exact evidence row",generate()[1][0]["reason"])
+        raw["caption_context"]+=" O calendário não conta a história toda."
+        self.assertFalse(generate()[1])
+        caption_refs(raw,[])
+        self.assertIn("verified operative evidence",generate()[1][0]["reason"])
 
         caption_refs(raw,["S1"])
         vals,reasons=generate()
         self.assertEqual(vals,[])
-        self.assertEqual(reasons[0]["reason"],"legislative caption requires operative evidence IDs")
+        self.assertEqual(reasons[0]["reason"],"caption context needs verified operative evidence IDs")
         caption_refs(raw,["D1","D3"])
         raw["caption_context"]="A proposta prevê 37% de adesão das redes de ensino. Como o município implementaria?"
         caption_refs(raw,["D1","D3"])

@@ -7,7 +7,8 @@ from pathlib import Path
 from .reel_guided import source_spans,reject_unbound_attribution
 REVISION="guided-carousel-v2"
 REVIEW="carousel-semantic-v1"
-OPERATIVE_CAPTION_CONTRACT="carousel-operative-caption-v1"
+LEGACY_CAPTION_CONTRACT="carousel-operative-caption-v1"
+OPERATIVE_CAPTION_CONTRACT="carousel-contextual-caption-v2"
 MATRICES=("cotidiano_politica","quebra_percepcao","perspectivas","descoberta","explicacao_legislativa")
 ROLES=("hook","context","mechanism","policy","consequence","perspective","limit","reflection","closing")
 CRITERIA=("factual_accuracy","neutrality","continuity","clarity","one_idea_per_card","contextual_counterpoint","visual_relevance","closing")
@@ -51,9 +52,17 @@ def _caption_refs(item,draft,context,evidence,annual_need):
     contract=draft.get("operative_caption_contract")
     if contract is None:
         return None   # Historical draft bytes, matrices, and independent reviews remain exact.
-    if contract!=OPERATIVE_CAPTION_CONTRACT or context is None or not item["id"].startswith("camara:"):
+    if contract not in (LEGACY_CAPTION_CONTRACT,OPERATIVE_CAPTION_CONTRACT) or context is None or not item["id"].startswith("camara:"):
         raise ValueError("carousel caption evidence contract")
-    from .reel_social_caption import numerals, sentence_units
+    from .reel_social_caption import numerals, sentence_units, validate_context_references
+    if contract==OPERATIVE_CAPTION_CONTRACT:
+        ids=validate_context_references(draft["caption_context"],draft.get("caption_evidence"),
+               {k:v["excerpt"] for k,v in evidence.items()},metadata=item["title"])
+        reject_unbound_attribution(draft["caption_context"],[evidence[k]["excerpt"] for k in ids])
+        if annual_need:_guard_annual_need(draft["caption_context"])
+        return ids
+    # Keep the old form readable for already produced and reviewed media only.
+
     units=sentence_units(draft["caption_context"])
     rows=draft.get("caption_evidence")
     if not isinstance(rows,list) or not 1<=len(units)<=8 or len(rows)!=len(units):
@@ -78,7 +87,7 @@ def validate(item,draft):
     if not isinstance(draft,dict) or draft.get("revision")!=REVISION or draft.get("source_sha256")!=sha(source(item)) or draft.get("id")!=item["id"] or draft.get("version")!=item["version"] or draft.get("publish_allowed") is not False:raise ValueError("carousel source or revision mismatch")
     if draft.get("matrix") not in MATRICES or not clean(draft.get("matrix_reason"),12,300):raise ValueError("carousel matrix")
     cards=draft.get("cards"); context=draft.get("source_context"); evidence=catalog(item,context)
-    annual_need=(draft.get("operative_caption_contract")==OPERATIVE_CAPTION_CONTRACT
+    annual_need=(draft.get("operative_caption_contract") in (LEGACY_CAPTION_CONTRACT,OPERATIVE_CAPTION_CONTRACT)
                  and item["id"].startswith("camara:") and any(
                      "necessidade que se estenda por todo o ano letivo" in v["excerpt"].casefold()
                      for k,v in evidence.items() if k.startswith("D")))
@@ -163,8 +172,10 @@ def matrix(item,d):
     validate(item,d)
     evidence=catalog(item,d.get("source_context"))
     result={"policy":REVISION,"document_id":item["id"],"version":item["version"],"draft_sha256":sha(d),"entries":[{"location":"card_%02d"%i,"text":c["headline"]+" | "+c["body"],"visual":c["visual"],"evidence":[evidence[k] for k in c["evidence_ids"]]} for i,c in enumerate(d["cards"],1)],"caption":caption(item,d),"limitation":"Literal source binding is not entailment; independent semantic review required."}
-    if d.get("operative_caption_contract")==OPERATIVE_CAPTION_CONTRACT:
+    if d.get("operative_caption_contract")==LEGACY_CAPTION_CONTRACT:
         result["caption_evidence"]=[{"quote":row["quote"],"evidence":[evidence[k] for k in row["evidence_ids"]]} for row in d["caption_evidence"]]
+    elif d.get("operative_caption_contract")==OPERATIVE_CAPTION_CONTRACT:
+        result["caption_evidence"]=[evidence[key] for key in d["caption_evidence"]]
     return result
 
 def media_assessment(item,hashes,now,reviews=None):
