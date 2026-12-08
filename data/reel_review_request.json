@@ -1,11 +1,11 @@
 {
-  "run_id": 47359992321,
+  "run_id": 48055469006,
   "scope": "independent_final_media",
   "reviewer": "fatovia_supervisor",
-  "checked_at": "2026-12-04T15:05:02Z",
-  "video_sha256": "a836f64320d81f8cca1b2e8ef361d2ab6aa619bbdbf8460db33b51c03b58fab8",
-  "script_sha256": "c5df63acb87b3beb0741ed0737929e7aff6eb5b65aa24b49d2907202b5d1b0a9",
-  "caption_sha256": "8619807749f13b5b4a9890a466ac09010eadde62271948ed2f11ffe1e9a143b6",
+  "checked_at": "2026-12-08T12:10:24.233479Z",
+  "video_sha256": "9211d88c607dcf050515573c251edb28f4d4cf3eb0ccbf03e9258a6361d667f7",
+  "script_sha256": "c139fb7e9259138b3478d41ea7201a3ecd823968fd09d59045e7e70e46ed31c6",
+  "caption_sha256": "8aa16161bf8a7a0bbe69fc9b54789189c46b681327f24d8e9ae9d5e3d76a7efc",
   "logo_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
   "audio_review": "approved",
   "visual_review": "approved",
@@ -13,14 +13,12 @@
   "source_review": "approved",
   "closing_review": "approved",
   "technical_review": "approved",
-  "observation_run_id": 47360522756,
-  "observation_artifact_id": 15855546222,
   "review_evidence": {
-    "audio_review": "Observação independente vinculada ao mesmo MP4 confirma locução clara e sincronizada; alinhamento 0,993243 e idade de quatorze anos coincide exatamente, sem troca de quantidade.",
-    "visual_review": "Frames decodificados conferidos: celular e abertura (0–10 s), documento PL 6095 (10–23 s), contraste local/vídeo (23–37 s), primeiro plano sem agressão e dilema de privacidade (48–59 s). Legendas legíveis por frases.",
-    "editorial_review": "Roteiro e legenda correspondem à versão assistida 99248c19e9e57e revisada antes de renderizar; limita a lesão corporal a situações específicas e separa projeto de direito vigente. Fecha com pergunta aberta, sem apelo partidário.",
-    "source_review": "Íntegra oficial Câmara codteor 3210062, arts. 1–2, e Código Penal art. 121-A §2 III confrontados com o roteiro e com o PL no quadro.",
-    "closing_review": "Quadro extraído a 0,4 s do fim confirma símbolo circular FatoVia centralizado em verde escuro, sem legenda sobreposta.",
-    "technical_review": "ZIP e MP4 de produção verificados; decodificação integral sem erros, H.264 1080x1920 a 24 fps e AAC estéreo; 60,917 s e trilha presente."
+    "audio_review": "Revisão por transcrição cega local em CPU do AAC decodificado, separada do ASR da fábrica. Tanto o ASR original como a checagem independente preservam 3 dias a cada 12 meses, ausência sem desconto salarial, comprovação, condição de projeto de lei e a pergunta final de privacidade. O trecho 14,6–16,2 s recupera “viralei” (concatenação fonética de “vira[r] lei”); entre 40,5–42,7 s, “espor detalhes da saúde de alguém” corrobora o som de “expor”. As divergências fonéticas do início (Imagine/imagina/imagino) e em “atendimento” nas saídas não mudam os fatos verificados no conjunto; não equivalem a uma revisão por ouvido. O observador remoto expirou sem produzir evidência. Trilha presente, sem saturação, sem silêncio prolongado dentro da locução; estimativas de legenda confinadas a quatro palavras.",
+    "visual_review": "Inspeção independente de frames decodificados ao longo das 12 cenas: situação de atendimento/trabalho (1–8 s), PL 6150/2026 no documento gráfico (11,8 e 27,1 s), os valores 3 dias e 12 meses na legenda (19,6–21,6 s) e a pergunta final legível (até 50,5 s). As figuras médicas são estilizadas e alguns elementos se repetem; não representam outro procedimento nem alteram a compreensão da regra ou da questão de privacidade. Melhoria visual: representar o calendário e proteger dados no próprio comprovante, em vez de reaproveitar ícones.",
+    "editorial_review": "Comparei o roteiro e a legenda exatos com o parecer semântico 4a92da0. O vídeo distingue uma proposta de lei de um direito vigente, explica um efeito concreto e termina com uma pergunta aberta sobre comprovação e privacidade. A legenda social acrescenta o Auxílio Menopausa, distinto da ausência trabalhista, e questiona a prioridade desse auxílio.",
+    "source_review": "Conferi a íntegra oficial do PL 6150/2026, Câmara codteor 3211278: arts. 3º–4º (prioridade, regulamentação e disponibilidade orçamentária), 6º (até 3 dias de ausência a cada 12 meses, sem prejuízo do salário e mediante comprovação), 7º (intimidade e dados de saúde). Cadastro oficial: apresentação em 07/12/2026.",
+    "closing_review": "Quadros decodificados aos 51,25 s e 51,75 s mostram a marca circular FatoVia centralizada sobre verde escuro, sem legenda sobreposta; hash do logotipo aprovado conferido.",
+    "technical_review": "O ZIP do artefato 16165701750 tem SHA-256 abb9cd3f2b9b90df4dbfaa39fdd7c1e17b5f1d5dff3704536b7543500fb5273d; os hashes do MP4, roteiro, legenda social e legenda sincronizada correspondem ao relatório. Decodificação integral sem erros: H.264 1080×1920 a 24 fps, AAC estéreo 48 kHz, 52,417 s, pico −4,27 dBFS e RMS −19,72 dBFS."
   }
 }
