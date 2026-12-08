@@ -1486,6 +1486,7 @@
           "version": "75112fb3b822de"
         }
       ],
+      "draft_count": 1,
       "items": [
         {
           "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
@@ -1708,8 +1709,22 @@
       "max_calls": 1,
       "model": "gemini-3.5-flash-lite",
       "publish_allowed": false,
+      "rejected": [
+        {
+          "id": "camara:2662639",
+          "reason": "operative_articles_exceed_budget"
+        },
+        {
+          "id": "camara:2662428",
+          "reason": "Contexto insuficiente para detalhar o impacto econômico e os critérios da Resolução CMN nº 5.350 apenas com a ementa do PDL."
+        },
+        {
+          "id": "camara:2662427",
+          "reason": "Faltam dados operacionais detalhados sobre a redução gradual de limites no crédito rotativo para montar um carrossel completo sem extrapolar as fontes."
+        }
+      ],
       "run_id": "48024948597",
-      "status": "reserved"
+      "status": "completed"
     }
   ]
 }
