@@ -174,7 +174,7 @@ class AdaptiveAuthorTests(unittest.TestCase):
         return [{"quote":unit,"evidence_ids":list(ids)}
                 for unit,ids in zip(sentence_units(raw["caption_context"]),refs,strict=True)]
 
-    def test_new_operative_author_requires_exact_caption_claim_bindings(self):
+    def test_new_operative_author_requires_whole_caption_context(self):
         doc, raw=self.operative_manuscript()
         transport={"manuscripts":[raw],"rejected":[]}
         mock=Mock(return_value=transport)
@@ -184,6 +184,12 @@ class AdaptiveAuthorTests(unittest.TestCase):
         old=aa.dossier(raw,{doc["id"]:doc},self.now)
         self.assertNotIn("caption_evidence",ed.build(old,self.now))
         raw["caption_evidence"]=self.caption_bindings(raw)
+        archived=aa.dossier(raw,{doc["id"]:doc},self.now)
+        self.assertEqual(ed.build(archived,self.now)["caption_evidence"],raw["caption_evidence"])
+        with self.assertRaisesRegex(ValueError,"whole caption"):
+            aa.dossier(raw,{doc["id"]:doc},self.now,new_author=True)
+        raw["caption_context"]=raw["caption_context"].replace("\n\n"," Um passo de cada vez.\n\n",1)
+        raw["caption_evidence"]=["D1","D2","S1"]
         after=aa.author([doc],self.now,self.attestation,self.env,mock)
         self.assertEqual(after["status"],"contextual_manuscripts_available",after)
         plan=ed.build(after["candidates"][0],self.now)
@@ -191,14 +197,11 @@ class AdaptiveAuthorTests(unittest.TestCase):
         self.assertTrue(guided.validate_plan(plan))
         with self.assertRaisesRegex(ValueError,"unrequested source"):
             aa.dossier(raw,{doc["id"]:{**doc,"id":"camara:2660561"}},self.now)
-        raw["caption_evidence"][0]["quote"] += " inventado"
-        with self.assertRaisesRegex(ValueError,"does not exactly cover"):
+        raw["caption_evidence"]=["D99","D2"]
+        with self.assertRaisesRegex(ValueError,"verified operative evidence"):
             aa.dossier(raw,{doc["id"]:doc},self.now,new_author=True)
-        raw["caption_evidence"]=self.caption_bindings(raw,refs=(("D99",),("D2",),("D2",)))
-        with self.assertRaisesRegex(ValueError,"unbound"):
-            aa.dossier(raw,{doc["id"]:doc},self.now,new_author=True)
-        raw["caption_evidence"]=self.caption_bindings(raw,refs=(("E1",),("E2","S1"),("D2",)))
-        with self.assertRaisesRegex(ValueError,"caption facts need"):
+        raw["caption_evidence"]=["E1","S1"]
+        with self.assertRaisesRegex(ValueError,"verified operative evidence"):
             aa.dossier(raw,{doc["id"]:doc},self.now,new_author=True)
 
     def test_caption_cannot_smuggle_uncited_numeric_claim(self):
@@ -206,7 +209,7 @@ class AdaptiveAuthorTests(unittest.TestCase):
         context=("A adesão chegaria a 37% em escolas municipais.\n\n"
                  "O texto está em apresentação na Câmara.\n\n"
                  "Como a rede poderia acompanhar a aplicação?")
-        rows=[{"quote":u,"evidence_ids":["D1"]} for u in sentence_units(context)]
+        rows=["D1"]
         with self.assertRaisesRegex(ValueError,"numeric claim"):
             validate_evidence(context,"Narração diferente.",rows,{"D1":"O prazo será de 37 dias."})
 

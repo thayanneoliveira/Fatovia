@@ -89,6 +89,9 @@ def dossier(raw, documents, now, model=MODEL, *, new_author=False):
     has_caption_evidence = "caption_evidence" in raw
     if (new_author and SOURCE_CONTEXT in doc or has_caption_evidence) and (SOURCE_CONTEXT not in doc or not has_caption_evidence):
         raise ValueError("new legislative caption needs source-bound evidence")
+    if new_author and SOURCE_CONTEXT in doc and (not isinstance(caption_evidence,list) or not caption_evidence
+            or any(not isinstance(k,str) for k in caption_evidence)):
+        raise ValueError("new caption references must cover the whole caption")
     raw=compile_manuscript(canonical_reel(raw),doc)
     for k in ("title","reason","public_connection","approach","approach_reason","caption_context"):
         if not valid_text(raw.get(k),2 if k=="approach" else 8): raise ValueError("missing "+k)

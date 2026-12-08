@@ -71,7 +71,7 @@ O Radar, as duas autorias e as duas revisões têm responsabilidades distintas. 
 - **Selos reutilizáveis:** identidade versionada, hash da fonte/PDF, rascunho/plano, roteiro, legenda e mídia. Os pareceres e registros de reservas não são descartados.
 - **Só repetir a etapa afetada:** mesma decisão válida e mesma evidência → continuar o próximo elo. Nova versão ou mudança material → revisar só o que mudou, mantendo os controles exigidos por cada formato.
 - **Não confundir com revalidação necessária:** no envio, conferir bytes efetivamente servidos, conta, janela, aprovação e transação vigentes. Uma foto antiga do estado não protege contra duplicação agora.
-- **Gates novos não são parecer automático:** exigir que o autor carregue as condições/limites da regra, declare a evidência da legenda e reavalie a redundância do roteiro inteiro após reparo. Essas travas antecipam falhas conhecidas; não provam por si que a leitura do texto legal está correta.
+- **Gates novos não são parecer automático:** exigir que o autor carregue as condições/limites da regra, use a evidência para o contexto da legenda inteira e reavalie a redundância do roteiro inteiro após reparo. A revisão confere a coerência da legenda como um todo com o dossiê, não pede uma citação por frase. Transições, metáforas e exemplos hipotéticos podem dar fluidez sem alterar fatos. As travas não substituem a leitura independente da fonte.
 
 ## 5. Onde rastrear
 

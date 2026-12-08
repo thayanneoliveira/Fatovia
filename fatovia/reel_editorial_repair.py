@@ -28,7 +28,7 @@ LEDGER = Path("data/reel_editorial_repairs.json")
 POLICY = Path("data/multiformat_experiment.json")
 REQUEST_NAME = "editorial_repair_request.json"
 RESULT_NAME = "editorial_repair_result.json"
-from .reel_social_caption import BRIEF as CAPTION_BRIEF, CAPTION_EVIDENCE_BRIEF, evidence_catalog
+from .reel_social_caption import BRIEF as CAPTION_BRIEF, CAPTION_EVIDENCE_BRIEF, evidence_catalog, references
 
 ACTIONS = {
     "social_caption": {"rewrite_social_caption"},
@@ -259,9 +259,12 @@ def require_nonrepetitive_assembly(blocks):
 
 
 def caption_repair_scope(row, problems):
-    if "caption_evidence" not in row or "caption_context" not in problems:
+    if "caption_context" not in problems:
         return None
-    return set(key for binding in row["caption_evidence"] for key in binding["evidence_ids"]) | {
+    doc=row["research_support"]["document"]
+    if SOURCE_CONTEXT not in doc:
+        return None
+    return set(references(row.get("caption_evidence"))) | {
         key for issue in problems["caption_context"] for key in issue["evidence_ids"]
     }
 
@@ -305,14 +308,13 @@ def apply_edits(row, plan, doc, problems, response, now, request):
         if _normalized(row["caption_context"]) == _normalized(targets["caption_context"]):
             raise ValueError("targeted caption unchanged")
         raw["caption_context"] = targets["caption_context"]
-    if "caption_evidence" in row:
-        bindings=response["caption_evidence"] if scope is not None else row["caption_evidence"]
-        if scope is not None and (not isinstance(bindings,list) or any(
-            not isinstance(binding,dict) or not isinstance(binding.get("evidence_ids"),list)
-            or any(not isinstance(k,str) or k not in scope for k in binding["evidence_ids"]) for binding in bindings
-        )):
+    if scope is not None:
+        bindings=response["caption_evidence"]
+        if not isinstance(bindings,list) or any(not isinstance(key,str) or key not in scope for key in bindings):
             raise ValueError("caption repair cited outside the reviewed source scope")
         raw["caption_evidence"] = bindings
+    elif "caption_evidence" in row:
+        raw["caption_evidence"] = row["caption_evidence"]
     require_nonrepetitive_assembly(raw["blocks"])
     candidate = dossier(raw, {doc["id"]: doc}, now, model=MODEL)
     candidate["research_support"]["editorial_repair"] = {

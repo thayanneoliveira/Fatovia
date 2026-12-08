@@ -115,7 +115,7 @@ class EditorialRepairTests(unittest.TestCase):
     def test_caption_repair_maintains_exact_bindings_and_cannot_add_unreviewed_id(self):
         doc,raw=self.f.operative_manuscript()
         raw["caption_evidence"]=self.f.caption_bindings(raw)
-        self.row=aa.dossier(raw,{doc["id"]:doc},self.now,new_author=True)
+        self.row=aa.dossier(raw,{doc["id"]:doc},self.now)
         self.plan=ed.build(self.row,self.now)
         self.docket["candidates"]=[self.row]
         self.reviews[0].update(review.bindings(self.plan))
@@ -129,14 +129,14 @@ class EditorialRepairTests(unittest.TestCase):
         self.assertIsNotNone(self.request)
         new_text=self.row["caption_context"].replace("Receitas e bulas", "Orientações sobre medicamentos")
         self.response={"edits":[{"target":"caption_context","text":new_text}],
-                       "caption_evidence":self.f.caption_bindings({"caption_context":new_text})}
+                       "caption_evidence":["D1","D2","S1"]}
         call=Mock(return_value=self.response)
         run=lambda **extra: self.run_rewrite(live=lambda d:True,context_loader=lambda d:doc["source_context"],**extra)
         correct=run(call=call)
         self.assertEqual(correct["status"],"pending_independent_semantic_review",correct)
         self.assertEqual(correct["candidate"]["caption_evidence"],self.response["caption_evidence"])
         self.assertIn("caption_evidence",call.call_args.kwargs["schema"]["properties"])
-        self.response["caption_evidence"][0]["evidence_ids"]=["E1"]
+        self.response["caption_evidence"]=["E1","D2"]
         self.assertEqual(run()["reason"],"invalid_or_unusable_repair")
 
     def test_recovery_changes_only_selected_narration_and_requires_new_review(self):

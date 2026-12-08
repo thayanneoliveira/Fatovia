@@ -31,7 +31,7 @@ def validate(context, script):
     return parts
 
 
-CAPTION_EVIDENCE_BRIEF = """Preencha caption_evidence na mesma ordem da legenda: cada linha tem quote literal de uma frase completa e evidence_ids (1–4 IDs da pauta escolhida). Inclua também a pergunta para ancorar sua premissa. Para cada afirmação use os artigos D pertinentes; S1 cobre apenas identificação e estágio oficiais. Ao menos um detalhe substantivo nos dois primeiros parágrafos precisa de D. Não coloque IDs no texto publicado."""
+CAPTION_EVIDENCE_BRIEF = """Escreva a legenda como uma conversa natural, uma ideia levando à seguinte. Confira a legenda inteira contra a mesma pauta e seu dossiê: o contexto, os fatos e a premissa da pergunta precisam permanecer dentro do alcance da fonte. Em caption_evidence, liste 1–6 IDs pertinentes ao conjunto, ao menos um artigo D. Não escreva citação por frase nem cite IDs no texto publicado. Hipótese sinalizada, metáfora que não muda a regra e transições não precisam de evidência própria. Não acrescente número, promessa, regra ou premissa sem apoio."""
 
 
 def sentence_units(context):
@@ -51,9 +51,34 @@ def numerals(text):
             for value in re.findall(r"(?<!\w)\d+(?:[.,]\d+)*(?:\s*(?:%|por cento))?(?!\w)", text, flags=re.I)}
 
 
+def references(evidence):
+    """Legacy sentence maps and current whole-caption references stay distinguishable."""
+    if not isinstance(evidence,list) or not evidence:
+        return []
+    if all(isinstance(key,str) for key in evidence):
+        return evidence
+    if all(isinstance(row,dict) and isinstance(row.get("evidence_ids"),list) for row in evidence):
+        return list(dict.fromkeys(key for row in evidence for key in row["evidence_ids"]))
+    return []
+
+
+def validate_context_references(context, ids, catalog, *, metadata=""):
+    if (not isinstance(ids,list) or not 1<=len(ids)<=6 or
+            any(not isinstance(k,str) or k not in catalog for k in ids)
+            or len(set(ids))!=len(ids) or not any(k.startswith("D") for k in ids)):
+        raise ValueError("caption context needs verified operative evidence IDs")
+    excerpts=[catalog[k] for k in ids]
+    if numerals(context)-numerals(" ".join([metadata,*excerpts])):
+        raise ValueError("caption numeric claim missing from cited evidence")
+    return ids
+
+
 def validate_evidence(context, script, claimed, catalog):
     """Coverage and source-ID integrity only; an independent reader judges entailment."""
     parts = validate(context, script)
+    if isinstance(claimed,list) and claimed and all(isinstance(k,str) for k in claimed):
+        return validate_context_references(context,claimed,catalog)
+    # Historical maps retain the exact prior contract and hash.
     expected = sentence_units(context)
     if not isinstance(claimed, list) or not 3 <= len(expected) <= 12 or len(claimed) != len(expected):
         raise ValueError("caption needs one exact evidence row per sentence")

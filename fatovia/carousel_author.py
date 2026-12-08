@@ -51,11 +51,11 @@ o critério ou o objeto mesmo que a frase pareça equivalente. Exemplo de distin
 dura todo o ano letivo não equivale a contrato cujo prazo nominal é todo o ano letivo. Quando uma
 data, condição ou exceção alterar o alcance da afirmação, diga isso no card correspondente. Se o
 artigo não sustentar o mecanismo com o recorte correto, rejeite esta pauta em vez de inferir.
-A legenda deve acrescentar fato ou contexto útil, não repetir a ementa. Preencha caption_evidence com uma linha por frase da legenda, na ordem do texto: quote é a frase literal
-completa e evidence_ids tem 1–4 IDs, pelo menos um D em cada frase quando for proposta da Câmara.
-Uma pergunta não torna verdadeira a premissa que ela contém. Fora das fontes, não ofereça efeitos,
-comparações, financiamento, frequência ou garantias. Sem evidência de contexto novo, prefira uma
-pergunta sobre a aplicação documentada em vez de acrescentar uma premissa factual.
+A legenda é um texto único: acrescente contexto útil e escreva com fluidez, sem repetir a ementa.
+Confira se o conjunto e a premissa da pergunta permanecem no mesmo contexto documentado.
+Em caption_evidence liste 1–6 IDs para a legenda como um todo; para Câmara, pelo menos um D.
+Não faça citações frase a frase. Transições, exemplos explicitamente hipotéticos e recursos
+de estilo não precisam de fonte própria; não invente premissas, números, efeitos ou garantias.
 Não use a ausência de detalhe na ementa para inferir ausência no projeto. Confronte prazos, início de
 efeitos, condições, modalidades, exceções e público afetado antes de descrever uma regra ampla, mesmo
 na legenda. Diferencie prazo de elaboração do plano de prazo para executar obras. Parecer anterior é
