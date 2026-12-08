@@ -9,6 +9,7 @@ from .engine import TZ
 from .evidence import fingerprint
 from .editorial_audit import inspect_files, approved
 from .brand import approved_logo
+from .reel_publish_permit import matches as one_off_match
 
 POLICY=Path("data/multiformat_experiment.json")
 SLOTS={8:"carousel",11:"carousel",14:"reel",17:"carousel",20:"carousel"}
@@ -89,7 +90,7 @@ def quota(state,now,fmt,item=None):
                    and (item or {}).get("id")=="reel:escala-5x2-20261127"
                    and (item or {}).get("version")=="88cf094dc5a501"
                    and (item or {}).get("video_sha256")=="88cf094dc5a501c54510b7127347a194292a087bde6155dcca5a63af30e1da9d")
-    if (slot(now)!=fmt and not extraordinary) or local.date().isoformat() in state.get("blackout_dates",[]):return False
+    if (slot(now)!=fmt and not extraordinary and not (fmt=="reel" and one_off_match(item or {},now))) or local.date().isoformat() in state.get("blackout_dates",[]):return False
     history=[]
     for p in state.get("published",[])+reserved_history(state):
         stamp=datetime.fromisoformat(p["published_at"].replace("Z","+00:00")).astimezone(TZ)
