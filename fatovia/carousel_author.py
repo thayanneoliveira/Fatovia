@@ -5,7 +5,7 @@ from .engine import load,save,now_local,fresh_stage,validate_candidate
 from .evidence import verify_live
 from .editorial_source_scope import sufficient_for_author
 from .free_tier import permitted
-from .carousel_guided import REVISION,DRAFTS,REVIEWS,source,catalog,sha,validate,bind,assessment,read,enabled,MATRICES,attempted
+from .carousel_guided import REVISION,DRAFTS,REVIEWS,source,catalog,sha,validate,bind,assessment,read,enabled,MATRICES,attempted,OPERATIVE_CAPTION_CONTRACT
 from .carousel_source import official_context, SourceUnavailable
 from .carousel_provider import request_model,FALLBACK_MODEL
 from .author_schema import carousel_schema,canonical_carousel
@@ -44,6 +44,18 @@ quem vai aderir mais rápido, como se fará a pactuação ou que implementação
 Selecione 1–4 IDs que sustentem cada afirmação; um ID relacionado ao tema não basta. Se não puder explicar
 ator, ação e alcance com as fontes disponíveis, rejeite a pauta neste ciclo em vez de preencher lacunas.
 Em propostas da Câmara, IDs D citam o inteiro teor. Cite D em mecanismo, regra, consequência e limite.
+Antes de redigir uma regra legislativa, confira no artigo quem age, a quem ela se aplica, qual é a
+condição que aciona a regra e quais são as exceções. Distribua isso entre cards de mecanismo, regra,
+consequência e limite, sem cortar o qualificativo do trecho que ele modifica. Não troque o sujeito,
+o critério ou o objeto mesmo que a frase pareça equivalente. Exemplo de distinção: necessidade que
+dura todo o ano letivo não equivale a contrato cujo prazo nominal é todo o ano letivo. Quando uma
+data, condição ou exceção alterar o alcance da afirmação, diga isso no card correspondente. Se o
+artigo não sustentar o mecanismo com o recorte correto, rejeite esta pauta em vez de inferir.
+A legenda deve acrescentar fato ou contexto útil, não repetir a ementa. Preencha caption_evidence com uma linha por frase da legenda, na ordem do texto: quote é a frase literal
+completa e evidence_ids tem 1–4 IDs, pelo menos um D em cada frase quando for proposta da Câmara.
+Uma pergunta não torna verdadeira a premissa que ela contém. Fora das fontes, não ofereça efeitos,
+comparações, financiamento, frequência ou garantias. Sem evidência de contexto novo, prefira uma
+pergunta sobre a aplicação documentada em vez de acrescentar uma premissa factual.
 Não use a ausência de detalhe na ementa para inferir ausência no projeto. Confronte prazos, início de
 efeitos, condições, modalidades, exceções e público afetado antes de descrever uma regra ampla, mesmo
 na legenda. Diferencie prazo de elaboração do plano de prazo para executar obras. Parecer anterior é
@@ -204,7 +216,9 @@ def generate(job,key,call=request_model,*,capture_path=None,context_for=official
             item=by.pop((ident,raw["version"]))
             accounted.add(item["id"])
             d={**canonical_carousel(raw),"revision":REVISION,"source_sha256":sha(source(item)),"publish_allowed":False,"author":"gemini_carousel_author","model":FALLBACK_MODEL}
-            if contexts[ident] is not None:d["source_context"]=contexts[ident]
+            if contexts[ident] is not None:
+                d["source_context"]=contexts[ident]
+                d["operative_caption_contract"]=OPERATIVE_CAPTION_CONTRACT
             drafts.append(validate(item,d))
         except (ValueError,KeyError,TypeError,AttributeError) as exc:rejected.append({"id":raw.get("id") if isinstance(raw,dict) else None,"reason":str(exc)})
     # Record explicit deferrals and silent omissions without blocking valid siblings.

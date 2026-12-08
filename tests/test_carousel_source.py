@@ -3,10 +3,16 @@ import json
 import unittest
 from unittest.mock import Mock, patch
 from datetime import timedelta
+from pathlib import Path
 
 from fatovia import carousel_source as cs, carousel_guided as g, carousel_author as a
 from fatovia.engine import from_camara
 import test_carousel_guided as fixtures
+
+
+def caption_refs(raw, ids):
+    from fatovia.reel_social_caption import sentence_units
+    raw["caption_evidence"]=[{"quote":q,"evidence_ids":list(ids)} for q in sentence_units(raw["caption_context"])]
 
 
 class SourceTests(unittest.TestCase):
@@ -80,7 +86,7 @@ class SourceTests(unittest.TestCase):
         notes=job["previous_rejections"][self.item["id"]]
         self.assertEqual(notes["draft_sha256"],g.sha(d))
         packet=self.context()
-        response=self.draft(packet); response.pop("source_context")
+        response=self.draft(packet); response.pop("source_context"); caption_refs(response,["D1"])
         provider=Mock(return_value={"drafts":[response],"rejected":[]})
         rows,rejected=a.generate(job,"fake",call=provider,context_for=lambda _:packet)
         self.assertEqual(len(rows),1, rejected)
@@ -103,3 +109,45 @@ class SourceTests(unittest.TestCase):
         self.assertEqual(len(result),1)
         self.assertEqual(rejected,[{"id":self.item["id"],"reason":"official_document_unavailable"}])
         self.assertEqual([doc["document"]["id"] for doc in provider.call_args.kwargs["payload"]["documents"]],[self.base.item["id"]])
+
+    def test_pl6149_annual_need_guard_and_old_review_bindings(self):
+        fixture=json.loads((Path(__file__).parent/"fixtures/carousel_pl6149.json").read_text())
+        item=fixture["source"]; old=fixture["draft"]; context=old["source_context"]
+        old_sha=g.sha(old)
+        self.assertEqual(g.bind(item,old)["draft_sha256"],old_sha)
+        self.assertNotIn("caption_evidence",g.matrix(item,old))  # never reinterpret old ledger rows
+        raw=copy.deepcopy(old)
+        caption_refs(raw,["D1","D3"])
+        provider=Mock(return_value={"drafts":[raw],"rejected":[]})
+        def generate():
+            return a.generate({"items":[item]},"fake",call=provider,context_for=lambda _:context)
+        vals,reasons=generate()
+        self.assertEqual(vals,[])
+        self.assertEqual(reasons,[{"id":item["id"],"reason":"annual_need_is_not_nominal_contract_term"}])
+        self.assertEqual(provider.call_count,1)
+        self.assertIn("necessidade que se estenda por todo o ano letivo",
+                      provider.call_args.kwargs["payload"]["documents"][0]["evidence"]["D3"]["excerpt"])
+
+        raw["cards"][2]["body"]="Se aprovado, para uma necessidade que dure todo o ano letivo, o contrato abrangerá férias e recesso da educação básica pública."
+        raw["caption_context"]="O PL 6149/2026 prevê vigência 90 dias após a publicação da lei, se aprovada. Como a rede documentaria a necessidade anual?"
+        caption_refs(raw,["D1","D3"])
+        vals,reasons=generate()
+        self.assertEqual(reasons,[])
+        self.assertEqual(vals[0]["operative_caption_contract"],g.OPERATIVE_CAPTION_CONTRACT)
+        self.assertEqual(g.matrix(item,vals[0])["caption_evidence"][0]["evidence"],[g.catalog(item,context)[k] for k in ("D1","D3")])
+        self.assertEqual(g.assessment(item,vals[0],self.now,[]),"pending_independent_semantic_review")
+        self.assertFalse(vals[0]["publish_allowed"])
+        raw["caption_evidence"].pop()
+        self.assertIn("one exact evidence row",generate()[1][0]["reason"])
+
+        caption_refs(raw,["S1"])
+        vals,reasons=generate()
+        self.assertEqual(vals,[])
+        self.assertEqual(reasons[0]["reason"],"legislative caption requires operative evidence IDs")
+        caption_refs(raw,["D1","D3"])
+        raw["caption_context"]="A proposta prevê 37% de adesão das redes de ensino. Como o município implementaria?"
+        caption_refs(raw,["D1","D3"])
+        vals,reasons=generate()
+        self.assertEqual(vals,[])
+        self.assertEqual(reasons[0]["reason"],"caption numeric claim missing from cited evidence")
+        self.assertEqual(g.sha(old),old_sha)

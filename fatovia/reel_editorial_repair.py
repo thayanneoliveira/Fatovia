@@ -1,6 +1,7 @@
 """One fail-closed, same-source Reel repair; never reviews, renders or publishes."""
 import argparse
 import copy
+from difflib import SequenceMatcher
 import json
 import os
 import re
@@ -10,7 +11,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from .adaptive_contract import REVISION as MANUSCRIPT, policy_check, sha
-from .author_schema import arr, obj, string
+from .author_schema import arr, obj, string, reel_caption_evidence_schema
 from .engine import load, now_local, save, validate_candidate, fresh_stage
 from .evidence import source_ok, verify_live
 from .free_tier import permitted
@@ -27,7 +28,7 @@ LEDGER = Path("data/reel_editorial_repairs.json")
 POLICY = Path("data/multiformat_experiment.json")
 REQUEST_NAME = "editorial_repair_request.json"
 RESULT_NAME = "editorial_repair_result.json"
-from .reel_social_caption import BRIEF as CAPTION_BRIEF
+from .reel_social_caption import BRIEF as CAPTION_BRIEF, CAPTION_EVIDENCE_BRIEF, evidence_catalog
 
 ACTIONS = {
     "social_caption": {"rewrite_social_caption"},
@@ -220,8 +221,55 @@ def _bound_work(request, ledger, docket, reviews, state, policy, now, run_id):
     return next(x for x in _available(docket, reviews, state, policy, now) if x[2]["id"] == request["source_id"])
 
 
+def require_nonrepetitive_assembly(blocks):
+    """Low-risk mechanical duplicate check; not a generic style/quality rating."""
+    tokens = lambda text: re.findall(r"\w+", text.casefold())
+    passages = [tokens(unit) for block in blocks
+                for unit in re.split(r"(?<=[.!?])\s+", block["text"])]
+    passages = [row for row in passages if len(row) >= 8]
+    for i,left in enumerate(passages):
+        for right in passages[i+1:]:
+            if min(len(left),len(right))*1.25 < max(len(left),len(right)):
+                continue
+            if SequenceMatcher(None,left,right,autojunk=False).ratio() >= 0.86:
+                raise ValueError("assembled narration repeats a sentence or near-equivalent passage")
+    # A repair can duplicate a full legal list even with a different sentence lead-in.
+    # Compare like cues only, so a real qualification with a distinct function survives.
+    lexical_fillers = set("a o as os da do das dos de em e ou para com no na nos nas ao aos".split())
+    scope_cues = {}
+    for block in blocks:
+        for m in re.finditer(r"\b(prioridade|vedação|exceção|condição)\s+([^.!?]+)", block["text"], re.I):
+            key=m[1].casefold()
+            scope=[word for word in tokens(m[2]) if word not in lexical_fillers]
+            if len(scope)<7:
+                continue
+            for prior in scope_cues.get(key, []):
+                matcher=SequenceMatcher(None,prior,scope,autojunk=False)
+                matched=sum(span.size for span in matcher.get_matching_blocks())
+                if matched>=7 and matched/min(len(scope),len(prior))>=0.86 and matched/max(len(scope),len(prior))>=0.70:
+                    raise ValueError("assembled narration repeats the same qualification or list")
+            scope_cues.setdefault(key,[]).append(scope)
+    assembled = [word for block in blocks for word in tokens(block["text"])]
+    seen = {}
+    for i in range(len(assembled)-11):
+        phrase=tuple(assembled[i:i+12])
+        if phrase in seen and i-seen[phrase] >= 12:
+            raise ValueError("assembled narration repeats a long passage")
+        seen.setdefault(phrase,i)
+
+
+def caption_repair_scope(row, problems):
+    if "caption_evidence" not in row or "caption_context" not in problems:
+        return None
+    return set(key for binding in row["caption_evidence"] for key in binding["evidence_ids"]) | {
+        key for issue in problems["caption_context"] for key in issue["evidence_ids"]
+    }
+
+
+
 def apply_edits(row, plan, doc, problems, response, now, request):
-    if not isinstance(response, dict) or set(response) != {"edits"}:
+    scope = caption_repair_scope(row,problems)
+    if not isinstance(response, dict) or set(response) != ({"edits","caption_evidence"} if scope is not None else {"edits"}):
         raise ValueError("repair output shape")
     edits = response["edits"]
     if not isinstance(edits, list) or len(edits) != len(problems):
@@ -257,6 +305,15 @@ def apply_edits(row, plan, doc, problems, response, now, request):
         if _normalized(row["caption_context"]) == _normalized(targets["caption_context"]):
             raise ValueError("targeted caption unchanged")
         raw["caption_context"] = targets["caption_context"]
+    if "caption_evidence" in row:
+        bindings=response["caption_evidence"] if scope is not None else row["caption_evidence"]
+        if scope is not None and (not isinstance(bindings,list) or any(
+            not isinstance(binding,dict) or not isinstance(binding.get("evidence_ids"),list)
+            or any(not isinstance(k,str) or k not in scope for k in binding["evidence_ids"]) for binding in bindings
+        )):
+            raise ValueError("caption repair cited outside the reviewed source scope")
+        raw["caption_evidence"] = bindings
+    require_nonrepetitive_assembly(raw["blocks"])
     candidate = dossier(raw, {doc["id"]: doc}, now, model=MODEL)
     candidate["research_support"]["editorial_repair"] = {
         "revision": REVISION, "reservation_key": sha(request), "run_id": request["run_id"],
@@ -292,6 +349,8 @@ def rewrite(request, ledger, docket, reviews, state, policy, now, run_id, attest
     if not callable(consume) or not consume(sha(request)):
         return dict(result, reason="reservation_already_consumed_or_unavailable")
     source_text = source_spans(doc)
+    scope = caption_repair_scope(row,problems)
+    schema = SCHEMA
     inputs = {}
     for target, issues in problems.items():
         old = row["caption_context"] if target == "caption_context" else row["guided"]["blocks"][int(target[6:])]["text"]
@@ -301,9 +360,16 @@ def rewrite(request, ledger, docket, reviews, state, policy, now, run_id, attest
     if "caption_context" in inputs:
         payload["narration_for_avoiding_repetition"] = plan["script"]
         prompt += "\nPara o target caption_context, siga estas regras:\n" + CAPTION_BRIEF
+    if scope is not None:
+        payload["source_spans"] = evidence_catalog(doc,source_text)
+        payload["allowed_caption_evidence_ids"] = sorted(scope)
+        prompt += "\n" + CAPTION_EVIDENCE_BRIEF + "\nSó cite IDs da lista allowed_caption_evidence_ids."
+        schema = obj(edits=SCHEMA["properties"]["edits"],caption_evidence=reel_caption_evidence_schema())
+    payload["whole_current_narration"] = plan["script"]
+    prompt += "\nNão repita, mesmo com pequenas alterações, trechos da narração que não será editada."
     result["api_calls"] = 1
     try:
-        response = call([doc], key, model=MODEL, prompt=prompt, payload=payload, schema=SCHEMA)
+        response = call([doc], key, model=MODEL, prompt=prompt, payload=payload, schema=schema)
     except Exception:
         return dict(result, reason="provider_unavailable")  # No fallback/retry; never log provider data.
     try:

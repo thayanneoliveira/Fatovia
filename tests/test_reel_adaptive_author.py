@@ -169,6 +169,57 @@ class AdaptiveAuthorTests(unittest.TestCase):
         self.assertEqual(guided.source_spans(docs[0])["D1"],self.operative_packet()["excerpts"][0])
         self.assertEqual(aa.packet(report,self.now,live=lambda d:True,excluded={self.doc["id"]},context_loader=self.operative_packet),[])
 
+    def caption_bindings(self, raw, refs=(("D1",),("D2","S1"),("D2",))):
+        from fatovia.reel_social_caption import sentence_units
+        return [{"quote":unit,"evidence_ids":list(ids)}
+                for unit,ids in zip(sentence_units(raw["caption_context"]),refs,strict=True)]
+
+    def test_new_operative_author_requires_exact_caption_claim_bindings(self):
+        doc, raw=self.operative_manuscript()
+        transport={"manuscripts":[raw],"rejected":[]}
+        mock=Mock(return_value=transport)
+        before=aa.author([doc],self.now,self.attestation,self.env,mock)
+        self.assertEqual(before["status"],"no_eligible_contextual_manuscript")
+        self.assertEqual(before["api_calls"],1)
+        old=aa.dossier(raw,{doc["id"]:doc},self.now)
+        self.assertNotIn("caption_evidence",ed.build(old,self.now))
+        raw["caption_evidence"]=self.caption_bindings(raw)
+        after=aa.author([doc],self.now,self.attestation,self.env,mock)
+        self.assertEqual(after["status"],"contextual_manuscripts_available",after)
+        plan=ed.build(after["candidates"][0],self.now)
+        self.assertEqual(plan["caption_evidence"],raw["caption_evidence"])
+        self.assertTrue(guided.validate_plan(plan))
+        with self.assertRaisesRegex(ValueError,"unrequested source"):
+            aa.dossier(raw,{doc["id"]:{**doc,"id":"camara:2660561"}},self.now)
+        raw["caption_evidence"][0]["quote"] += " inventado"
+        with self.assertRaisesRegex(ValueError,"does not exactly cover"):
+            aa.dossier(raw,{doc["id"]:doc},self.now,new_author=True)
+        raw["caption_evidence"]=self.caption_bindings(raw,refs=(("D99",),("D2",),("D2",)))
+        with self.assertRaisesRegex(ValueError,"unbound"):
+            aa.dossier(raw,{doc["id"]:doc},self.now,new_author=True)
+        raw["caption_evidence"]=self.caption_bindings(raw,refs=(("E1",),("E2","S1"),("D2",)))
+        with self.assertRaisesRegex(ValueError,"caption facts need"):
+            aa.dossier(raw,{doc["id"]:doc},self.now,new_author=True)
+
+    def test_caption_cannot_smuggle_uncited_numeric_claim(self):
+        from fatovia.reel_social_caption import sentence_units, validate_evidence
+        context=("A adesão chegaria a 37% em escolas municipais.\n\n"
+                 "O texto está em apresentação na Câmara.\n\n"
+                 "Como a rede poderia acompanhar a aplicação?")
+        rows=[{"quote":u,"evidence_ids":["D1"]} for u in sentence_units(context)]
+        with self.assertRaisesRegex(ValueError,"numeric claim"):
+            validate_evidence(context,"Narração diferente.",rows,{"D1":"O prazo será de 37 dias."})
+
+    def test_operative_transport_exposes_literal_cues_not_inferred_facts(self):
+        from fatovia.author_schema import reel_schema
+        doc,_=self.operative_manuscript()
+        packet=aa.author_document(doc)
+        self.assertIn("conditions",packet["operative_reading_guide"][1]["textual_markers"])
+        self.assertEqual(packet["source_spans"]["D2"],doc["source_context"]["excerpts"][1])
+        self.assertIn("Apresentação",packet["source_spans"]["S1"])
+        self.assertIn("caption_evidence",reel_schema(operative=True)["properties"]["manuscripts"]["items"]["required"])
+        self.assertNotIn("caption_evidence",reel_schema()["properties"]["manuscripts"]["items"]["required"])
+
     def test_context_failure_defers_only_one_pauta_and_does_not_call_provider_when_empty(self):
         another = copy.deepcopy(self.doc)
         another.update(id="camara:2660561", version="9876543210abcd",

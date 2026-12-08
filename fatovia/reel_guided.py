@@ -213,6 +213,13 @@ def validate_plan(plan):
     g=plan.get("guided")
     if not isinstance(g,dict) or g.get("revision")!=REVISION or g.get("perspective_policy")!=PERSPECTIVE_POLICY or g.get("evidence_scheme")!=EVIDENCE_SCHEME or g.get("matrix") not in MATRICES or plan.get("approach")!=g["matrix"]:
         raise ValueError("guided narrative contract missing")
+    if "caption_evidence" in plan:
+        from .reel_social_caption import evidence_catalog, validate_evidence
+        source=plan["source"]
+        if SOURCE_CONTEXT not in source:
+            raise ValueError("caption lacks operative source")
+        context="\n\n".join(plan["caption"].split("\n\n")[1:4])
+        validate_evidence(context,plan["script"],plan["caption_evidence"],evidence_catalog(source,source_spans(source)))
     blocks=g["blocks"]
     compiled=compile_manuscript({"source_id":plan["source"]["id"],"matrix":g["matrix"],"topic":plan["topic"],"title":plan["source"]["title"],"reason":plan["public_connection"],"matrix_reason":plan["approach_reason"],"caption_context":"Verificação mecânica do plano editorial.","blocks":blocks,"counterpoint":g["counterpoint"]},plan["source"])
     beats,evidence,shots,intents,mapping= (compiled["beats"],compiled["beat_evidence"],compiled["shot_kinds"],compiled["scene_intents"],compiled["guided"]["line_to_block"])
