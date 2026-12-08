@@ -106,34 +106,50 @@ def review(item,now,source_check=verify_live):
     return row
 
 
-def approved(item,now,report=None):
+def _approved_card_hashes(item,now,report=None):
+    """One exact local hash snapshot, bound to both audit and guided visual review."""
     try:
         report=load(REPORT) if report is None else report
         if not isinstance(report,dict) or report.get("policy")!=POLICY:
-            return False
+            return None
         rows=[r for r in report["reviews"] if r.get("id")==item.get("id") and r.get("version")==item.get("version")]
         if len(rows)!=1:
-            return False
+            return None
         row=rows[0]
         checked=datetime.fromisoformat(row["checked_at"])
+        if (row["decision"]!="approved_documentary_only" or row.get("policy")!=POLICY
+                or row.get("issues") or checked>now or row["content_sha256"]!=fingerprint(item)):
+            return None
         from .carousel_guided import REVISION as GUIDED, assessment, media_assessment
-        if item.get("template_revision")==GUIDED and (row.get("semantic_status")!="semantic_approved" or assessment(item,item["guided_carousel"],now)!="semantic_approved" or row.get("visual_status")!="visual_approved" or media_assessment(item,inspect_files(item),now)!="visual_approved"):return False
-        return (row["decision"]=="approved_documentary_only" and row.get("policy")==POLICY
-                and not row.get("issues") and checked<=now
-                and row["content_sha256"]==fingerprint(item) and row["card_sha256"]==inspect_files(item)
-                and row["claim_matrix"]==build(item) and row["claim_matrix_sha256"]==digest(row["claim_matrix"]))
+        guided=item.get("template_revision")==GUIDED
+        if guided and (row.get("semantic_status")!="semantic_approved"
+                       or assessment(item,item["guided_carousel"],now)!="semantic_approved"
+                       or row.get("visual_status")!="visual_approved"):
+            return None
+        actual=inspect_files(item)
+        if row["card_sha256"]!=actual or (guided and media_assessment(item,actual,now)!="visual_approved"):
+            return None
+        if row["claim_matrix"]!=build(item) or row["claim_matrix_sha256"]!=digest(row["claim_matrix"]):
+            return None
+        return actual
     except (OSError,ValueError,TypeError,KeyError,AttributeError):
-        return False
+        return None
+
+
+def approved(item,now,report=None):
+    return _approved_card_hashes(item,now,report) is not None
 
 
 def verify_hosted(item,now,session=None):
-    # The bytes served publicly must match the audited local files.
-    if not approved(item,now):
+    # Fetch the public bytes independently; compare with the same local snapshot
+    # that satisfied both approval ledgers, without rehashing local files.
+    hashes=_approved_card_hashes(item,now)
+    if hashes is None:
         return False
     import requests
     session=session or requests.Session()
     try:
-        for path,expected in zip(paths_for(item),inspect_files(item)):
+        for path,expected in zip(paths_for(item),hashes):
             url=PAGE_ROOT+"/"+quote(path.removeprefix("docs/"),safe="/")
             with session.get(url,stream=True,timeout=(5,15),allow_redirects=False) as response:
                 if response.status_code!=200 or "image/jpeg" not in response.headers.get("content-type","").lower():

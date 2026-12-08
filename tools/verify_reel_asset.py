@@ -1,7 +1,7 @@
 """Reject any Pages MP4 that isn't exactly the owner's approved source or a
 verified stream-identical rewrap of it. No Instagram actions.
 """
-import hashlib
+import argparse
 import json
 import subprocess
 import sys
@@ -11,6 +11,36 @@ from promote_maria_upload import INPUT, ORIGIN_SHA, APPROVED_SHA, check_media, d
 ROOT=Path(__file__).resolve().parents[1]
 POLICY=ROOT/"data/multiformat_experiment.json"
 VIDEO=ROOT/"docs/media/reels/FatoVia_Maria_Reel_Revisado.mp4"
+
+# Historical sealed remux and its receipt; never a general bypass for new media.
+ARCHIVED_MP4_SHA = "f6148c6aef61b768dd28f2f4d35551cf6752e62cc9290a9b15d8d5e786916220"
+ARCHIVED_MP4_SIZE = 18725140
+ARCHIVED_PROOF_RUN = 44910150851
+ARCHIVED_PUBLIC_URL = "https://thayanneoliveira.github.io/Fatovia/media/reels/FatoVia_Maria_Reel_Revisado.mp4"
+
+
+def can_reuse_historical_proof(override, mp4=VIDEO, source=INPUT, fingerprint=digest):
+    try:
+        approval=override["owner_approval"]
+        hosted=override["hosted_media"]
+        receipt=hosted["public_verification"]
+        return (approval["decision"]=="approved_for_publication"
+                and approval["sha256"]==APPROVED_SHA and approval["filename"]==VIDEO.name
+                and hosted["status"]=="verified_stream_identical_remux_hosted"
+                and hosted["path"]==VIDEO.relative_to(ROOT).as_posix()
+                and hosted["public_url"]==ARCHIVED_PUBLIC_URL
+                and hosted["original_approved_sha256"]==APPROVED_SHA
+                and hosted["source_mov_sha256"]==ORIGIN_SHA
+                and hosted["sha256"]==receipt["downloaded_sha256"]==ARCHIVED_MP4_SHA
+                and hosted["bytes"]==receipt["downloaded_size"]==ARCHIVED_MP4_SIZE
+                and receipt["run_id"]==ARCHIVED_PROOF_RUN and receipt["http_status"]==200
+                and receipt["content_type"]=="video/mp4"
+                and mp4.is_file() and not mp4.is_symlink() and mp4.stat().st_size==ARCHIVED_MP4_SIZE
+                and fingerprint(mp4)==ARCHIVED_MP4_SHA
+                and source.is_file() and not source.is_symlink() and fingerprint(source)==ORIGIN_SHA)
+    except (OSError, KeyError, TypeError):
+        return False
+
 
 def run():
     p=json.loads(POLICY.read_text(encoding="utf-8"))
@@ -47,7 +77,17 @@ def run():
     return "ready"
 
 if __name__=="__main__":
-    try:run()
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--reuse-historical-proof", action="store_true")
+    args=parser.parse_args()
+    try:
+        if args.reuse_historical_proof:
+            policy=json.loads(POLICY.read_text(encoding="utf-8"))
+            if not can_reuse_historical_proof(policy.get("reel_editorial_override",{})):
+                raise SystemExit(3)  # Request the full original verification path.
+            print("UNCHANGED_HISTORICAL_MP4_AND_EXACT_RECEIPT")
+        else:
+            run()
     except Exception as exc:
         print(type(exc).__name__+": "+str(exc),file=sys.stderr)
         raise SystemExit(1)
