@@ -1998,7 +1998,14 @@
       "version": "99248c19e9e57e"
     }
   ],
-  "publishing": null,
+  "publishing": {
+    "format": "reel",
+    "id": "reel:editorial-camara-2662614",
+    "protocol": 2,
+    "started_at": "2026-12-08T09:13:52.383361-03:00",
+    "status": "checkpointed",
+    "version": "1a9c4cfce5ed17"
+  },
   "reel_pending": [
     {
       "adaptive_handoff": {
