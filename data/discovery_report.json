@@ -1,23 +1,34 @@
 {
-  "generated_at": "2026-12-07T12:05:47.786234-03:00",
+  "generated_at": "2026-12-08T01:58:33.686199-03:00",
   "note": "Topic co-occurrence is not corroboration of an individual claim or proof of virality.",
   "publication_authorized": false,
   "signals": [
     {
-      "id": "32fc4c38bdca85affd93",
-      "published_at": "2026-12-07T09:56:00-03:00",
+      "id": "8f70f4c6eac3bb900f2e",
+      "published_at": "2026-12-07T19:46:00-03:00",
       "source": "agencia_brasil",
       "status": "discovery_only",
-      "title": "Anvisa suspende venda e distribuição de lotes de dois antibióticos",
+      "title": "Rio: Embratur repassará R$ 12 milhões para escolas do Grupo Especial",
+      "topics": [
+        "educacao"
+      ],
+      "url": "https://agenciabrasil.ebc.com.br/cultura/noticia/2026-12/rio-embratur-repassara-r-12-milhoes-para-escolas-do-grupo-especial"
+    },
+    {
+      "id": "6cf6431f1aaabd62baf1",
+      "published_at": "2026-12-07T19:12:00-03:00",
+      "source": "agencia_brasil",
+      "status": "discovery_only",
+      "title": "Força Nacional do SUS reforça atendimento a atingidos por incêndios",
       "topics": [
         "saude"
       ],
-      "url": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-12/anvisa-suspende-venda-e-distribuicao-de-lotes-de-dois-antibioticos"
+      "url": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-12/forca-nacional-do-sus-reforca-atendimento-atingidos-por-incendios"
     }
   ],
   "sources": {
     "agencia_brasil": {
-      "eligible_signals": 1,
+      "eligible_signals": 2,
       "status": "ok"
     },
     "ibge": {
@@ -30,6 +41,16 @@
     }
   },
   "topic_groups": [
+    {
+      "document_count": 1,
+      "explore_links": 0,
+      "source_count": 1,
+      "sources": [
+        "agencia_brasil"
+      ],
+      "status": "research_required",
+      "topic": "educacao"
+    },
     {
       "document_count": 1,
       "explore_links": 0,
