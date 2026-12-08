@@ -1,0 +1,46 @@
+name: FatoVia | Ensaio excepcional privado 08-12
+on:
+  push:
+    branches: ['lab/exceptional-reel-20261208']
+permissions:
+  contents: read
+concurrency:
+  group: fatovia-reel-exceptional-lab-20261208
+  cancel-in-progress: false
+jobs:
+  preview:
+    if: github.event.before == 'db878e6d96d10c25e4ce57eba792334ad9490fb0' && github.run_attempt == 1 && github.repository == 'thayanneoliveira/Fatovia' && github.actor == 'thayanneoliveira'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Verify exceptional window
+        run: |
+          python - <<'PY2'
+          from datetime import datetime,timezone
+          now=datetime.now(timezone.utc)
+          assert datetime.fromisoformat("2026-12-08T16:38:00+00:00") <= now <= datetime.fromisoformat("2026-12-08T17:25:00+00:00"), "exceptional window closed"
+          PY2
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - name: Recheck the isolated review and repair contract
+        run: python -m unittest discover -s reel_lab -v
+      - name: Execute real FatoVia author, once, no retries
+        env:
+          FATOVIA_GEMINI_API_KEY: ${{ secrets.FATOVIA_GEMINI_API_KEY }}
+          FREE_OVERRIDE: ${{ vars.FATOVIA_GEMINI_FREE_TIER_VERIFIED }}
+        run: PYTHONPATH=. python reel_lab/live.py
+      - name: Seal the private diagnostic outside the public workspace
+        run: |
+          openssl cms -encrypt -binary -aes-256-gcm -in "$RUNNER_TEMP/fv-private/report.json" -outform DER -out "$RUNNER_TEMP/fv-sealed-report.cms" reel_lab/preview-public.pem
+          rm -f "$RUNNER_TEMP/fv-private/report.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fv-sealed-lab-20261208
+          path: ${{ runner.temp }}/fv-sealed-report.cms
+          if-no-files-found: error
+          retention-days: 1
