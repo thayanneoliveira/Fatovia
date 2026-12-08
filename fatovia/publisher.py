@@ -18,6 +18,7 @@ import requests
 from .evidence import sealed, verify_live
 from .editorial_audit import approved, verify_hosted
 from .pilot import allowed as pilot_allowed, window_slot
+from .reel_publish_permit import ENV as ONE_OFF_ENV, matches as one_off_match
 from . import multiformat as mf
 
 from .engine import TZ, MIN_PUBLICATION_GAP_HOURS, daily_limit, load, now_local, preferred_hours, save, validate_candidate
@@ -209,15 +210,18 @@ def prepare(state, now, cfg):
         return {"action": "disabled", "reason": "IG_PUBLISH_ENABLED não está true"}
     if not cfg["token"] or not cfg["ig_id"].isdigit():
         return {"action": "missing_credentials", "reason": "Configuração Meta incompleta"}
+    one_off = bool(os.getenv(ONE_OFF_ENV))
+    if one_off and (not mf.mode(now) or state.get("publishing")):
+        return {"action": "idle", "reason": "Autorizacao avulsa nao elegivel ou transacao ja aberta"}
     if state.get("publishing"):
         return {"action": "reconcile", "reason": "Publicação anterior requer conciliação"}
     if mf.mode(now):
-        recovered=reconcile_holds(state,now,cfg)
+        recovered=[] if one_off else reconcile_holds(state,now,cfg)
         if recovered:return {"action":"recovered_held","media_ids":recovered}
         if (state.get("replacement_request") or {}).get("status") in ("awaiting_deletion","deletion_verified"):
             return {"action":"idle","reason":"Substituicao anterior requer conciliacao"}
         try:
-            isolated=isolate_rejected(state,now,load("data/editorial_audit.json"))
+            isolated=[] if one_off else isolate_rejected(state,now,load("data/editorial_audit.json"))
         except (OSError,ValueError,TypeError,KeyError,AttributeError):
             isolated=[]
         if isolated:save(STATE_PATH,state)
@@ -225,6 +229,10 @@ def prepare(state, now, cfg):
         target=os.getenv("FATOVIA_EXACT_REEL_TARGET","")
         if target:
             candidates=[p for p in candidates if p["id"]==target and mf.kind(p)=="reel"]
+        if one_off:
+            candidates=[p for p in candidates if one_off_match(p,now)]
+            if len(candidates) != 1:
+                return {"action":"idle","reason":"Nenhum Reel avulso exato e elegivel"}
         # Prefer fully reviewed guided content without changing slot or format quotas.
         from .carousel_guided import REVISION as GUIDED
         candidates.sort(key=lambda p:(0 if p.get("template_revision")==GUIDED else 1,-p.get("editorial_score",0),p["id"]))
@@ -417,6 +425,8 @@ def stage_delivery(state, now, cfg, client=None, http=None, source_check=verify_
         raise PublicationError("Envio desabilitado ou sem credenciais")
     item = media_item(state)
     tx = state["publishing"]
+    if os.getenv(ONE_OFF_ENV) and not one_off_match(item,now):
+        raise PublicationError("Autorizacao avulsa ausente, vencida ou divergente")
     if tx["status"] != "checkpointed" or tx.get("protocol")!=2:
         raise PublicationError("Transação não permite novo POST; apenas conciliação")
     if now.date().isoformat() in state.get("blackout_dates", []):
@@ -481,6 +491,8 @@ def publish_staged(state,now,cfg,client=None):
     item=media_item(state)
     tx=state["publishing"]
     parent=tx.get("container_id")
+    if os.getenv(ONE_OFF_ENV) and not one_off_match(item,now):
+        raise PublicationError("Autorizacao avulsa ausente, vencida ou divergente")
     if tx.get("protocol")!=2 or tx.get("status")!="publish_pending" or not isinstance(parent,str) or not parent:
         raise PublicationError("Checkpoint de envio definitivo ausente","missing_publish_checkpoint")
     client=client or MetaClient(cfg)
@@ -496,6 +508,8 @@ def publish_staged(state,now,cfg,client=None):
     except (PublicationError,requests.RequestException) as exc:
         if isinstance(exc,requests.HTTPError) and exc.response is not None and exc.response.status_code in (401,403):raise
         return hold_transaction(state,item,now,"prepublish","recheck_parent",exc)
+    if os.getenv(ONE_OFF_ENV) and not one_off_match(item,datetime.now(TZ)):
+        return hold_transaction(state,item,now,"prepublish","one_off_expired")
     tx["status"]="uncertain"
     save(STATE_PATH,state)
     try:

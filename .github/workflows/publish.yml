@@ -14,6 +14,9 @@ on:
       - "fatovia/pilot.py"
       - "tests/test_pilot.py"
       - "data/pilot_policy.json"
+      - "data/reel_publish_permits/*.json"
+      - "fatovia/reel_publish_permit.py"
+      - "tests/test_reel_publish_permit.py"
   # Tentativas redundantes dentro das janelas BRT; o publicador mantém cotas e intervalo.
   # Minutos finais permitem recuperar atrasos sem ampliar a janela editorial.
   schedule:
@@ -42,7 +45,7 @@ jobs:
         run: python -m fatovia.publisher status
 
   publish:
-    if: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' && vars.IG_PUBLISH_ENABLED == 'true' }}
+    if: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.actor == 'thayanneoliveira' && github.run_attempt == 1)) && github.ref == 'refs/heads/main' && vars.IG_PUBLISH_ENABLED == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 12
     env:
@@ -56,13 +59,22 @@ jobs:
         with:
           ref: main
           persist-credentials: true
+          fetch-depth: ${{ github.event_name == 'push' && '0' || '1' }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Validar autorizacao extraordinaria do push
+        if: github.event_name == 'push'
+        id: permit
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA" || exit 0
+          python -m fatovia.reel_publish_permit
       - name: Instalar dependencias
+        if: github.event_name != 'push' || steps.permit.outputs.authorized == 'true'
         run: python -m pip install -r requirements.txt
       - name: Escolher pauta e preparar checkpoint
         id: prep
+        if: github.event_name != 'push' || steps.permit.outputs.authorized == 'true'
         shell: bash
         run: |
           python -m fatovia.publisher prepare > /tmp/fatovia_prepare.json
