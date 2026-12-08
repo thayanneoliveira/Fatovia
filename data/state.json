@@ -1190,6 +1190,168 @@
         "educacao"
       ],
       "version": "75112fb3b822de"
+    },
+    {
+      "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+      "caption": "O que está previsto nesta proposta?\n\nPDL 1354/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-12-07. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2662427\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662427\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2662427/a06be1a0efb531/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
+      "cards": [
+        "docs/media/camara-2662427/a06be1a0efb531/premium-editorial-v1/01.jpg",
+        "docs/media/camara-2662427/a06be1a0efb531/premium-editorial-v1/02.jpg",
+        "docs/media/camara-2662427/a06be1a0efb531/premium-editorial-v1/03.jpg",
+        "docs/media/camara-2662427/a06be1a0efb531/premium-editorial-v1/04.jpg",
+        "docs/media/camara-2662427/a06be1a0efb531/premium-editorial-v1/05.jpg",
+        "docs/media/camara-2662427/a06be1a0efb531/premium-editorial-v1/06.jpg",
+        "docs/media/camara-2662427/a06be1a0efb531/premium-editorial-v1/07.jpg"
+      ],
+      "discovery_source_count": 1,
+      "editorial_score": 63,
+      "evidence": {
+        "checked_at": "2026-12-08T02:41:29.712752-03:00",
+        "claims": [
+          {
+            "basis": "identificacao_da_proposicao",
+            "field": "title"
+          },
+          {
+            "basis": "ementa_oficial_atribuida",
+            "field": "summary"
+          },
+          {
+            "basis": "registro_de_tramitacao",
+            "field": "stage"
+          }
+        ],
+        "content_sha256": "b4208601f72aff66de25cd73b01db5bc14191575c8009e11a4a2da4b0234f1bd",
+        "kind": "official_document_attribution",
+        "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
+        "record_date": "2026-12-07",
+        "schema": 1,
+        "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662427"
+      },
+      "explore_signal_count": 0,
+      "id": "camara:2662427",
+      "public_url": "https://www.camara.leg.br/propostas-legislativas/2662427",
+      "source_name": "Câmara dos Deputados",
+      "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662427",
+      "stage": "Apresentação de Proposição",
+      "stage_date": "2026-12-07",
+      "status": "ready",
+      "summary": "Susta a Resolução BCB nº 610, de 25 de novembro de 2026, da Diretoria Colegiada do Banco Central do Brasil, que altera a Resolução BCB nº 96, de 19 de maio de 2021, para obrigar as instituições emissoras de cartão de crédito a reduzir gradualmente o limite de crédito de titulares que utilizem o crédito rotativo.",
+      "summary_hash": "3c84f7639e5d48",
+      "template_revision": "premium-editorial-v1",
+      "title": "PDL 1354/2026",
+      "topics": [
+        "saude"
+      ],
+      "version": "a06be1a0efb531"
+    },
+    {
+      "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+      "caption": "O que está previsto nesta proposta?\n\nPL 6139/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-12-07. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2662539\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662539\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2662539/7607bde827551b/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
+      "cards": [
+        "docs/media/camara-2662539/7607bde827551b/premium-editorial-v1/01.jpg",
+        "docs/media/camara-2662539/7607bde827551b/premium-editorial-v1/02.jpg",
+        "docs/media/camara-2662539/7607bde827551b/premium-editorial-v1/03.jpg",
+        "docs/media/camara-2662539/7607bde827551b/premium-editorial-v1/04.jpg",
+        "docs/media/camara-2662539/7607bde827551b/premium-editorial-v1/05.jpg",
+        "docs/media/camara-2662539/7607bde827551b/premium-editorial-v1/06.jpg",
+        "docs/media/camara-2662539/7607bde827551b/premium-editorial-v1/07.jpg"
+      ],
+      "discovery_source_count": 0,
+      "editorial_score": 63,
+      "evidence": {
+        "checked_at": "2026-12-08T02:41:29.712752-03:00",
+        "claims": [
+          {
+            "basis": "identificacao_da_proposicao",
+            "field": "title"
+          },
+          {
+            "basis": "ementa_oficial_atribuida",
+            "field": "summary"
+          },
+          {
+            "basis": "registro_de_tramitacao",
+            "field": "stage"
+          }
+        ],
+        "content_sha256": "b5883f035563436f872609b957b37d40d2a3dea88c4c277141da012b5e0e5532",
+        "kind": "official_document_attribution",
+        "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
+        "record_date": "2026-12-07",
+        "schema": 1,
+        "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662539"
+      },
+      "explore_signal_count": 0,
+      "id": "camara:2662539",
+      "public_url": "https://www.camara.leg.br/propostas-legislativas/2662539",
+      "source_name": "Câmara dos Deputados",
+      "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662539",
+      "stage": "Apresentação de Proposição",
+      "stage_date": "2026-12-07",
+      "status": "ready",
+      "summary": "Altera as Leis nº 13.431, de 4 de abril de 2017, e nº 12.845, de 1º de agosto de 2013, para fortalecer a prevenção da violência sexual contra crianças e adolescentes, assegurar o acompanhamento integrado dos casos e estabelecer proteção integral às meninas menores de 18 anos, inclusive em situação de gravidez.",
+      "summary_hash": "620ef1d70aaa51",
+      "template_revision": "premium-editorial-v1",
+      "title": "PL 6139/2026",
+      "topics": [
+        "seguranca"
+      ],
+      "version": "7607bde827551b"
+    },
+    {
+      "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+      "caption": "O que está previsto nesta proposta?\n\nPL 6145/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-12-07. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2662554\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662554\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2662554/10a9055ed3ee71/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
+      "cards": [
+        "docs/media/camara-2662554/10a9055ed3ee71/premium-editorial-v1/01.jpg",
+        "docs/media/camara-2662554/10a9055ed3ee71/premium-editorial-v1/02.jpg",
+        "docs/media/camara-2662554/10a9055ed3ee71/premium-editorial-v1/03.jpg",
+        "docs/media/camara-2662554/10a9055ed3ee71/premium-editorial-v1/04.jpg",
+        "docs/media/camara-2662554/10a9055ed3ee71/premium-editorial-v1/05.jpg",
+        "docs/media/camara-2662554/10a9055ed3ee71/premium-editorial-v1/06.jpg",
+        "docs/media/camara-2662554/10a9055ed3ee71/premium-editorial-v1/07.jpg"
+      ],
+      "discovery_source_count": 0,
+      "editorial_score": 63,
+      "evidence": {
+        "checked_at": "2026-12-08T02:41:29.712752-03:00",
+        "claims": [
+          {
+            "basis": "identificacao_da_proposicao",
+            "field": "title"
+          },
+          {
+            "basis": "ementa_oficial_atribuida",
+            "field": "summary"
+          },
+          {
+            "basis": "registro_de_tramitacao",
+            "field": "stage"
+          }
+        ],
+        "content_sha256": "54d86124adf56dec404f258a9a3292416eaf5a38cb52e40990c99927b8dbf552",
+        "kind": "official_document_attribution",
+        "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
+        "record_date": "2026-12-07",
+        "schema": 1,
+        "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662554"
+      },
+      "explore_signal_count": 0,
+      "id": "camara:2662554",
+      "public_url": "https://www.camara.leg.br/propostas-legislativas/2662554",
+      "source_name": "Câmara dos Deputados",
+      "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662554",
+      "stage": "Apresentação de Proposição",
+      "stage_date": "2026-12-07",
+      "status": "ready",
+      "summary": "Altera a Lei nº 10.826, de 22 de dezembro de 2003, para assegurar a equiparação das condições de aquisição de armas de fogo de uso particular entre os integrantes em atividade e os integrantes da reserva remunerada, reformados ou aposentados dos órgãos e instituições de segurança pública e das Forças Armadas.",
+      "summary_hash": "e0fce02ea54de1",
+      "template_revision": "premium-editorial-v1",
+      "title": "PL 6145/2026",
+      "topics": [
+        "seguranca"
+      ],
+      "version": "10a9055ed3ee71"
     }
   ],
   "publication_holds": [
