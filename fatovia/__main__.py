@@ -46,23 +46,22 @@ def main():
 
     errors = []
     diagnostics = {}
-    from .carousel_guided import enabled, REVISION as GUIDED, select, media_assessment
+    from .carousel_guided import enabled, REVISION as GUIDED, select, media_assessment, read, DRAFTS, REVIEWS
+    from .carousel_replenishment import JOBS, publication_locks, retire_exhausted, eligible_discoveries
     guided=enabled(load("data/multiformat_experiment.json"))
     # Do not remove a candidate matching an unresolved publication transaction.
-    tx = state.get("publishing") or {}
+    held = publication_locks(state)
     old_pending = state.get("pending", [])
     state["pending"] = [p for p in old_pending if
-        (p.get("id"),p.get("version")) == (tx.get("id"),tx.get("version"))
+        (p.get("id"),p.get("version")) in held
         or (not validate_candidate(p) and fresh_stage(p,now) and sealed(p,now))]
     diagnostics["expired_or_unsealed_removed"] = len(old_pending)-len(state["pending"])
     # Independently reviewed private bytes replace a legacy pending item atomically.
-    # Keep legacy production functioning until the replacement is approved and reconstructible.
+    # Legacy records are discovery seeds only under guided policy, not publishable fallbacks.
     if guided:
         from tempfile import TemporaryDirectory
         from hashlib import sha256
         from .editorial_source_scope import sufficient_for_author
-        held={(h.get("transaction",{}).get("id"),h.get("transaction",{}).get("version")) for h in state.get("publication_holds",[]) if h.get("resolution") is None}
-        held.add((tx.get("id"),tx.get("version")))
         migrated=0
         for index,item in enumerate(state["pending"]):
             if (item["id"],item["version"]) in held or item.get("template_revision")==GUIDED or not sufficient_for_author(item):continue
@@ -79,10 +78,12 @@ def main():
                 state["pending"][index]=revised;migrated+=1
             except Exception as exc:errors.append("Guided migration "+item["id"]+": "+type(exc).__name__)
         diagnostics["guided_migrated"]=migrated
+        jobs=load(JOBS)["jobs"] if Path(JOBS).is_file() else []
+        diagnostics["carousel_retired"]=retire_exhausted(state,jobs,read(DRAFTS,"drafts"),read(REVIEWS,"reviews"),now)
     from .brand import approved_logo
     logo_sha=load("data/multiformat_experiment.json")["approved_logo"]["sha256"] if approved_logo() is not None else None
     for index,item in enumerate(state["pending"]):
-        if (item.get("id"),item.get("version")) == (tx.get("id"),tx.get("version")):
+        if (item.get("id"),item.get("version")) in held:
             continue
         if item.get("template_revision")==GUIDED:continue
         if item.get("template_revision") != PREMIUM or (logo_sha and item.get("brand_sha256")!=logo_sha):
@@ -114,6 +115,10 @@ def main():
     civic_candidates,civic_errors=collect_civic(now)
     diagnostics["civic_sources"]=civic_errors
     candidates.extend(civic_candidates)
+    found = len(candidates)
+    if guided:
+        candidates, diagnostics["carousel_discovery_exclusions"]=eligible_discoveries(candidates,state,jobs)
+        civic_candidates=[x for x in candidates if x["id"].startswith("civic:")]
     # Limite de armazenamento e de produção: não acumular imagens sem controle.
     slots = max(0, 8 - len(state.get("pending", [])))
     # Reserve at most one open slot for a new official-data story, without displacing active media.
@@ -142,7 +147,7 @@ def main():
             staged += 1
         except Exception as exc:
             errors.append(f'Falha no card {item["id"]}: {type(exc).__name__}')
-    report = rollup_report(state, now, len(candidates), staged)
+    report = rollup_report(state, now, found, staged)
     report["errors"] = errors
     report["scan_diagnostics"] = diagnostics
     report["selected"] = [{"id":x["id"],"score":x["editorial_score"],"discover_sources":x.get("discovery_source_count",0),"explore":x.get("explore_signal_count",0)} for x in chosen]
