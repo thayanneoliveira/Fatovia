@@ -1,5 +1,5 @@
 {
-  "already_published": 39,
+  "already_published": 40,
   "errors": [],
   "found": 28,
   "pending": 8,
@@ -12,13 +12,7 @@
     21
   ],
   "scan_diagnostics": {
-    "carousel_discovery_exclusions": [
-      {
-        "id": "camara:2662371",
-        "reason": "source_attempt_limit",
-        "version": "cc25263dfd2329"
-      }
-    ],
+    "carousel_discovery_exclusions": [],
     "carousel_retired": [],
     "civic_sources": {
       "energia": "ValueError"
@@ -37,5 +31,5 @@
   },
   "selected": [],
   "staged": 0,
-  "timestamp": "2026-12-08T09:04:58.104139-03:00"
+  "timestamp": "2026-12-08T19:26:14.426597-03:00"
 }
