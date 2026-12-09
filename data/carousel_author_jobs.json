@@ -1725,6 +1725,278 @@
       ],
       "run_id": "48024948597",
       "status": "completed"
+    },
+    {
+      "day": "2026-12-09",
+      "documents": [
+        {
+          "id": "camara:2662539",
+          "observation": null,
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2662539",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662539",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-07",
+          "summary": "Altera as Leis nº 13.431, de 4 de abril de 2017, e nº 12.845, de 1º de agosto de 2013, para fortalecer a prevenção da violência sexual contra crianças e adolescentes, assegurar o acompanhamento integrado dos casos e estabelecer proteção integral às meninas menores de 18 anos, inclusive em situação de gravidez.",
+          "title": "PL 6139/2026",
+          "version": "7607bde827551b"
+        },
+        {
+          "id": "camara:2662554",
+          "observation": null,
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2662554",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662554",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-07",
+          "summary": "Altera a Lei nº 10.826, de 22 de dezembro de 2003, para assegurar a equiparação das condições de aquisição de armas de fogo de uso particular entre os integrantes em atividade e os integrantes da reserva remunerada, reformados ou aposentados dos órgãos e instituições de segurança pública e das Forças Armadas.",
+          "title": "PL 6145/2026",
+          "version": "10a9055ed3ee71"
+        },
+        {
+          "id": "camara:2662614",
+          "observation": null,
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2662614",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662614",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-07",
+          "summary": "Institui o Auxílio Menopausa e estabelece medidas de apoio às mulheres no climatério e na menopausa, e altera a Consolidação das Leis do Trabalho e a Lei nº 9.656, de 3 de junho de 1998.",
+          "title": "PL 6150/2026",
+          "version": "e216ef37952a41"
+        },
+        {
+          "id": "camara:2662984",
+          "observation": null,
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2662984",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662984",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-08",
+          "summary": "Institui o Programa Nacional de Água Potável e Saneamento Básico para Comunidades Ribeirinhas, destinado à implantação de sistemas adaptados às características geográficas, ambientais e sociais da Amazônia.",
+          "title": "PL 6181/2026",
+          "version": "24aa2a48d1fabe"
+        }
+      ],
+      "items": [
+        {
+          "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+          "caption": "O que está previsto nesta proposta?\n\nPL 6139/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-12-07. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2662539\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662539\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2662539/7607bde827551b/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
+          "cards": [
+            "docs/media/camara-2662539/7607bde827551b/premium-editorial-v1/01.jpg",
+            "docs/media/camara-2662539/7607bde827551b/premium-editorial-v1/02.jpg",
+            "docs/media/camara-2662539/7607bde827551b/premium-editorial-v1/03.jpg",
+            "docs/media/camara-2662539/7607bde827551b/premium-editorial-v1/04.jpg",
+            "docs/media/camara-2662539/7607bde827551b/premium-editorial-v1/05.jpg",
+            "docs/media/camara-2662539/7607bde827551b/premium-editorial-v1/06.jpg",
+            "docs/media/camara-2662539/7607bde827551b/premium-editorial-v1/07.jpg"
+          ],
+          "discovery_source_count": 0,
+          "editorial_score": 63,
+          "evidence": {
+            "checked_at": "2026-12-08T02:41:29.712752-03:00",
+            "claims": [
+              {
+                "basis": "identificacao_da_proposicao",
+                "field": "title"
+              },
+              {
+                "basis": "ementa_oficial_atribuida",
+                "field": "summary"
+              },
+              {
+                "basis": "registro_de_tramitacao",
+                "field": "stage"
+              }
+            ],
+            "content_sha256": "b5883f035563436f872609b957b37d40d2a3dea88c4c277141da012b5e0e5532",
+            "kind": "official_document_attribution",
+            "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
+            "record_date": "2026-12-07",
+            "schema": 1,
+            "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662539"
+          },
+          "explore_signal_count": 0,
+          "id": "camara:2662539",
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2662539",
+          "source_name": "Câmara dos Deputados",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662539",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-07",
+          "status": "ready",
+          "summary": "Altera as Leis nº 13.431, de 4 de abril de 2017, e nº 12.845, de 1º de agosto de 2013, para fortalecer a prevenção da violência sexual contra crianças e adolescentes, assegurar o acompanhamento integrado dos casos e estabelecer proteção integral às meninas menores de 18 anos, inclusive em situação de gravidez.",
+          "summary_hash": "620ef1d70aaa51",
+          "template_revision": "premium-editorial-v1",
+          "title": "PL 6139/2026",
+          "topics": [
+            "seguranca"
+          ],
+          "version": "7607bde827551b"
+        },
+        {
+          "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+          "caption": "O que está previsto nesta proposta?\n\nPL 6145/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-12-07. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2662554\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662554\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2662554/10a9055ed3ee71/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
+          "cards": [
+            "docs/media/camara-2662554/10a9055ed3ee71/premium-editorial-v1/01.jpg",
+            "docs/media/camara-2662554/10a9055ed3ee71/premium-editorial-v1/02.jpg",
+            "docs/media/camara-2662554/10a9055ed3ee71/premium-editorial-v1/03.jpg",
+            "docs/media/camara-2662554/10a9055ed3ee71/premium-editorial-v1/04.jpg",
+            "docs/media/camara-2662554/10a9055ed3ee71/premium-editorial-v1/05.jpg",
+            "docs/media/camara-2662554/10a9055ed3ee71/premium-editorial-v1/06.jpg",
+            "docs/media/camara-2662554/10a9055ed3ee71/premium-editorial-v1/07.jpg"
+          ],
+          "discovery_source_count": 0,
+          "editorial_score": 63,
+          "evidence": {
+            "checked_at": "2026-12-08T02:41:29.712752-03:00",
+            "claims": [
+              {
+                "basis": "identificacao_da_proposicao",
+                "field": "title"
+              },
+              {
+                "basis": "ementa_oficial_atribuida",
+                "field": "summary"
+              },
+              {
+                "basis": "registro_de_tramitacao",
+                "field": "stage"
+              }
+            ],
+            "content_sha256": "54d86124adf56dec404f258a9a3292416eaf5a38cb52e40990c99927b8dbf552",
+            "kind": "official_document_attribution",
+            "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
+            "record_date": "2026-12-07",
+            "schema": 1,
+            "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662554"
+          },
+          "explore_signal_count": 0,
+          "id": "camara:2662554",
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2662554",
+          "source_name": "Câmara dos Deputados",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662554",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-07",
+          "status": "ready",
+          "summary": "Altera a Lei nº 10.826, de 22 de dezembro de 2003, para assegurar a equiparação das condições de aquisição de armas de fogo de uso particular entre os integrantes em atividade e os integrantes da reserva remunerada, reformados ou aposentados dos órgãos e instituições de segurança pública e das Forças Armadas.",
+          "summary_hash": "e0fce02ea54de1",
+          "template_revision": "premium-editorial-v1",
+          "title": "PL 6145/2026",
+          "topics": [
+            "seguranca"
+          ],
+          "version": "10a9055ed3ee71"
+        },
+        {
+          "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+          "caption": "O que está previsto nesta proposta?\n\nPL 6150/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-12-07. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2662614\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662614\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2662614/e216ef37952a41/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
+          "cards": [
+            "docs/media/camara-2662614/e216ef37952a41/premium-editorial-v1/01.jpg",
+            "docs/media/camara-2662614/e216ef37952a41/premium-editorial-v1/02.jpg",
+            "docs/media/camara-2662614/e216ef37952a41/premium-editorial-v1/03.jpg",
+            "docs/media/camara-2662614/e216ef37952a41/premium-editorial-v1/04.jpg",
+            "docs/media/camara-2662614/e216ef37952a41/premium-editorial-v1/05.jpg",
+            "docs/media/camara-2662614/e216ef37952a41/premium-editorial-v1/06.jpg",
+            "docs/media/camara-2662614/e216ef37952a41/premium-editorial-v1/07.jpg"
+          ],
+          "discovery_source_count": 0,
+          "editorial_score": 74,
+          "evidence": {
+            "checked_at": "2026-12-07T22:09:01.333291-03:00",
+            "claims": [
+              {
+                "basis": "identificacao_da_proposicao",
+                "field": "title"
+              },
+              {
+                "basis": "ementa_oficial_atribuida",
+                "field": "summary"
+              },
+              {
+                "basis": "registro_de_tramitacao",
+                "field": "stage"
+              }
+            ],
+            "content_sha256": "2dc92b2abc3e8edf2be3af1abf769c4929f10016489937cd0ef0bb420c0ded95",
+            "kind": "official_document_attribution",
+            "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
+            "record_date": "2026-12-07",
+            "schema": 1,
+            "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662614"
+          },
+          "explore_signal_count": 0,
+          "id": "camara:2662614",
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2662614",
+          "source_name": "Câmara dos Deputados",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662614",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-07",
+          "status": "ready",
+          "summary": "Institui o Auxílio Menopausa e estabelece medidas de apoio às mulheres no climatério e na menopausa, e altera a Consolidação das Leis do Trabalho e a Lei nº 9.656, de 3 de junho de 1998.",
+          "summary_hash": "b8353a7f7f6c7c",
+          "template_revision": "premium-editorial-v1",
+          "title": "PL 6150/2026",
+          "topics": [
+            "ambiente"
+          ],
+          "version": "e216ef37952a41"
+        },
+        {
+          "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+          "caption": "O que está previsto nesta proposta?\n\nPL 6181/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-12-08. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2662984\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662984\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2662984/24aa2a48d1fabe/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
+          "cards": [
+            "docs/media/camara-2662984/24aa2a48d1fabe/premium-editorial-v1/01.jpg",
+            "docs/media/camara-2662984/24aa2a48d1fabe/premium-editorial-v1/02.jpg",
+            "docs/media/camara-2662984/24aa2a48d1fabe/premium-editorial-v1/03.jpg",
+            "docs/media/camara-2662984/24aa2a48d1fabe/premium-editorial-v1/04.jpg",
+            "docs/media/camara-2662984/24aa2a48d1fabe/premium-editorial-v1/05.jpg",
+            "docs/media/camara-2662984/24aa2a48d1fabe/premium-editorial-v1/06.jpg",
+            "docs/media/camara-2662984/24aa2a48d1fabe/premium-editorial-v1/07.jpg"
+          ],
+          "discovery_source_count": 0,
+          "editorial_score": 66,
+          "evidence": {
+            "checked_at": "2026-12-09T04:42:18.571319-03:00",
+            "claims": [
+              {
+                "basis": "identificacao_da_proposicao",
+                "field": "title"
+              },
+              {
+                "basis": "ementa_oficial_atribuida",
+                "field": "summary"
+              },
+              {
+                "basis": "registro_de_tramitacao",
+                "field": "stage"
+              }
+            ],
+            "content_sha256": "d73db825a24853c284eaa8d210ceebd83b7b7b764699130615521c5ec3ecdd42",
+            "kind": "official_document_attribution",
+            "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
+            "record_date": "2026-12-08",
+            "schema": 1,
+            "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662984"
+          },
+          "explore_signal_count": 0,
+          "id": "camara:2662984",
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2662984",
+          "source_name": "Câmara dos Deputados",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662984",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-08",
+          "status": "ready",
+          "summary": "Institui o Programa Nacional de Água Potável e Saneamento Básico para Comunidades Ribeirinhas, destinado à implantação de sistemas adaptados às características geográficas, ambientais e sociais da Amazônia.",
+          "summary_hash": "6e4fb6191c173e",
+          "template_revision": "premium-editorial-v1",
+          "title": "PL 6181/2026",
+          "topics": [
+            "ambiente"
+          ],
+          "version": "24aa2a48d1fabe"
+        }
+      ],
+      "max_calls": 1,
+      "model": "gemini-3.5-flash-lite",
+      "publish_allowed": false,
+      "run_id": "48266276851",
+      "status": "reserved"
     }
   ]
 }
