@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T19:26:52.848817-03:00",
+  "generated_at": "2026-12-09T04:42:59.316076-03:00",
   "limitations": "Legacy templates receive documentary-only review. Guided-carousel-v2 additionally requires independently bound semantic and actual visual review; mechanical reconstruction is not semantic approval.",
   "policy": "documentary-template-v4-didactic",
   "reviews": [
@@ -13,7 +13,7 @@
         "cc945ab07f9da873da558bbbf03219579812f3541fda5af582171b850527cc7b",
         "a325327e5212d0dbf83a87e6339014779929c470d7086fa2dde3e7089514e5ef"
       ],
-      "checked_at": "2026-12-08T19:26:52.848817-03:00",
+      "checked_at": "2026-12-09T04:42:59.316076-03:00",
       "claim_matrix": {
         "document_id": "camara:2658959",
         "entries": [
@@ -274,7 +274,7 @@
         "7a43e760c7bb1950768f87ef41690a3d3c32165713e7a8e4b6207074011581aa",
         "ea56cf57e258ae41c6a94b6ff32f300cd6196016e3dd3bd80d0cf40eee07e4f4"
       ],
-      "checked_at": "2026-12-08T19:26:52.848817-03:00",
+      "checked_at": "2026-12-09T04:42:59.316076-03:00",
       "claim_matrix": {
         "document_id": "camara:2662614",
         "entries": [
@@ -435,16 +435,6 @@
       "version": "e216ef37952a41"
     },
     {
-      "checked_at": "2026-12-08T19:26:52.848817-03:00",
-      "decision": "rejected",
-      "id": "camara:2662639",
-      "issues": [
-        "source_unavailable_or_changed"
-      ],
-      "policy": "documentary-template-v4-didactic",
-      "version": "3abaff82d6ad64"
-    },
-    {
       "card_sha256": [
         "fc9546223025ada18414f034b2f18fce24152dc2c00c0c019fcdec69c2477277",
         "047d690b760a0ef67d00e1e71119a5fa8f0ca21a5a15ed9c91fc073aca28a2aa",
@@ -454,7 +444,7 @@
         "574d82e86e5e1288d78cfcbf3f34d83f96c2c389fe77d1a2d89e10c89583bc6c",
         "f1f291874bdd95104c8152f14557b696b9f08afd322d5983ccbe97c66113d70e"
       ],
-      "checked_at": "2026-12-08T19:26:52.848817-03:00",
+      "checked_at": "2026-12-09T04:42:59.316076-03:00",
       "claim_matrix": {
         "document_id": "camara:2662428",
         "entries": [
@@ -631,7 +621,7 @@
         "ef46f6a99f247fece29e61b8054f6d6b14954171169179967934e25b54f82a5f",
         "aefe78e9300c671797573a98fffd4546cc2d36f415a5dc4b26f7f71206f80e70"
       ],
-      "checked_at": "2026-12-08T19:26:52.848817-03:00",
+      "checked_at": "2026-12-09T04:42:59.316076-03:00",
       "claim_matrix": {
         "document_id": "camara:2662601",
         "entries": [
@@ -801,7 +791,7 @@
         "1498b6742b922de81eb73d0ff21088aa953ca968d7b41a6adb5f2b0735a442fe",
         "43c6184161f2b75dd902d312444fb54296928a82ee91d109d918042009902e1e"
       ],
-      "checked_at": "2026-12-08T19:26:52.848817-03:00",
+      "checked_at": "2026-12-09T04:42:59.316076-03:00",
       "claim_matrix": {
         "document_id": "camara:2662427",
         "entries": [
@@ -971,7 +961,7 @@
         "924d71cf40f849bf3f03c677f4766149237a3923d796d9af8c36dd6c02d8a190",
         "f3e5f03da4109ea95d309064528a78602e7f056746fc2b6338e78e48fa1d0ddb"
       ],
-      "checked_at": "2026-12-08T19:26:52.848817-03:00",
+      "checked_at": "2026-12-09T04:42:59.316076-03:00",
       "claim_matrix": {
         "document_id": "camara:2662539",
         "entries": [
@@ -1141,7 +1131,7 @@
         "04e6ce9745bc0ef7f87b824507da8b2482c8c403a41b50969eca3993a4f82850",
         "12db1f4074e058b8f7bbd4af60adb85829218e4b19afb6458b76824aaaa5ed29"
       ],
-      "checked_at": "2026-12-08T19:26:52.848817-03:00",
+      "checked_at": "2026-12-09T04:42:59.316076-03:00",
       "claim_matrix": {
         "document_id": "camara:2662554",
         "entries": [
@@ -1300,6 +1290,176 @@
       "logo_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
       "policy": "documentary-template-v4-didactic",
       "version": "10a9055ed3ee71"
+    },
+    {
+      "card_sha256": [
+        "b2a6fa1170c1b9ce6fa50212523fdacf272ceb763f6ca88a114aa91d73da0502",
+        "15b5b9025e3ee4e1ed28a4716ce76035604556aacf37a136c9d360ecb142e979",
+        "004ef36a6197172c92201e25f91b308c1c6045a0a3602ffe325c9c40530b0258",
+        "ab358cdfc76842e592430961c427b873608e44dea0a8c8c1205f7824965a4f28",
+        "add028bb90be03109d2f914591e9fff2d6881512bd507a128ca7fb4c44962810",
+        "360e5eb1b9499ee71d828d8e7c8bbf87318093b145e18e8701d211684230779b",
+        "7be82eae2743a86a52ab7dc658685ac0b70af4f101ebf7e47cb56c8dec0e21f4"
+      ],
+      "checked_at": "2026-12-09T04:42:59.316076-03:00",
+      "claim_matrix": {
+        "document_id": "camara:2662984",
+        "entries": [
+          {
+            "evidence": {
+              "end": 12,
+              "excerpt": "PL 6181/2026",
+              "field": "title",
+              "field_sha256": "35e5f29d35d5b479e2dddde60ca1229667eb97d848720c811b7392d68f06388f",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662984"
+            },
+            "limitation": "Identifica a proposição, não sua aprovação.",
+            "location": "card_01",
+            "text": "PL 6181/2026",
+            "type": "document_identity"
+          },
+          {
+            "evidence": {
+              "end": 206,
+              "excerpt": "Institui o Programa Nacional de Água Potável e Saneamento Básico para Comunidades Ribeirinhas, destinado à implantação de sistemas adaptados às características geográficas, ambientais e sociais da Amazônia.",
+              "field": "summary",
+              "field_sha256": "a7576eb6b2b3edae0edee2a0d507b75dd5df3c9c60615c20fedef2ed362b66cc",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662984"
+            },
+            "limitation": "Ementa oficial, não texto integral nem prova de impacto.",
+            "location": "card_02",
+            "text": "Institui o Programa Nacional de Água Potável e Saneamento Básico para Comunidades Ribeirinhas, destinado à implantação de sistemas adaptados às características geográficas, ambientais e sociais da Amazônia.",
+            "type": "attributed_excerpt"
+          },
+          {
+            "evidence": null,
+            "limitation": "Não acrescenta fatos externos.",
+            "location": "card_03",
+            "text": "A ementa resume o tema. Para conhecer condições, exceções e detalhes, consulte o texto integral.",
+            "type": "template_explanation"
+          },
+          {
+            "evidence": {
+              "end": 26,
+              "excerpt": "Apresentação de Proposição",
+              "field": "stage",
+              "field_sha256": "7ad4f3a2409e2196a7e3ccc89d81061c388c76f096e8a3e5181944076982a9b7",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662984"
+            },
+            "limitation": "Registro de tramitação na data de referência.",
+            "location": "card_04",
+            "text": "Apresentação de Proposição",
+            "type": "procedural_record"
+          },
+          {
+            "evidence": {
+              "end": 10,
+              "excerpt": "2026-12-08",
+              "field": "stage_date",
+              "field_sha256": "a06142d961b7bc94ef5ba039980719fc9250cc47045d54947234fca7349cf36c",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662984"
+            },
+            "limitation": "Data do andamento, não da vigência.",
+            "location": "card_04",
+            "text": "2026-12-08",
+            "type": "record_date"
+          },
+          {
+            "evidence": null,
+            "limitation": "Não atribui impacto, vigência ou financiamento.",
+            "location": "card_05",
+            "text": "A existência de um projeto não comprova aprovação, entrada em vigor, financiamento ou resultados.",
+            "type": "scope_limitation"
+          },
+          {
+            "evidence": null,
+            "limitation": "Questões para acompanhamento, não afirmações comprovadas.",
+            "location": "card_06",
+            "text": "Qual é o texto final?\n\nQuais órgãos respondem pela execução?\n\nHá custo previsto e indicadores de resultado?",
+            "type": "open_questions"
+          },
+          {
+            "evidence": {
+              "end": 12,
+              "excerpt": "PL 6181/2026",
+              "field": "title",
+              "field_sha256": "35e5f29d35d5b479e2dddde60ca1229667eb97d848720c811b7392d68f06388f",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662984"
+            },
+            "limitation": "Referência documental.",
+            "location": "card_07",
+            "text": "PL 6181/2026",
+            "type": "source_reference"
+          },
+          {
+            "evidence": null,
+            "limitation": "Convite não factual.",
+            "location": "card_07",
+            "text": "Compartilhe com quem quer entender esta proposta antes de opinar.",
+            "type": "contextual_cta"
+          },
+          {
+            "evidence": null,
+            "limitation": "Convite não factual.",
+            "location": "caption",
+            "text": "Compartilhe com quem quer entender esta proposta antes de opinar.",
+            "type": "contextual_cta"
+          },
+          {
+            "evidence": {
+              "end": 12,
+              "excerpt": "PL 6181/2026",
+              "field": "title",
+              "field_sha256": "35e5f29d35d5b479e2dddde60ca1229667eb97d848720c811b7392d68f06388f",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662984"
+            },
+            "limitation": "Identifica a proposição.",
+            "location": "caption",
+            "text": "PL 6181/2026",
+            "type": "document_identity"
+          },
+          {
+            "evidence": {
+              "end": 10,
+              "excerpt": "2026-12-08",
+              "field": "stage_date",
+              "field_sha256": "a06142d961b7bc94ef5ba039980719fc9250cc47045d54947234fca7349cf36c",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662984"
+            },
+            "limitation": "Data registrada na fonte.",
+            "location": "caption",
+            "text": "2026-12-08",
+            "type": "record_date"
+          }
+        ],
+        "limitation": "Mapeamento do modelo fixo; não valida narrativa livre, nem o conteúdo substantivo da ementa.",
+        "policy": "documentary-claims-v2-hooks",
+        "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662984",
+        "unverified_dimensions": [
+          "legal_effect",
+          "implementation",
+          "budget",
+          "causality",
+          "social_impact"
+        ],
+        "version": "24aa2a48d1fabe"
+      },
+      "claim_matrix_sha256": "cdb4ce855eb27b0cb0aef146549c03569d790fb26c770c635a4b5ea37f22f43d",
+      "closing_media_sha256": "7be82eae2743a86a52ab7dc658685ac0b70af4f101ebf7e47cb56c8dec0e21f4",
+      "content_sha256": "d73db825a24853c284eaa8d210ceebd83b7b7b764699130615521c5ec3ecdd42",
+      "decision": "approved_documentary_only",
+      "id": "camara:2662984",
+      "issues": [],
+      "logo_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+      "policy": "documentary-template-v4-didactic",
+      "version": "24aa2a48d1fabe"
     }
   ]
 }
