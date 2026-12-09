@@ -1297,6 +1297,60 @@
         "seguranca"
       ],
       "version": "10a9055ed3ee71"
+    },
+    {
+      "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+      "caption": "O que está previsto nesta proposta?\n\nPL 6181/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-12-08. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2662984\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662984\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2662984/24aa2a48d1fabe/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
+      "cards": [
+        "docs/media/camara-2662984/24aa2a48d1fabe/premium-editorial-v1/01.jpg",
+        "docs/media/camara-2662984/24aa2a48d1fabe/premium-editorial-v1/02.jpg",
+        "docs/media/camara-2662984/24aa2a48d1fabe/premium-editorial-v1/03.jpg",
+        "docs/media/camara-2662984/24aa2a48d1fabe/premium-editorial-v1/04.jpg",
+        "docs/media/camara-2662984/24aa2a48d1fabe/premium-editorial-v1/05.jpg",
+        "docs/media/camara-2662984/24aa2a48d1fabe/premium-editorial-v1/06.jpg",
+        "docs/media/camara-2662984/24aa2a48d1fabe/premium-editorial-v1/07.jpg"
+      ],
+      "discovery_source_count": 0,
+      "editorial_score": 66,
+      "evidence": {
+        "checked_at": "2026-12-09T04:42:18.571319-03:00",
+        "claims": [
+          {
+            "basis": "identificacao_da_proposicao",
+            "field": "title"
+          },
+          {
+            "basis": "ementa_oficial_atribuida",
+            "field": "summary"
+          },
+          {
+            "basis": "registro_de_tramitacao",
+            "field": "stage"
+          }
+        ],
+        "content_sha256": "d73db825a24853c284eaa8d210ceebd83b7b7b764699130615521c5ec3ecdd42",
+        "kind": "official_document_attribution",
+        "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
+        "record_date": "2026-12-08",
+        "schema": 1,
+        "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662984"
+      },
+      "explore_signal_count": 0,
+      "id": "camara:2662984",
+      "public_url": "https://www.camara.leg.br/propostas-legislativas/2662984",
+      "source_name": "Câmara dos Deputados",
+      "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662984",
+      "stage": "Apresentação de Proposição",
+      "stage_date": "2026-12-08",
+      "status": "ready",
+      "summary": "Institui o Programa Nacional de Água Potável e Saneamento Básico para Comunidades Ribeirinhas, destinado à implantação de sistemas adaptados às características geográficas, ambientais e sociais da Amazônia.",
+      "summary_hash": "6e4fb6191c173e",
+      "template_revision": "premium-editorial-v1",
+      "title": "PL 6181/2026",
+      "topics": [
+        "ambiente"
+      ],
+      "version": "24aa2a48d1fabe"
     }
   ],
   "publication_holds": [
