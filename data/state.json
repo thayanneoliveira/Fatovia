@@ -1030,61 +1030,6 @@
     },
     {
       "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
-      "caption": "O que está previsto nesta proposta?\n\nPL 6155/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-12-07. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2662639\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662639\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2662639/3abaff82d6ad64/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
-      "cards": [
-        "docs/media/camara-2662639/3abaff82d6ad64/premium-editorial-v1/01.jpg",
-        "docs/media/camara-2662639/3abaff82d6ad64/premium-editorial-v1/02.jpg",
-        "docs/media/camara-2662639/3abaff82d6ad64/premium-editorial-v1/03.jpg",
-        "docs/media/camara-2662639/3abaff82d6ad64/premium-editorial-v1/04.jpg",
-        "docs/media/camara-2662639/3abaff82d6ad64/premium-editorial-v1/05.jpg",
-        "docs/media/camara-2662639/3abaff82d6ad64/premium-editorial-v1/06.jpg",
-        "docs/media/camara-2662639/3abaff82d6ad64/premium-editorial-v1/07.jpg"
-      ],
-      "discovery_source_count": 0,
-      "editorial_score": 72,
-      "evidence": {
-        "checked_at": "2026-12-07T22:09:01.333291-03:00",
-        "claims": [
-          {
-            "basis": "identificacao_da_proposicao",
-            "field": "title"
-          },
-          {
-            "basis": "ementa_oficial_atribuida",
-            "field": "summary"
-          },
-          {
-            "basis": "registro_de_tramitacao",
-            "field": "stage"
-          }
-        ],
-        "content_sha256": "01a73e64ff07f3999af40b0d0a70da66ffe801a732ac541d878faa160c642287",
-        "kind": "official_document_attribution",
-        "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
-        "record_date": "2026-12-07",
-        "schema": 1,
-        "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662639"
-      },
-      "explore_signal_count": 0,
-      "id": "camara:2662639",
-      "public_url": "https://www.camara.leg.br/propostas-legislativas/2662639",
-      "source_name": "Câmara dos Deputados",
-      "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662639",
-      "stage": "Apresentação de Proposição",
-      "stage_date": "2026-12-07",
-      "status": "ready",
-      "summary": "Institui a Contribuição de Intervenção no Domínio Econômico devida por agentes econômicos de grande porte da economia digital que realizam serviços digitais de exploração da atenção digital, intermediação digital de bens, serviços ou conteúdos ou exploração econômica de dados (CIDE-Digital), com fundamento no art. 149, caput e § 5º, da Constituição Federal, dispõe sobre o tratamento das diferenças temporárias oriundas de perdas relativas aos créditos inadimplidos, a que se refere o art. 6º da Lei nº 14.467, de 16 de novembro de 2022; e altera a legislação tributária.",
-      "summary_hash": "edbf60e7de95a0",
-      "template_revision": "premium-editorial-v1",
-      "title": "PL 6155/2026",
-      "topics": [
-        "economia",
-        "tecnologia"
-      ],
-      "version": "3abaff82d6ad64"
-    },
-    {
-      "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
       "caption": "O que está previsto nesta proposta?\n\nPDL 1355/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-12-07. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2662428\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662428\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2662428/f7eb1002c372ce/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
       "cards": [
         "docs/media/camara-2662428/f7eb1002c372ce/premium-editorial-v1/01.jpg",
@@ -2081,6 +2026,74 @@
           "saude"
         ],
         "version": "367d9d563e0841"
+      }
+    },
+    {
+      "audit": {
+        "checked_at": "2026-12-08T19:26:52.848817-03:00",
+        "decision": "rejected",
+        "id": "camara:2662639",
+        "issues": [
+          "source_unavailable_or_changed"
+        ],
+        "policy": "documentary-template-v4-didactic",
+        "version": "3abaff82d6ad64"
+      },
+      "isolated_at": "2026-12-09T04:37:41.741022-03:00",
+      "item": {
+        "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+        "caption": "O que está previsto nesta proposta?\n\nPL 6155/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-12-07. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2662639\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662639\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2662639/3abaff82d6ad64/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
+        "cards": [
+          "docs/media/camara-2662639/3abaff82d6ad64/premium-editorial-v1/01.jpg",
+          "docs/media/camara-2662639/3abaff82d6ad64/premium-editorial-v1/02.jpg",
+          "docs/media/camara-2662639/3abaff82d6ad64/premium-editorial-v1/03.jpg",
+          "docs/media/camara-2662639/3abaff82d6ad64/premium-editorial-v1/04.jpg",
+          "docs/media/camara-2662639/3abaff82d6ad64/premium-editorial-v1/05.jpg",
+          "docs/media/camara-2662639/3abaff82d6ad64/premium-editorial-v1/06.jpg",
+          "docs/media/camara-2662639/3abaff82d6ad64/premium-editorial-v1/07.jpg"
+        ],
+        "discovery_source_count": 0,
+        "editorial_score": 72,
+        "evidence": {
+          "checked_at": "2026-12-07T22:09:01.333291-03:00",
+          "claims": [
+            {
+              "basis": "identificacao_da_proposicao",
+              "field": "title"
+            },
+            {
+              "basis": "ementa_oficial_atribuida",
+              "field": "summary"
+            },
+            {
+              "basis": "registro_de_tramitacao",
+              "field": "stage"
+            }
+          ],
+          "content_sha256": "01a73e64ff07f3999af40b0d0a70da66ffe801a732ac541d878faa160c642287",
+          "kind": "official_document_attribution",
+          "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
+          "record_date": "2026-12-07",
+          "schema": 1,
+          "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662639"
+        },
+        "explore_signal_count": 0,
+        "id": "camara:2662639",
+        "public_url": "https://www.camara.leg.br/propostas-legislativas/2662639",
+        "source_name": "Câmara dos Deputados",
+        "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662639",
+        "stage": "Apresentação de Proposição",
+        "stage_date": "2026-12-07",
+        "status": "ready",
+        "summary": "Institui a Contribuição de Intervenção no Domínio Econômico devida por agentes econômicos de grande porte da economia digital que realizam serviços digitais de exploração da atenção digital, intermediação digital de bens, serviços ou conteúdos ou exploração econômica de dados (CIDE-Digital), com fundamento no art. 149, caput e § 5º, da Constituição Federal, dispõe sobre o tratamento das diferenças temporárias oriundas de perdas relativas aos créditos inadimplidos, a que se refere o art. 6º da Lei nº 14.467, de 16 de novembro de 2022; e altera a legislação tributária.",
+        "summary_hash": "edbf60e7de95a0",
+        "template_revision": "premium-editorial-v1",
+        "title": "PL 6155/2026",
+        "topics": [
+          "economia",
+          "tecnologia"
+        ],
+        "version": "3abaff82d6ad64"
       }
     }
   ],
