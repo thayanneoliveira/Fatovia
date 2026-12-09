@@ -1,34 +1,23 @@
 {
-  "generated_at": "2026-12-08T15:08:48.548451-03:00",
+  "generated_at": "2026-12-09T00:40:39.561289-03:00",
   "note": "Topic co-occurrence is not corroboration of an individual claim or proof of virality.",
   "publication_authorized": false,
   "signals": [
     {
-      "id": "7b3ff391e1da5c3fb358",
-      "published_at": "2026-12-08T12:55:00-03:00",
+      "id": "f927a95d58c0ef4cd1b4",
+      "published_at": "2026-12-08T20:37:00-03:00",
       "source": "agencia_brasil",
       "status": "discovery_only",
-      "title": "Homem que ameaçava explodir veículo em Brasília se entrega à polícia",
+      "title": "Maioria das mulheres já sofreu assédio ou violência no trabalho",
       "topics": [
         "seguranca"
       ],
-      "url": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/homem-que-ameacava-explodir-veiculo-em-brasilia-se-entrega-policia"
-    },
-    {
-      "id": "e77edf18a8e7d973fc4f",
-      "published_at": "2026-12-08T11:57:00-03:00",
-      "source": "agencia_brasil",
-      "status": "discovery_only",
-      "title": "DF: homem ameaça explodir veículo, e polícia fecha vias na Esplanada",
-      "topics": [
-        "seguranca"
-      ],
-      "url": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/df-homem-ameaca-explodir-veiculo-e-policia-fecha-vias-na-esplanada"
+      "url": "https://agenciabrasil.ebc.com.br/direitos-humanos/noticia/2026-12/maioria-das-mulheres-ja-sofreu-assedio-ou-violencia-no-trabalho"
     }
   ],
   "sources": {
     "agencia_brasil": {
-      "eligible_signals": 2,
+      "eligible_signals": 1,
       "status": "ok"
     },
     "ibge": {
@@ -42,7 +31,7 @@
   },
   "topic_groups": [
     {
-      "document_count": 2,
+      "document_count": 1,
       "explore_links": 0,
       "source_count": 1,
       "sources": [
