@@ -1774,6 +1774,7 @@
           "version": "24aa2a48d1fabe"
         }
       ],
+      "error_type": "AuthorResponseError",
       "items": [
         {
           "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
@@ -1996,7 +1997,7 @@
       "model": "gemini-3.5-flash-lite",
       "publish_allowed": false,
       "run_id": "48266276851",
-      "status": "reserved"
+      "status": "failed"
     }
   ]
 }
