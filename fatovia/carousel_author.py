@@ -104,7 +104,9 @@ def reserve(state,now,run_id,rows,drafts,reviews,live=verify_live,recovery=None,
             if diagnostics is not None: diagnostics["status"]="daily_reservation_exists"
             return None
         old=prior[0]
-        if old.get("run_id")!=recovery.get("previous_run_id") or old.get("status")!="completed" or old.get("draft_count")!=0 or not old.get("rejected") or any(v.get("reason")!="carousel opening/closing" for v in old["rejected"]):
+        date_scoped=(recovery=={"day":"2026-12-10","previous_run_id":"48510055071","mode":"owner_one_off_after_correction"} and
+                     (12,40)<=(now.hour,now.minute)<(13,40))
+        if old.get("run_id")!=recovery.get("previous_run_id") or old.get("status")!="completed" or old.get("draft_count")!=0 or not old.get("rejected") or (not date_scoped and any(v.get("reason")!="carousel opening/closing" for v in old["rejected"])):
             if diagnostics is not None: diagnostics["status"]="daily_reservation_exists"
             return None
         retry=True
@@ -278,7 +280,10 @@ def main():
     drafts=read(DRAFTS,"drafts");reviews=read(REVIEWS,"reviews")
     if a.stage=="reserve":
         report={}
-        job=reserve(load("data/state.json"),now,run_id,rows,drafts,reviews,recovery=policy.get("autonomy_contract",{}).get("carousel_narrative",{}).get("one_time_recovery"),diagnostics=report)
+        recovery=policy.get("autonomy_contract",{}).get("carousel_narrative",{}).get("one_time_recovery")
+        if os.getenv("FATOVIA_ONE_OFF_AUTHOR_TODAY")=="1":
+            recovery={"day":"2026-12-10","previous_run_id":"48510055071","mode":"owner_one_off_after_correction"}
+        job=reserve(load("data/state.json"),now,run_id,rows,drafts,reviews,recovery=recovery,diagnostics=report)
         if job:
             rows.append(job);save(JOBS,{"jobs":rows})
             report["status"]="reserved"

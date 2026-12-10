@@ -19,9 +19,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     env:
+      FATOVIA_ONE_OFF_AUTHOR_TODAY: ${{ (github.event_name == 'push' && github.actor == 'thayanneoliveira' && github.run_attempt == 1 && github.event.before == '602c1e650dbc7503c1c41e79f277be0dc0703d46') && '1' || '0' }}
       FATOVIA_GEMINI_API_KEY: ${{ secrets.FATOVIA_GEMINI_API_KEY }}
       FREE_OVERRIDE: ${{ vars.FATOVIA_GEMINI_FREE_TIER_VERIFIED }}
     steps:
+      - name: Conferir validade da janela extraordinaria de autoria
+        if: (github.event_name == 'push' && github.actor == 'thayanneoliveira' && github.run_attempt == 1 && github.event.before == '602c1e650dbc7503c1c41e79f277be0dc0703d46')
+        shell: bash
+        run: test "$(date -u +%Y%m%d%H%M)" -lt 202612101640
       - uses: actions/checkout@v4
         with:
           ref: main

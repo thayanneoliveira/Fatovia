@@ -138,3 +138,22 @@ class CarouselAuthorDiagnosticsTests(unittest.TestCase):
                 self.assertEqual(job.get("response_diagnostic"),expected)
                 self.assertEqual(row.get("response_diagnostic"),expected)
                 self.assertNotIn("example-secret",output.getvalue()+json.dumps(job))
+
+    def test_extra_trial_is_bound_to_exact_previous_attempt_and_deadline(self):
+        now=datetime.fromisoformat("2026-12-10T13:00:00-03:00")
+        old={"day":"2026-12-10","run_id":"48510055071","status":"completed","draft_count":0,
+             "rejected":[{"id":"camara:2662601","reason":"annual_need_is_not_nominal_contract_term"}]}
+        recovery={"day":"2026-12-10","previous_run_id":"48510055071","mode":"owner_one_off_after_correction"}
+        item=self.item(7)
+        item["stage_date"]="2026-12-10"
+        with patch.object(author,"sufficient_for_author",return_value=True),patch.object(author,"validate_candidate",return_value=None),patch.object(author,"fresh_stage",return_value=True):
+            def reserve(at, jobs, permit=recovery):
+                return author.reserve({"pending":[item]},at,"extra",jobs,[],[],live=lambda _:True,recovery=permit)
+            fresh=reserve(now,[old])
+            self.assertEqual(fresh["recovery_of"],old["run_id"])
+            self.assertEqual(fresh["max_calls"],1)
+            self.assertFalse(fresh["publish_allowed"])
+            self.assertIsNone(reserve(now.replace(minute=40),[old]))
+            self.assertIsNone(reserve(now,[{**old,"run_id":"other"}]))
+            self.assertIsNone(reserve(now,[old,fresh]))
+            self.assertIsNone(reserve(now,[old],{**recovery,"mode":"not_scoped"}))
