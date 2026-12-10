@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T12:43:42.660247-03:00",
+  "generated_at": "2026-12-10T17:56:06.718473-03:00",
   "limitations": "Legacy templates receive documentary-only review. Guided-carousel-v2 additionally requires independently bound semantic and actual visual review; mechanical reconstruction is not semantic approval.",
   "policy": "documentary-template-v4-didactic",
   "reviews": [
@@ -13,7 +13,7 @@
         "cc945ab07f9da873da558bbbf03219579812f3541fda5af582171b850527cc7b",
         "a325327e5212d0dbf83a87e6339014779929c470d7086fa2dde3e7089514e5ef"
       ],
-      "checked_at": "2026-12-10T12:43:42.660247-03:00",
+      "checked_at": "2026-12-10T17:56:06.718473-03:00",
       "claim_matrix": {
         "document_id": "camara:2658959",
         "entries": [
@@ -274,7 +274,7 @@
         "7a43e760c7bb1950768f87ef41690a3d3c32165713e7a8e4b6207074011581aa",
         "ea56cf57e258ae41c6a94b6ff32f300cd6196016e3dd3bd80d0cf40eee07e4f4"
       ],
-      "checked_at": "2026-12-10T12:43:42.660247-03:00",
+      "checked_at": "2026-12-10T17:56:06.718473-03:00",
       "claim_matrix": {
         "document_id": "camara:2662614",
         "entries": [
@@ -444,7 +444,7 @@
         "04e6ce9745bc0ef7f87b824507da8b2482c8c403a41b50969eca3993a4f82850",
         "12db1f4074e058b8f7bbd4af60adb85829218e4b19afb6458b76824aaaa5ed29"
       ],
-      "checked_at": "2026-12-10T12:43:42.660247-03:00",
+      "checked_at": "2026-12-10T17:56:06.718473-03:00",
       "claim_matrix": {
         "document_id": "camara:2662554",
         "entries": [
@@ -614,7 +614,7 @@
         "360e5eb1b9499ee71d828d8e7c8bbf87318093b145e18e8701d211684230779b",
         "7be82eae2743a86a52ab7dc658685ac0b70af4f101ebf7e47cb56c8dec0e21f4"
       ],
-      "checked_at": "2026-12-10T12:43:42.660247-03:00",
+      "checked_at": "2026-12-10T17:56:06.718473-03:00",
       "claim_matrix": {
         "document_id": "camara:2662984",
         "entries": [
@@ -775,179 +775,12 @@
       "version": "24aa2a48d1fabe"
     },
     {
-      "card_sha256": [
-        "e8d66e3f483a1c84145de42ee2d02b5aa7f8444f563347f862776947501868cf",
-        "d9f272b4d520f3b78a7d18d480d92013d9e976823bac914ec5f356ab20a89a75",
-        "47a53f41a87d62e5fe48adcb32fd2bb0b35e0a1e48430cffcadd087709ac9b31",
-        "81214cfb09eb582e31a9384b5f8e6df221b48737073db6412090ca360a3298fc",
-        "c290de0abd02880573ada0abb4ae540ff32fb719c4ce465463ff4aa0d721751b",
-        "5c9fb6f61ed7f7f46bd67814382f8e30daf99aa263e9c91c71958fb76378291e",
-        "25eec73d69bedd1cb65ed1f76b485622141909abd02d8a17c173c5ad3bb1cf9b"
-      ],
-      "checked_at": "2026-12-10T12:43:42.660247-03:00",
-      "claim_matrix": {
-        "document_id": "camara:2664209",
-        "entries": [
-          {
-            "evidence": {
-              "end": 12,
-              "excerpt": "PL 6239/2026",
-              "field": "title",
-              "field_sha256": "552915915496a417e99439ac1bf397cadce76f6919d9432b45a11e889d4304d3",
-              "start": 0,
-              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664209"
-            },
-            "limitation": "Identifica a proposição, não sua aprovação.",
-            "location": "card_01",
-            "text": "PL 6239/2026",
-            "type": "document_identity"
-          },
-          {
-            "evidence": {
-              "end": 323,
-              "excerpt": "Conceitua misoginia como conduta concreta de violência e de discriminação contra a mulher; altera a Lei nº 10.446, de 8 de maio de 2002, a Lei nº 11.340, de 7 de agosto de 2006 (Lei Maria da Penha), e a Lei nº 14.541, de 3 de abril de 2023, para dispor sobre a investigação e o atendimento das vítimas de atos de misoginia;",
-              "field": "summary",
-              "field_sha256": "90f693b2571446d34cd76e97a9791e296f890a88339d39f7f12ad1dda8144478",
-              "start": 0,
-              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664209"
-            },
-            "limitation": "Ementa oficial, não texto integral nem prova de impacto.",
-            "location": "card_02",
-            "text": "Conceitua misoginia como conduta concreta de violência e de discriminação contra a mulher; altera a Lei nº 10.446, de 8 de maio de 2002, a Lei nº 11.340, de 7 de agosto de 2006 (Lei Maria da Penha), e a Lei nº 14.541, de 3 de abril de 2023, para dispor sobre a investigação e o atendimento das vítimas de atos de misoginia;",
-            "type": "attributed_excerpt"
-          },
-          {
-            "evidence": {
-              "end": 588,
-              "excerpt": "assegura as liberdades de manifestação do pensamento, de consciência, de crença e de culto; fortalece a família como núcleo de prevenção à violência doméstica e familiar; e garante o funcionamento ininterrupto das Delegacias Especializadas de Atendimento à Mulher.",
-              "field": "summary",
-              "field_sha256": "90f693b2571446d34cd76e97a9791e296f890a88339d39f7f12ad1dda8144478",
-              "start": 324,
-              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664209"
-            },
-            "limitation": "Continuação da ementa oficial.",
-            "location": "card_03",
-            "text": "assegura as liberdades de manifestação do pensamento, de consciência, de crença e de culto; fortalece a família como núcleo de prevenção à violência doméstica e familiar; e garante o funcionamento ininterrupto das Delegacias Especializadas de Atendimento à Mulher.",
-            "type": "attributed_excerpt"
-          },
-          {
-            "evidence": {
-              "end": 26,
-              "excerpt": "Apresentação de Proposição",
-              "field": "stage",
-              "field_sha256": "7ad4f3a2409e2196a7e3ccc89d81061c388c76f096e8a3e5181944076982a9b7",
-              "start": 0,
-              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664209"
-            },
-            "limitation": "Registro de tramitação na data de referência.",
-            "location": "card_04",
-            "text": "Apresentação de Proposição",
-            "type": "procedural_record"
-          },
-          {
-            "evidence": {
-              "end": 10,
-              "excerpt": "2026-12-10",
-              "field": "stage_date",
-              "field_sha256": "a1bacc8df26596941dcb360ab31845c241fe917bd2e13f19ff119be3c20f435b",
-              "start": 0,
-              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664209"
-            },
-            "limitation": "Data do andamento, não da vigência.",
-            "location": "card_04",
-            "text": "2026-12-10",
-            "type": "record_date"
-          },
-          {
-            "evidence": null,
-            "limitation": "Não atribui impacto, vigência ou financiamento.",
-            "location": "card_05",
-            "text": "A existência de um projeto não comprova aprovação, entrada em vigor, financiamento ou resultados.",
-            "type": "scope_limitation"
-          },
-          {
-            "evidence": null,
-            "limitation": "Questões para acompanhamento, não afirmações comprovadas.",
-            "location": "card_06",
-            "text": "Qual é o texto final?\n\nQuais órgãos respondem pela execução?\n\nHá custo previsto e indicadores de resultado?",
-            "type": "open_questions"
-          },
-          {
-            "evidence": {
-              "end": 12,
-              "excerpt": "PL 6239/2026",
-              "field": "title",
-              "field_sha256": "552915915496a417e99439ac1bf397cadce76f6919d9432b45a11e889d4304d3",
-              "start": 0,
-              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664209"
-            },
-            "limitation": "Referência documental.",
-            "location": "card_07",
-            "text": "PL 6239/2026",
-            "type": "source_reference"
-          },
-          {
-            "evidence": null,
-            "limitation": "Convite não factual.",
-            "location": "card_07",
-            "text": "Compartilhe com quem quer entender esta proposta antes de opinar.",
-            "type": "contextual_cta"
-          },
-          {
-            "evidence": null,
-            "limitation": "Convite não factual.",
-            "location": "caption",
-            "text": "Compartilhe com quem quer entender esta proposta antes de opinar.",
-            "type": "contextual_cta"
-          },
-          {
-            "evidence": {
-              "end": 12,
-              "excerpt": "PL 6239/2026",
-              "field": "title",
-              "field_sha256": "552915915496a417e99439ac1bf397cadce76f6919d9432b45a11e889d4304d3",
-              "start": 0,
-              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664209"
-            },
-            "limitation": "Identifica a proposição.",
-            "location": "caption",
-            "text": "PL 6239/2026",
-            "type": "document_identity"
-          },
-          {
-            "evidence": {
-              "end": 10,
-              "excerpt": "2026-12-10",
-              "field": "stage_date",
-              "field_sha256": "a1bacc8df26596941dcb360ab31845c241fe917bd2e13f19ff119be3c20f435b",
-              "start": 0,
-              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664209"
-            },
-            "limitation": "Data registrada na fonte.",
-            "location": "caption",
-            "text": "2026-12-10",
-            "type": "record_date"
-          }
-        ],
-        "limitation": "Mapeamento do modelo fixo; não valida narrativa livre, nem o conteúdo substantivo da ementa.",
-        "policy": "documentary-claims-v2-hooks",
-        "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664209",
-        "unverified_dimensions": [
-          "legal_effect",
-          "implementation",
-          "budget",
-          "causality",
-          "social_impact"
-        ],
-        "version": "487552ba748e03"
-      },
-      "claim_matrix_sha256": "60a003c0a36de8c8cb3003d6177f419fc0f9d66c283bbc841ab9ceda14f77e97",
-      "closing_media_sha256": "25eec73d69bedd1cb65ed1f76b485622141909abd02d8a17c173c5ad3bb1cf9b",
-      "content_sha256": "79affe0389181a89ba642b493e1ce5271dd5496c2702a00bae3fe261a3f70111",
-      "decision": "approved_documentary_only",
+      "checked_at": "2026-12-10T17:56:06.718473-03:00",
+      "decision": "rejected",
       "id": "camara:2664209",
-      "issues": [],
-      "logo_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+      "issues": [
+        "source_unavailable_or_changed"
+      ],
       "policy": "documentary-template-v4-didactic",
       "version": "487552ba748e03"
     },
@@ -961,7 +794,7 @@
         "b2bad2427df94d4b45d71e46abe657bae182fb175f23d774fa356d7d77b00a99",
         "560999cba7fca6212cb90022fcd9e99c3dd63ca6bb17aa91201f55ea9b9e889d"
       ],
-      "checked_at": "2026-12-10T12:43:42.660247-03:00",
+      "checked_at": "2026-12-10T17:56:06.718473-03:00",
       "claim_matrix": {
         "document_id": "camara:2663695",
         "entries": [
@@ -1138,7 +971,7 @@
         "0d8f99da17244df71d943461bd70b47e3aa304311f0ec2ffe9e84b8b0d764d68",
         "68e7b70f26c511084cae890c363dd5c3d7f864d9ffb7cc1c2ad4d232d54aa42f"
       ],
-      "checked_at": "2026-12-10T12:43:42.660247-03:00",
+      "checked_at": "2026-12-10T17:56:06.718473-03:00",
       "claim_matrix": {
         "document_id": "camara:2664205",
         "entries": [
@@ -1315,7 +1148,7 @@
         "e84d693a42fdf0459a65b2386400914bb5aa025f3118d124a802e28578095e4d",
         "516c96552d59d6929ee486a6d933cc915bff3a93dbbbf812dcba7b0543414918"
       ],
-      "checked_at": "2026-12-10T12:43:42.660247-03:00",
+      "checked_at": "2026-12-10T17:56:06.718473-03:00",
       "claim_matrix": {
         "document_id": "camara:2664161",
         "entries": [
