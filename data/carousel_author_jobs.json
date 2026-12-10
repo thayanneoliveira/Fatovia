@@ -2351,6 +2351,7 @@
           "version": "35008a99544cf6"
         }
       ],
+      "error_type": "AuthorResponseError",
       "items": [
         {
           "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
@@ -2466,8 +2467,12 @@
       "model": "gemini-3.5-flash-lite",
       "publish_allowed": false,
       "recovery_of": "48510055071",
+      "response_diagnostic": {
+        "code": "author_http_error",
+        "http_status": 503
+      },
       "run_id": "48583716803",
-      "status": "reserved"
+      "status": "failed"
     }
   ]
 }
