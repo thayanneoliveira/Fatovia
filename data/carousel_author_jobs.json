@@ -2047,6 +2047,7 @@
           "version": "7607bde827551b"
         }
       ],
+      "draft_count": 0,
       "items": [
         {
           "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
@@ -2303,8 +2304,26 @@
         }
       },
       "publish_allowed": false,
+      "rejected": [
+        {
+          "id": "camara:2662601",
+          "reason": "annual_need_is_not_nominal_contract_term"
+        },
+        {
+          "id": "camara:2662428",
+          "reason": "Contexto insuficiente para detalhar os impactos operacionais das resoluções do CMN sustadas pelo PDL nas fontes disponíveis."
+        },
+        {
+          "id": "camara:2662427",
+          "reason": "Ausência de detalhamento suficiente sobre o funcionamento do crédito rotativo e os efeitos da resolução do Banco Central nas fontes."
+        },
+        {
+          "id": "camara:2662539",
+          "reason": "Complexidade e extensão dos dispositivos sobre violência sexual exigem detalhamento adicional de múltiplos fluxos locais indisponíveis no resumo."
+        }
+      ],
       "run_id": "48510055071",
-      "status": "reserved"
+      "status": "completed"
     }
   ]
 }
