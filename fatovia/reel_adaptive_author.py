@@ -173,7 +173,7 @@ def request_model(documents, key, post=requests.post, *, model=MODEL, prompt=Non
         payload = {**(rows[0] if len(rows)==1 else {"documents": rows}),"allowed_topics":sorted(TOPICS),"matrices":MATRICES}
     system = prompt if prompt is not None else PROMPT + (
         "\noperative_reading_guide só aponta marcadores literais, não fatos extraídos. Leia os trechos D e retenha suas condições e exceções antes de escrever.\n"
-        + CAPTION_EVIDENCE_BRIEF if operative else "")
+        + CAPTION_EVIDENCE_BRIEF + "\nEm caption_alternate_context, escreva também uma legenda completa alternativa, sem quantidades novas, com o mesmo conjunto de evidências. Preserve as condições importantes e a pergunta pertinente; não remova números quando isso mudar o fato. Deixe vazio se não houver alternativa fiel." if operative else "")
     body={"systemInstruction":{"parts":[{"text":system}]},
           "contents":[{"role":"user","parts":[{"text":json.dumps(payload,ensure_ascii=False)}]}],
           "generationConfig":{"responseMimeType":"application/json","temperature":0.5,"maxOutputTokens":max_tokens}}
@@ -207,6 +207,20 @@ def request_model(documents, key, post=requests.post, *, model=MODEL, prompt=Non
         except (ValueError,UnicodeError):raise AuthorResponseError("manuscript_json_invalid") from None
     finally:
         response.close()
+
+def draft_with_caption_recovery(raw, documents, now, model):
+    """Recheck the whole draft; replace only a rejected caption, from the same response."""
+    if not isinstance(raw,dict):
+        return dossier(raw,documents,now,model=model,new_author=True),False
+    primary={k:v for k,v in raw.items() if k!="caption_alternate_context"}
+    try:
+        return dossier(primary,documents,now,model=model,new_author=True),False
+    except ValueError as exc:
+        alt=raw.get("caption_alternate_context")
+        if str(exc)!="caption numeric claim missing from cited evidence" or not valid_text(alt):
+            raise
+    return dossier({**primary,"caption_context":alt},documents,now,model=model,new_author=True),True
+
 
 def author(documents, now, attestation, env=None, call=request_model):
     env=os.environ if env is None else env
@@ -246,7 +260,8 @@ def author(documents, now, attestation, env=None, call=request_model):
         by_id={d["id"]:d for d in selected}; seen=set()
         for raw in response["manuscripts"]:
             try:
-                row=dossier(raw,by_id,now,model=result["model"],new_author=True)
+                row,repaired=draft_with_caption_recovery(raw,by_id,now,result["model"])
+                if repaired:result["local_recovery"]={"stage":"author_caption","reason":"unsupported_numeric_claim","publish_allowed":False}
                 if row["id"] in seen:raise ValueError("duplicate manuscript identity")
                 seen.add(row["id"]);result["candidates"].append(row)
                 result["selected_source_id"]=row["research_support"]["document"]["id"]

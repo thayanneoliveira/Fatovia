@@ -204,6 +204,27 @@ class AdaptiveAuthorTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"verified operative evidence"):
             aa.dossier(raw,{doc["id"]:doc},self.now,new_author=True)
 
+    def test_unsupported_caption_number_repairs_only_caption_without_second_call(self):
+        doc,raw=self.operative_manuscript()
+        good=raw["caption_context"]
+        raw["caption_evidence"]=["D1","D2","S1"]
+        raw["caption_context"]=good.replace("\n\n"," A adesão seria de 987654%.\n\n",1)
+        raw["caption_alternate_context"]=good
+        call=Mock(return_value={"manuscripts":[raw],"rejected":[]})
+        result=aa.author([doc],self.now,self.attestation,self.env,call)
+        call.assert_called_once()
+        self.assertEqual(result["status"],"contextual_manuscripts_available",result)
+        self.assertEqual(result["local_recovery"]["reason"],"unsupported_numeric_claim")
+        plan=ed.build(result["candidates"][0],self.now)
+        self.assertIn(good,plan["caption"])
+        self.assertNotIn("987654",plan["caption"])
+        self.assertFalse(plan["publish_allowed"])
+        raw["caption_alternate_context"]=raw["caption_context"]
+        self.assertEqual(aa.author([doc],self.now,self.attestation,self.env,call)["candidates"],[])
+        raw["caption_alternate_context"]=good
+        raw["caption_evidence"]=["D99"]
+        self.assertEqual(aa.author([doc],self.now,self.attestation,self.env,call)["candidates"],[])
+
     def test_caption_cannot_smuggle_uncited_numeric_claim(self):
         from fatovia.reel_social_caption import sentence_units, validate_evidence
         context=("A adesão chegaria a 37% em escolas municipais.\n\n"

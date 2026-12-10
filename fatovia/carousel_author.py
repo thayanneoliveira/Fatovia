@@ -5,9 +5,9 @@ from .engine import load,save,now_local,fresh_stage,validate_candidate
 from .evidence import verify_live
 from .editorial_source_scope import sufficient_for_author
 from .free_tier import permitted
-from .carousel_guided import REVISION,DRAFTS,REVIEWS,source,catalog,sha,validate,bind,assessment,read,enabled,MATRICES,attempted,OPERATIVE_CAPTION_CONTRACT
+from .carousel_guided import REVISION,DRAFTS,REVIEWS,source,catalog,sha,validate,bind,assessment,read,enabled,MATRICES,attempted,OPERATIVE_CAPTION_CONTRACT,_guard_annual_need
 from .carousel_source import official_context, SourceUnavailable
-from .carousel_provider import request_model,FALLBACK_MODEL
+from .carousel_provider import request_model,FALLBACK_MODEL,response_diagnostic
 from .author_schema import carousel_schema,canonical_carousel
 JOBS=Path("data/carousel_author_jobs.json")
 PROMPT="""Escreva carrosséis originais FatoVia em português brasileiro, para quem não conhece a pauta.
@@ -64,7 +64,7 @@ Se os trechos oficiais não permitirem corrigir um ponto, não reproduza a concl
 Só use comparação ou fluxo se cada rótulo e a relação entre eles corresponderem à fonte; senão use none.
 Feche com o aprendizado da pauta e CTAs para entender, comparar ou acompanhar. Não peça apoio à proposta
 nem prometa que salvar o post dá acesso a um direito. Legenda complementar, sem aprovação editorial.
-Responda apenas o JSON do esquema."""
+Quando resumir uma condição em um título, confira se o título sozinho mantém o mesmo sujeito e critério do corpo. Se houver risco de ambiguidade, inclua alternate_headline no card: uma opção fiel, sem expandir o alcance. Responda apenas o JSON do esquema."""
 def feedback(item,draft,now,reviews,*,review_state=None):
     if (review_state if review_state is not None else assessment(item,draft,now,reviews))!="semantic_rejected":
         return None
@@ -177,6 +177,32 @@ def reserve(state,now,run_id,rows,drafts,reviews,live=verify_live,recovery=None,
     if not selected:return None
     return {"day":day,"run_id":run_id,"model":FALLBACK_MODEL,"max_calls":1,"documents":[source(p) for p in selected],"items":selected,"status":"reserved","publish_allowed":False,**({"recovery_of":prior[0]["run_id"]} if retry else {}),**({"previous_rejections":feedback_by_id} if feedback_by_id else {})}
 
+def draft_with_headline_recovery(item,draft,raw_cards):
+    """Only repair the observed title-only contradiction; all other guards still apply."""
+    try:
+        return validate(item,draft)
+    except ValueError as exc:
+        if str(exc)!="annual_need_is_not_nominal_contract_term":
+            raise
+    repaired=[]
+    changed=False
+    for card,raw in zip(draft["cards"],raw_cards,strict=True):
+        try:
+            _guard_annual_need(card["headline"])
+        except ValueError:
+            alt=raw.get("alternate_headline")
+            if not isinstance(alt,str) or not alt.strip():
+                raise
+            _guard_annual_need(card["body"])
+            _guard_annual_need(alt)
+            card={**card,"headline":alt}
+            changed=True
+        repaired.append(card)
+    if not changed:
+        raise ValueError("annual_need_is_not_nominal_contract_term")
+    return validate(item,{**draft,"cards":repaired})
+
+
 def generate(job,key,call=request_model,*,capture_path=None,context_for=official_context):
     documents=[]; items=[]; contexts={}; unavailable=[]
     for p in job["items"]:
@@ -219,7 +245,7 @@ def generate(job,key,call=request_model,*,capture_path=None,context_for=official
             if contexts[ident] is not None:
                 d["source_context"]=contexts[ident]
                 d["operative_caption_contract"]=OPERATIVE_CAPTION_CONTRACT
-            drafts.append(validate(item,d))
+            drafts.append(draft_with_headline_recovery(item,d,raw["cards"]))
         except (ValueError,KeyError,TypeError,AttributeError) as exc:rejected.append({"id":raw.get("id") if isinstance(raw,dict) else None,"reason":str(exc)})
     # Record explicit deferrals and silent omissions without blocking valid siblings.
     for row in out.get("rejected",[]) if isinstance(out.get("rejected",[]),list) else []:
@@ -266,7 +292,14 @@ def main():
         result,rejected=generate(job,key,capture_path=capture);drafts.extend(result)
         job.update(status="completed",draft_count=len(result),rejected=rejected)
         save(DRAFTS,{"revision":REVISION,"drafts":drafts})
-    except Exception as exc:job.update(status="failed",error_type=type(exc).__name__)
+    except Exception as exc:
+        job.update(status="failed",error_type=type(exc).__name__)
+        diagnostic=response_diagnostic(exc)
+        if diagnostic:
+            job["response_diagnostic"]=diagnostic
     save(JOBS,{"jobs":rows})
-    print(json.dumps({"status":job["status"],"draft_count":job.get("draft_count",0),"rejected":job.get("rejected",[]),"publish_allowed":False},ensure_ascii=False))
+    summary={"status":job["status"],"draft_count":job.get("draft_count",0),"rejected":job.get("rejected",[]),"publish_allowed":False}
+    if "response_diagnostic" in job:
+        summary["response_diagnostic"]=job["response_diagnostic"]
+    print(json.dumps(summary,ensure_ascii=False))
 if __name__=="__main__":main()
