@@ -109,6 +109,30 @@ class SourceTests(unittest.TestCase):
         self.assertEqual(rejected,[{"id":self.item["id"],"reason":"official_document_unavailable"}])
         self.assertEqual([doc["document"]["id"] for doc in provider.call_args.kwargs["payload"]["documents"]],[self.base.item["id"]])
 
+    def test_nominal_term_title_can_be_replaced_but_not_body_or_bad_alternate(self):
+        fixture=json.loads((Path(__file__).parent/"fixtures/carousel_pl6149.json").read_text())
+        item=fixture["source"];raw=copy.deepcopy(fixture["draft"]);context=raw["source_context"]
+        card=raw["cards"][2]
+        card["body"]="Se aprovado, para uma necessidade que dure todo o ano letivo, o contrato abrangerá férias e recesso da educação básica pública."
+        card["headline"]="Contratos para todo o ano letivo incluem o recesso"
+        card["alternate_headline"]="Quando o contrato também abrange o recesso?"
+        caption_refs(raw,["D1","D3"])
+        provider=Mock(return_value={"drafts":[raw],"rejected":[]})
+        def run():
+            return a.generate({"items":[item]},"fake",call=provider,context_for=lambda _:context)
+        rows,errors=run()
+        self.assertEqual(errors,[])
+        provider.assert_called_once()
+        self.assertEqual(rows[0]["cards"][2]["headline"],card["alternate_headline"])
+        self.assertNotIn("alternate_headline",rows[0]["cards"][2])
+        self.assertFalse(rows[0]["publish_allowed"])
+        self.assertEqual(g.assessment(item,rows[0],self.now,[]),"pending_independent_semantic_review")
+        card["alternate_headline"]=card["headline"]
+        self.assertFalse(run()[0])
+        card["alternate_headline"]="Quando o contrato também abrange o recesso?"
+        card["body"]="Contratos para todo o ano letivo incluem o recesso."
+        self.assertFalse(run()[0])
+
     def test_pl6149_annual_need_guard_and_old_review_bindings(self):
         fixture=json.loads((Path(__file__).parent/"fixtures/carousel_pl6149.json").read_text())
         item=fixture["source"]; old=fixture["draft"]; context=old["source_context"]

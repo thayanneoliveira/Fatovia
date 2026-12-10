@@ -100,3 +100,41 @@ class CarouselAuthorDiagnosticsTests(unittest.TestCase):
         self.assertFalse(row["publish_allowed"])
         self.assertNotIn("sensitive-example-key",output.getvalue())
         save.assert_not_called()
+
+    def test_failed_produce_preserves_only_bounded_provider_diagnostics(self):
+        from fatovia.carousel_provider import AuthorResponseError
+        cases = [
+            *[(AuthorResponseError("author_http_error", http_status=status),
+               {"code":"author_http_error", "http_status":status}) for status in (400,429,503)],
+            (AuthorResponseError("incomplete_author_response",finish_reason="MAX_TOKENS"),
+             {"code":"incomplete_author_response","finish_reason":"MAX_TOKENS"}),
+            (AuthorResponseError("manuscript_json_invalid"),{"code":"manuscript_json_invalid"}),
+            (AuthorResponseError("example-secret"),{"code":"unknown_author_response"}),
+            (AuthorResponseError("incomplete_author_response",finish_reason="example-secret"),
+             {"code":"incomplete_author_response","finish_reason":"UNKNOWN"}),
+            (RuntimeError("example-secret"),None),
+        ]
+        for exc,expected in cases:
+            with self.subTest(exc=type(exc).__name__,expected=expected):
+                output=io.StringIO()
+                job={"day":"2026-12-08","run_id":"run","status":"reserved"}
+                with patch("sys.argv",["carousel_author","produce"]), \
+                     patch.dict("os.environ",{"GITHUB_RUN_ID":"run","GITHUB_RUN_ATTEMPT":"1","FATOVIA_GEMINI_API_KEY":"example-secret"},clear=True), \
+                     patch.object(author,"now_local",return_value=self.now), \
+                     patch.object(author,"enabled",return_value=True), \
+                     patch.object(author,"permitted",return_value=True), \
+                     patch.object(Path,"is_file",return_value=True), \
+                     patch.object(author,"read",return_value=[]), \
+                     patch.object(author,"load",side_effect=lambda p: {"jobs":[job]} if p==author.JOBS else {}), \
+                     patch.object(author,"generate",side_effect=exc) as generate, \
+                     patch.object(author,"save") as save,contextlib.redirect_stdout(output):
+                    author.main()
+                generate.assert_called_once()
+                save.assert_called_once_with(author.JOBS,{"jobs":[job]})
+                self.assertEqual(job["status"],"failed")
+                row=json.loads(output.getvalue())
+                self.assertEqual(row["draft_count"],0)
+                self.assertFalse(row["publish_allowed"])
+                self.assertEqual(job.get("response_diagnostic"),expected)
+                self.assertEqual(row.get("response_diagnostic"),expected)
+                self.assertNotIn("example-secret",output.getvalue()+json.dumps(job))

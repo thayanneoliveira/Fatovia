@@ -15,6 +15,7 @@ def reel_schema(operative=False):
     if operative:
         draft["properties"]["caption_evidence"]=reel_caption_evidence_schema()
         draft["required"].append("caption_evidence")
+        draft["properties"]["caption_alternate_context"]=string()
     return obj(manuscripts=arr(draft,0,1),rejected=arr(obj(source_id=string(),reason=string()),0,3))
 def reel_caption_evidence_schema():
     return arr(string(),1,6)
@@ -50,6 +51,7 @@ def carousel_schema():
     from .carousel_guided import MATRICES as C,ROLES
     visual=obj(kind=string(("none","comparison","flow")),labels=arr(string()),purpose=string())
     card=obj(role=string(ROLES),label=string(),headline=string(),body=string(),evidence_ids=arr(string()),visual=visual)
+    card["properties"]["alternate_headline"]=string()
     draft=obj(id=string(),version=string(),matrix=string(C),matrix_reason=string(),cards=arr(card,7,7),counterpoint=obj(status=string(("applicable","not_applicable")),reason=string()),save_cta=string(),share_cta=string(),caption_context=string(),caption_evidence=arr(string(),1,6))
     # Keep schemas small: per-source accounting and distinct IDs are local checks.
     return obj(drafts=arr(draft),rejected=arr(obj(id=string(),reason=string())))
@@ -62,4 +64,4 @@ def canonical_carousel(raw):
     cards=raw.get("cards")
     if not isinstance(cards,list) or len(cards)!=7 or any(not isinstance(c,dict) for c in cards):
         raise ValueError("seven cards required")
-    return {**raw,"cards":[{**c,"role":"hook" if i==0 else "closing" if i==6 else c.get("role")} for i,c in enumerate(cards)]}
+    return {**raw,"cards":[{**{k:v for k,v in c.items() if k!="alternate_headline"},"role":"hook" if i==0 else "closing" if i==6 else c.get("role")} for i,c in enumerate(cards)]}
