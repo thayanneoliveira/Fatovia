@@ -13,9 +13,30 @@
   ],
   "scan_diagnostics": {
     "carousel_discovery_exclusions": [],
-    "carousel_retired": [],
+    "carousel_retired": [
+      {
+        "id": "camara:2662428",
+        "reason": "source_attempt_limit",
+        "version": "f7eb1002c372ce"
+      },
+      {
+        "id": "camara:2662601",
+        "reason": "source_attempt_limit",
+        "version": "75112fb3b822de"
+      },
+      {
+        "id": "camara:2662427",
+        "reason": "source_attempt_limit",
+        "version": "a06be1a0efb531"
+      },
+      {
+        "id": "camara:2662539",
+        "reason": "source_attempt_limit",
+        "version": "7607bde827551b"
+      }
+    ],
     "civic_sources": {
-      "energia": "ReadTimeout"
+      "energia": "ValueError"
     },
     "detail_status_used": 25,
     "expired_or_unsealed_removed": 0,
@@ -29,7 +50,32 @@
     "topic_matches": 26,
     "verified": 25
   },
-  "selected": [],
-  "staged": 0,
-  "timestamp": "2026-12-09T22:31:58.667478-03:00"
+  "selected": [
+    {
+      "discover_sources": 0,
+      "explore": 0,
+      "id": "camara:2664209",
+      "score": 73
+    },
+    {
+      "discover_sources": 1,
+      "explore": 0,
+      "id": "camara:2663695",
+      "score": 69
+    },
+    {
+      "discover_sources": 1,
+      "explore": 0,
+      "id": "camara:2664205",
+      "score": 67
+    },
+    {
+      "discover_sources": 0,
+      "explore": 0,
+      "id": "camara:2664161",
+      "score": 66
+    }
+  ],
+  "staged": 4,
+  "timestamp": "2026-12-10T12:40:16.727581-03:00"
 }
