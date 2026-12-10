@@ -1,0 +1,162 @@
+"""Production publisher + real JSON checkpoints, with an offline Meta transport."""
+import contextlib
+import io
+import json
+import os
+import tempfile
+import unittest
+from datetime import datetime
+from pathlib import Path
+from unittest.mock import patch
+
+import requests
+from fatovia import publisher as pub
+from test_multiformat import REEL
+from test_publisher import item
+
+
+class MetaReplay:
+    """Records the destination side separately from the bot's transaction."""
+    def __init__(self, path, failure=None):
+        self.path=path
+        self.failure=failure
+        self.containers={}
+        self.sends=0
+        self.visible=True
+
+    def request(self, method, url, *, params=None, data=None, **kwargs):
+        if not url.startswith("https://graph.instagram.com/v25.0/"):
+            raise AssertionError("unexpected network destination")
+        endpoint=url.rsplit("/",1)[-1]
+        if (method,endpoint)==("GET","me"):
+            payload={"user_id":"123","username":pub.TARGET_USERNAME}
+        elif (method,endpoint)==("GET","media"):
+            payload={"data":json.loads(self.path.read_text()) if self.visible else []}
+        elif (method,endpoint)==("POST","media"):
+            cid=str(1000+len(self.containers))
+            self.containers[cid]=data
+            payload={"id":cid}
+        elif (method,endpoint)==("POST","media_publish"):
+            self.sends+=1
+            row={"id":"9001","caption":self.containers[data["creation_id"]]["caption"],
+                 "permalink":"https://example.invalid/simulated/9001"}
+            rows=json.loads(self.path.read_text())
+            self.path.write_text(json.dumps(rows+[row]))
+            if self.failure=="disconnect":
+                raise requests.ConnectionError("simulated accepted request, lost reply")
+            if self.failure=="malformed":
+                response=requests.Response()
+                response.status_code=200
+                response._content=b"not a JSON acknowledgement"
+                return response
+            payload={"id":row["id"]}
+        elif method=="GET" and endpoint in self.containers:
+            payload={"status_code":"FINISHED"}
+        elif (method,endpoint)==("GET","9001"):
+            payload=json.loads(self.path.read_text())[0]
+        else:
+            raise AssertionError((method,endpoint))
+        response=requests.Response()
+        response.status_code=200
+        response._content=json.dumps(payload).encode()
+        return response
+
+
+class PublicationFailureReplay(unittest.TestCase):
+    def scenario(self, fmt, case):
+        now=datetime.fromisoformat(f"2026-12-10T{('14' if fmt=='reel' else '11')}:43:00-03:00")
+        later=now.replace(minute=46)
+        cfg={"enabled":True,"token":"simulation-only","ig_id":"123","base":"https://graph.instagram.com/v25.0"}
+        subject=dict(REEL) if fmt=="reel" else item()
+        # No production item, reviews, Meta account, or media bytes are used.
+        state={"pending":[],"reel_pending":[],"published":[],"publishing":None}
+        state["reel_pending" if fmt=="reel" else "pending"].append(subject)
+        with tempfile.TemporaryDirectory() as tmp, contextlib.ExitStack() as stack:
+            tmp=Path(tmp)
+            api=MetaReplay(tmp/"destination.json",case)
+            api.path.write_text("[]")
+            checkpoint=tmp/"state.json"
+            pub.save(checkpoint,state)
+            for obj, key, replacement in (
+                (pub,"STATE_PATH",checkpoint),
+                (pub,"config",lambda:cfg),
+                (pub,"qualified",lambda *a:True),
+                (pub,"approved",lambda *a:True),
+                (pub,"verify_hosted",lambda *a:True),
+                (pub,"verify_media",lambda *a,**k:None),
+                (pub.mf,"verify_reel_hosted",lambda *a,**k:True),
+                (pub.mf,"allowed",lambda state,rec,stamp:pub.mf.quota(state,stamp,fmt,rec)),
+                (pub.mf,"blocked_item",pub.mf.blocked_item),
+                (pub,"isolate_rejected",lambda *a:[]),
+            ):
+                stack.enter_context(patch.object(obj,key,replacement))
+            # Retain the production MetaClient and prevent all external transport.
+            stack.enter_context(patch("requests.sessions.Session.request",side_effect=api.request))
+            stack.enter_context(patch.dict(os.environ,{},clear=True))
+            def saved():
+                return pub.load(checkpoint)
+            def cli(cmd, times, fail=False):
+                printed=io.StringIO()
+                with patch("sys.argv",["publisher",cmd]),patch.object(pub,"now_local",side_effect=times),contextlib.redirect_stdout(printed):
+                    if fail:
+                        with self.assertRaises(SystemExit):pub.main()
+                    else:
+                        pub.main()
+                return json.loads(printed.getvalue())
+            def stage():
+                # Explicitly supply the simulated external source adapter.
+                return pub.stage_delivery(saved(),now,cfg,source_check=lambda _:True)
+            self.assertEqual(cli("prepare",[now])["action"],"prepared")
+            if case=="pre_checkpoint":
+                self.assertTrue(cli("prepare",[now]).get("resumed"))
+                self.assertEqual(api.sends,0)
+            if case=="resume_once":
+                self.assertTrue(cli("prepare",[now]).get("resumed"))
+                self.assertEqual(cli("prepare",[now])["action"],"reconcile")
+                self.assertEqual(api.sends,0)
+                return
+            self.assertEqual(stage()["action"],"staged")
+            self.assertEqual(len(api.containers),1 if fmt=="reel" else 8)
+            self.assertEqual(api.sends,0)
+            durable=saved()
+            if case=="deadline":
+                result=cli("publish_staged",[now,later])
+                self.assertEqual(result.get("phase"),"window_elapsed_after_ready")
+                self.assertEqual(api.sends,0)
+                self.assertEqual(saved()["published"],[])
+                return
+            if case=="staged_unknown":
+                # A restarted runner can only see the durable publish_pending receipt.
+                # No remote marker is NOT proof that it is safe to send.
+                self.assertEqual(cli("prepare",[now])["action"],"reconcile")
+                self.assertEqual(cli("reconcile",[now])["kind"],"uncertain")
+                self.assertEqual(api.sends,0)
+                self.assertTrue(pub.mf.blocked_item(saved(),subject,later))
+                return
+            lost=case in ("disconnect","malformed")
+            result=cli("publish_staged",[now,now],fail=lost)
+            self.assertEqual(result["action"],"blocked" if lost else "published")
+            if case=="malformed":
+                self.assertEqual(result.get("code"),"meta_invalid_json")
+            if lost:
+                # Drop the bot's unpushed files, as if the runner died. Keep the external effect.
+                pub.save(checkpoint,durable)
+                self.assertEqual(cli("prepare",[now])["action"],"reconcile")
+                if case=="disconnect":
+                    api.visible=False
+                    self.assertEqual(cli("reconcile",[now])["kind"],"uncertain")
+                    api.visible=True
+                    self.assertEqual(cli("prepare",[now])["action"],"recovered_held")
+                else:
+                    self.assertEqual(cli("reconcile",[now])["action"],"recovered")
+            self.assertEqual(cli("prepare",[now])["action"],"idle")
+            self.assertEqual(len(saved()["published"]),1)
+            self.assertEqual(saved()["published"][0]["media_id"],"9001")
+            self.assertEqual(api.sends,1)
+            self.assertEqual(len(json.loads(api.path.read_text())),1)
+
+    def test_simulated_reel_and_carousel(self):
+        for fmt in ("carousel","reel"):
+            for case in ("normal","pre_checkpoint","resume_once","disconnect","malformed","staged_unknown","deadline"):
+                with self.subTest(format=fmt,case=case):
+                    self.scenario(fmt,case)

@@ -205,6 +205,36 @@ def reconcile_holds(state,now,cfg,client=None):
             recovered.append(str(found["id"]))
     return recovered
 
+def resume_checkpoint(state, now):
+    """Only protocol v2's first durable checkpoint proves no final POST was possible."""
+    tx=state["publishing"]
+    if tx.get("protocol")!=2 or tx.get("status")!="checkpointed" or any(
+        k in tx for k in ("resumed_at","container_id","staged_at","failure_phase")
+    ) or not mf.mode(now):
+        return None
+    try:
+        started=datetime.fromisoformat(tx["started_at"])
+        if started.tzinfo is None:return None
+        started=started.astimezone(TZ)
+        item=media_item(state)
+    except (KeyError,TypeError,ValueError,PublicationError):
+        return None
+    local=now.astimezone(TZ)
+    kind=mf.kind(item)
+    target=os.getenv("FATOVIA_EXACT_REEL_TARGET","")
+    if target and (kind!="reel" or item["id"]!=target):return None
+    if not (started<=local and started.date()==local.date() and started.hour==local.hour
+            and mf.slot(started)==kind==mf.slot(local)):
+        return None
+    if mf.blocked_item(state,item,now) or not mf.allowed(state,item,now) or not (
+        mf.reel_qualified(item) if kind=="reel" else qualified(item,now) and approved(item,now)
+    ):
+        return None
+    tx["resumed_at"]=now.isoformat()
+    save(STATE_PATH,state)
+    return {"action":"prepared","id":item["id"],"version":item["version"],"format":kind,"resumed":True}
+
+
 def prepare(state, now, cfg):
     if not cfg["enabled"]:
         return {"action": "disabled", "reason": "IG_PUBLISH_ENABLED não está true"}
@@ -214,7 +244,7 @@ def prepare(state, now, cfg):
     if one_off and (not mf.mode(now) or state.get("publishing")):
         return {"action": "idle", "reason": "Autorizacao avulsa nao elegivel ou transacao ja aberta"}
     if state.get("publishing"):
-        return {"action": "reconcile", "reason": "Publicação anterior requer conciliação"}
+        return resume_checkpoint(state,now) or {"action": "reconcile", "reason": "Publicação anterior requer conciliação"}
     if mf.mode(now):
         recovered=[] if one_off else reconcile_holds(state,now,cfg)
         if recovered:return {"action":"recovered_held","media_ids":recovered}
@@ -301,7 +331,10 @@ class MetaClient:
         response.raise_for_status()
         if response.status_code != 200:
             raise PublicationError("Resposta HTTP inesperada da Meta", "meta_http_unexpected")
-        payload = response.json()
+        try:
+            payload = response.json()
+        except ValueError:
+            raise PublicationError("Resposta da Meta não é JSON válido", "meta_invalid_json") from None
         if not isinstance(payload, dict) or payload.get("error"):
             raise PublicationError("Resposta inesperada da Meta")
         return payload
@@ -484,7 +517,7 @@ def stage_delivery(state, now, cfg, client=None, http=None, source_check=verify_
             raise
         return hold_transaction(state,item,now,"prepublish",phase,exc)
 
-def publish_staged(state,now,cfg,client=None):
+def publish_staged(state,now,cfg,client=None,*,clock=None):
     """Called once by the workflow, ONLY after durable Git publish_pending checkpoint."""
     if not cfg["enabled"] or not cfg["token"] or not cfg["ig_id"].isdigit():
         raise PublicationError("Envio desabilitado ou sem credenciais")
@@ -508,15 +541,21 @@ def publish_staged(state,now,cfg,client=None):
     except (PublicationError,requests.RequestException) as exc:
         if isinstance(exc,requests.HTTPError) and exc.response is not None and exc.response.status_code in (401,403):raise
         return hold_transaction(state,item,now,"prepublish","recheck_parent",exc)
-    if os.getenv(ONE_OFF_ENV) and not one_off_match(item,datetime.now(TZ)):
-        return hold_transaction(state,item,now,"prepublish","one_off_expired")
+    checked_at=clock() if clock else now
+    if os.getenv(ONE_OFF_ENV) and not one_off_match(item,checked_at if clock else datetime.now(TZ)):
+        return hold_transaction(state,item,checked_at,"prepublish","one_off_expired")
+    if clock and (checked_at.astimezone(TZ).date()!=now.astimezone(TZ).date()
+                  or checked_at.astimezone(TZ).hour!=now.astimezone(TZ).hour
+                  or (mf.mode(now) and not mf.quota(state,checked_at,mf.kind(item),item))
+                  or (not mf.mode(now) and not pilot_allowed(state,item,checked_at))):
+        return hold_transaction(state,item,checked_at,"prepublish","window_elapsed_after_ready")
     tx["status"]="uncertain"
     save(STATE_PATH,state)
     try:
         mid=client.publish(parent)
         try:permalink=client.permalink(mid)
-        except requests.RequestException:permalink=None
-        finalize(state,item,mid,permalink,now)
+        except (PublicationError,requests.RequestException):permalink=None
+        finalize(state,item,mid,permalink,checked_at)
         return {"action":"published","media_id":mid,"permalink":permalink}
     except (PublicationError,requests.RequestException) as exc:
         # Never repeat a final POST. Keep its exact container and item for read-only reconciliation.
@@ -576,7 +615,7 @@ def main():
         elif cmd == "stage":
             result = stage_delivery(state, now, cfg)
         elif cmd == "publish_staged":
-            result = publish_staged(state, now, cfg)
+            result = publish_staged(state, now, cfg, clock=now_local)
         else:
             result = reconcile(state, now, cfg)
         print(json.dumps(result, ensure_ascii=False))
