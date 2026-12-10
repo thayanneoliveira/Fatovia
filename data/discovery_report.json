@@ -1,23 +1,34 @@
 {
-  "generated_at": "2026-12-09T14:51:17.650405-03:00",
+  "generated_at": "2026-12-10T04:33:54.804783-03:00",
   "note": "Topic co-occurrence is not corroboration of an individual claim or proof of virality.",
   "publication_authorized": false,
   "signals": [
     {
-      "id": "84d143833a7d21ad0864",
-      "published_at": "2026-12-09T13:12:00-03:00",
+      "id": "1e9d6f6bd89e6a76c8fe",
+      "published_at": "2026-12-09T20:48:00-03:00",
       "source": "agencia_brasil",
       "status": "discovery_only",
-      "title": "Brenda Freitas e Cristian Ribera levam Prêmio Brasil Paralímpico 2026",
+      "title": "Reforma tributária: Senado aprova CBS de 10,5% para 2027",
       "topics": [
         "economia"
       ],
-      "url": "https://agenciabrasil.ebc.com.br/esportes/noticia/2026-12/brenda-freitas-e-cristian-ribera-levam-premio-brasil-paralimpico-2026"
+      "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/reforma-tributaria-senado-aprova-cbs-de-105-para-2027"
+    },
+    {
+      "id": "759d455da8486ba1925d",
+      "published_at": "2026-12-09T19:49:00-03:00",
+      "source": "agencia_brasil",
+      "status": "discovery_only",
+      "title": "Relator exclui taxação de alta renda do agro de pacote fiscal",
+      "topics": [
+        "economia"
+      ],
+      "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/relator-exclui-taxacao-de-alta-renda-do-agro-de-pacote-fiscal"
     }
   ],
   "sources": {
     "agencia_brasil": {
-      "eligible_signals": 1,
+      "eligible_signals": 2,
       "status": "ok"
     },
     "ibge": {
@@ -31,7 +42,7 @@
   },
   "topic_groups": [
     {
-      "document_count": 1,
+      "document_count": 2,
       "explore_links": 0,
       "source_count": 1,
       "sources": [
