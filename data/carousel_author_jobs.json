@@ -2324,6 +2324,150 @@
       ],
       "run_id": "48510055071",
       "status": "completed"
+    },
+    {
+      "day": "2026-12-10",
+      "documents": [
+        {
+          "id": "camara:2664209",
+          "observation": null,
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2664209",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664209",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-10",
+          "summary": "Conceitua misoginia como conduta concreta de violência e de discriminação contra a mulher; altera a Lei nº 10.446, de 8 de maio de 2002, a Lei nº 11.340, de 7 de agosto de 2006 (Lei Maria da Penha), e a Lei nº 14.541, de 3 de abril de 2023, para dispor sobre a investigação e o atendimento das vítimas de atos de misoginia; assegura as liberdades de manifestação do pensamento, de consciência, de crença e de culto; fortalece a família como núcleo de prevenção à violência doméstica e familiar; e garante o funcionamento ininterrupto das Delegacias Especializadas de Atendimento à Mulher.",
+          "title": "PL 6239/2026",
+          "version": "487552ba748e03"
+        },
+        {
+          "id": "camara:2663695",
+          "observation": null,
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2663695",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2663695",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-09",
+          "summary": "Altera a Lei Complementar nº 200, de 30 de agosto de 2023, a Lei Complementar nº 176, de 29 de dezembro de 2020, a Lei Complementar nº 235, de 27 de agosto de 2026, a Lei Complementar nº 224, de 26 de dezembro de 2025, e as Leis nº 11.540, de 12 de novembro de 2007, e nº 10.184, de 12 de fevereiro de 2001, para aperfeiçoar medidas de gestão fiscal, preservar a utilização de créditos tributários legítimos, assegurar previsibilidade às transferências federativas, proteger o financiamento da ciência, tecnologia e inovação e resguardar a competitividade das exportações brasileiras",
+          "title": "PLP 340/2026",
+          "version": "35008a99544cf6"
+        }
+      ],
+      "items": [
+        {
+          "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+          "caption": "O que está previsto nesta proposta?\n\nPL 6239/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-12-10. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2664209\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664209\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2664209/487552ba748e03/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
+          "cards": [
+            "docs/media/camara-2664209/487552ba748e03/premium-editorial-v1/01.jpg",
+            "docs/media/camara-2664209/487552ba748e03/premium-editorial-v1/02.jpg",
+            "docs/media/camara-2664209/487552ba748e03/premium-editorial-v1/03.jpg",
+            "docs/media/camara-2664209/487552ba748e03/premium-editorial-v1/04.jpg",
+            "docs/media/camara-2664209/487552ba748e03/premium-editorial-v1/05.jpg",
+            "docs/media/camara-2664209/487552ba748e03/premium-editorial-v1/06.jpg",
+            "docs/media/camara-2664209/487552ba748e03/premium-editorial-v1/07.jpg"
+          ],
+          "discovery_source_count": 0,
+          "editorial_score": 73,
+          "evidence": {
+            "checked_at": "2026-12-10T12:40:16.727581-03:00",
+            "claims": [
+              {
+                "basis": "identificacao_da_proposicao",
+                "field": "title"
+              },
+              {
+                "basis": "ementa_oficial_atribuida",
+                "field": "summary"
+              },
+              {
+                "basis": "registro_de_tramitacao",
+                "field": "stage"
+              }
+            ],
+            "content_sha256": "79affe0389181a89ba642b493e1ce5271dd5496c2702a00bae3fe261a3f70111",
+            "kind": "official_document_attribution",
+            "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
+            "record_date": "2026-12-10",
+            "schema": 1,
+            "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664209"
+          },
+          "explore_signal_count": 0,
+          "id": "camara:2664209",
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2664209",
+          "source_name": "Câmara dos Deputados",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664209",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-10",
+          "status": "ready",
+          "summary": "Conceitua misoginia como conduta concreta de violência e de discriminação contra a mulher; altera a Lei nº 10.446, de 8 de maio de 2002, a Lei nº 11.340, de 7 de agosto de 2006 (Lei Maria da Penha), e a Lei nº 14.541, de 3 de abril de 2023, para dispor sobre a investigação e o atendimento das vítimas de atos de misoginia; assegura as liberdades de manifestação do pensamento, de consciência, de crença e de culto; fortalece a família como núcleo de prevenção à violência doméstica e familiar; e garante o funcionamento ininterrupto das Delegacias Especializadas de Atendimento à Mulher.",
+          "summary_hash": "462facbf2a0a46",
+          "template_revision": "premium-editorial-v1",
+          "title": "PL 6239/2026",
+          "topics": [
+            "seguranca"
+          ],
+          "version": "487552ba748e03"
+        },
+        {
+          "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+          "caption": "O que está previsto nesta proposta?\n\nPLP 340/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-12-09. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2663695\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2663695\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2663695/35008a99544cf6/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
+          "cards": [
+            "docs/media/camara-2663695/35008a99544cf6/premium-editorial-v1/01.jpg",
+            "docs/media/camara-2663695/35008a99544cf6/premium-editorial-v1/02.jpg",
+            "docs/media/camara-2663695/35008a99544cf6/premium-editorial-v1/03.jpg",
+            "docs/media/camara-2663695/35008a99544cf6/premium-editorial-v1/04.jpg",
+            "docs/media/camara-2663695/35008a99544cf6/premium-editorial-v1/05.jpg",
+            "docs/media/camara-2663695/35008a99544cf6/premium-editorial-v1/06.jpg",
+            "docs/media/camara-2663695/35008a99544cf6/premium-editorial-v1/07.jpg"
+          ],
+          "discovery_source_count": 1,
+          "editorial_score": 69,
+          "evidence": {
+            "checked_at": "2026-12-10T12:40:16.727581-03:00",
+            "claims": [
+              {
+                "basis": "identificacao_da_proposicao",
+                "field": "title"
+              },
+              {
+                "basis": "ementa_oficial_atribuida",
+                "field": "summary"
+              },
+              {
+                "basis": "registro_de_tramitacao",
+                "field": "stage"
+              }
+            ],
+            "content_sha256": "02d04cc881f230be947d65a427e0bf20590f3202906dd091cf6eeef5505d7672",
+            "kind": "official_document_attribution",
+            "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
+            "record_date": "2026-12-09",
+            "schema": 1,
+            "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2663695"
+          },
+          "explore_signal_count": 0,
+          "id": "camara:2663695",
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2663695",
+          "source_name": "Câmara dos Deputados",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2663695",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-09",
+          "status": "ready",
+          "summary": "Altera a Lei Complementar nº 200, de 30 de agosto de 2023, a Lei Complementar nº 176, de 29 de dezembro de 2020, a Lei Complementar nº 235, de 27 de agosto de 2026, a Lei Complementar nº 224, de 26 de dezembro de 2025, e as Leis nº 11.540, de 12 de novembro de 2007, e nº 10.184, de 12 de fevereiro de 2001, para aperfeiçoar medidas de gestão fiscal, preservar a utilização de créditos tributários legítimos, assegurar previsibilidade às transferências federativas, proteger o financiamento da ciência, tecnologia e inovação e resguardar a competitividade das exportações brasileiras",
+          "summary_hash": "1ac569aa9c5717",
+          "template_revision": "premium-editorial-v1",
+          "title": "PLP 340/2026",
+          "topics": [
+            "economia",
+            "tecnologia"
+          ],
+          "version": "35008a99544cf6"
+        }
+      ],
+      "max_calls": 1,
+      "model": "gemini-3.5-flash-lite",
+      "publish_allowed": false,
+      "recovery_of": "48510055071",
+      "run_id": "48583716803",
+      "status": "reserved"
     }
   ]
 }
