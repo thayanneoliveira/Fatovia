@@ -2473,6 +2473,279 @@
       },
       "run_id": "48583716803",
       "status": "failed"
+    },
+    {
+      "day": "2026-12-11",
+      "documents": [
+        {
+          "id": "camara:2664205",
+          "observation": null,
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2664205",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664205",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-10",
+          "summary": "Dispõe sobre a verificação de anúncios patrocinados de serviços de órgãos públicos e sobre a remoção de páginas eletrônicas que imitem portais oficiais de pagamento de tributos e taxas, e altera o art. 171 do Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), para aumentar a pena da fraude eletrônica cometida mediante imitação de portal oficial.",
+          "title": "PL 6238/2026",
+          "version": "e656351658b366"
+        },
+        {
+          "id": "camara:2663695",
+          "observation": null,
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2663695",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2663695",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-09",
+          "summary": "Altera a Lei Complementar nº 200, de 30 de agosto de 2023, a Lei Complementar nº 176, de 29 de dezembro de 2020, a Lei Complementar nº 235, de 27 de agosto de 2026, a Lei Complementar nº 224, de 26 de dezembro de 2025, e as Leis nº 11.540, de 12 de novembro de 2007, e nº 10.184, de 12 de fevereiro de 2001, para aperfeiçoar medidas de gestão fiscal, preservar a utilização de créditos tributários legítimos, assegurar previsibilidade às transferências federativas, proteger o financiamento da ciência, tecnologia e inovação e resguardar a competitividade das exportações brasileiras",
+          "title": "PLP 340/2026",
+          "version": "35008a99544cf6"
+        },
+        {
+          "id": "camara:2662614",
+          "observation": null,
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2662614",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662614",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-07",
+          "summary": "Institui o Auxílio Menopausa e estabelece medidas de apoio às mulheres no climatério e na menopausa, e altera a Consolidação das Leis do Trabalho e a Lei nº 9.656, de 3 de junho de 1998.",
+          "title": "PL 6150/2026",
+          "version": "e216ef37952a41"
+        },
+        {
+          "id": "camara:2662984",
+          "observation": null,
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2662984",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662984",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-08",
+          "summary": "Institui o Programa Nacional de Água Potável e Saneamento Básico para Comunidades Ribeirinhas, destinado à implantação de sistemas adaptados às características geográficas, ambientais e sociais da Amazônia.",
+          "title": "PL 6181/2026",
+          "version": "24aa2a48d1fabe"
+        }
+      ],
+      "items": [
+        {
+          "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+          "caption": "O que está previsto nesta proposta?\n\nPL 6238/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-12-10. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2664205\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664205\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2664205/e656351658b366/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
+          "cards": [
+            "docs/media/camara-2664205/e656351658b366/premium-editorial-v1/01.jpg",
+            "docs/media/camara-2664205/e656351658b366/premium-editorial-v1/02.jpg",
+            "docs/media/camara-2664205/e656351658b366/premium-editorial-v1/03.jpg",
+            "docs/media/camara-2664205/e656351658b366/premium-editorial-v1/04.jpg",
+            "docs/media/camara-2664205/e656351658b366/premium-editorial-v1/05.jpg",
+            "docs/media/camara-2664205/e656351658b366/premium-editorial-v1/06.jpg",
+            "docs/media/camara-2664205/e656351658b366/premium-editorial-v1/07.jpg"
+          ],
+          "discovery_source_count": 1,
+          "editorial_score": 67,
+          "evidence": {
+            "checked_at": "2026-12-10T12:40:16.727581-03:00",
+            "claims": [
+              {
+                "basis": "identificacao_da_proposicao",
+                "field": "title"
+              },
+              {
+                "basis": "ementa_oficial_atribuida",
+                "field": "summary"
+              },
+              {
+                "basis": "registro_de_tramitacao",
+                "field": "stage"
+              }
+            ],
+            "content_sha256": "bf22190a5b4bec9cee1068c48c17e0212469a700b17ffe4d8cd328a538004181",
+            "kind": "official_document_attribution",
+            "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
+            "record_date": "2026-12-10",
+            "schema": 1,
+            "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664205"
+          },
+          "explore_signal_count": 0,
+          "id": "camara:2664205",
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2664205",
+          "source_name": "Câmara dos Deputados",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664205",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-10",
+          "status": "ready",
+          "summary": "Dispõe sobre a verificação de anúncios patrocinados de serviços de órgãos públicos e sobre a remoção de páginas eletrônicas que imitem portais oficiais de pagamento de tributos e taxas, e altera o art. 171 do Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), para aumentar a pena da fraude eletrônica cometida mediante imitação de portal oficial.",
+          "summary_hash": "c9e7364c7b63a5",
+          "template_revision": "premium-editorial-v1",
+          "title": "PL 6238/2026",
+          "topics": [
+            "economia"
+          ],
+          "version": "e656351658b366"
+        },
+        {
+          "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+          "caption": "O que está previsto nesta proposta?\n\nPLP 340/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-12-09. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2663695\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2663695\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2663695/35008a99544cf6/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
+          "cards": [
+            "docs/media/camara-2663695/35008a99544cf6/premium-editorial-v1/01.jpg",
+            "docs/media/camara-2663695/35008a99544cf6/premium-editorial-v1/02.jpg",
+            "docs/media/camara-2663695/35008a99544cf6/premium-editorial-v1/03.jpg",
+            "docs/media/camara-2663695/35008a99544cf6/premium-editorial-v1/04.jpg",
+            "docs/media/camara-2663695/35008a99544cf6/premium-editorial-v1/05.jpg",
+            "docs/media/camara-2663695/35008a99544cf6/premium-editorial-v1/06.jpg",
+            "docs/media/camara-2663695/35008a99544cf6/premium-editorial-v1/07.jpg"
+          ],
+          "discovery_source_count": 1,
+          "editorial_score": 69,
+          "evidence": {
+            "checked_at": "2026-12-10T12:40:16.727581-03:00",
+            "claims": [
+              {
+                "basis": "identificacao_da_proposicao",
+                "field": "title"
+              },
+              {
+                "basis": "ementa_oficial_atribuida",
+                "field": "summary"
+              },
+              {
+                "basis": "registro_de_tramitacao",
+                "field": "stage"
+              }
+            ],
+            "content_sha256": "02d04cc881f230be947d65a427e0bf20590f3202906dd091cf6eeef5505d7672",
+            "kind": "official_document_attribution",
+            "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
+            "record_date": "2026-12-09",
+            "schema": 1,
+            "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2663695"
+          },
+          "explore_signal_count": 0,
+          "id": "camara:2663695",
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2663695",
+          "source_name": "Câmara dos Deputados",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2663695",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-09",
+          "status": "ready",
+          "summary": "Altera a Lei Complementar nº 200, de 30 de agosto de 2023, a Lei Complementar nº 176, de 29 de dezembro de 2020, a Lei Complementar nº 235, de 27 de agosto de 2026, a Lei Complementar nº 224, de 26 de dezembro de 2025, e as Leis nº 11.540, de 12 de novembro de 2007, e nº 10.184, de 12 de fevereiro de 2001, para aperfeiçoar medidas de gestão fiscal, preservar a utilização de créditos tributários legítimos, assegurar previsibilidade às transferências federativas, proteger o financiamento da ciência, tecnologia e inovação e resguardar a competitividade das exportações brasileiras",
+          "summary_hash": "1ac569aa9c5717",
+          "template_revision": "premium-editorial-v1",
+          "title": "PLP 340/2026",
+          "topics": [
+            "economia",
+            "tecnologia"
+          ],
+          "version": "35008a99544cf6"
+        },
+        {
+          "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+          "caption": "O que está previsto nesta proposta?\n\nPL 6150/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-12-07. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2662614\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662614\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2662614/e216ef37952a41/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
+          "cards": [
+            "docs/media/camara-2662614/e216ef37952a41/premium-editorial-v1/01.jpg",
+            "docs/media/camara-2662614/e216ef37952a41/premium-editorial-v1/02.jpg",
+            "docs/media/camara-2662614/e216ef37952a41/premium-editorial-v1/03.jpg",
+            "docs/media/camara-2662614/e216ef37952a41/premium-editorial-v1/04.jpg",
+            "docs/media/camara-2662614/e216ef37952a41/premium-editorial-v1/05.jpg",
+            "docs/media/camara-2662614/e216ef37952a41/premium-editorial-v1/06.jpg",
+            "docs/media/camara-2662614/e216ef37952a41/premium-editorial-v1/07.jpg"
+          ],
+          "discovery_source_count": 0,
+          "editorial_score": 74,
+          "evidence": {
+            "checked_at": "2026-12-07T22:09:01.333291-03:00",
+            "claims": [
+              {
+                "basis": "identificacao_da_proposicao",
+                "field": "title"
+              },
+              {
+                "basis": "ementa_oficial_atribuida",
+                "field": "summary"
+              },
+              {
+                "basis": "registro_de_tramitacao",
+                "field": "stage"
+              }
+            ],
+            "content_sha256": "2dc92b2abc3e8edf2be3af1abf769c4929f10016489937cd0ef0bb420c0ded95",
+            "kind": "official_document_attribution",
+            "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
+            "record_date": "2026-12-07",
+            "schema": 1,
+            "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662614"
+          },
+          "explore_signal_count": 0,
+          "id": "camara:2662614",
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2662614",
+          "source_name": "Câmara dos Deputados",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662614",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-07",
+          "status": "ready",
+          "summary": "Institui o Auxílio Menopausa e estabelece medidas de apoio às mulheres no climatério e na menopausa, e altera a Consolidação das Leis do Trabalho e a Lei nº 9.656, de 3 de junho de 1998.",
+          "summary_hash": "b8353a7f7f6c7c",
+          "template_revision": "premium-editorial-v1",
+          "title": "PL 6150/2026",
+          "topics": [
+            "ambiente"
+          ],
+          "version": "e216ef37952a41"
+        },
+        {
+          "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+          "caption": "O que está previsto nesta proposta?\n\nPL 6181/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-12-08. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2662984\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662984\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2662984/24aa2a48d1fabe/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
+          "cards": [
+            "docs/media/camara-2662984/24aa2a48d1fabe/premium-editorial-v1/01.jpg",
+            "docs/media/camara-2662984/24aa2a48d1fabe/premium-editorial-v1/02.jpg",
+            "docs/media/camara-2662984/24aa2a48d1fabe/premium-editorial-v1/03.jpg",
+            "docs/media/camara-2662984/24aa2a48d1fabe/premium-editorial-v1/04.jpg",
+            "docs/media/camara-2662984/24aa2a48d1fabe/premium-editorial-v1/05.jpg",
+            "docs/media/camara-2662984/24aa2a48d1fabe/premium-editorial-v1/06.jpg",
+            "docs/media/camara-2662984/24aa2a48d1fabe/premium-editorial-v1/07.jpg"
+          ],
+          "discovery_source_count": 0,
+          "editorial_score": 66,
+          "evidence": {
+            "checked_at": "2026-12-09T04:42:18.571319-03:00",
+            "claims": [
+              {
+                "basis": "identificacao_da_proposicao",
+                "field": "title"
+              },
+              {
+                "basis": "ementa_oficial_atribuida",
+                "field": "summary"
+              },
+              {
+                "basis": "registro_de_tramitacao",
+                "field": "stage"
+              }
+            ],
+            "content_sha256": "d73db825a24853c284eaa8d210ceebd83b7b7b764699130615521c5ec3ecdd42",
+            "kind": "official_document_attribution",
+            "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
+            "record_date": "2026-12-08",
+            "schema": 1,
+            "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662984"
+          },
+          "explore_signal_count": 0,
+          "id": "camara:2662984",
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2662984",
+          "source_name": "Câmara dos Deputados",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662984",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-08",
+          "status": "ready",
+          "summary": "Institui o Programa Nacional de Água Potável e Saneamento Básico para Comunidades Ribeirinhas, destinado à implantação de sistemas adaptados às características geográficas, ambientais e sociais da Amazônia.",
+          "summary_hash": "6e4fb6191c173e",
+          "template_revision": "premium-editorial-v1",
+          "title": "PL 6181/2026",
+          "topics": [
+            "ambiente"
+          ],
+          "version": "24aa2a48d1fabe"
+        }
+      ],
+      "max_calls": 1,
+      "model": "gemini-3.5-flash-lite",
+      "publish_allowed": false,
+      "run_id": "48749945726",
+      "status": "reserved"
     }
   ]
 }
