@@ -2522,6 +2522,7 @@
           "version": "24aa2a48d1fabe"
         }
       ],
+      "draft_count": 1,
       "items": [
         {
           "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
@@ -2744,8 +2745,22 @@
       "max_calls": 1,
       "model": "gemini-3.5-flash-lite",
       "publish_allowed": false,
+      "rejected": [
+        {
+          "id": "camara:2664205",
+          "reason": "official_document_unreadable"
+        },
+        {
+          "id": "camara:2663695",
+          "reason": "official_document_unreadable"
+        },
+        {
+          "id": "camara:2662614",
+          "reason": "carousel evidence IDs"
+        }
+      ],
       "run_id": "48749945726",
-      "status": "reserved"
+      "status": "completed"
     }
   ]
 }

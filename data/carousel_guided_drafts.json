@@ -1679,6 +1679,148 @@
       },
       "source_sha256": "0f5b8ebb759b8ed1ad6820511dca500031cbcf2959ac206374c742cb8586128a",
       "version": "75112fb3b822de"
+    },
+    {
+      "author": "gemini_carousel_author",
+      "caption_context": "O PL 6181/2026 institui o Programa Nacional de Água Potável e Saneamento Básico para Comunidades Ribeirinhas, adaptado à realidade amazônica.",
+      "caption_evidence": [
+        "E2",
+        "D1",
+        "D2",
+        "D3"
+      ],
+      "cards": [
+        {
+          "body": "O projeto propõe instituir um programa nacional voltado à implantação de sistemas adaptados às características regionais.",
+          "evidence_ids": [
+            "E1",
+            "E2"
+          ],
+          "headline": "Como garantir água potável em comunidades ribeirinhas amazônicas?",
+          "label": "Água e saneamento",
+          "role": "hook",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Apresentar o desafio geográfico do saneamento básico na Amazônia."
+          }
+        },
+        {
+          "body": "O programa visa garantir água de qualidade, reduzir doenças, ampliar esgotamento e proteger rios, igarapés e lagos locais.",
+          "evidence_ids": [
+            "D1"
+          ],
+          "headline": "Metas para saúde e proteção de recursos hídricos",
+          "label": "Objetivos da norma",
+          "role": "context",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Elencar os propósitos centrais da iniciativa legislativa."
+          }
+        },
+        {
+          "body": "A União poderá financiar captação de água, cisternas, filtros, banheiros sanitários adaptados e coleta de resíduos sólidos.",
+          "evidence_ids": [
+            "D2"
+          ],
+          "headline": "Sistemas comunitários e infraestrutura para cheias e vazantes",
+          "label": "Tecnologias adaptadas",
+          "role": "mechanism",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Descrever os tipos de infraestrutura previstos no texto."
+          }
+        },
+        {
+          "body": "As tecnologias devem considerar o ciclo de cheias e secas, facilidade de manutenção e participação dos moradores na gestão.",
+          "evidence_ids": [
+            "D2"
+          ],
+          "headline": "Adequação ao regime de rios e participação comunitária",
+          "label": "Critérios ambientais",
+          "role": "policy",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Explicar as diretrizes operacionais e sociais exigidas."
+          }
+        },
+        {
+          "body": "Terão prioridade no recebimento de recursos federais as localidades desprovidas de abastecimento regular de água ou esgotamento.",
+          "evidence_ids": [
+            "D3"
+          ],
+          "headline": "Foco em comunidades sem abastecimento regular",
+          "label": "Prioridade de repasse",
+          "role": "consequence",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Destacar o critério de distribuição de verbas federais."
+          }
+        },
+        {
+          "body": "A proposição não detalha cronogramas de execução de obras, montantes financeiros exatos ou regras contratuais de parcerias.",
+          "evidence_ids": [
+            "D3"
+          ],
+          "headline": "O que o texto legal não especifica de antemão",
+          "label": "Limites da ementa",
+          "role": "limit",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Esclarecer lacunas operacionais remanescentes na ementa."
+          }
+        },
+        {
+          "body": "O programa busca estruturar soluções de água e esgoto alinhadas à realidade geográfica e social das comunidades ribeirinhas.",
+          "evidence_ids": [
+            "E2",
+            "D1",
+            "D2"
+          ],
+          "headline": "Saneamento direcionado às especificidades da Amazônia",
+          "label": "Aprendizado prático",
+          "role": "closing",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Sintetizar o alcance e a proposta do projeto de lei."
+          }
+        }
+      ],
+      "counterpoint": {
+        "reason": "A medida normativa consiste na estruturação de um programa público sem oposição estrutural direta detalhada no texto.",
+        "status": "not_applicable"
+      },
+      "id": "camara:2662984",
+      "matrix": "cotidiano_politica",
+      "matrix_reason": "Relaciona o desafio diário do acesso à água em comunidades amazônicas com a criação de um programa federal específico.",
+      "model": "gemini-3.5-flash-lite",
+      "operative_caption_contract": "carousel-contextual-caption-v2",
+      "publish_allowed": false,
+      "revision": "guided-carousel-v2",
+      "save_cta": "Salve para acompanhar as propostas de saneamento ribeirinho.",
+      "share_cta": "Compartilhe para debater políticas públicas para a Amazônia.",
+      "source_context": {
+        "excerpts": [
+          "Art. 1º Fica instituído o Programa Nacional de Água Potável e Saneamento Básico para Comunidades Ribeirinhas. Art. 2º São objetivos do Programa: I – garantir acesso à água potável de qualidade; II – reduzir a ocorrência de doenças relacionadas à água contaminada; III – ampliar o acesso ao esgotamento sanitário; IV – promover o manejo adequado dos resíduos sólidos; V – proteger os rios, igarapés, lagos e demais recursos hídricos; VI – melhorar as condições de higiene e saúde das famílias ribeirinhas. Art. 3º A União poderá financiar e apoiar a implantação de: I – sistemas comunitários de captação e tratamento de água; Palácio do Congresso Nacional - Praça dos Três Poderes – Câmara dos",
+          "Três Poderes – Câmara dos Deputados – Gabinete 607 Tel: (61) 3215.5607 - Brasília - DF – CEP: 70.160-900 II – unidades de filtragem e purificação de água; III – cisternas e reservatórios de água potável; IV – sistemas ecológicos de tratamento de esgoto; V – banheiros sanitários adaptados às condições de cheia e vazante; VI – sistemas comunitários de coleta e destinação de resíduos sólidos. Art. 4º As tecnologias utilizadas deverão considerar: I – as características ambientais de cada comunidade; II – os períodos de cheia e seca dos rios; III – a proteção dos ecossistemas aquáticos; IV – a facilidade de manutenção pelas próprias comunidades; V – a participação dos moradores na escolha e",
+          "dos moradores na escolha e gestão dos sistemas. Art. 5º Terão prioridade no recebimento dos recursos federais as comunidades que não possuam abastecimento regular de água potável ou soluções adequadas de esgotamento sanitário. Art. 6º A União poderá estabelecer parcerias com Estados, Municípios, instituições públicas de pesquisa e organizações comunitárias para a execução do Programa. Art. 7º A execução desta Lei observará as diretrizes nacionais de saneamento básico e as disponibilidades orçamentárias e financeiras. Art. 8º Esta Lei entra em vigor na data de sua publicação. Palácio do Congresso Nacional - Praça dos Três Poderes – Câmara dos Deputados – Gabinete 607 Tel: (61) 3215.5607 -",
+          "607 Tel: (61) 3215.5607 - Brasília - DF – CEP: 70.160-900"
+        ],
+        "id": "camara:2662984",
+        "pdf_sha256": "8ce14462b1c828e14cb9699edac4335d049f08dab03c3126aeb1dc01d540c8ac",
+        "revision": "camara-operative-text-v1",
+        "sha256": "0a547777c5453fbc41f4d09f689cb0aa5fa5a415c7d91d3e1c42c191f57c426e",
+        "url": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211911",
+        "version": "24aa2a48d1fabe"
+      },
+      "source_sha256": "6550c1b329c76795baf0fa3483125ad5c4421cef01f833a7f607134f4ea0f456",
+      "version": "24aa2a48d1fabe"
     }
   ],
   "revision": "guided-carousel-v2"
