@@ -1,29 +1,29 @@
 {
-  "generated_at": "2026-12-10T04:33:54.804783-03:00",
+  "generated_at": "2026-12-10T22:28:23.080542-03:00",
   "note": "Topic co-occurrence is not corroboration of an individual claim or proof of virality.",
   "publication_authorized": false,
   "signals": [
     {
-      "id": "1e9d6f6bd89e6a76c8fe",
-      "published_at": "2026-12-09T20:48:00-03:00",
+      "id": "51ffa6ceaea0e5b51208",
+      "published_at": "2026-12-10T19:44:00-03:00",
       "source": "agencia_brasil",
       "status": "discovery_only",
-      "title": "Reforma tributária: Senado aprova CBS de 10,5% para 2027",
+      "title": "Ministério da Saúde recebe 25 mil doses de vacina contra mpox",
       "topics": [
-        "economia"
+        "saude"
       ],
-      "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/reforma-tributaria-senado-aprova-cbs-de-105-para-2027"
+      "url": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-12/ministerio-da-saude-recebe-25-mil-doses-de-vacina-contra-mpox"
     },
     {
-      "id": "759d455da8486ba1925d",
-      "published_at": "2026-12-09T19:49:00-03:00",
+      "id": "c223aef86abddbe6893d",
+      "published_at": "2026-12-10T19:40:00-03:00",
       "source": "agencia_brasil",
       "status": "discovery_only",
-      "title": "Relator exclui taxação de alta renda do agro de pacote fiscal",
+      "title": "Lula diz que enviará projeto para regular supersalários de servidores",
       "topics": [
         "economia"
       ],
-      "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/relator-exclui-taxacao-de-alta-renda-do-agro-de-pacote-fiscal"
+      "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/lula-diz-que-enviara-projeto-para-regular-supersalarios-de-servidores"
     }
   ],
   "sources": {
@@ -42,7 +42,7 @@
   },
   "topic_groups": [
     {
-      "document_count": 2,
+      "document_count": 1,
       "explore_links": 0,
       "source_count": 1,
       "sources": [
@@ -50,6 +50,16 @@
       ],
       "status": "research_required",
       "topic": "economia"
+    },
+    {
+      "document_count": 1,
+      "explore_links": 0,
+      "source_count": 1,
+      "sources": [
+        "agencia_brasil"
+      ],
+      "status": "research_required",
+      "topic": "saude"
     }
   ]
 }
