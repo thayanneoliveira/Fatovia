@@ -656,6 +656,125 @@
       "reason": "source_attempt_limit",
       "retired_at": "2026-12-10T12:40:16.727581-03:00",
       "source_sha256": "e88140272afbde87c5d1c656db720431120c89966f4cbbba74896ff1201d557d"
+    },
+    {
+      "item": {
+        "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+        "caption": "O que está previsto nesta proposta?\n\nPL 6150/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-12-07. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2662614\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662614\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2662614/e216ef37952a41/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
+        "cards": [
+          "docs/media/camara-2662614/e216ef37952a41/premium-editorial-v1/01.jpg",
+          "docs/media/camara-2662614/e216ef37952a41/premium-editorial-v1/02.jpg",
+          "docs/media/camara-2662614/e216ef37952a41/premium-editorial-v1/03.jpg",
+          "docs/media/camara-2662614/e216ef37952a41/premium-editorial-v1/04.jpg",
+          "docs/media/camara-2662614/e216ef37952a41/premium-editorial-v1/05.jpg",
+          "docs/media/camara-2662614/e216ef37952a41/premium-editorial-v1/06.jpg",
+          "docs/media/camara-2662614/e216ef37952a41/premium-editorial-v1/07.jpg"
+        ],
+        "discovery_source_count": 0,
+        "editorial_score": 74,
+        "evidence": {
+          "checked_at": "2026-12-07T22:09:01.333291-03:00",
+          "claims": [
+            {
+              "basis": "identificacao_da_proposicao",
+              "field": "title"
+            },
+            {
+              "basis": "ementa_oficial_atribuida",
+              "field": "summary"
+            },
+            {
+              "basis": "registro_de_tramitacao",
+              "field": "stage"
+            }
+          ],
+          "content_sha256": "2dc92b2abc3e8edf2be3af1abf769c4929f10016489937cd0ef0bb420c0ded95",
+          "kind": "official_document_attribution",
+          "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
+          "record_date": "2026-12-07",
+          "schema": 1,
+          "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662614"
+        },
+        "explore_signal_count": 0,
+        "id": "camara:2662614",
+        "public_url": "https://www.camara.leg.br/propostas-legislativas/2662614",
+        "source_name": "Câmara dos Deputados",
+        "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662614",
+        "stage": "Apresentação de Proposição",
+        "stage_date": "2026-12-07",
+        "status": "ready",
+        "summary": "Institui o Auxílio Menopausa e estabelece medidas de apoio às mulheres no climatério e na menopausa, e altera a Consolidação das Leis do Trabalho e a Lei nº 9.656, de 3 de junho de 1998.",
+        "summary_hash": "b8353a7f7f6c7c",
+        "template_revision": "premium-editorial-v1",
+        "title": "PL 6150/2026",
+        "topics": [
+          "ambiente"
+        ],
+        "version": "e216ef37952a41"
+      },
+      "reason": "source_attempt_limit",
+      "retired_at": "2026-12-11T09:02:48.708152-03:00",
+      "source_sha256": "ab01f3cabd6d67bb5be3c30946f394cebe82b339df041ef74a30abdfc3f71981"
+    },
+    {
+      "item": {
+        "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+        "caption": "O que está previsto nesta proposta?\n\nPLP 340/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-12-09. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2663695\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2663695\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2663695/35008a99544cf6/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
+        "cards": [
+          "docs/media/camara-2663695/35008a99544cf6/premium-editorial-v1/01.jpg",
+          "docs/media/camara-2663695/35008a99544cf6/premium-editorial-v1/02.jpg",
+          "docs/media/camara-2663695/35008a99544cf6/premium-editorial-v1/03.jpg",
+          "docs/media/camara-2663695/35008a99544cf6/premium-editorial-v1/04.jpg",
+          "docs/media/camara-2663695/35008a99544cf6/premium-editorial-v1/05.jpg",
+          "docs/media/camara-2663695/35008a99544cf6/premium-editorial-v1/06.jpg",
+          "docs/media/camara-2663695/35008a99544cf6/premium-editorial-v1/07.jpg"
+        ],
+        "discovery_source_count": 1,
+        "editorial_score": 69,
+        "evidence": {
+          "checked_at": "2026-12-10T12:40:16.727581-03:00",
+          "claims": [
+            {
+              "basis": "identificacao_da_proposicao",
+              "field": "title"
+            },
+            {
+              "basis": "ementa_oficial_atribuida",
+              "field": "summary"
+            },
+            {
+              "basis": "registro_de_tramitacao",
+              "field": "stage"
+            }
+          ],
+          "content_sha256": "02d04cc881f230be947d65a427e0bf20590f3202906dd091cf6eeef5505d7672",
+          "kind": "official_document_attribution",
+          "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
+          "record_date": "2026-12-09",
+          "schema": 1,
+          "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2663695"
+        },
+        "explore_signal_count": 0,
+        "id": "camara:2663695",
+        "public_url": "https://www.camara.leg.br/propostas-legislativas/2663695",
+        "source_name": "Câmara dos Deputados",
+        "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2663695",
+        "stage": "Apresentação de Proposição",
+        "stage_date": "2026-12-09",
+        "status": "ready",
+        "summary": "Altera a Lei Complementar nº 200, de 30 de agosto de 2023, a Lei Complementar nº 176, de 29 de dezembro de 2020, a Lei Complementar nº 235, de 27 de agosto de 2026, a Lei Complementar nº 224, de 26 de dezembro de 2025, e as Leis nº 11.540, de 12 de novembro de 2007, e nº 10.184, de 12 de fevereiro de 2001, para aperfeiçoar medidas de gestão fiscal, preservar a utilização de créditos tributários legítimos, assegurar previsibilidade às transferências federativas, proteger o financiamento da ciência, tecnologia e inovação e resguardar a competitividade das exportações brasileiras",
+        "summary_hash": "1ac569aa9c5717",
+        "template_revision": "premium-editorial-v1",
+        "title": "PLP 340/2026",
+        "topics": [
+          "economia",
+          "tecnologia"
+        ],
+        "version": "35008a99544cf6"
+      },
+      "reason": "source_attempt_limit",
+      "retired_at": "2026-12-11T09:02:48.708152-03:00",
+      "source_sha256": "7093f737944cc2134dfeb5cfcf9a3c17a911d3b327b7c93e8ffa788f4560d6c4"
     }
   ],
   "metric_cohorts": [
@@ -1212,60 +1331,6 @@
     },
     {
       "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
-      "caption": "O que está previsto nesta proposta?\n\nPL 6150/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-12-07. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2662614\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662614\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2662614/e216ef37952a41/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
-      "cards": [
-        "docs/media/camara-2662614/e216ef37952a41/premium-editorial-v1/01.jpg",
-        "docs/media/camara-2662614/e216ef37952a41/premium-editorial-v1/02.jpg",
-        "docs/media/camara-2662614/e216ef37952a41/premium-editorial-v1/03.jpg",
-        "docs/media/camara-2662614/e216ef37952a41/premium-editorial-v1/04.jpg",
-        "docs/media/camara-2662614/e216ef37952a41/premium-editorial-v1/05.jpg",
-        "docs/media/camara-2662614/e216ef37952a41/premium-editorial-v1/06.jpg",
-        "docs/media/camara-2662614/e216ef37952a41/premium-editorial-v1/07.jpg"
-      ],
-      "discovery_source_count": 0,
-      "editorial_score": 74,
-      "evidence": {
-        "checked_at": "2026-12-07T22:09:01.333291-03:00",
-        "claims": [
-          {
-            "basis": "identificacao_da_proposicao",
-            "field": "title"
-          },
-          {
-            "basis": "ementa_oficial_atribuida",
-            "field": "summary"
-          },
-          {
-            "basis": "registro_de_tramitacao",
-            "field": "stage"
-          }
-        ],
-        "content_sha256": "2dc92b2abc3e8edf2be3af1abf769c4929f10016489937cd0ef0bb420c0ded95",
-        "kind": "official_document_attribution",
-        "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
-        "record_date": "2026-12-07",
-        "schema": 1,
-        "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662614"
-      },
-      "explore_signal_count": 0,
-      "id": "camara:2662614",
-      "public_url": "https://www.camara.leg.br/propostas-legislativas/2662614",
-      "source_name": "Câmara dos Deputados",
-      "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662614",
-      "stage": "Apresentação de Proposição",
-      "stage_date": "2026-12-07",
-      "status": "ready",
-      "summary": "Institui o Auxílio Menopausa e estabelece medidas de apoio às mulheres no climatério e na menopausa, e altera a Consolidação das Leis do Trabalho e a Lei nº 9.656, de 3 de junho de 1998.",
-      "summary_hash": "b8353a7f7f6c7c",
-      "template_revision": "premium-editorial-v1",
-      "title": "PL 6150/2026",
-      "topics": [
-        "ambiente"
-      ],
-      "version": "e216ef37952a41"
-    },
-    {
-      "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
       "caption": "O que está previsto nesta proposta?\n\nPL 6145/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-12-07. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2662554\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662554\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2662554/10a9055ed3ee71/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
       "cards": [
         "docs/media/camara-2662554/10a9055ed3ee71/premium-editorial-v1/01.jpg",
@@ -1371,61 +1436,6 @@
         "ambiente"
       ],
       "version": "24aa2a48d1fabe"
-    },
-    {
-      "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
-      "caption": "O que está previsto nesta proposta?\n\nPLP 340/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-12-09. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2663695\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2663695\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2663695/35008a99544cf6/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
-      "cards": [
-        "docs/media/camara-2663695/35008a99544cf6/premium-editorial-v1/01.jpg",
-        "docs/media/camara-2663695/35008a99544cf6/premium-editorial-v1/02.jpg",
-        "docs/media/camara-2663695/35008a99544cf6/premium-editorial-v1/03.jpg",
-        "docs/media/camara-2663695/35008a99544cf6/premium-editorial-v1/04.jpg",
-        "docs/media/camara-2663695/35008a99544cf6/premium-editorial-v1/05.jpg",
-        "docs/media/camara-2663695/35008a99544cf6/premium-editorial-v1/06.jpg",
-        "docs/media/camara-2663695/35008a99544cf6/premium-editorial-v1/07.jpg"
-      ],
-      "discovery_source_count": 1,
-      "editorial_score": 69,
-      "evidence": {
-        "checked_at": "2026-12-10T12:40:16.727581-03:00",
-        "claims": [
-          {
-            "basis": "identificacao_da_proposicao",
-            "field": "title"
-          },
-          {
-            "basis": "ementa_oficial_atribuida",
-            "field": "summary"
-          },
-          {
-            "basis": "registro_de_tramitacao",
-            "field": "stage"
-          }
-        ],
-        "content_sha256": "02d04cc881f230be947d65a427e0bf20590f3202906dd091cf6eeef5505d7672",
-        "kind": "official_document_attribution",
-        "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
-        "record_date": "2026-12-09",
-        "schema": 1,
-        "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2663695"
-      },
-      "explore_signal_count": 0,
-      "id": "camara:2663695",
-      "public_url": "https://www.camara.leg.br/propostas-legislativas/2663695",
-      "source_name": "Câmara dos Deputados",
-      "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2663695",
-      "stage": "Apresentação de Proposição",
-      "stage_date": "2026-12-09",
-      "status": "ready",
-      "summary": "Altera a Lei Complementar nº 200, de 30 de agosto de 2023, a Lei Complementar nº 176, de 29 de dezembro de 2020, a Lei Complementar nº 235, de 27 de agosto de 2026, a Lei Complementar nº 224, de 26 de dezembro de 2025, e as Leis nº 11.540, de 12 de novembro de 2007, e nº 10.184, de 12 de fevereiro de 2001, para aperfeiçoar medidas de gestão fiscal, preservar a utilização de créditos tributários legítimos, assegurar previsibilidade às transferências federativas, proteger o financiamento da ciência, tecnologia e inovação e resguardar a competitividade das exportações brasileiras",
-      "summary_hash": "1ac569aa9c5717",
-      "template_revision": "premium-editorial-v1",
-      "title": "PLP 340/2026",
-      "topics": [
-        "economia",
-        "tecnologia"
-      ],
-      "version": "35008a99544cf6"
     },
     {
       "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
@@ -1535,6 +1545,168 @@
         "infraestrutura"
       ],
       "version": "f25f426114d711"
+    },
+    {
+      "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+      "caption": "O que está previsto nesta proposta?\n\nPL 6239/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-12-10. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2664209\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664209\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2664209/b263ce8fc6f6c9/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
+      "cards": [
+        "docs/media/camara-2664209/b263ce8fc6f6c9/premium-editorial-v1/01.jpg",
+        "docs/media/camara-2664209/b263ce8fc6f6c9/premium-editorial-v1/02.jpg",
+        "docs/media/camara-2664209/b263ce8fc6f6c9/premium-editorial-v1/03.jpg",
+        "docs/media/camara-2664209/b263ce8fc6f6c9/premium-editorial-v1/04.jpg",
+        "docs/media/camara-2664209/b263ce8fc6f6c9/premium-editorial-v1/05.jpg",
+        "docs/media/camara-2664209/b263ce8fc6f6c9/premium-editorial-v1/06.jpg",
+        "docs/media/camara-2664209/b263ce8fc6f6c9/premium-editorial-v1/07.jpg"
+      ],
+      "discovery_source_count": 0,
+      "editorial_score": 70,
+      "evidence": {
+        "checked_at": "2026-12-11T09:02:48.708152-03:00",
+        "claims": [
+          {
+            "basis": "identificacao_da_proposicao",
+            "field": "title"
+          },
+          {
+            "basis": "ementa_oficial_atribuida",
+            "field": "summary"
+          },
+          {
+            "basis": "registro_de_tramitacao",
+            "field": "stage"
+          }
+        ],
+        "content_sha256": "966acdc7043cdac3bf15fd96f59d688cd935b622894596b09f3fab083a71d766",
+        "kind": "official_document_attribution",
+        "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
+        "record_date": "2026-12-10",
+        "schema": 1,
+        "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664209"
+      },
+      "explore_signal_count": 0,
+      "id": "camara:2664209",
+      "public_url": "https://www.camara.leg.br/propostas-legislativas/2664209",
+      "source_name": "Câmara dos Deputados",
+      "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664209",
+      "stage": "Apresentação de Requerimento",
+      "stage_date": "2026-12-10",
+      "status": "ready",
+      "summary": "Conceitua misoginia como conduta concreta de violência e de discriminação contra a mulher; altera a Lei nº 10.446, de 8 de maio de 2002, a Lei nº 11.340, de 7 de agosto de 2006 (Lei Maria da Penha), e a Lei nº 14.541, de 3 de abril de 2023, para dispor sobre a investigação e o atendimento das vítimas de atos de misoginia; assegura as liberdades de manifestação do pensamento, de consciência, de crença e de culto; fortalece a família como núcleo de prevenção à violência doméstica e familiar; e garante o funcionamento ininterrupto das Delegacias Especializadas de Atendimento à Mulher.",
+      "summary_hash": "462facbf2a0a46",
+      "template_revision": "premium-editorial-v1",
+      "title": "PL 6239/2026",
+      "topics": [
+        "seguranca"
+      ],
+      "version": "b263ce8fc6f6c9"
+    },
+    {
+      "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+      "caption": "O que está previsto nesta proposta?\n\nPLP 344/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-12-10. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2664212\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664212\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2664212/5486bf76c87a83/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
+      "cards": [
+        "docs/media/camara-2664212/5486bf76c87a83/premium-editorial-v1/01.jpg",
+        "docs/media/camara-2664212/5486bf76c87a83/premium-editorial-v1/02.jpg",
+        "docs/media/camara-2664212/5486bf76c87a83/premium-editorial-v1/03.jpg",
+        "docs/media/camara-2664212/5486bf76c87a83/premium-editorial-v1/04.jpg",
+        "docs/media/camara-2664212/5486bf76c87a83/premium-editorial-v1/05.jpg",
+        "docs/media/camara-2664212/5486bf76c87a83/premium-editorial-v1/06.jpg",
+        "docs/media/camara-2664212/5486bf76c87a83/premium-editorial-v1/07.jpg"
+      ],
+      "discovery_source_count": 1,
+      "editorial_score": 63,
+      "evidence": {
+        "checked_at": "2026-12-11T09:02:48.708152-03:00",
+        "claims": [
+          {
+            "basis": "identificacao_da_proposicao",
+            "field": "title"
+          },
+          {
+            "basis": "ementa_oficial_atribuida",
+            "field": "summary"
+          },
+          {
+            "basis": "registro_de_tramitacao",
+            "field": "stage"
+          }
+        ],
+        "content_sha256": "98eecc3b382f61eb660f86c65c9c47072fc98fa4a9edb90dffcca0f834ab686a",
+        "kind": "official_document_attribution",
+        "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
+        "record_date": "2026-12-10",
+        "schema": 1,
+        "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664212"
+      },
+      "explore_signal_count": 0,
+      "id": "camara:2664212",
+      "public_url": "https://www.camara.leg.br/propostas-legislativas/2664212",
+      "source_name": "Câmara dos Deputados",
+      "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664212",
+      "stage": "Apresentação de Proposição",
+      "stage_date": "2026-12-10",
+      "status": "ready",
+      "summary": "Altera a Lei Complementar nº 187, de 16 de dezembro de 2021, para considerar, para fins de certificação das entidades beneficentes de saúde, os serviços prestados ao Sistema Único de Saúde por meio de instrumento celebrado com a Agência Brasileira de Apoio à Gestão do SUS.",
+      "summary_hash": "9e2f70d1884243",
+      "template_revision": "premium-editorial-v1",
+      "title": "PLP 344/2026",
+      "topics": [
+        "saude"
+      ],
+      "version": "5486bf76c87a83"
+    },
+    {
+      "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+      "caption": "O que está previsto nesta proposta?\n\nPL 6206/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-12-09. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2663662\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2663662\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2663662/129b8ee3edb27d/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
+      "cards": [
+        "docs/media/camara-2663662/129b8ee3edb27d/premium-editorial-v1/01.jpg",
+        "docs/media/camara-2663662/129b8ee3edb27d/premium-editorial-v1/02.jpg",
+        "docs/media/camara-2663662/129b8ee3edb27d/premium-editorial-v1/03.jpg",
+        "docs/media/camara-2663662/129b8ee3edb27d/premium-editorial-v1/04.jpg",
+        "docs/media/camara-2663662/129b8ee3edb27d/premium-editorial-v1/05.jpg",
+        "docs/media/camara-2663662/129b8ee3edb27d/premium-editorial-v1/06.jpg",
+        "docs/media/camara-2663662/129b8ee3edb27d/premium-editorial-v1/07.jpg"
+      ],
+      "discovery_source_count": 1,
+      "editorial_score": 62,
+      "evidence": {
+        "checked_at": "2026-12-11T09:02:48.708152-03:00",
+        "claims": [
+          {
+            "basis": "identificacao_da_proposicao",
+            "field": "title"
+          },
+          {
+            "basis": "ementa_oficial_atribuida",
+            "field": "summary"
+          },
+          {
+            "basis": "registro_de_tramitacao",
+            "field": "stage"
+          }
+        ],
+        "content_sha256": "c9e7f0b7da121145d0be9563deb10839d8a6e199ba5cd9e33f0554a361bd2bca",
+        "kind": "official_document_attribution",
+        "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
+        "record_date": "2026-12-09",
+        "schema": 1,
+        "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2663662"
+      },
+      "explore_signal_count": 0,
+      "id": "camara:2663662",
+      "public_url": "https://www.camara.leg.br/propostas-legislativas/2663662",
+      "source_name": "Câmara dos Deputados",
+      "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2663662",
+      "stage": "Apresentação de Proposição",
+      "stage_date": "2026-12-09",
+      "status": "ready",
+      "summary": "Altera a Lei nº 8.742, de 7 de dezembro de 1993, para instituir o Auxílio-Cuidado Familiar, destinado ao familiar ou responsável legal que esteja fora do mercado de trabalho em razão do cuidado permanente de pessoa com deficiência titular do benefício de prestação continuada, e a Lei nº 14.601, de 19 de junho de 2023, para dispor sobre o cômputo do auxílio na renda familiar.",
+      "summary_hash": "af78ffe527cd4c",
+      "template_revision": "premium-editorial-v1",
+      "title": "PL 6206/2026",
+      "topics": [
+        "economia"
+      ],
+      "version": "129b8ee3edb27d"
     }
   ],
   "publication_holds": [
