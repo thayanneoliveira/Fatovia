@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T03:41:10.356151-03:00",
+  "generated_at": "2026-12-12T03:38:03.705480-03:00",
   "limitations": [
     "No causal attribution",
     "No mixing monthly and quarterly observations",
@@ -22,13 +22,6 @@
       "metadata_url": "https://sidra.ibge.gov.br/tabela/1737",
       "missing_periods": [],
       "observations": [
-        {
-          "age_months": 13,
-          "period": "2025-11",
-          "period_label": "novembro 2025",
-          "source_period": "202511",
-          "value": "0.18"
-        },
         {
           "age_months": 12,
           "period": "2025-12",
@@ -105,12 +98,19 @@
           "period_label": "outubro 2026",
           "source_period": "202610",
           "value": "0.14"
+        },
+        {
+          "age_months": 1,
+          "period": "2026-11",
+          "period_label": "novembro 2026",
+          "source_period": "202611",
+          "value": "0.36"
         }
       ],
       "period_digits": 6,
       "publication_authorized": false,
-      "response_sha256": "4b824fc4e19bb0348ebfd888efae7b7af8207a74af80c0fa92deab35e406fc3b",
-      "retrieved_at": "2026-12-11T03:41:10.356151-03:00",
+      "response_sha256": "7d1b5c8bf09004198c60c0b22ff39405011b4aad008ff5653aef720176b95fef",
+      "retrieved_at": "2026-12-12T03:38:03.705480-03:00",
       "source_url": "https://apisidra.ibge.gov.br/values/t/1737/n1/all/v/63/p/last%2012",
       "status": "ok",
       "table": "1737",
@@ -190,7 +190,7 @@
       "period_digits": 5,
       "publication_authorized": false,
       "response_sha256": "43beddbc2cf12d803824b32c8b1022b2410c86fce6e02e3a791ff95cdde2710d",
-      "retrieved_at": "2026-12-11T03:41:10.356151-03:00",
+      "retrieved_at": "2026-12-12T03:38:03.705480-03:00",
       "source_url": "https://apisidra.ibge.gov.br/values/t/4099/n1/all/v/4099/p/last%208",
       "status": "ok",
       "table": "4099",

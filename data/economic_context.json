@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T03:41:07.253109-03:00",
+  "generated_at": "2026-12-12T03:38:01.442251-03:00",
   "limitations": [
     "No causal attribution",
     "No comparison across unlike units or frequencies",
@@ -16,11 +16,6 @@
       "metadata": "https://dadosabertos.bcb.gov.br/dataset/16122-indice-nacional-de-precos-ao-consumidor---amplo-ipca---nucleo-de-dupla-ponderacao",
       "name": "IPCA - núcleo de dupla ponderação",
       "observations": [
-        {
-          "period": "2025-11",
-          "source_date": "2025-11-01",
-          "value": "0.19"
-        },
         {
           "period": "2025-12",
           "source_date": "2025-12-01",
@@ -75,14 +70,19 @@
           "period": "2026-10",
           "source_date": "2026-10-01",
           "value": "0.19"
+        },
+        {
+          "period": "2026-11",
+          "source_date": "2026-11-01",
+          "value": "0.25"
         }
       ],
       "publication_authorized": false,
       "query_params": {
         "formato": "json"
       },
-      "response_sha256": "d1320de0c1edc893b7aaaba1acd9604f72836672e292aff74140a008de24ca99",
-      "retrieved_at": "2026-12-11T03:41:07.253109-03:00",
+      "response_sha256": "f091f4caaf41426c82966e4c176e9d9ceade349b803480b4e2e8c39ca2247b44",
+      "retrieved_at": "2026-12-12T03:38:01.442251-03:00",
       "series": "16122",
       "source_url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.16122/dados/ultimos/12",
       "status": "ok",
@@ -97,11 +97,6 @@
       "metadata": "https://dadosabertos.bcb.gov.br/dataset/432-taxa-de-juros---meta-selic-definida-pelo-copom",
       "name": "Meta Selic definida pelo Copom",
       "observations": [
-        {
-          "period": "2026-11-12",
-          "source_date": "2026-11-12",
-          "value": "13.75"
-        },
         {
           "period": "2026-11-13",
           "source_date": "2026-11-13",
@@ -246,16 +241,21 @@
           "period": "2026-12-11",
           "source_date": "2026-12-11",
           "value": "13.75"
+        },
+        {
+          "period": "2026-12-12",
+          "source_date": "2026-12-12",
+          "value": "13.75"
         }
       ],
       "publication_authorized": false,
       "query_params": {
-        "dataFinal": "11/12/2026",
-        "dataInicial": "12/11/2026",
+        "dataFinal": "12/12/2026",
+        "dataInicial": "13/11/2026",
         "formato": "json"
       },
-      "response_sha256": "e3217dd16bb133581543d0c7ed6eaabe086aa37936fddfa3b81bf7d4b36ea93e",
-      "retrieved_at": "2026-12-11T03:41:07.253109-03:00",
+      "response_sha256": "fcd7e68c8d3c8e8da8e7133cef855f44601142fb87da4be447794dc1b77dd96e",
+      "retrieved_at": "2026-12-12T03:38:01.442251-03:00",
       "series": "432",
       "source_url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados",
       "status": "ok",
