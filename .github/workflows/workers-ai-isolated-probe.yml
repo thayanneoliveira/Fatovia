@@ -9,7 +9,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   probe:
-    if: github.event_name == 'push' && github.run_attempt == 1 && github.ref == 'refs/heads/lab/cloudflare-fallback-20261210' && github.event.head_commit.message == 'test: run isolated Workers AI probe'
+    if: >-
+      github.event_name == 'push' && github.run_attempt == 1 && github.ref == 'refs/heads/lab/cloudflare-fallback-20261210' && github.event.head_commit.message == 'test: run isolated Workers AI probe'
     runs-on: ubuntu-latest
     timeout-minutes: 3
     environment: fatovia-workers-ai-lab
