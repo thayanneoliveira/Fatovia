@@ -7,7 +7,8 @@ permissions:
   contents: read
 jobs:
   preview:
-    if: github.run_attempt == 1 && github.event.head_commit.message == 'test: isolated editorial flex preview'
+    if: >-
+      github.run_attempt == 1 && github.event.head_commit.message == 'test: isolated editorial flex preview'
     runs-on: ubuntu-latest
     timeout-minutes: 9
     steps:
@@ -21,7 +22,7 @@ jobs:
         shell: bash
         run: |
           test "$(date -u +%Y%m%d%H%M)" -lt 202612122230
-          test "$(git rev-parse HEAD^)" = a0381be2a8bfc4a8fc545ff2b2550af3b735d761
+          test "$(git rev-parse HEAD^)" = 6d1250addbcb6f5643afc56b722446c5855b6cb7
           mkdir -p lab/editorial-flex
           python - <<'PYB'
           import json,zlib,base64
