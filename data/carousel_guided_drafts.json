@@ -1821,6 +1821,445 @@
       },
       "source_sha256": "6550c1b329c76795baf0fa3483125ad5c4421cef01f833a7f607134f4ea0f456",
       "version": "24aa2a48d1fabe"
+    },
+    {
+      "author": "gemini_carousel_author",
+      "caption_context": "O PL 6206/2026 propõe instituir o Auxílio-Cuidado Familiar para quem se afasta do trabalho para cuidar de titular do BPC, definindo critérios de elegibilidade e vedações de acúmulo.",
+      "caption_evidence": [
+        "D1",
+        "D3",
+        "D4",
+        "D5"
+      ],
+      "cards": [
+        {
+          "body": "Muitos familiares precisam se afastar do mercado de trabalho para prestar cuidado permanente a quem tem deficiência.",
+          "evidence_ids": [
+            "E2",
+            "E3",
+            "D3"
+          ],
+          "headline": "E se o cuidador familiar pudesse receber apoio?",
+          "label": "Cuidado e trabalho",
+          "role": "hook",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Introduzir a situação cotidiana de dedicação integral ao cuidado."
+          }
+        },
+        {
+          "body": "Se aprovado, o benefício mensal de R$ 600 destina-se a quem cuida de titular do BPC sem remuneração.",
+          "evidence_ids": [
+            "D1",
+            "D3"
+          ],
+          "headline": "O projeto propõe o Auxílio-Cuidado Familiar",
+          "label": "Novo auxílio",
+          "role": "context",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Apresentar a criação do auxílio financeiro."
+          }
+        },
+        {
+          "body": "O cuidador deve residir no mesmo domicílio, estar inscrito no CadÚnico e comprovar a necessidade de apoio permanente.",
+          "evidence_ids": [
+            "D4"
+          ],
+          "headline": "Quem poderá receber o benefício?",
+          "label": "Critérios de elegibilidade",
+          "role": "mechanism",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Explicar o mecanismo e os requisitos para concessão."
+          }
+        },
+        {
+          "body": "A proposta define que o auxílio não será computado na renda familiar para fins de concessão ou revisão do BPC.",
+          "evidence_ids": [
+            "D1",
+            "D7",
+            "D8"
+          ],
+          "headline": "O valor não entra no cálculo do BPC",
+          "label": "Cômputo da renda",
+          "role": "policy",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Relacionar a medida às regras de renda da assistência social."
+          }
+        },
+        {
+          "body": "Na hipótese de falecimento da pessoa sob cuidado, o auxílio será mantido excepcionalmente por sessenta dias.",
+          "evidence_ids": [
+            "D7"
+          ],
+          "headline": "O que acontece em caso de óbito?",
+          "label": "Manutenção temporária",
+          "role": "consequence",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Mostrar a consequência regulamentar para o período de transição."
+          }
+        },
+        {
+          "body": "O texto veda acumular o auxílio com aposentadorias ou pensões, mas permite receber junto com programas de transferência de renda.",
+          "evidence_ids": [
+            "D5",
+            "D6"
+          ],
+          "headline": "Acumulação com aposentadorias é vedada",
+          "label": "Restrições de acúmulo",
+          "role": "limit",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Esclarecer o limite preciso sobre a acumulação de benefícios."
+          }
+        },
+        {
+          "body": "Instituir suporte financeiro altera a dinâmica de proteção social. Acompanhe a tramitação do projeto.",
+          "evidence_ids": [
+            "D1",
+            "D3",
+            "D5"
+          ],
+          "headline": "Apoio ao cuidador familiar em debate",
+          "label": "Aprendizado e Acompanhamento",
+          "role": "closing",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Concluir com aprendizado e CTAs."
+          }
+        }
+      ],
+      "counterpoint": {
+        "reason": "A ementa e o texto não estruturam um contraponto direto de oposição de interesses, focando em requisitos e vedações de acúmulo.",
+        "status": "not_applicable"
+      },
+      "id": "camara:2663662",
+      "matrix": "cotidiano_politica",
+      "matrix_reason": "A pauta retrata o cotidiano de quem cuida de pessoa com deficiência e a proposta de um auxílio financeiro.",
+      "model": "gemini-3.5-flash-lite",
+      "operative_caption_contract": "carousel-contextual-caption-v2",
+      "publish_allowed": false,
+      "revision": "guided-carousel-v2",
+      "save_cta": "Salve para entender os requisitos do Auxílio-Cuidado Familiar.",
+      "share_cta": "Compartilhe para informar sobre as regras de apoio aos cuidadores.",
+      "source_context": {
+        "excerpts": [
+          "Art. 1º Esta Lei altera a Lei nº 8.742, de 7 de dezembro de 1993, para instituir o Auxílio-Cuidado Familiar, destinado ao familiar ou responsável legal que esteja fora do mercado de trabalho em razão do cuidado permanente de pessoa com deficiência titular do benefício de prestação continuada, e altera a Lei nº 14.601, de 19 de junho de 2023, para dispor sobre o cômputo do auxílio na renda familiar. Art. 2º O § 3º-A do art. 20 da Lei nº 8.742, de 7 de dezembro de 1993, passa a vigorar com a seguinte redação: “Art. 20. ......................................................................................",
+          "seguinte redação: “Art. 20. ...................................................................................... .................................................................................................... § 3º-A. O cálculo da renda familiar considerará a soma dos rendimentos auferidos mensalmente pelos membros da família que vivam sob o mesmo teto, ressalvadas as hipóteses previstas nos §§ 9º e 14 deste artigo e no § 8º do art. 21-C desta Lei, nos termos estabelecidos em ato do Poder Executivo federal, vedadas deduções não previstas em lei. ..........................................................................................” (NR) Art. 3º O Capítulo IV da Lei nº 8.742, de 7",
+          "Lei nº 8.742, de 7 de dezembro de 1993, passa a vigorar acrescido da seguinte Seção I-A: 2 “Seção I-A Do Auxílio-Cuidado Familiar Art. 21-C. Fica instituído o Auxílio-Cuidado Familiar, no valor de R$ 600,00 (seiscentos reais) mensais, destinado ao cuidador familiar de pessoa com deficiência titular do benefício de prestação continuada de que trata o art. 20 desta Lei que, em razão do cuidado direto, contínuo e permanente, esteja afastado do mercado de trabalho. § 1º Para os fins desta Seção, considera-se cuidador familiar o cônjuge, o companheiro, o parente consanguíneo ou afim até o terceiro grau, inclusive por adoção, ou o responsável legal da pessoa com deficiência que exerça, de forma",
+          "deficiência que exerça, de forma principal e sem remuneração, o seu cuidado. § 2º É elegível ao Auxílio-Cuidado Familiar o cuidador familiar que, cumulativamente: I - resida no mesmo domicílio da pessoa com deficiência sob seus cuidados; II - não exerça atividade remunerada; III - integre, com a pessoa com deficiência, o mesmo núcleo familiar inscrito e com dados atualizados no Cadastro Único para Programas Sociais do Governo Federal (CadÚnico), de que trata o art. 6º-F desta Lei; e IV - comprove que a pessoa com deficiência demanda apoio permanente de terceiro para executar as atividades básicas da vida diária, conforme avaliação biopsicossocial realizada nos termos do § 6º do art. 20 desta",
+          "6º do art. 20 desta Lei ou em avaliação complementar, na forma do regulamento. § 3º Será concedido um único Auxílio-Cuidado Familiar por núcleo familiar, ao cuidador que comprovar, na forma do regulamento, o exercício preponderante do cuidado, ainda que este seja responsável por mais de uma pessoa com deficiência. § 4º Não configuram remuneração do cuidador familiar os alimentos in natura ou os valores transferidos por parentes consanguíneos ou afins com a finalidade de contribuir para a manutenção da pessoa com deficiência. § 5º É vedada a acumulação do Auxílio-Cuidado Familiar com aposentadoria, pensão ou outro benefício previdenciário, de qualquer regime de previdência social, ou com",
+          "de previdência social, ou com benefício assistencial de prestação continuada de que seja titular o cuidador familiar, assegurado o direito de opção pelo mais vantajoso. 3 § 6º O disposto no § 5º deste artigo não impede a acumulação do Auxílio-Cuidado Familiar com benefícios de programas de transferência de renda, inclusive do Programa Bolsa Família, de que trata a Lei nº 14.601, de 19 de junho de 2023. § 7º O Auxílio-Cuidado Familiar cessará com a cessação ou a suspensão do benefício de prestação continuada da pessoa com deficiência sob cuidado, ressalvado o disposto no § 9º deste artigo, ou quando deixarem de ser atendidos os requisitos previstos no § 2º deste artigo. § 8º O Auxílio-Cuidado",
+          "artigo. § 8º O Auxílio-Cuidado Familiar não será computado no cálculo da renda familiar mensal per capita de que tratam os §§ 3º e 3º-A do art. 20 desta Lei, para fins de concessão, manutenção e revisão do benefício de prestação continuada devido a integrante da mesma família. § 9º Na hipótese de óbito da pessoa com deficiência sob cuidado, o Auxílio-Cuidado Familiar será mantido por 60 (sessenta) dias, contados da data do óbito, e cessará ao final desse prazo. § 10. A permanência dos requisitos previstos neste artigo será verificada por ocasião da revisão do benefício de prestação continuada de que trata o art. 21 desta Lei. § 11. O valor do Auxílio-Cuidado Familiar poderá ser objeto de",
+          "Familiar poderá ser objeto de atualização anual por ato do Poder Executivo federal, tendo como referência índice oficial de correção monetária, observada a disponibilidade financeira e orçamentária.” Art. 4º O § 1º do art. 4º da Lei nº 14.601, de 19 de junho de 2023, passa a vigorar com a seguinte redação: “Art. 4º ....................................................................................... .................................................................................................... § 1º ............................................................................................",
+          "....................................................................................... .................................................................................................... § 1º ............................................................................................ .................................................................................................... II - recursos financeiros de natureza indenizatória, recebidos de entes públicos ou privados, para recomposição de danos materiais ou morais; III - recursos financeiros recebidos de ações de transferência de renda de natureza assistencial instituídas pelo poder público federal, estadual, municipal e distrital;",
+          "federal, estadual, municipal e distrital; e IV - o Auxílio-Cuidado Familiar de que trata o art. 21-C da Lei nº 8.742, de 7 de dezembro de 1993. ..........................................................................................” (NR) 4 Art. 5º As despesas decorrentes da execução desta Lei correrão à conta de dotações orçamentárias específicas e serão custeadas, sem prejuízo das demais fontes de financiamento previstas no art. 28 da Lei nº 8.742, de 7 de dezembro de 1993, por meio das seguintes fontes de receita: I - recursos oriundos do Fundo Nacional de Assistência Social (FNAS); II - parcerias firmadas com órgãos e entidades da administração pública direta e indireta; e III -",
+          "e indireta; e III - recursos oriundos de fundos públicos superavitários ou com valores inativos, respeitadas as disposições legais aplicáveis e mediante avaliação de viabilidade financeiro-orçamentária. § 1º A destinação dos recursos mencionados no inciso III do caput deste artigo dependerá de autorização legislativa específica e da comprovação de não comprometimento do equilíbrio financeiro do fundo. § 2º O Poder Executivo federal poderá abrir crédito especial para garantir o pagamento do Auxílio-Cuidado Familiar, observada a legislação orçamentária vigente. Art. 6º Ato do Poder Executivo federal regulamentará o disposto nesta Lei, estabelecendo os critérios e procedimentos necessários à",
+          "critérios e procedimentos necessários à sua execução, inclusive quanto à avaliação da necessidade de apoio permanente de terceiro, à comprovação do exercício preponderante do cuidado e à articulação entre assistência social, e saúde. Art. 7º Esta Lei entra em vigor na data de sua publicação."
+        ],
+        "id": "camara:2663662",
+        "pdf_sha256": "e42104dcc36aa80788cf5b0a464b826f1f735d0e2109d4006a3db1561582def6",
+        "revision": "camara-operative-text-v1",
+        "sha256": "bae9b801aa9d7fcba082d60de60e375ea6350f94b668585d18614c25db5c8196",
+        "url": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3212926",
+        "version": "129b8ee3edb27d"
+      },
+      "source_sha256": "5bd0d698497b0bb3047418e3e26e26e94d15738a64e8495de9a1392ca661950e",
+      "version": "129b8ee3edb27d"
+    },
+    {
+      "author": "gemini_carousel_author",
+      "caption_context": "O PLP 344/2026 propõe considerar, para certificação de entidades beneficentes de saúde, os serviços prestados ao SUS por meio da AGSUS, mediante ateste do gestor local e vedações contra duplicidade.",
+      "caption_evidence": [
+        "D1",
+        "D2",
+        "D3",
+        "D4"
+      ],
+      "cards": [
+        {
+          "body": "Organizações beneficentes de saúde precisam comprovar atendimentos para obter certificações e renovações.",
+          "evidence_ids": [
+            "E1",
+            "E2"
+          ],
+          "headline": "Como entidades contam serviços prestados ao SUS?",
+          "label": "Certificação em saúde",
+          "role": "hook",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Explicar o desafio de comprovação para entidades de saúde."
+          }
+        },
+        {
+          "body": "Se aprovado, o texto permite computar serviços prestados ao SUS por meio de instrumentos firmados com a AGSUS.",
+          "evidence_ids": [
+            "E3",
+            "E4",
+            "D1"
+          ],
+          "headline": "O projeto propõe considerar novos instrumentos",
+          "label": "Instrumento com a AGSUS",
+          "role": "context",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Apresentar a novidade legislativa da proposta."
+          }
+        },
+        {
+          "body": "A medida exige declaração do gestor local de saúde e relatório de execução emitido pela AGSUS para validação.",
+          "evidence_ids": [
+            "D1",
+            "D2",
+            "D3"
+          ],
+          "headline": "Atestado do gestor local é exigido",
+          "label": "Declaração e relatórios",
+          "role": "mechanism",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Detalhar o mecanismo operacional de comprovação."
+          }
+        },
+        {
+          "body": "A proposta alinha a certificação à rede de atenção ao permitir somar atendimentos a contratos tradicionais do SUS.",
+          "evidence_ids": [
+            "D3"
+          ],
+          "headline": "Serviços podem ser computados conjuntamente",
+          "label": "Rede de atenção",
+          "role": "policy",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Ligar a regra ao modelo de financiamento e certificação."
+          }
+        },
+        {
+          "body": "Requerimentos pendentes de decisão administrativa na data de publicação poderão ter a documentação complementada.",
+          "evidence_ids": [
+            "D5"
+          ],
+          "headline": "Pedidos em andamento podem ser complementados",
+          "label": "Processos pendentes",
+          "role": "consequence",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Mostrar o efeito prático para processos administrativos pendentes."
+          }
+        },
+        {
+          "body": "O texto veda contabilizar a mesma internação ou atendimento ambulatorial em duplicidade nos sistemas oficiais.",
+          "evidence_ids": [
+            "D4"
+          ],
+          "headline": "Cômputo em duplicidade é expressamente vedado",
+          "label": "Limites e vedações",
+          "role": "limit",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Explicar o limite regulatório para evitar dupla contagem."
+          }
+        },
+        {
+          "body": "Ajustar critérios de comprovação impacta entidades de saúde. Acompanhe a tramitação do projeto.",
+          "evidence_ids": [
+            "D1",
+            "D3",
+            "D5"
+          ],
+          "headline": "Novas regras para certificação beneficente",
+          "label": "Aprendizado e Acompanhamento",
+          "role": "closing",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Fechar com aprendizado e CTAs contextuais."
+          }
+        }
+      ],
+      "counterpoint": {
+        "reason": "Trata-se de adequação normativa de computação de serviços sem conflito de interesses explícito na norma.",
+        "status": "not_applicable"
+      },
+      "id": "camara:2664212",
+      "matrix": "explicacao_legislativa",
+      "matrix_reason": "A pauta trata de uma alteração técnica em lei complementar sobre certificação de entidades beneficentes de saúde.",
+      "model": "gemini-3.5-flash-lite",
+      "operative_caption_contract": "carousel-contextual-caption-v2",
+      "publish_allowed": false,
+      "revision": "guided-carousel-v2",
+      "save_cta": "Salve para entender as regras de certificação de entidades de saúde.",
+      "share_cta": "Compartilhe para explicar como funcionam os convênios com a AGSUS.",
+      "source_context": {
+        "excerpts": [
+          "Art. 1º A Lei Complementar nº 187, de 16 de dezembro de 2021, passa a vigorar acrescida do seguinte art. 9º-A: “Art. 9º-A. Para os fins do disposto no inciso I do caput do art. 9º, considera-se celebrado com o gestor do SUS o instrumento firmado entre a entidade de saúde e a Agência Brasileira de Apoio à Gestão do SUS – AGSUS, de que trata a Lei nº 13.958, de 18 de dezembro de 2019, para a prestação de serviços de saúde no âmbito do SUS, desde que: I – os serviços tenham sido prestados no território sob responsabilidade de gestor local do SUS; e II – o instrumento esteja acompanhado de declaração do gestor local do SUS que: a) ateste a relevância dos serviços prestados para a população e",
+          "prestados para a população e para a rede de atenção à saúde do respectivo território; e b) ateste os serviços efetivamente prestados no período de apuração correspondente ao requerimento de certificação ou de renovação, com base em relatório de execução emitido pela AGSUS. § 1º Para os fins deste artigo, considera-se gestor local do SUS o gestor municipal, estadual ou distrital de saúde responsável pela organização dos serviços no território em que tenham sido prestados. § 2º Quando os serviços tiverem sido prestados em mais de um território, a declaração prevista na alínea “b” do inciso II do 2 caput será emitida por cada gestor local, relativamente aos serviços prestados em seu território.",
+          "serviços prestados em seu território. § 3º O relatório de execução previsto na alínea “b” do inciso II do caput discriminará, por estabelecimento inscrito no Cadastro Nacional de Estabelecimentos de Saúde – CNES, as internações e os atendimentos ambulatoriais realizados no período de apuração, de modo a permitir a aplicação dos critérios previstos nos arts. 9º, 11 e 12. § 4º Os serviços atestados na forma deste artigo poderão ser computados conjuntamente com os serviços prestados mediante contrato, convênio ou instrumento congênere firmado com o gestor do SUS, para a apuração dos percentuais previstos no inciso II do caput e no § 5º do art. 9º, no art. 11 e no art. 12. § 5º É vedado o",
+          "§ 5º É vedado o cômputo em duplicidade da mesma internação ou do mesmo atendimento ambulatorial, inclusive quando o serviço tiver sido registrado nos sistemas de informação do Ministério da Saúde em decorrência de instrumento firmado com o gestor do SUS. § 6º O regulamento estabelecerá a forma, o conteúdo e o modelo da declaração prevista na alínea “b” do inciso II do caput, observado o disposto neste artigo. § 7º O disposto neste artigo não atribui à AGSUS a condição de gestora do SUS nem dispensa a entidade do cumprimento dos demais requisitos previstos nesta Lei Complementar, inclusive da manutenção do CNES atualizado, na forma do § 1º do art. 7º.” (NR) Art. 2º O disposto no art. 9º-A da",
+          "disposto no art. 9º-A da Lei Complementar nº 187, de 16 de dezembro de 2021, aplica-se aos serviços prestados a partir da data de celebração do instrumento com a AGSUS, desde que compreendidos no período de apuração correspondente ao requerimento de concessão ou de renovação da certificação. Parágrafo único. O disposto no caput aplica-se aos requerimentos de concessão ou de renovação da certificação pendentes de decisão administrativa na data de publicação desta Lei Complementar, inclusive em fase recursal, facultada à entidade a complementação da documentação necessária à análise do pedido. Art. 3º Esta Lei Complementar entra em vigor na data de sua publicação. 3"
+        ],
+        "id": "camara:2664212",
+        "pdf_sha256": "a88c923b47ca268486f64a7204ad3ea09ce36fad7566ba69627e30f7587e2911",
+        "revision": "camara-operative-text-v1",
+        "sha256": "86f6fcc894ddc315de49afdd08b89ba935a9c7ff5d16cb031bd2ca62a5c44c42",
+        "url": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3214067",
+        "version": "5486bf76c87a83"
+      },
+      "source_sha256": "377068f88fdb61dc5d3fdd25cb1c5a9f5c19bfb1038787560460de771b887013",
+      "version": "5486bf76c87a83"
+    },
+    {
+      "author": "gemini_carousel_author",
+      "caption_context": "O PDL 1358/2026 propõe sustar dispositivo da Resolução Normativa nº 1.176/2026 da Aneel que altera o critério de compensação de energia elétrica no SCEE.",
+      "caption_evidence": [
+        "D1"
+      ],
+      "cards": [
+        {
+          "body": "Mudanças nos critérios de compensação geram dúvidas sobre o aproveitamento da eletricidade injetada na rede.",
+          "evidence_ids": [
+            "E2",
+            "E3"
+          ],
+          "headline": "Como regras da Aneel alteram a energia solar?",
+          "label": "Compensação de energia",
+          "role": "hook",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Apresentar a dúvida sobre as normas do setor elétrico."
+          }
+        },
+        {
+          "body": "Se aprovado, o decreto legislativo cessa os efeitos de trecho da resolução da Aneel que altera o SCEE.",
+          "evidence_ids": [
+            "E1",
+            "D1"
+          ],
+          "headline": "O projeto propõe sustar dispositivo específico",
+          "label": "Resolução normativa",
+          "role": "context",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Explicar o objetivo principal da proposição."
+          }
+        },
+        {
+          "body": "Com base na Constituição, o Poder Legislativo pode sustar atos normativos do Executivo que exorbitem o poder regulamentar.",
+          "evidence_ids": [
+            "D1"
+          ],
+          "headline": "O Congresso atua para sustar atos",
+          "label": "Base constitucional",
+          "role": "mechanism",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Mostrar o mecanismo constitucional de controle de regulação."
+          }
+        },
+        {
+          "body": "O projeto restringe-se ao ponto indicado, mantendo em vigor as demais disposições das resoluções envolvidas.",
+          "evidence_ids": [
+            "D1"
+          ],
+          "headline": "A sustação atinge apenas um dispositivo",
+          "label": "Alcance restrito",
+          "role": "policy",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Explicar o escopo limitado da medida proposta."
+          }
+        },
+        {
+          "body": "A suspensão do trecho normativo impede a aplicação do novo critério de compensação questionado pelo projeto.",
+          "evidence_ids": [
+            "E3",
+            "D1"
+          ],
+          "headline": "O critério anterior permanece em discussão",
+          "label": "Efeitos práticos",
+          "role": "consequence",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Apresentar a consequência direta sobre a compensação."
+          }
+        },
+        {
+          "body": "A iniciativa não anula toda a regulação do setor, focando estritamente no parágrafo alterado.",
+          "evidence_ids": [
+            "D1"
+          ],
+          "headline": "Demais regras da resolução continuam válidas",
+          "label": "Limites da medida",
+          "role": "limit",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Destacar o limite preciso da proposição legislativa."
+          }
+        },
+        {
+          "body": "Sustar resoluções é instrumento de equilíbrio entre poderes. Acompanhe a tramitação do decreto legislativo.",
+          "evidence_ids": [
+            "E1",
+            "D1"
+          ],
+          "headline": "Controle legislativo sobre normas do setor elétrico",
+          "label": "Aprendizado e Acompanhamento",
+          "role": "closing",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Concluir com síntese e CTAs."
+          }
+        }
+      ],
+      "counterpoint": {
+        "reason": "O PDL foca em sustar ato normativo específico sem estructurar contraponto argumentativo complexo.",
+        "status": "not_applicable"
+      },
+      "id": "camara:2664161",
+      "matrix": "quebra_percepcao",
+      "matrix_reason": "A pauta aborda a sustação legislativa de uma alteração normativa da Aneel sobre compensação de energia.",
+      "model": "gemini-3.5-flash-lite",
+      "operative_caption_contract": "carousel-contextual-caption-v2",
+      "publish_allowed": false,
+      "revision": "guided-carousel-v2",
+      "save_cta": "Salve para entender o decreto legislativo sobre energia elétrica.",
+      "share_cta": "Compartilhe para debater o controle de resoluções da Aneel.",
+      "source_context": {
+        "excerpts": [
+          "Art. 1º Ficam sustados, com fundamento no art. 49, inciso V, da Constituição Federal, os efeitos do § 3º do art. 310-A da Resolução Normativa nº 1.000, de 7 de dezembro de 2021, acrescentado pelo art. 12 da Resolução Normativa nº 1.176, de 17 de novembro de 2026, da Agência Nacional de Energia Elétrica (ANEEL). Art. 2º A sustação de que trata este Decreto Legislativo restringe-se ao dispositivo indicado no art. 1º, permanecendo em vigor as demais disposições da Resolução Normativa nº 1.176, de 17 de novembro de 2026, e da Resolução Normativa nº 1.000, de 7 de dezembro de 2021. Art. 3º Este Decreto Legislativo entra em vigor na data de sua publicação."
+        ],
+        "id": "camara:2664161",
+        "pdf_sha256": "7716e691a86d4efcc6c9e6230b608f48037424d383d0a651d49ab9e6fc6d1bdf",
+        "revision": "camara-operative-text-v1",
+        "sha256": "d77e27c0d7faaf19d37ac81799a91ffe86988807b202704b7efcd526808c0c54",
+        "url": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3214007",
+        "version": "f25f426114d711"
+      },
+      "source_sha256": "13011302a131dd93e83b4e4774465eaa7e77a1e7bba4cedc9b008db924794dfe",
+      "version": "f25f426114d711"
     }
   ],
   "revision": "guided-carousel-v2"

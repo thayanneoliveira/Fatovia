@@ -2810,6 +2810,7 @@
           "version": "f25f426114d711"
         }
       ],
+      "draft_count": 3,
       "items": [
         {
           "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
@@ -3032,8 +3033,14 @@
       "max_calls": 1,
       "model": "gemini-3.5-flash-lite",
       "publish_allowed": false,
+      "rejected": [
+        {
+          "id": "camara:2664209",
+          "reason": "counterpoint must be narrated, not merely a procedural limit"
+        }
+      ],
       "run_id": "48955268379",
-      "status": "reserved"
+      "status": "completed"
     }
   ]
 }
