@@ -2761,6 +2761,279 @@
       ],
       "run_id": "48749945726",
       "status": "completed"
+    },
+    {
+      "day": "2026-12-12",
+      "documents": [
+        {
+          "id": "camara:2664209",
+          "observation": null,
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2664209",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664209",
+          "stage": "Apresentação de Requerimento",
+          "stage_date": "2026-12-10",
+          "summary": "Conceitua misoginia como conduta concreta de violência e de discriminação contra a mulher; altera a Lei nº 10.446, de 8 de maio de 2002, a Lei nº 11.340, de 7 de agosto de 2006 (Lei Maria da Penha), e a Lei nº 14.541, de 3 de abril de 2023, para dispor sobre a investigação e o atendimento das vítimas de atos de misoginia; assegura as liberdades de manifestação do pensamento, de consciência, de crença e de culto; fortalece a família como núcleo de prevenção à violência doméstica e familiar; e garante o funcionamento ininterrupto das Delegacias Especializadas de Atendimento à Mulher.",
+          "title": "PL 6239/2026",
+          "version": "b263ce8fc6f6c9"
+        },
+        {
+          "id": "camara:2663662",
+          "observation": null,
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2663662",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2663662",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-09",
+          "summary": "Altera a Lei nº 8.742, de 7 de dezembro de 1993, para instituir o Auxílio-Cuidado Familiar, destinado ao familiar ou responsável legal que esteja fora do mercado de trabalho em razão do cuidado permanente de pessoa com deficiência titular do benefício de prestação continuada, e a Lei nº 14.601, de 19 de junho de 2023, para dispor sobre o cômputo do auxílio na renda familiar.",
+          "title": "PL 6206/2026",
+          "version": "129b8ee3edb27d"
+        },
+        {
+          "id": "camara:2664212",
+          "observation": null,
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2664212",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664212",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-10",
+          "summary": "Altera a Lei Complementar nº 187, de 16 de dezembro de 2021, para considerar, para fins de certificação das entidades beneficentes de saúde, os serviços prestados ao Sistema Único de Saúde por meio de instrumento celebrado com a Agência Brasileira de Apoio à Gestão do SUS.",
+          "title": "PLP 344/2026",
+          "version": "5486bf76c87a83"
+        },
+        {
+          "id": "camara:2664161",
+          "observation": null,
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2664161",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664161",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-10",
+          "summary": "Susta a aplicação de dispositivo da Resolução Normativa nº 1.176, de 17 de novembro de 2026, da Agência Nacional de Energia Elétrica (ANEEL), na parte em que altera o critério legal de compensação de energia elétrica no Sistema de Compensação de Energia Elétrica (SCEE).",
+          "title": "PDL 1358/2026",
+          "version": "f25f426114d711"
+        }
+      ],
+      "items": [
+        {
+          "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+          "caption": "O que está previsto nesta proposta?\n\nPL 6239/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-12-10. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2664209\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664209\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2664209/b263ce8fc6f6c9/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
+          "cards": [
+            "docs/media/camara-2664209/b263ce8fc6f6c9/premium-editorial-v1/01.jpg",
+            "docs/media/camara-2664209/b263ce8fc6f6c9/premium-editorial-v1/02.jpg",
+            "docs/media/camara-2664209/b263ce8fc6f6c9/premium-editorial-v1/03.jpg",
+            "docs/media/camara-2664209/b263ce8fc6f6c9/premium-editorial-v1/04.jpg",
+            "docs/media/camara-2664209/b263ce8fc6f6c9/premium-editorial-v1/05.jpg",
+            "docs/media/camara-2664209/b263ce8fc6f6c9/premium-editorial-v1/06.jpg",
+            "docs/media/camara-2664209/b263ce8fc6f6c9/premium-editorial-v1/07.jpg"
+          ],
+          "discovery_source_count": 0,
+          "editorial_score": 70,
+          "evidence": {
+            "checked_at": "2026-12-11T09:02:48.708152-03:00",
+            "claims": [
+              {
+                "basis": "identificacao_da_proposicao",
+                "field": "title"
+              },
+              {
+                "basis": "ementa_oficial_atribuida",
+                "field": "summary"
+              },
+              {
+                "basis": "registro_de_tramitacao",
+                "field": "stage"
+              }
+            ],
+            "content_sha256": "966acdc7043cdac3bf15fd96f59d688cd935b622894596b09f3fab083a71d766",
+            "kind": "official_document_attribution",
+            "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
+            "record_date": "2026-12-10",
+            "schema": 1,
+            "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664209"
+          },
+          "explore_signal_count": 0,
+          "id": "camara:2664209",
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2664209",
+          "source_name": "Câmara dos Deputados",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664209",
+          "stage": "Apresentação de Requerimento",
+          "stage_date": "2026-12-10",
+          "status": "ready",
+          "summary": "Conceitua misoginia como conduta concreta de violência e de discriminação contra a mulher; altera a Lei nº 10.446, de 8 de maio de 2002, a Lei nº 11.340, de 7 de agosto de 2006 (Lei Maria da Penha), e a Lei nº 14.541, de 3 de abril de 2023, para dispor sobre a investigação e o atendimento das vítimas de atos de misoginia; assegura as liberdades de manifestação do pensamento, de consciência, de crença e de culto; fortalece a família como núcleo de prevenção à violência doméstica e familiar; e garante o funcionamento ininterrupto das Delegacias Especializadas de Atendimento à Mulher.",
+          "summary_hash": "462facbf2a0a46",
+          "template_revision": "premium-editorial-v1",
+          "title": "PL 6239/2026",
+          "topics": [
+            "seguranca"
+          ],
+          "version": "b263ce8fc6f6c9"
+        },
+        {
+          "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+          "caption": "O que está previsto nesta proposta?\n\nPL 6206/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-12-09. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2663662\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2663662\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2663662/129b8ee3edb27d/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
+          "cards": [
+            "docs/media/camara-2663662/129b8ee3edb27d/premium-editorial-v1/01.jpg",
+            "docs/media/camara-2663662/129b8ee3edb27d/premium-editorial-v1/02.jpg",
+            "docs/media/camara-2663662/129b8ee3edb27d/premium-editorial-v1/03.jpg",
+            "docs/media/camara-2663662/129b8ee3edb27d/premium-editorial-v1/04.jpg",
+            "docs/media/camara-2663662/129b8ee3edb27d/premium-editorial-v1/05.jpg",
+            "docs/media/camara-2663662/129b8ee3edb27d/premium-editorial-v1/06.jpg",
+            "docs/media/camara-2663662/129b8ee3edb27d/premium-editorial-v1/07.jpg"
+          ],
+          "discovery_source_count": 1,
+          "editorial_score": 62,
+          "evidence": {
+            "checked_at": "2026-12-11T09:02:48.708152-03:00",
+            "claims": [
+              {
+                "basis": "identificacao_da_proposicao",
+                "field": "title"
+              },
+              {
+                "basis": "ementa_oficial_atribuida",
+                "field": "summary"
+              },
+              {
+                "basis": "registro_de_tramitacao",
+                "field": "stage"
+              }
+            ],
+            "content_sha256": "c9e7f0b7da121145d0be9563deb10839d8a6e199ba5cd9e33f0554a361bd2bca",
+            "kind": "official_document_attribution",
+            "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
+            "record_date": "2026-12-09",
+            "schema": 1,
+            "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2663662"
+          },
+          "explore_signal_count": 0,
+          "id": "camara:2663662",
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2663662",
+          "source_name": "Câmara dos Deputados",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2663662",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-09",
+          "status": "ready",
+          "summary": "Altera a Lei nº 8.742, de 7 de dezembro de 1993, para instituir o Auxílio-Cuidado Familiar, destinado ao familiar ou responsável legal que esteja fora do mercado de trabalho em razão do cuidado permanente de pessoa com deficiência titular do benefício de prestação continuada, e a Lei nº 14.601, de 19 de junho de 2023, para dispor sobre o cômputo do auxílio na renda familiar.",
+          "summary_hash": "af78ffe527cd4c",
+          "template_revision": "premium-editorial-v1",
+          "title": "PL 6206/2026",
+          "topics": [
+            "economia"
+          ],
+          "version": "129b8ee3edb27d"
+        },
+        {
+          "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+          "caption": "O que está previsto nesta proposta?\n\nPLP 344/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-12-10. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2664212\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664212\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2664212/5486bf76c87a83/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
+          "cards": [
+            "docs/media/camara-2664212/5486bf76c87a83/premium-editorial-v1/01.jpg",
+            "docs/media/camara-2664212/5486bf76c87a83/premium-editorial-v1/02.jpg",
+            "docs/media/camara-2664212/5486bf76c87a83/premium-editorial-v1/03.jpg",
+            "docs/media/camara-2664212/5486bf76c87a83/premium-editorial-v1/04.jpg",
+            "docs/media/camara-2664212/5486bf76c87a83/premium-editorial-v1/05.jpg",
+            "docs/media/camara-2664212/5486bf76c87a83/premium-editorial-v1/06.jpg",
+            "docs/media/camara-2664212/5486bf76c87a83/premium-editorial-v1/07.jpg"
+          ],
+          "discovery_source_count": 1,
+          "editorial_score": 63,
+          "evidence": {
+            "checked_at": "2026-12-11T09:02:48.708152-03:00",
+            "claims": [
+              {
+                "basis": "identificacao_da_proposicao",
+                "field": "title"
+              },
+              {
+                "basis": "ementa_oficial_atribuida",
+                "field": "summary"
+              },
+              {
+                "basis": "registro_de_tramitacao",
+                "field": "stage"
+              }
+            ],
+            "content_sha256": "98eecc3b382f61eb660f86c65c9c47072fc98fa4a9edb90dffcca0f834ab686a",
+            "kind": "official_document_attribution",
+            "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
+            "record_date": "2026-12-10",
+            "schema": 1,
+            "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664212"
+          },
+          "explore_signal_count": 0,
+          "id": "camara:2664212",
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2664212",
+          "source_name": "Câmara dos Deputados",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664212",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-10",
+          "status": "ready",
+          "summary": "Altera a Lei Complementar nº 187, de 16 de dezembro de 2021, para considerar, para fins de certificação das entidades beneficentes de saúde, os serviços prestados ao Sistema Único de Saúde por meio de instrumento celebrado com a Agência Brasileira de Apoio à Gestão do SUS.",
+          "summary_hash": "9e2f70d1884243",
+          "template_revision": "premium-editorial-v1",
+          "title": "PLP 344/2026",
+          "topics": [
+            "saude"
+          ],
+          "version": "5486bf76c87a83"
+        },
+        {
+          "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+          "caption": "O que está previsto nesta proposta?\n\nPDL 1358/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-12-10. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2664161\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664161\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2664161/f25f426114d711/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
+          "cards": [
+            "docs/media/camara-2664161/f25f426114d711/premium-editorial-v1/01.jpg",
+            "docs/media/camara-2664161/f25f426114d711/premium-editorial-v1/02.jpg",
+            "docs/media/camara-2664161/f25f426114d711/premium-editorial-v1/03.jpg",
+            "docs/media/camara-2664161/f25f426114d711/premium-editorial-v1/04.jpg",
+            "docs/media/camara-2664161/f25f426114d711/premium-editorial-v1/05.jpg",
+            "docs/media/camara-2664161/f25f426114d711/premium-editorial-v1/06.jpg",
+            "docs/media/camara-2664161/f25f426114d711/premium-editorial-v1/07.jpg"
+          ],
+          "discovery_source_count": 0,
+          "editorial_score": 66,
+          "evidence": {
+            "checked_at": "2026-12-10T12:40:16.727581-03:00",
+            "claims": [
+              {
+                "basis": "identificacao_da_proposicao",
+                "field": "title"
+              },
+              {
+                "basis": "ementa_oficial_atribuida",
+                "field": "summary"
+              },
+              {
+                "basis": "registro_de_tramitacao",
+                "field": "stage"
+              }
+            ],
+            "content_sha256": "f88495e96690f23d79bd183a23b1badad1aa3efc09dee8edb75695f3dbcd7012",
+            "kind": "official_document_attribution",
+            "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
+            "record_date": "2026-12-10",
+            "schema": 1,
+            "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664161"
+          },
+          "explore_signal_count": 0,
+          "id": "camara:2664161",
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2664161",
+          "source_name": "Câmara dos Deputados",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664161",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-10",
+          "status": "ready",
+          "summary": "Susta a aplicação de dispositivo da Resolução Normativa nº 1.176, de 17 de novembro de 2026, da Agência Nacional de Energia Elétrica (ANEEL), na parte em que altera o critério legal de compensação de energia elétrica no Sistema de Compensação de Energia Elétrica (SCEE).",
+          "summary_hash": "02c57146d82f67",
+          "template_revision": "premium-editorial-v1",
+          "title": "PDL 1358/2026",
+          "topics": [
+            "saude",
+            "infraestrutura"
+          ],
+          "version": "f25f426114d711"
+        }
+      ],
+      "max_calls": 1,
+      "model": "gemini-3.5-flash-lite",
+      "publish_allowed": false,
+      "run_id": "48955268379",
+      "status": "reserved"
     }
   ]
 }
