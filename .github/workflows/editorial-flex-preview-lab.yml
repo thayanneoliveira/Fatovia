@@ -15,6 +15,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 2
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -22,7 +23,7 @@ jobs:
         shell: bash
         run: |
           test "$(date -u +%Y%m%d%H%M)" -lt 202612122230
-          test "$(git rev-parse HEAD^)" = 6d1250addbcb6f5643afc56b722446c5855b6cb7
+          test "$(git rev-parse HEAD^)" = 325594f84e031c83cf5c3fcd73977cc16bfe3608
           mkdir -p lab/editorial-flex
           python - <<'PYB'
           import json,zlib,base64
