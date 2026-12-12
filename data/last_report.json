@@ -19,18 +19,7 @@
         "version": "35008a99544cf6"
       }
     ],
-    "carousel_retired": [
-      {
-        "id": "camara:2662614",
-        "reason": "source_attempt_limit",
-        "version": "e216ef37952a41"
-      },
-      {
-        "id": "camara:2663695",
-        "reason": "source_attempt_limit",
-        "version": "35008a99544cf6"
-      }
-    ],
+    "carousel_retired": [],
     "civic_sources": {
       "energia": "ValueError"
     },
@@ -46,26 +35,7 @@
     "topic_matches": 26,
     "verified": 25
   },
-  "selected": [
-    {
-      "discover_sources": 0,
-      "explore": 0,
-      "id": "camara:2664209",
-      "score": 70
-    },
-    {
-      "discover_sources": 1,
-      "explore": 0,
-      "id": "camara:2664212",
-      "score": 63
-    },
-    {
-      "discover_sources": 1,
-      "explore": 0,
-      "id": "camara:2663662",
-      "score": 62
-    }
-  ],
-  "staged": 3,
-  "timestamp": "2026-12-11T09:02:48.708152-03:00"
+  "selected": [],
+  "staged": 0,
+  "timestamp": "2026-12-12T05:47:05.074913-03:00"
 }
