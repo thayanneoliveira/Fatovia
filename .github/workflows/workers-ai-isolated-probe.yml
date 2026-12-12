@@ -1,0 +1,159 @@
+name: FatoVia | Workers AI isolated probe
+on:
+  push:
+    branches: [lab/cloudflare-fallback-20261210]
+    paths: [lab/cloudflare_fallback/run-once.txt]
+permissions: {}
+concurrency:
+  group: fatovia-workers-ai-lab
+  cancel-in-progress: false
+jobs:
+  probe:
+    if: github.event_name == 'push' && github.run_attempt == 1 && github.ref == 'refs/heads/lab/cloudflare-fallback-20261210' && github.event.head_commit.message == 'test: run isolated Workers AI probe'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    environment: fatovia-workers-ai-lab
+    steps:
+      - name: Check one Reel and one carousel against the lab schema
+        env:
+          FATOVIA_CF_LAB_TOKEN: ${{ secrets.FATOVIA_CF_LAB_TOKEN }}
+          FATOVIA_CF_LAB_ACCOUNT: '12336c403da25a0c0217c673906da13e'
+          FATOVIA_CF_LAB_FREE_CONFIRMED: 'yes'
+        run: |
+          python3 - <<'PY'
+          """Prepare a private Workers AI smoke test. No credentials or network calls."""
+          import json
+          import sys
+          
+          COMMON = (
+              "Escreva em português do Brasil, com naturalidade, para público não especialista. "
+              "Identifique o caso como simulação; não invente fatos, leis, números ou fontes. "
+              "Use apenas o cenário dado. Termine com uma pergunta ligada ao dilema, não um convite genérico. "
+              "Este conteúdo é privado e não está aprovado para publicar."
+          )
+          CASES = {
+              "reel": (
+                  "Em um município fictício, Ana precisa sair de ônibus às 7h. A proposta simulada "
+                  "daria desconto só das 10h às 16h. Escreva quatro trechos curtos de narração. "
+                  "Abra com o desencontro de horários. Inclua uma legenda que acrescente uma ideia, "
+                  "sem repetir a narração, e uma proposta de imagem que mostre o desencontro.",
+                  "narracao", 4, "cena_chave",
+              ),
+              "carousel": (
+                  "Em um município fictício, a fumaça fecha a escola. Uma proposta simulada discute "
+                  "manter a merenda nesses dias. A forma de entrega ainda não foi definida. Escreva "
+                  "sete cards curtos com título e texto. Mostre a diferença entre manter a merenda "
+                  "no papel e fazê-la chegar às famílias, sem inventar uma forma de entrega.",
+                  "cards", 7, None,
+              ),
+          }
+          
+          def schema(fmt):
+              _, name, count, optional = CASES[fmt]
+              string = {"type": "string", "minLength": 1}
+              item = string if fmt == "reel" else {
+                  "type": "object", "additionalProperties": False,
+                  "properties": {"titulo": string, "texto": string}, "required": ["titulo", "texto"],
+              }
+              props = {
+                  name: {"type": "array", "minItems": count, "maxItems": count, "items": item},
+                  "legenda": string,
+                  "publish_allowed": {"type": "boolean", "enum": [False]},
+              }
+              if optional:
+                  props[optional] = string
+              return {"type": "object", "additionalProperties": False,
+                      "properties": props, "required": list(props)}
+          
+          def make_payload(fmt):
+              return {"messages": [{"role": "system", "content": COMMON},
+                                   {"role": "user", "content": CASES[fmt][0]}],
+                      "stream": False, "max_tokens": 1200, "temperature": 0.35,
+                      "response_format": {"type": "json_schema", "json_schema": schema(fmt)}}
+          
+          
+          """Isolated, non-publishing Cloudflare probe; never print credentials or remote errors."""
+          import json
+          import os
+          from pathlib import Path
+          from urllib.error import HTTPError, URLError
+          from urllib.request import HTTPRedirectHandler, Request, build_opener
+          
+          
+          
+          ACCOUNT = '12336c403da25a0c0217c673906da13e'
+          MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast'
+          ENDPOINT = f'https://api.cloudflare.com/client/v4/accounts/{ACCOUNT}/ai/run/{MODEL}'
+          CASES_LIMIT = 2
+          MAX_RESPONSE = 64 * 1024
+          
+          class NoRedirect(HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  return None
+          
+          def request(body, token):
+              req = Request(ENDPOINT, method='POST', data=json.dumps(body).encode(),
+                            headers={'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json'})
+              with build_opener(NoRedirect()).open(req, timeout=25) as r:
+                  raw = r.read(MAX_RESPONSE + 1)
+                  if len(raw) > MAX_RESPONSE:
+                      raise ValueError('response_limit')
+                  return json.loads(raw)
+          
+          def fits(value, schema):
+              kind = schema['type']
+              if 'enum' in schema and (type(value) is not bool or value not in schema['enum']):
+                  return False
+              if kind == 'boolean':
+                  return type(value) is bool
+              if kind == 'string':
+                  return isinstance(value, str) and bool(value.strip())
+              if kind == 'array':
+                  return (isinstance(value, list) and schema['minItems'] <= len(value) <= schema['maxItems']
+                          and all(fits(x, schema['items']) for x in value))
+              props = schema['properties']
+              return (isinstance(value, dict) and set(props) == set(value)
+                      and all(fits(value[k], v) for k, v in props.items()))
+          
+          def run(env, transport=request):
+              token = env.get('FATOVIA_CF_LAB_TOKEN', '').strip()
+              if (not token or env.get('FATOVIA_CF_LAB_ACCOUNT') != ACCOUNT
+                      or env.get('FATOVIA_CF_LAB_FREE_CONFIRMED') != 'yes'
+                      or any(env.get(k) for k in ('GEMINI_API_KEY','FATOVIA_GEMINI_API_KEY','GOOGLE_API_KEY','IG_ACCESS_TOKEN','META_ACCESS_TOKEN'))):
+                  return {'status':'blocked_preflight','calls':0,'gemini_calls':0,'publish_allowed':False}
+              result = {'status':'completed','calls':0,'gemini_calls':0,'publish_allowed':False,'formats':{}}
+              for fmt in CASES:
+                  payload = make_payload(fmt)
+                  result['calls'] += 1
+                  try:
+                      reply = transport(payload, token)
+                      if not isinstance(reply, dict) or reply.get('success') is not True:
+                          raise ValueError('provider_envelope')
+                      parsed = reply['result']['response']
+                      if isinstance(parsed, str):
+                          parsed = json.loads(parsed)
+                      if not fits(parsed,payload['response_format']['json_schema']):
+                          raise ValueError('schema')
+                      result['formats'][fmt] = {'status':'pending_editorial_review','content':parsed}
+                  except HTTPError as exc:
+                      result['formats'][fmt] = {'status':'http_error','code':exc.code}
+                      if exc.code in {401,403,429,451,503}:
+                          break
+                  except (URLError, TimeoutError):
+                      result['formats'][fmt] = {'status':'transport_uncertain'}
+                      break
+                  except (TypeError, ValueError, KeyError):
+                      result['formats'][fmt] = {'status':'rejected_response'}
+              assert result['calls'] <= CASES_LIMIT
+              if any(found['status'] != 'pending_editorial_review' for found in result['formats'].values()):
+                  result['status'] = 'not_passed'
+              else:
+                  result['status'] = 'not_yet_editorially_validated'
+              return result
+          
+          
+          out = run(os.environ)
+          safe = {**out, 'formats': {fmt:{k:v for k,v in data.items() if k != 'content'} for fmt,data in out.get('formats',{}).items()}}
+          print(json.dumps(safe))
+          raise SystemExit(0 if out['status']=='not_yet_editorially_validated' and out['calls']==2 else 1)
+          PY
