@@ -1,34 +1,11 @@
 {
-  "generated_at": "2026-12-11T15:02:15.030727-03:00",
+  "generated_at": "2026-12-12T06:27:40.388788-03:00",
   "note": "Topic co-occurrence is not corroboration of an individual claim or proof of virality.",
   "publication_authorized": false,
-  "signals": [
-    {
-      "id": "5f35fd7d78d0fd8bb107",
-      "published_at": "2026-12-11T11:33:00-03:00",
-      "source": "agencia_brasil",
-      "status": "discovery_only",
-      "title": "INPC: inflação que corrige salários acumula 4,89% em 12 meses",
-      "topics": [
-        "economia"
-      ],
-      "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/inpc-inflacao-que-corrige-salarios-acumula-489-em-12-meses"
-    },
-    {
-      "id": "abad4105cf0147e3e566",
-      "published_at": "2026-12-11T09:39:00-03:00",
-      "source": "agencia_brasil",
-      "status": "discovery_only",
-      "title": "Papa incentiva católicos a denunciarem suspeitas de abuso sexual",
-      "topics": [
-        "saude"
-      ],
-      "url": "https://agenciabrasil.ebc.com.br/internacional/noticia/2026-12/papa-incentiva-catolicos-denunciarem-suspeitas-de-abuso-sexual"
-    }
-  ],
+  "signals": [],
   "sources": {
     "agencia_brasil": {
-      "eligible_signals": 2,
+      "eligible_signals": 0,
       "status": "ok"
     },
     "ibge": {
@@ -40,26 +17,5 @@
       "status": "ok"
     }
   },
-  "topic_groups": [
-    {
-      "document_count": 1,
-      "explore_links": 0,
-      "source_count": 1,
-      "sources": [
-        "agencia_brasil"
-      ],
-      "status": "research_required",
-      "topic": "economia"
-    },
-    {
-      "document_count": 1,
-      "explore_links": 0,
-      "source_count": 1,
-      "sources": [
-        "agencia_brasil"
-      ],
-      "status": "research_required",
-      "topic": "saude"
-    }
-  ]
+  "topic_groups": []
 }
