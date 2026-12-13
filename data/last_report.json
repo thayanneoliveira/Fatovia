@@ -14,12 +14,23 @@
   "scan_diagnostics": {
     "carousel_discovery_exclusions": [
       {
+        "id": "camara:2664209",
+        "reason": "source_attempt_limit",
+        "version": "b263ce8fc6f6c9"
+      },
+      {
         "id": "camara:2663695",
         "reason": "source_attempt_limit",
         "version": "35008a99544cf6"
       }
     ],
-    "carousel_retired": [],
+    "carousel_retired": [
+      {
+        "id": "camara:2664209",
+        "reason": "source_attempt_limit",
+        "version": "b263ce8fc6f6c9"
+      }
+    ],
     "civic_sources": {
       "energia": "ValueError"
     },
@@ -39,28 +50,10 @@
     {
       "discover_sources": 0,
       "explore": 0,
-      "id": "camara:2664810",
-      "score": 63
-    },
-    {
-      "discover_sources": 0,
-      "explore": 0,
-      "id": "camara:2664205",
-      "score": 61
-    },
-    {
-      "discover_sources": 0,
-      "explore": 0,
-      "id": "camara:2664812",
-      "score": 61
-    },
-    {
-      "discover_sources": 0,
-      "explore": 0,
-      "id": "camara:2664816",
-      "score": 61
+      "id": "camara:2664161",
+      "score": 57
     }
   ],
-  "staged": 4,
-  "timestamp": "2026-12-12T23:58:25.635461-03:00"
+  "staged": 1,
+  "timestamp": "2026-12-13T16:58:03.257620-03:00"
 }
