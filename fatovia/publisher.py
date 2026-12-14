@@ -20,6 +20,7 @@ from .editorial_audit import approved, verify_hosted
 from .pilot import allowed as pilot_allowed, window_slot
 from .reel_publish_permit import ENV as ONE_OFF_ENV, matches as one_off_match
 from . import multiformat as mf
+from . import carousel_publish_window as cw
 
 from .engine import TZ, MIN_PUBLICATION_GAP_HOURS, daily_limit, load, now_local, preferred_hours, save, validate_candidate
 
@@ -128,7 +129,7 @@ def choose_due(state, now, approval_check=None, pilot_window=False):
     already = {(p.get("id"), p.get("version")) for p in state.get("published", [])}
     candidates = [
         p for p in state.get("pending", [])
-        if qualified(p, now) and (p.get("id"), p.get("version")) not in already
+        if p.get("publication_mode") != "carousel_pilot" and qualified(p, now) and (p.get("id"), p.get("version")) not in already
         and (approval_check is None or approval_check(p, now))
     ]
     request=state.get("replacement_request") or {}
@@ -188,8 +189,10 @@ def observed_time(found,now):
     # Conservatively count an undated recovered publication at reconciliation time.
     return now
 
-def reconcile_holds(state,now,cfg,client=None):
-    holds=[h for h in state.get("publication_holds",[]) if h["kind"]=="uncertain" and h.get("resolution") is None]
+def reconcile_holds(state,now,cfg,client=None,*,window_id=None):
+    holds=[h for h in state.get("publication_holds",[]) if h["kind"]=="uncertain"
+           and h.get("resolution") is None
+           and (window_id is None or h["transaction"].get("carousel_window_id")==window_id)]
     if not holds:return []
     client=client or MetaClient(cfg)
     client.account()
@@ -235,11 +238,83 @@ def resume_checkpoint(state, now):
     return {"action":"prepared","id":item["id"],"version":item["version"],"format":kind,"resumed":True}
 
 
+def carousel_window_eligible(state, window, item, now):
+    if not cw.matches(window,item,now) or not mf.mode(now):
+        return False
+    if now.date().isoformat() in state.get("blackout_dates", []):
+        return False
+    if (state.get("replacement_request") or {}).get("status") in ("awaiting_deletion","deletion_verified"):
+        return False
+    try:
+        logo=mf.load_policy()["approved_logo"]
+        if cw.file_hash(item["pilot_evidence"]["brand_path"],"assets")!=logo["sha256"]:
+            return False
+    except (OSError,ValueError,TypeError,KeyError,AttributeError):
+        return False
+    return qualified(item,now) and approved(item,now) and mf.allowed(state,item,now)
+
+
+def prepare_carousel_window(state, now, cfg, window_id):
+    window=state.get(cw.STATE) or {}
+    tx=state.get("publishing")
+    if tx:
+        if tx.get("carousel_window_id")!=window_id:
+            return {"action":"idle","reason":"another_transaction_open"}
+        # Once a definitive checkpoint exists, a later invocation is read-only.
+        if tx["status"]!="checkpointed" or not cw.live(window,now) or tx.get("resumed_at"):
+            return {"action":"reconcile","reason":"pilot_read_only_recovery"}
+        item=media_item(state)
+        if (window.get("window_id")!=window_id or tx.get("manifest_sha256")!=window.get("manifest_sha256")
+                or not carousel_window_eligible(state,window,item,now)):
+            return {"action":"reconcile","reason":"pilot_manifest_or_eligibility_changed"}
+        tx["resumed_at"]=now.isoformat()
+        save(STATE_PATH,state)
+        return {"action":"prepared","id":item["id"],"version":item["version"],"resumed":True}
+    if any(h["transaction"].get("carousel_window_id")==window_id and h["kind"]=="uncertain"
+           and not h.get("resolution") for h in state.get("publication_holds",[])):
+        ids=reconcile_holds(state,now,cfg,window_id=window_id)
+        return {"action":"recovered_held","media_ids":ids} if ids else {"action":"idle","reason":"pilot_send_uncertain"}
+    if window.get("window_id")!=window_id or not cw.live(window,now):
+        return {"action":"idle","reason":"pilot_window_missing_closed_or_expired"}
+    candidates=[p for p in state.get("pending",[]) if (p.get("id"),p.get("version"))==(window.get("id"),window.get("version"))]
+    if len(candidates)!=1:
+        return {"action":"idle","reason":"pilot_exact_carousel_missing_or_ambiguous"}
+    item=candidates[0]
+    if not cw.matches(window,item,now):
+        return {"action":"idle","reason":"pilot_manifest_or_review_mismatch"}
+    if not carousel_window_eligible(state,window,item,now):
+        return {"action":"idle","reason":"pilot_exact_carousel_ineligible"}
+    state["publishing"]={"id":item["id"],"version":item["version"],"format":"carousel",
+                         "status":"checkpointed","protocol":2,"started_at":now.isoformat(),
+                         "carousel_window_id":window_id,"manifest_sha256":window["manifest_sha256"]}
+    save(STATE_PATH,state)
+    return {"action":"prepared","id":item["id"],"version":item["version"],"format":"carousel"}
+
+
+def assert_carousel_window(state, item, now):
+    tx=state["publishing"]
+    window=state.get(cw.STATE) or {}
+    if (not tx.get("carousel_window_id") or tx["carousel_window_id"]!=window.get("window_id")
+            or tx["carousel_window_id"]!=os.getenv(cw.ENV)
+            or tx.get("manifest_sha256")!=window.get("manifest_sha256")
+            or not carousel_window_eligible(state,window,item,now)):
+        raise PublicationError("Janela, manifesto ou parecer do carrossel divergente","carousel_window_exact_gate")
+
+
 def prepare(state, now, cfg):
     if not cfg["enabled"]:
         return {"action": "disabled", "reason": "IG_PUBLISH_ENABLED não está true"}
     if not cfg["token"] or not cfg["ig_id"].isdigit():
         return {"action": "missing_credentials", "reason": "Configuração Meta incompleta"}
+    carousel_window_id=os.getenv(cw.ENV,"")
+    if carousel_window_id:
+        if os.getenv(ONE_OFF_ENV):
+            return {"action":"idle","reason":"conflicting_exact_authorizations"}
+        return prepare_carousel_window(state,now,cfg,carousel_window_id)
+    if (state.get("publishing") or {}).get("carousel_window_id"):
+        return {"action":"reconcile","reason":"pilot_read_only_recovery"}
+    if cw.live(state.get(cw.STATE) or {},now):
+        return {"action":"idle","reason":"carousel_pilot_window_reserved"}
     one_off = bool(os.getenv(ONE_OFF_ENV))
     if one_off and (not mf.mode(now) or state.get("publishing")):
         return {"action": "idle", "reason": "Autorizacao avulsa nao elegivel ou transacao ja aberta"}
@@ -255,7 +330,7 @@ def prepare(state, now, cfg):
         except (OSError,ValueError,TypeError,KeyError,AttributeError):
             isolated=[]
         if isolated:save(STATE_PATH,state)
-        candidates=[p for p in state.get("pending",[])+state.get("reel_pending",[]) if not mf.blocked_item(state,p,now) and mf.allowed(state,p,now) and (mf.reel_qualified(p) if mf.kind(p)=="reel" else qualified(p,now) and approved(p,now))]
+        candidates=[p for p in state.get("pending",[])+state.get("reel_pending",[]) if p.get("publication_mode") != "carousel_pilot" and not mf.blocked_item(state,p,now) and mf.allowed(state,p,now) and (mf.reel_qualified(p) if mf.kind(p)=="reel" else qualified(p,now) and approved(p,now))]
         target=os.getenv("FATOVIA_EXACT_REEL_TARGET","")
         if target:
             candidates=[p for p in candidates if p["id"]==target and mf.kind(p)=="reel"]
@@ -444,6 +519,10 @@ def finalize(state, item, mid, permalink, now):
         })
     state["pending"] = [x for x in state.get("pending", [])
                         if not (x.get("id") == item["id"] and x.get("version") == item["version"])]
+    if tx.get("carousel_window_id"):
+        window=state.get(cw.STATE) or {}
+        if window.get("window_id")==tx["carousel_window_id"]:
+            window.update(status="consumed",media_id=mid,permalink=permalink or "")
     if mf.kind(item)=="reel":
         state["reel_pending"]=[x for x in state.get("reel_pending",[]) if (x.get("id"),x.get("version"))!=(item["id"],item["version"])]
     state["publishing"] = None
@@ -460,6 +539,10 @@ def stage_delivery(state, now, cfg, client=None, http=None, source_check=verify_
     tx = state["publishing"]
     if os.getenv(ONE_OFF_ENV) and not one_off_match(item,now):
         raise PublicationError("Autorizacao avulsa ausente, vencida ou divergente")
+    if tx.get("carousel_window_id") or item.get("publication_mode")=="carousel_pilot":
+        assert_carousel_window(state,item,now)
+        if not cw.run_key(os.environ):
+            raise PublicationError("Execução GitHub não identificada","carousel_window_run_missing")
     if tx["status"] != "checkpointed" or tx.get("protocol")!=2:
         raise PublicationError("Transação não permite novo POST; apenas conciliação")
     if now.date().isoformat() in state.get("blackout_dates", []):
@@ -508,6 +591,8 @@ def stage_delivery(state, now, cfg, client=None, http=None, source_check=verify_
         phase="wait_parent"
         client.ready(parent)
         tx.update(status="publish_pending",container_id=parent,staged_at=now.isoformat())
+        if tx.get("carousel_window_id"):
+            tx["staging_run"]=cw.run_key(os.environ)
         save(STATE_PATH,state)
         return {"action":"staged","id":item["id"],"container_id":parent}
     except (PublicationError,requests.RequestException) as exc:
@@ -524,6 +609,11 @@ def publish_staged(state,now,cfg,client=None,*,clock=None):
     item=media_item(state)
     tx=state["publishing"]
     parent=tx.get("container_id")
+    carousel_pilot=bool(tx.get("carousel_window_id") or item.get("publication_mode")=="carousel_pilot")
+    if carousel_pilot:
+        assert_carousel_window(state,item,now)
+        if not tx.get("staging_run") or tx["staging_run"]!=cw.run_key(os.environ):
+            raise PublicationError("Retomada de envio permite somente conciliação","carousel_window_run_changed")
     if os.getenv(ONE_OFF_ENV) and not one_off_match(item,now):
         raise PublicationError("Autorizacao avulsa ausente, vencida ou divergente")
     if tx.get("protocol")!=2 or tx.get("status")!="publish_pending" or not isinstance(parent,str) or not parent:
@@ -541,7 +631,14 @@ def publish_staged(state,now,cfg,client=None,*,clock=None):
     except (PublicationError,requests.RequestException) as exc:
         if isinstance(exc,requests.HTTPError) and exc.response is not None and exc.response.status_code in (401,403):raise
         return hold_transaction(state,item,now,"prepublish","recheck_parent",exc)
+    if carousel_pilot and not verify_hosted(item,clock() if clock else now):
+        return hold_transaction(state,item,now,"prepublish","carousel_window_hosted_changed")
     checked_at=clock() if clock else now
+    if carousel_pilot:
+        try:
+            assert_carousel_window(state,item,checked_at)
+        except PublicationError as exc:
+            return hold_transaction(state,item,checked_at,"prepublish","carousel_window_final_gate",exc)
     if os.getenv(ONE_OFF_ENV) and not one_off_match(item,checked_at if clock else datetime.now(TZ)):
         return hold_transaction(state,item,checked_at,"prepublish","one_off_expired")
     if clock and (checked_at.astimezone(TZ).date()!=now.astimezone(TZ).date()
@@ -584,6 +681,9 @@ def reconcile(state, now, cfg, client=None):
     # A v2 checkpointed transaction cannot have executed media_publish: the
     # workflow persists publish_pending first. Legacy checkpoints prove nothing.
     kind="prepublish" if tx.get("protocol")==2 and tx.get("status")=="checkpointed" else "uncertain"
+    window=state.get(cw.STATE) or {}
+    if tx.get("carousel_window_id") and window.get("window_id")==tx["carousel_window_id"] and kind=="uncertain":
+        window["status"]="uncertain"
     return hold_transaction(state,item,now,kind,"reconcile_no_marker")
 
 

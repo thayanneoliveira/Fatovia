@@ -2,6 +2,11 @@ name: "FatoVia | Publicacao Instagram controlada"
 
 on:
   workflow_dispatch:
+    inputs:
+      carousel_window:
+        description: "ID da janela exclusiva já aprovada (vazio mantém o fluxo normal)"
+        required: false
+        type: string
   push:
     branches: [main, fix/publish-transaction-recovery-20261129]
     paths:
@@ -54,6 +59,7 @@ jobs:
       META_IG_USER_ID: ${{ vars.META_IG_USER_ID }}
       META_API_HOST: ${{ vars.META_API_HOST }}
       META_GRAPH_VERSION: v25.0
+      FATOVIA_CAROUSEL_WINDOW: ${{ inputs.carousel_window }}
     steps:
       - uses: actions/checkout@v4
         with:
