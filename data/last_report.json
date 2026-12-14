@@ -14,9 +14,24 @@
   "scan_diagnostics": {
     "carousel_discovery_exclusions": [
       {
+        "id": "camara:2664812",
+        "reason": "source_attempt_limit",
+        "version": "8f1a5ecf796bd3"
+      },
+      {
+        "id": "camara:2664810",
+        "reason": "source_attempt_limit",
+        "version": "a6ab30d9f4c38a"
+      },
+      {
         "id": "camara:2664209",
         "reason": "source_attempt_limit",
         "version": "b263ce8fc6f6c9"
+      },
+      {
+        "id": "camara:2664205",
+        "reason": "source_attempt_limit",
+        "version": "e656351658b366"
       },
       {
         "id": "camara:2663695",
@@ -24,36 +39,23 @@
         "version": "35008a99544cf6"
       }
     ],
-    "carousel_retired": [
-      {
-        "id": "camara:2664209",
-        "reason": "source_attempt_limit",
-        "version": "b263ce8fc6f6c9"
-      }
-    ],
-    "civic_sources": {
-      "energia": "ValueError"
-    },
-    "detail_status_used": 25,
+    "carousel_retired": [],
+    "civic_sources": {},
+    "detail_status_used": 24,
     "expired_or_unsealed_removed": 0,
     "guided_migrated": 0,
-    "history_errors": 0,
-    "history_http_errors": {},
+    "history_errors": 1,
+    "history_http_errors": {
+      "504": 1
+    },
     "history_missing": 0,
     "invalid": 0,
     "records": 100,
     "stale": 0,
     "topic_matches": 26,
-    "verified": 25
+    "verified": 24
   },
-  "selected": [
-    {
-      "discover_sources": 0,
-      "explore": 0,
-      "id": "camara:2664161",
-      "score": 57
-    }
-  ],
-  "staged": 1,
-  "timestamp": "2026-12-13T16:58:03.257620-03:00"
+  "selected": [],
+  "staged": 0,
+  "timestamp": "2026-12-14T07:46:40.320863-03:00"
 }
