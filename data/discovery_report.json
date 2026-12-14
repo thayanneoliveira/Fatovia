@@ -1,11 +1,34 @@
 {
-  "generated_at": "2026-12-13T12:53:58.849510-03:00",
+  "generated_at": "2026-12-14T03:22:31.642753-03:00",
   "note": "Topic co-occurrence is not corroboration of an individual claim or proof of virality.",
   "publication_authorized": false,
-  "signals": [],
+  "signals": [
+    {
+      "id": "e5aabf7f1c6bb187774d",
+      "published_at": "2026-12-13T17:25:00-03:00",
+      "source": "agencia_brasil",
+      "status": "discovery_only",
+      "title": "PA: Força Nacional do SUS amplia assistência a atingidos por queimadas",
+      "topics": [
+        "saude"
+      ],
+      "url": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-12/pa-forca-nacional-do-sus-amplia-assistencia-atingidos-por-queimadas"
+    },
+    {
+      "id": "848057cda028f535cc45",
+      "published_at": "2026-12-13T16:51:00-03:00",
+      "source": "agencia_brasil",
+      "status": "discovery_only",
+      "title": "Brasil terá CEP Digital para identificar endereços com mais precisão",
+      "topics": [
+        "tecnologia"
+      ],
+      "url": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/brasil-tera-cep-digital-para-identificar-enderecos-com-mais-precisao"
+    }
+  ],
   "sources": {
     "agencia_brasil": {
-      "eligible_signals": 0,
+      "eligible_signals": 2,
       "status": "ok"
     },
     "ibge": {
@@ -17,5 +40,26 @@
       "status": "ok"
     }
   },
-  "topic_groups": []
+  "topic_groups": [
+    {
+      "document_count": 1,
+      "explore_links": 0,
+      "source_count": 1,
+      "sources": [
+        "agencia_brasil"
+      ],
+      "status": "research_required",
+      "topic": "saude"
+    },
+    {
+      "document_count": 1,
+      "explore_links": 0,
+      "source_count": 1,
+      "sources": [
+        "agencia_brasil"
+      ],
+      "status": "research_required",
+      "topic": "tecnologia"
+    }
+  ]
 }
