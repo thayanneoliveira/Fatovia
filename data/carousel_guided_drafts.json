@@ -2260,6 +2260,602 @@
       },
       "source_sha256": "13011302a131dd93e83b4e4774465eaa7e77a1e7bba4cedc9b008db924794dfe",
       "version": "f25f426114d711"
+    },
+    {
+      "author": "gemini_carousel_author",
+      "caption_context": "O PL 6238/2026 estabelece regras para fornecedores de publicidade digital e de serviços de busca coibirem anúncios que imitam portais oficiais de tributos. A proposta define prazos de remoção, obrigações de verificação cadastral e penas maiores no Código Penal para fraudes eletrônicas.",
+      "caption_evidence": [
+        "D1",
+        "D5",
+        "D7",
+        "D12",
+        "D14"
+      ],
+      "cards": [
+        {
+          "body": "Ao buscar online pela guia de um imposto ou taxa, um anúncio patrocinado pode levar cidadãos a portais falsificados.",
+          "evidence_ids": [
+            "D1",
+            "D2",
+            "D3"
+          ],
+          "headline": "E se o primeiro link para pagar um tributo fosse falso?",
+          "label": "Busca na internet",
+          "role": "hook",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": ""
+          }
+        },
+        {
+          "body": "Páginas fraudulentas utilizam identidades visuais idênticas e nomes parecidos com domínios oficiais para induzir pagamentos indevidos.",
+          "evidence_ids": [
+            "D2",
+            "D3",
+            "D4"
+          ],
+          "headline": "Como funcionam os portais que imitam órgãos públicos",
+          "label": "Cenário de risco",
+          "role": "context",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": ""
+          }
+        },
+        {
+          "body": "Se aprovado, o PL 6238/2026 obriga plataformas de busca e publicidade a verificar a identidade do anunciante antes de veicular anúncios.",
+          "evidence_ids": [
+            "D1",
+            "D5"
+          ],
+          "headline": "O que o projeto propõe aos fornecedores de publicidade",
+          "label": "Novas obrigações",
+          "role": "mechanism",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": ""
+          }
+        },
+        {
+          "body": "O texto fixa prazo de vinte e quatro horas para plataformas removerem anúncios e sites fraudulentos após notificação qualificada.",
+          "evidence_ids": [
+            "D7",
+            "D8"
+          ],
+          "headline": "Prazo de 24 horas para tornar conteúdos indisponíveis",
+          "label": "Regra de remoção",
+          "role": "policy",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": ""
+          }
+        },
+        {
+          "body": "O descumprimento sujeita infratores a multas de até dois por cento do faturamento no Brasil, limitadas a cinquenta milhões de reais.",
+          "evidence_ids": [
+            "D12"
+          ],
+          "headline": "Multas pesadas para quem descumprir as regras",
+          "label": "Sanções severas",
+          "role": "consequence",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": ""
+          }
+        },
+        {
+          "body": "A ementa não define a estrutura operacional exata que os órgãos de defesa do consumidor usarão para aplicar todas as multas em massa.",
+          "evidence_ids": [
+            "D11",
+            "D12"
+          ],
+          "headline": "O que a proposta não detalha sobre a fiscalização",
+          "label": "Limites da norma",
+          "role": "limit",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": ""
+          }
+        },
+        {
+          "body": "A proposta responsabiliza plataformas digitais e agrava penas no Código Penal para proteger cidadãos contra portais oficiais falsificados.",
+          "evidence_ids": [
+            "D1",
+            "D14"
+          ],
+          "headline": "Mais rigor contra golpes e fraudes eletrônicas",
+          "label": "Resumo prático",
+          "role": "closing",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": ""
+          }
+        }
+      ],
+      "counterpoint": {
+        "reason": "O texto não traz contrapontos estruturais ao dever de checagem, concentrando-se na definição de obrigações das plataformas e sanções para fraudes.",
+        "status": "not_applicable"
+      },
+      "id": "camara:2664205",
+      "matrix": "quebra_percepcao",
+      "matrix_reason": "Desmistifica a ideia de que fraudes eletrônicas com portais falsos ocorrem apenas por descuido do cidadão, mostrando novas regras e deveres de verificação impostos aos fornecedores de publicidade digital.",
+      "model": "gemini-3.5-flash-lite",
+      "operative_caption_contract": "carousel-contextual-caption-v2",
+      "publish_allowed": false,
+      "revision": "guided-carousel-v2",
+      "save_cta": "Salve para lembrar dos novos prazos e deveres contra portais falsos.",
+      "share_cta": "Compartilhe este alerta com quem costuma emitir guias e taxas pela internet.",
+      "source_context": {
+        "excerpts": [
+          "Art. 1º Esta Lei estabelece medidas de prevenção e de repressão à falsificação e à imitação de portais oficiais de órgãos e entidades da administração pública em anúncios patrocinados e em resultados de busca na internet, para proteger o consumidor, o erário e a confiança nos canais oficiais de prestação de serviços públicos, e altera o art. 171 do Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal). Parágrafo único. O disposto nesta Lei aplica-se aos fornecedores de publicidade digital e de serviços de busca que ofertem serviço ao público brasileiro, ainda que sediados no exterior ou integrantes de grupo econômico com estabelecimento no País. Art. 2º Para os fins desta Lei,",
+          "Para os fins desta Lei, considera-se: I – portal oficial: sítio eletrônico mantido por órgão ou entidade da administração pública direta ou indireta de qualquer dos Poderes da União, dos Estados, do Distrito Federal e dos Municípios, ou por pessoa jurídica contratada para a prestação de serviço público, destinado à divulgação de informações ou à prestação de serviços ao cidadão; II – serviço público de pagamento: recolhimento de tributo, taxa, contribuição, emolumento, multa ou preço público devido a órgão ou entidade da administração pública, inclusive o licenciamento de veículos e o imposto sobre a propriedade de veículos automotores; III – anúncio patrocinado: conteúdo publicitário pago",
+          "anúncio patrocinado: conteúdo publicitário pago cuja exibição, posição ou destaque é definido pelo fornecedor de publicidade digital, veiculado em resultados de busca, redes sociais, aplicativos de mensagem, sítios eletrônicos ou outras aplicações de internet; IV – fornecedor de publicidade digital: pessoa jurídica que comercializa, intermedeia ou veicula anúncios patrocinados em aplicações de internet; V – fornecedor de serviço de busca: pessoa jurídica que disponibiliza ferramenta de pesquisa que indexa e apresenta conteúdos disponíveis na internet; VI – domínio oficial: nome de domínio registrado pelo órgão ou entidade titular do portal oficial, inclusive os terminados em \".gov.br\"; VII –",
+          "terminados em \".gov.br\"; VII – identidade visual oficial: conjunto de nomes, marcas, brasões, símbolos, cores, padrões gráficos e demais elementos que identifiquem portal oficial. Art. 3º É vedado ao fornecedor de publicidade digital contratar, intermediar ou veicular anúncio patrocinado que: I – ofereça serviço público de pagamento sem indicar, de forma ostensiva, o órgão ou a entidade competente e o respectivo domínio oficial; II – reproduza, no todo ou em parte, identidade visual oficial, sem autorização do órgão ou entidade titular; III – apresente-se como canal oficial de órgão ou entidade da administração pública e direcione o usuário a domínio diverso do domínio oficial; IV – utilize",
+          "domínio oficial; IV – utilize domínio que simule a denominação de órgão ou entidade da administração pública, de tributo ou de serviço público, para oferecer serviço público de pagamento. Art. 4º Antes da veiculação de anúncio patrocinado que ofereça serviço público de pagamento, o fornecedor de publicidade digital deverá: I – identificar o anunciante e verificar a autenticidade de seus dados cadastrais, inclusive o número de inscrição no Cadastro Nacional da Pessoa Jurídica ou no Cadastro de Pessoas Físicas; II – verificar se o anunciante é o órgão ou a entidade competente ou pessoa por ele expressamente autorizada; III – verificar a titularidade do domínio de destino e sua vinculação ao",
+          "destino e sua vinculação ao órgão ou entidade competente; IV – manter, pelo prazo de 5 (cinco) anos, os registros das verificações realizadas, à disposição das autoridades competentes. § 1º A verificação de que trata o inciso III será realizada, preferencialmente, por meio de consulta ao domínio oficial do órgão ou entidade e, quando existente, à base oficial de domínios mantida pelo Poder Público. § 2º O disposto no inciso II não se aplica ao anunciante que seja instituição financeira ou instituição de pagamento autorizada a funcionar pelo Banco Central do Brasil, hipótese em que a verificação limitar-se-á à identificação do anunciante e à indicação do órgão credor. § 3º Os deveres deste",
+          "§ 3º Os deveres deste artigo aplicam-se ao anúncio contratado por meio de representante, agência ou intermediário. Art. 5º O anúncio patrocinado que ofereça serviço público de pagamento exibirá, em destaque, o domínio oficial de destino e a expressão \"Serviço público oficial\", vedada a exibição de elemento que sugira vínculo com órgão ou entidade da administração pública quando inexistente. Parágrafo único. A exibição de que trata o caput não afasta os deveres de verificação previstos no art. 4º. Art. 6º O fornecedor de publicidade digital e o fornecedor de serviço de busca tornarão indisponível, no prazo de 24 (vinte e quatro) horas, o anúncio patrocinado e o endereço eletrônico que",
+          "e o endereço eletrônico que reproduzam identidade visual oficial ou simulem serviço público de pagamento, inclusive mediante desindexação dos resultados de busca, quando notificados: I – pelo órgão ou entidade titular do portal oficial; II – por autoridade policial, pelo Ministério Público ou por órgão de defesa do consumidor; III – por qualquer pessoa, desde que a notificação identifique o endereço eletrônico e os elementos que caracterizem a imitação. § 1º A notificação de que trata o inciso III será atendida no prazo de 48 (quarenta e oito) horas. § 2º O fornecedor comunicará a indisponibilização ao anunciante, que poderá apresentar contestação no prazo de 5 (cinco) dias, sem efeito",
+          "5 (cinco) dias, sem efeito suspensivo. § 3º O fornecedor preservará, pelo prazo de 6 (seis) meses, os registros de acesso e os dados de identificação do anunciante e do responsável pelo domínio, e os disponibilizará à autoridade policial ou ao Ministério Público, mediante requisição. § 4º Constatada a prática de crime, o fornecedor comunicará o fato à autoridade policial. § 5º Os fornecedores divulgarão, até 31 de março de cada ano, relatório com o número de anúncios e de endereços eletrônicos de serviços públicos recusados, suspensos e removidos no ano anterior, discriminados por órgão e por fundamento. Art. 7º A entidade responsável pelo registro de nomes de domínio no País negará ou",
+          "domínio no País negará ou cancelará o registro que reproduza, no todo ou em parte, identidade visual oficial ou denominação de órgão ou entidade da administração pública, ou que seja utilizado para simular serviço público de pagamento: I – de ofício, quando constatada a falsidade dos dados do titular; II – mediante requerimento do órgão ou entidade titular do portal oficial, assegurados o contraditório e a ampla defesa. § 1º O cancelamento de que trata o inciso II será efetivado no prazo de 5 (cinco) dias. § 2º O registro de nome de domínio que contenha termo semelhante à denominação de órgão ou entidade da administração pública, de tributo ou de serviço público depende da apresentação de",
+          "público depende da apresentação de dados verdadeiros e atualizados do titular, vedado o uso de dados de terceiros. Art. 8º Os órgãos e entidades da administração pública divulgarão, em seus portais oficiais, o domínio utilizado para o recebimento de pagamentos de tributos, taxas, contribuições, emolumentos e multas e manterão canal eletrônico para o recebimento de denúncias de sítios eletrônicos falsos. Parágrafo único. A divulgação de que trata o caput será feita em local de destaque e em linguagem clara, inclusive nas comunicações de cobrança dirigidas ao cidadão. Art. 9º O descumprimento do disposto nesta Lei sujeita o infrator às sanções previstas no art. 56 da Lei nº 8.078, de 11 de",
+          "nº 8.078, de 11 de setembro de 1990, aplicadas pelos órgãos integrantes do Sistema Nacional de Defesa do Consumidor, no âmbito de suas competências, sem prejuízo das sanções de natureza civil e penal. § 1º A multa será fixada em montante não superior a 2% (dois por cento) do faturamento da pessoa jurídica de direito privado, do grupo ou do conglomerado no Brasil no seu último exercício, excluídos os tributos, limitada, no total, a R$ 50.000.000,00 (cinquenta milhões de reais) por infração. § 2º Na fixação da multa serão considerados a gravidade da infração, a vantagem auferida, a condição econômica do infrator, a reincidência e o número de consumidores atingidos. § 3º Na hipótese de",
+          "§ 3º Na hipótese de reincidência específica, poderá ser aplicada a sanção de suspensão temporária do fornecimento do serviço de publicidade. Art. 10. O fornecedor de publicidade digital responde pelos danos causados ao consumidor em razão do descumprimento do disposto nos arts. 3º a 6º, na forma do art. 14 da Lei nº 8.078, de 11 de setembro de 1990. Parágrafo único. A responsabilidade de que trata o caput é apurada independentemente de ordem judicial, nos termos da ressalva final do caput do art. 19 da Lei nº 12.965, de 23 de abril de 2014. Art. 11. O art. 171 do Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), passa a vigorar acrescido do seguinte § 2º-C: “Art. 171.",
+          "seguinte § 2º-C: “Art. 171. ................................................................................ ...................................................................................................... § 2º-C. A pena prevista no § 2º-A deste artigo aumenta-se de 1/3 (um terço) a 2/3 (dois terços) se a fraude é cometida mediante sítio eletrônico que reproduza, no todo ou em parte, nome, marca, identidade visual ou endereço de portal oficial de órgão ou entidade da administração pública, ainda que a divulgação ocorra por anúncio patrocinado. ...................................................................................................... (NR)” Art. 12. Esta Lei entra em vigor",
+          "Esta Lei entra em vigor após decorridos 180 (cento e oitenta) dias de sua publicação oficial."
+        ],
+        "id": "camara:2664205",
+        "pdf_sha256": "a60e8346b70ff982bfd58dc32a74ddb0006940c8e88a3c777cf8350ddced20c3",
+        "revision": "camara-operative-text-v1",
+        "sha256": "b2e7264014e87c05b1607f2a657201e7327df77dc9a433e4d8b52e5f39492fbb",
+        "url": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3214062",
+        "version": "e656351658b366"
+      },
+      "source_sha256": "c8b48a93de2378ce4ff0b930c27d16aa87b4e9c2a56d8b300ae7c5304fe43376",
+      "version": "e656351658b366"
+    },
+    {
+      "author": "gemini_carousel_author",
+      "caption_context": "O PL 6145/2026 altera o Estatuto do Desarmamento para assegurar a equiparação das condições de aquisição de armas de fogo particulares entre integrantes em atividade e profissionais da reserva, reformados ou aposentados da segurança pública e das Forças Armadas.",
+      "caption_evidence": [
+        "D1",
+        "D2"
+      ],
+      "cards": [
+        {
+          "body": "Policiais aposentados e militares da reserva possuem dúvidas frequentes sobre os critérios aplicáveis à compra de armas de uso pessoal.",
+          "evidence_ids": [
+            "D1",
+            "D2"
+          ],
+          "headline": "Quais são as regras para aquisição de armas particulares?",
+          "label": "Agentes inativos",
+          "role": "hook",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": ""
+          }
+        },
+        {
+          "body": "A legislação vigente regula o porte e a posse de armamentos, estabelecendo distinções normativas entre servidores em atividade e inativos.",
+          "evidence_ids": [
+            "D1"
+          ],
+          "headline": "O que diz a atual Lei do Estatuto do Desarmamento",
+          "label": "Cenário legal",
+          "role": "context",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": ""
+          }
+        },
+        {
+          "body": "Se aprovado, o PL 6145/2026 assegura aos aposentados e à reserva dos órgãos de segurança e Forças Armadas as mesmas condições da ativa.",
+          "evidence_ids": [
+            "D1",
+            "D2"
+          ],
+          "headline": "O que o projeto propõe para inativos e aposentados",
+          "label": "Equiparação proposta",
+          "role": "mechanism",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": ""
+          }
+        },
+        {
+          "body": "A medida alcança militares das Forças Armadas, policiais civis e militares, bombeiros, policiais legislativos e demais categorias previstas.",
+          "evidence_ids": [
+            "D2"
+          ],
+          "headline": "Quais categorias de agentes públicos são abrangidas",
+          "label": "Alcance normativo",
+          "role": "policy",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": ""
+          }
+        },
+        {
+          "body": "Os mesmos procedimentos e critérios técnicos exigidos na ativa passam a valer de forma idêntica para os integrantes já inativados.",
+          "evidence_ids": [
+            "D2"
+          ],
+          "headline": "Igualdade de direitos, limites e requisitos aplicáveis",
+          "label": "Efeitos práticos",
+          "role": "consequence",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": ""
+          }
+        },
+        {
+          "body": "O projeto não detalha prazos de transição administrativa nem os custos operacionais para a adaptação dos cadastros nos órgãos competentes.",
+          "evidence_ids": [
+            "D1",
+            "D2"
+          ],
+          "headline": "O que a proposta não especifica sobre trâmites",
+          "label": "Limites do texto",
+          "role": "limit",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": ""
+          }
+        },
+        {
+          "body": "O texto busca igualar as condições burocráticas e legais de aquisição entre servidores ativos e inativos da segurança pública e defesa.",
+          "evidence_ids": [
+            "D1",
+            "D2"
+          ],
+          "headline": "Equiparação de direitos na aquisição de armas particulares",
+          "label": "Síntese final",
+          "role": "closing",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": ""
+          }
+        }
+      ],
+      "counterpoint": {
+        "reason": "A proposição foca em equiparar regras administrativas de aquisição sem prever um debate de contrapontos econômicos ou sociais detalhado no texto legal.",
+        "status": "not_applicable"
+      },
+      "id": "camara:2662554",
+      "matrix": "explicacao_legislativa",
+      "matrix_reason": "Explica de forma didática o alcance de um projeto que altera a legislação sobre o porte e a aquisição de armas de fogo particulares por agentes públicos na reserva ou aposentados.",
+      "model": "gemini-3.5-flash-lite",
+      "operative_caption_contract": "carousel-contextual-caption-v2",
+      "publish_allowed": false,
+      "revision": "guided-carousel-v2",
+      "save_cta": "Salve para consultar as regras de equiparação para agentes inativos.",
+      "share_cta": "Compartilhe esta explicação sobre as normas de aquisição de armas particulares.",
+      "source_context": {
+        "excerpts": [
+          "Art. 1º Esta Lei altera a Lei nº 10.826, de 22 de dezembro de 2003, para assegurar a equiparação das condições de aquisição de armas de fogo de uso particular entre os integrantes em atividade e os integrantes da reserva remunerada, reformados ou aposentados dos órgãos e instituições de segurança pública e das Forças Armadas. Art.2º O art. 6º da Lei nº 10.826, de 22 de dezembro de 2003, passa a vigorar acrescido do seguinte § 8º: “Art. 6º ............................................................................... ........................................................................................... § 8º Aos militares das Forças Armadas transferidos para a reserva remunerada ou",
+          "para a reserva remunerada ou reformados, aos policiais aposentados dos órgãos de segurança pública previstos no art. 144 da Constituição Federal, aos militares dos Estados e do Distrito Federal transferidos para a reserva remunerada ou reformados e aos integrantes aposentados das polícias legislativas referidas no inciso VI do caput deste artigo são assegurados, relativamente às armas de fogo de propriedade particular, os mesmos direitos, limites, requisitos, procedimentos e condições aplicáveis aos integrantes em atividade da respectiva categoria.” (NR). Art.3º Esta Lei entra em vigor na data de sua publicação. 2"
+        ],
+        "id": "camara:2662554",
+        "pdf_sha256": "ca7a27cdbc92c24a3e21f22400610f4fbcb227238c1e46acf55fc03d687b5481",
+        "revision": "camara-operative-text-v1",
+        "sha256": "0078f9ec59bc2665df2c6336cfd5848763c9223511cba77b8a05d446c37730b7",
+        "url": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211120",
+        "version": "10a9055ed3ee71"
+      },
+      "source_sha256": "9d8294f22dce40390aff3ce74168658a5fa6261d21ba90f7f401e959f63e3c7d",
+      "version": "10a9055ed3ee71"
+    },
+    {
+      "author": "gemini_carousel_author",
+      "caption_context": "O PL 6251/2026 altera a CLT para dispor sobre a licença para acompanhamento e assistência de filho ou dependente em tratamento de saúde. A proposta fixa limites de dias remunerados e não remunerados, regulamenta atestados e veda práticas discriminatórias.",
+      "caption_evidence": [
+        "D1",
+        "D3",
+        "D5",
+        "D6",
+        "D9"
+      ],
+      "cards": [
+        {
+          "body": "Acompanhar dependentes em consultas ou tratamentos médicos gera dúvidas frequentes sobre o abono de faltas e a validade de atestados.",
+          "evidence_ids": [
+            "D1",
+            "D2",
+            "D3"
+          ],
+          "headline": "E se você precisar faltar ao trabalho para cuidar de um filho?",
+          "label": "Cuidado familiar",
+          "role": "hook",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": ""
+          }
+        },
+        {
+          "body": "Muitas empresas seguem regras restritas ou exigem compensações de jornada porque a CLT não padroniza de forma ampla a licença para acompanhamento.",
+          "evidence_ids": [
+            "D1",
+            "D2"
+          ],
+          "headline": "Como funciona hoje a ausência justificada por assistência",
+          "label": "Rotina trabalhista",
+          "role": "context",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": ""
+          }
+        },
+        {
+          "body": "Se aprovado, o PL 6251/2026 assegura ao empregado o direito à licença remunerada de até quinze dias por ano para assistência a dependentes.",
+          "evidence_ids": [
+            "D1",
+            "D3"
+          ],
+          "headline": "O que o projeto propõe para abonar dias de ausência",
+          "label": "Mudança na CLT",
+          "role": "mechanism",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": ""
+          }
+        },
+        {
+          "body": "O limite pode chegar a trinta dias de trabalho anuais quando o empregado prestar assistência exclusiva ou a dependente com deficiência.",
+          "evidence_ids": [
+            "D3"
+          ],
+          "headline": "Condições especiais para casos de maior necessidade",
+          "label": "Prazos ampliados",
+          "role": "policy",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": ""
+          }
+        },
+        {
+          "body": "Atestados emitidos por profissionais habilitados passam a ter validade legal para justificar a ausência, sem obrigatoriedade de expor o CID.",
+          "evidence_ids": [
+            "D6",
+            "D7"
+          ],
+          "headline": "Requisitos para aceitação do documento de saúde",
+          "label": "Validade de atestados",
+          "role": "consequence",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": ""
+          }
+        },
+        {
+          "body": "Após o término da licença remunerada, o texto prevê licença adicional não remunerada de até trinta dias, configurando suspensão contratual.",
+          "evidence_ids": [
+            "D5"
+          ],
+          "headline": "O que acontece quando o limite de dias se esgota",
+          "label": "Limites da regra",
+          "role": "limit",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": ""
+          }
+        },
+        {
+          "body": "A proposta regulamenta o afastamento na CLT, garantindo validade a atestados de acompanhamento e proteções contra discriminação laboral.",
+          "evidence_ids": [
+            "D1",
+            "D8",
+            "D9"
+          ],
+          "headline": "Segurança jurídica para trabalhadores que cuidam de familiares",
+          "label": "Síntese prática",
+          "role": "closing",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": ""
+          }
+        }
+      ],
+      "counterpoint": {
+        "reason": "O projeto foca em estabelecer regras protetivas de assistência familiar na CLT, sem que o texto apresente um contraponto econômico contraposto por setores empresariais na ementa.",
+        "status": "not_applicable"
+      },
+      "id": "camara:2664810",
+      "matrix": "cotidiano_politica",
+      "matrix_reason": "Conecta uma situação cotidiana de cuidado familiar à proposta legislativa de alteração na CLT sobre licenças para assistência a dependentes.",
+      "model": "gemini-3.5-flash-lite",
+      "operative_caption_contract": "carousel-contextual-caption-v2",
+      "publish_allowed": false,
+      "revision": "guided-carousel-v2",
+      "save_cta": "Salve para conferir os direitos de licença para acompanhamento familiar.",
+      "share_cta": "Compartilhe com colegas de trabalho que equilibram emprego e cuidados de saúde.",
+      "source_context": {
+        "excerpts": [
+          "Art. 1º Esta Lei altera a Consolidação das Leis do Trabalho, aprovada pelo Decreto-Lei nº 5.452, de 1º de maio de 1943, para assegurar ao empregado o direito à licença para acompanhamento e assistência de filho ou dependente em tratamento de saúde, mediante comprovação da necessidade de cuidado, e dispor sobre a validade do atestado de acompanhamento para fins trabalhistas. Art. 2º A Consolidação das Leis do Trabalho, aprovada pelo Decreto-Lei nº 5.452, de 1º de maio de 1943, passa a vigorar com as seguintes alterações: “Art. 473. ........................................................................ ..........................................................................................",
+          "alterações: “Art. 473. ........................................................................ .......................................................................................... XI – para acompanhar ou prestar assistência a filho ou dependente em tratamento de saúde, nos termos dos arts. 473-A a 473-E desta Consolidação; ................................................................................” (NR) CÂMARA DOS DEPUTADOS “Art. 473-A. O empregado poderá ausentar-se do trabalho, sem prejuízo do salário e dos demais direitos trabalhistas, para prestar assistência a: I – filho, enteado ou pessoa sob sua guarda judicial ou tutela, menor de dezoito anos; II – filho ou dependente",
+          "II – filho ou dependente maior de dezoito anos com deficiência ou doença que comprometa sua autonomia para os cuidados necessários, comprovada a necessidade de acompanhamento e respeitada sua vontade, quando puder manifestá-la. § 1º A licença abrangerá o tempo necessário para consultas, exames, procedimentos terapêuticos, internação, recuperação domiciliar ou outros cuidados prescritos, inclusive o deslocamento indispensável, dentro do limite de quinze dias de trabalho a cada período de doze meses, contado da primeira ausência. § 2º O limite previsto no § 1º será de trinta dias de trabalho, no mesmo período, quando o empregado: I – exercer sozinho, de fato ou de direito, a responsabilidade",
+          "ou de direito, a responsabilidade pelos cuidados do dependente, sem outro responsável disponível para compartilhá-los, admitida a comprovação da guarda fática exclusiva mediante autodeclaração ou prova documental simples; ou II – prestar assistência a dependente com deficiência, doença grave ou crônica, quando comprovada a necessidade de acompanhamento intensivo ou recorrente. § 3º As ausências poderão ser usufruídas de forma consecutiva, intercalada ou fracionada em horas, computadas em relação à jornada contratual do empregado, sem desconto de períodos de descanso que não integrem sua jornada. § 4º Os responsáveis poderão revezar-se no cuidado, vedado o afastamento simultâneo em relação ao",
+          "afastamento simultâneo em relação ao mesmo dependente e período, salvo necessidade de assistência por mais de uma pessoa expressamente atestada. § 5º Esgotado o limite de licença remunerada, será assegurada, a pedido do empregado, licença adicional não remunerada de até trinta dias CÂMARA DOS DEPUTADOS de trabalho no mesmo período de doze meses, mediante comprovação da necessidade de assistência, período que configurará suspensão do contrato de trabalho, sem cômputo para férias, décimo terceiro salário e Fundo de Garantia do Tempo de Serviço (FGTS), garantido o retorno à função anteriormente ocupada ou equivalente, sem prejuízo de condições mais favoráveis. Art. 473-B. O atestado emitido",
+          "Art. 473-B. O atestado emitido pelo profissional de saúde legalmente habilitado, no âmbito de suas atribuições, em relação ao dependente produzirá efeitos de comprovação da ausência do empregado, para os fins do art. 473-A desta Consolidação, quando indicar: I – a identificação do dependente e do responsável que prestará os cuidados; II – a necessidade de acompanhamento ou assistência e o respectivo período, ainda que o cuidado ocorra no domicílio; III – a identificação, o registro profissional e a assinatura do emitente. § 1º O documento poderá ser emitido em meio físico ou eletrônico, observadas as normas profissionais aplicáveis, e poderá ser complementado por atestado de acompanhamento",
+          "complementado por atestado de acompanhamento que faça referência ao documento original. § 2º Para consultas, exames e procedimentos sem necessidade de repouso posterior, será suficiente a declaração de comparecimento que identifique o acompanhante, o dependente e o período de atendimento, sem prejuízo da comprovação do deslocamento necessário, quando solicitada justificadamente. § 3º A indicação do diagnóstico ou do código da Classificação Internacional de Doenças não será exigida como condição para o exercício do direito, ressalvadas as hipóteses de divulgação legalmente autorizadas, preservado o sigilo das informações de saúde. § 4º O empregador poderá exigir comprovação do vínculo de",
+          "exigir comprovação do vínculo de responsabilidade e verificar a autenticidade do documento, vedadas CÂMARA DOS DEPUTADOS exigências desproporcionais ou acesso indevido ao prontuário do dependente. § 5º O empregado comunicará a ausência assim que possível e apresentará a documentação no prazo de até dois dias úteis após o atendimento ou a alta, salvo motivo de força maior. Art. 473-C. A licença remunerada de que trata o art. 473-A desta Consolidação constitui hipótese de interrupção do contrato de trabalho e não poderá implicar desconto salarial, redução de férias, exigência de compensação de jornada ou aplicação de sanção disciplinar em razão da ausência regularmente comprovada. § 1º É",
+          "regularmente comprovada. § 1º É vedada a discriminação na admissão, promoção, remuneração ou manutenção da relação de emprego em razão da responsabilidade familiar ou do exercício regular do direito previsto no art. 473-A desta Consolidação, aplicando-se, quando cabíveis, as disposições da Lei nº 9.029, de 13 de abril de 1995. § 2º O disposto neste artigo não impede a apuração de fraude comprovada nem a adoção de medidas trabalhistas fundadas em motivo lícito e independente do exercício do direito. Art. 473-D. O empregado e o empregador poderão ajustar, por acordo, alternativas de flexibilização da jornada ou do local de trabalho, quando compatíveis com a efetiva prestação dos cuidados,",
+          "a efetiva prestação dos cuidados, vedada a imposição dessas alternativas como condição para a fruição da licença remunerada. Art. 473-E. O disposto nos arts. 473-A a 473-D desta Consolidação aplica-se aos empregados domésticos, observadas as peculiaridades da Lei Complementar nº 150, de 1º de junho de 2015, e não afasta direitos mais favoráveis previstos em lei, contrato de trabalho, acordo ou convenção coletiva.” CÂMARA DOS DEPUTADOS Art. 3º Esta Lei entra em vigor após decorridos noventa dias de sua publicação oficial."
+        ],
+        "id": "camara:2664810",
+        "pdf_sha256": "1b6c6b1cc585d4bea3c1b5f6a72e8fc9aca6bf1065a27eb26420d99539ee9a2d",
+        "revision": "camara-operative-text-v1",
+        "sha256": "f9e4fd36e8968fd9cd72880547ef404af67aac73bca314226f66150db7fdb58b",
+        "url": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3215104",
+        "version": "a6ab30d9f4c38a"
+      },
+      "source_sha256": "1386f36c3a800e62405ea9d85c7acaf27856f29f18c02e3cbe4a7a4155d2b727",
+      "version": "a6ab30d9f4c38a"
+    },
+    {
+      "author": "gemini_carousel_author",
+      "caption_context": "O PL 6252/2026 altera a Lei Maria da Penha para disciplinar a identificação e a interrupção do rastreamento indevido de mulheres e dependentes. A proposição autoriza inspeções técnicas e determina bloqueios rápidos de localização por fornecedores.",
+      "caption_evidence": [
+        "D1",
+        "D3",
+        "D4",
+        "D5"
+      ],
+      "cards": [
+        {
+          "body": "Em contextos de violência doméstica, o rastreamento indevido de localização por dispositivos conectados coloca vítimas em grave risco constante.",
+          "evidence_ids": [
+            "D1"
+          ],
+          "headline": "E se o celular ou o carro revelassem todos os seus passos?",
+          "label": "Violência digital",
+          "role": "hook",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": ""
+          }
+        },
+        {
+          "body": "A legislação atual protege vítimas de agressões, mas necessita de mecanismos específicos para identificar e cessar o rastreamento tecnológico.",
+          "evidence_ids": [
+            "D1"
+          ],
+          "headline": "Como a Lei Maria da Penha lida com o monitoramento",
+          "label": "Medida protetiva",
+          "role": "context",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": ""
+          }
+        },
+        {
+          "body": "Se aprovado, o PL 6252/2026 permite ao juiz determinar inspeção técnica gratuita em veículos e suspender o acesso do agressor a localizações.",
+          "evidence_ids": [
+            "D1"
+          ],
+          "headline": "O que o projeto propõe para interromper o rastreamento",
+          "label": "Ação judicial",
+          "role": "mechanism",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": ""
+          }
+        },
+        {
+          "body": "A proposta obriga fornecedores a bloquear o acesso à localização em até duas horas após o recebimento da ordem judicial.",
+          "evidence_ids": [
+            "D3",
+            "D4"
+          ],
+          "headline": "Deveres imediatos para fornecedores de serviços e tecnologia",
+          "label": "Prazos para empresas",
+          "role": "policy",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": ""
+          }
+        },
+        {
+          "body": "Comunicações processuais para o agressor omitirão o endereço da ofendida, que receberá avisos por canal seguro inacessível a ele.",
+          "evidence_ids": [
+            "D3",
+            "D5"
+          ],
+          "headline": "Preservação de dados e canais seguros de comunicação",
+          "label": "Segurança da vítima",
+          "role": "consequence",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": ""
+          }
+        },
+        {
+          "body": "O texto legal não especifica quais órgãos públicos realizarão de forma subsidiária todas as inspeções técnicas em veículos e equipamentos.",
+          "evidence_ids": [
+            "D1",
+            "D2"
+          ],
+          "headline": "O que a ementa não detalha sobre as perícias técnicas",
+          "label": "Limites operacionais",
+          "role": "limit",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": ""
+          }
+        },
+        {
+          "body": "A medida aprimora a Lei Maria da Penha ao focar na interrupção rápida de ferramentas digitais de monitoramento e perseguição.",
+          "evidence_ids": [
+            "D1",
+            "D3",
+            "D4"
+          ],
+          "headline": "Proteção tecnológica rigorosa em casos de violência doméstica",
+          "label": "Síntese concreta",
+          "role": "closing",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": ""
+          }
+        }
+      ],
+      "counterpoint": {
+        "reason": "O projeto estabelece diretrizes de proteção e interrupção de crimes virtuais domésticos sem abordar contrapontos econômicos que exijam contraposição na análise.",
+        "status": "not_applicable"
+      },
+      "id": "camara:2664812",
+      "matrix": "cotidiano_politica",
+      "matrix_reason": "Relata a situação de violência doméstica envolvendo monitoramento digital indevido e explica a resposta judicial prevista no projeto.",
+      "model": "gemini-3.5-flash-lite",
+      "operative_caption_contract": "carousel-contextual-caption-v2",
+      "publish_allowed": false,
+      "revision": "guided-carousel-v2",
+      "save_cta": "Salve para conhecer as novas medidas contra o rastreamento digital de vítimas.",
+      "share_cta": "Compartilhe esta informação sobre segurança e proteção na Lei Maria da Penha.",
+      "source_context": {
+        "excerpts": [
+          "Art. 1º A Lei nº 11.340, de 7 de agosto de 2006, passa a vigorar acrescida do seguinte art. 23-A: “Art. 23-A. Havendo indícios de monitoramento indevido pelo agressor da localização da ofendida ou de seus dependentes, o juiz poderá, na forma do art. 19, determinar, isolada ou cumulativamente: I – a inspeção técnica gratuita de veículo ou de equipamento de uso legítimo da ofendida, com seu consentimento, para identificar e interromper o rastreamento, resguardadas a sua segurança e a cadeia de custódia; II – a suspensão, pelo fornecedor responsável, do acesso do agressor à localização atual e ao histórico de deslocamentos disponíveis em serviço de rastreamento, veículo conectado, dispositivo",
+          "de rastreamento, veículo conectado, dispositivo pessoal ou conta compartilhada individualizados na decisão. § 1º A concessão da medida independe da indicação prévia, pela ofendida, dos dados técnicos do dispositivo, da conta ou do fornecedor, bastando a narrativa dos fatos e os elementos de identificação de que disponha. § 2º A inspeção técnica restringir-se-á ao estritamente necessário para a detecção e a cessação do rastreamento, devendo o responsável CÂMARA DOS DEPUTADOS documentar o resultado, as providências adotadas e eventual risco residual, preservados o sigilo das comunicações e os demais dados pessoais da ofendida. § 3º A titularidade da conta ou a propriedade exclusiva ou comum do",
+          "propriedade exclusiva ou comum do bem pelo agressor não obsta a suspensão do acesso, devendo a decisão judicial delimitar o bloqueio de modo a preservar o uso legítimo do bem pela ofendida e suas funções de emergência. § 4º Recebida a ordem, o fornecedor deverá, no prazo máximo de duas horas: I – efetivar o bloqueio e impedir sua reativação, inclusive por recuperação de senha, enquanto vigente a medida; II – preservar os registros de localização já existentes, vedada a coleta de novos dados para esse fim; e III – comunicar ao juízo o cumprimento da ordem ou, na hipótese de impossibilidade técnica, sua justificativa, os acessos remanescentes e as medidas alternativas disponíveis. § 5º As",
+          "alternativas disponíveis. § 5º As comunicações processuais dirigidas ao agressor omitirão o endereço, os deslocamentos e os meios de contato da ofendida, a qual será cientificada do cumprimento das medidas e de eventuais riscos remanescentes por canal seguro por ela indicado, inacessível ao agressor.” Art. 2º O fornecedor que ofereça no Brasil serviço que permita a um usuário consultar a localização de outro, de veículo ou de dispositivo apto a revelar os deslocamentos de terceiro manterá canal eletrônico permanente e gratuito para recebimento autenticado das ordens previstas nesta Lei, com registro e confirmação automática da data e da hora de recebimento. Art. 3º Esta Lei entra em vigor",
+          "Esta Lei entra em vigor após decorridos noventa dias de sua publicação oficial."
+        ],
+        "id": "camara:2664812",
+        "pdf_sha256": "a0058373976fc0ead6b5d1c4f24a5ff7155c7dd31b18dc3c2d37d061bb441d62",
+        "revision": "camara-operative-text-v1",
+        "sha256": "4939e01f35b120d8bbea47fd0d6c08a175da4c8cb216adb392910ccb89415b5c",
+        "url": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3215112",
+        "version": "8f1a5ecf796bd3"
+      },
+      "source_sha256": "29a78be2c35e2542e4f499b131e95e80b0a298534e17a9337aab410350c339c7",
+      "version": "8f1a5ecf796bd3"
     }
   ],
   "revision": "guided-carousel-v2"
