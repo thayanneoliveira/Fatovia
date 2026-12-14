@@ -3318,6 +3318,278 @@
       },
       "run_id": "49106858347",
       "status": "failed"
+    },
+    {
+      "day": "2026-12-14",
+      "documents": [
+        {
+          "id": "camara:2664205",
+          "observation": null,
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2664205",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664205",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-10",
+          "summary": "Dispõe sobre a verificação de anúncios patrocinados de serviços de órgãos públicos e sobre a remoção de páginas eletrônicas que imitem portais oficiais de pagamento de tributos e taxas, e altera o art. 171 do Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), para aumentar a pena da fraude eletrônica cometida mediante imitação de portal oficial.",
+          "title": "PL 6238/2026",
+          "version": "e656351658b366"
+        },
+        {
+          "id": "camara:2662554",
+          "observation": null,
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2662554",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662554",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-07",
+          "summary": "Altera a Lei nº 10.826, de 22 de dezembro de 2003, para assegurar a equiparação das condições de aquisição de armas de fogo de uso particular entre os integrantes em atividade e os integrantes da reserva remunerada, reformados ou aposentados dos órgãos e instituições de segurança pública e das Forças Armadas.",
+          "title": "PL 6145/2026",
+          "version": "10a9055ed3ee71"
+        },
+        {
+          "id": "camara:2664810",
+          "observation": null,
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2664810",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664810",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-11",
+          "summary": "Altera a Consolidação das Leis do Trabalho, aprovada pelo Decreto-Lei nº 5.452, de 1º de maio de 1943, para dispor sobre a licença para acompanhamento e assistência de filho ou dependente em tratamento de saúde e assegurar a validade do atestado de acompanhamento para fins trabalhistas.",
+          "title": "PL 6251/2026",
+          "version": "a6ab30d9f4c38a"
+        },
+        {
+          "id": "camara:2664812",
+          "observation": null,
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2664812",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664812",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-11",
+          "summary": "Altera a Lei nº 11.340, de 7 de agosto de 2006, para disciplinar a identificação e a interrupção do rastreamento da ofendida ou de seus dependentes em situação de violência doméstica e familiar.",
+          "title": "PL 6252/2026",
+          "version": "8f1a5ecf796bd3"
+        }
+      ],
+      "items": [
+        {
+          "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+          "caption": "O que está previsto nesta proposta?\n\nPL 6238/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-12-10. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2664205\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664205\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2664205/e656351658b366/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
+          "cards": [
+            "docs/media/camara-2664205/e656351658b366/premium-editorial-v1/01.jpg",
+            "docs/media/camara-2664205/e656351658b366/premium-editorial-v1/02.jpg",
+            "docs/media/camara-2664205/e656351658b366/premium-editorial-v1/03.jpg",
+            "docs/media/camara-2664205/e656351658b366/premium-editorial-v1/04.jpg",
+            "docs/media/camara-2664205/e656351658b366/premium-editorial-v1/05.jpg",
+            "docs/media/camara-2664205/e656351658b366/premium-editorial-v1/06.jpg",
+            "docs/media/camara-2664205/e656351658b366/premium-editorial-v1/07.jpg"
+          ],
+          "discovery_source_count": 0,
+          "editorial_score": 61,
+          "evidence": {
+            "checked_at": "2026-12-12T23:58:25.635461-03:00",
+            "claims": [
+              {
+                "basis": "identificacao_da_proposicao",
+                "field": "title"
+              },
+              {
+                "basis": "ementa_oficial_atribuida",
+                "field": "summary"
+              },
+              {
+                "basis": "registro_de_tramitacao",
+                "field": "stage"
+              }
+            ],
+            "content_sha256": "bf22190a5b4bec9cee1068c48c17e0212469a700b17ffe4d8cd328a538004181",
+            "kind": "official_document_attribution",
+            "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
+            "record_date": "2026-12-10",
+            "schema": 1,
+            "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664205"
+          },
+          "explore_signal_count": 0,
+          "id": "camara:2664205",
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2664205",
+          "source_name": "Câmara dos Deputados",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664205",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-10",
+          "status": "ready",
+          "summary": "Dispõe sobre a verificação de anúncios patrocinados de serviços de órgãos públicos e sobre a remoção de páginas eletrônicas que imitem portais oficiais de pagamento de tributos e taxas, e altera o art. 171 do Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), para aumentar a pena da fraude eletrônica cometida mediante imitação de portal oficial.",
+          "summary_hash": "c9e7364c7b63a5",
+          "template_revision": "premium-editorial-v1",
+          "title": "PL 6238/2026",
+          "topics": [
+            "economia"
+          ],
+          "version": "e656351658b366"
+        },
+        {
+          "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+          "caption": "O que está previsto nesta proposta?\n\nPL 6145/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-12-07. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2662554\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662554\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2662554/10a9055ed3ee71/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
+          "cards": [
+            "docs/media/camara-2662554/10a9055ed3ee71/premium-editorial-v1/01.jpg",
+            "docs/media/camara-2662554/10a9055ed3ee71/premium-editorial-v1/02.jpg",
+            "docs/media/camara-2662554/10a9055ed3ee71/premium-editorial-v1/03.jpg",
+            "docs/media/camara-2662554/10a9055ed3ee71/premium-editorial-v1/04.jpg",
+            "docs/media/camara-2662554/10a9055ed3ee71/premium-editorial-v1/05.jpg",
+            "docs/media/camara-2662554/10a9055ed3ee71/premium-editorial-v1/06.jpg",
+            "docs/media/camara-2662554/10a9055ed3ee71/premium-editorial-v1/07.jpg"
+          ],
+          "discovery_source_count": 0,
+          "editorial_score": 63,
+          "evidence": {
+            "checked_at": "2026-12-08T02:41:29.712752-03:00",
+            "claims": [
+              {
+                "basis": "identificacao_da_proposicao",
+                "field": "title"
+              },
+              {
+                "basis": "ementa_oficial_atribuida",
+                "field": "summary"
+              },
+              {
+                "basis": "registro_de_tramitacao",
+                "field": "stage"
+              }
+            ],
+            "content_sha256": "54d86124adf56dec404f258a9a3292416eaf5a38cb52e40990c99927b8dbf552",
+            "kind": "official_document_attribution",
+            "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
+            "record_date": "2026-12-07",
+            "schema": 1,
+            "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662554"
+          },
+          "explore_signal_count": 0,
+          "id": "camara:2662554",
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2662554",
+          "source_name": "Câmara dos Deputados",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662554",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-07",
+          "status": "ready",
+          "summary": "Altera a Lei nº 10.826, de 22 de dezembro de 2003, para assegurar a equiparação das condições de aquisição de armas de fogo de uso particular entre os integrantes em atividade e os integrantes da reserva remunerada, reformados ou aposentados dos órgãos e instituições de segurança pública e das Forças Armadas.",
+          "summary_hash": "e0fce02ea54de1",
+          "template_revision": "premium-editorial-v1",
+          "title": "PL 6145/2026",
+          "topics": [
+            "seguranca"
+          ],
+          "version": "10a9055ed3ee71"
+        },
+        {
+          "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+          "caption": "O que está previsto nesta proposta?\n\nPL 6251/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-12-11. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2664810\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664810\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2664810/a6ab30d9f4c38a/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
+          "cards": [
+            "docs/media/camara-2664810/a6ab30d9f4c38a/premium-editorial-v1/01.jpg",
+            "docs/media/camara-2664810/a6ab30d9f4c38a/premium-editorial-v1/02.jpg",
+            "docs/media/camara-2664810/a6ab30d9f4c38a/premium-editorial-v1/03.jpg",
+            "docs/media/camara-2664810/a6ab30d9f4c38a/premium-editorial-v1/04.jpg",
+            "docs/media/camara-2664810/a6ab30d9f4c38a/premium-editorial-v1/05.jpg",
+            "docs/media/camara-2664810/a6ab30d9f4c38a/premium-editorial-v1/06.jpg",
+            "docs/media/camara-2664810/a6ab30d9f4c38a/premium-editorial-v1/07.jpg"
+          ],
+          "discovery_source_count": 0,
+          "editorial_score": 63,
+          "evidence": {
+            "checked_at": "2026-12-12T23:58:25.635461-03:00",
+            "claims": [
+              {
+                "basis": "identificacao_da_proposicao",
+                "field": "title"
+              },
+              {
+                "basis": "ementa_oficial_atribuida",
+                "field": "summary"
+              },
+              {
+                "basis": "registro_de_tramitacao",
+                "field": "stage"
+              }
+            ],
+            "content_sha256": "e9e736ae5f9d22fcc8b5eafdcbd483305adeb2d9aa45718fec6339747f67a80f",
+            "kind": "official_document_attribution",
+            "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
+            "record_date": "2026-12-11",
+            "schema": 1,
+            "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664810"
+          },
+          "explore_signal_count": 0,
+          "id": "camara:2664810",
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2664810",
+          "source_name": "Câmara dos Deputados",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664810",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-11",
+          "status": "ready",
+          "summary": "Altera a Consolidação das Leis do Trabalho, aprovada pelo Decreto-Lei nº 5.452, de 1º de maio de 1943, para dispor sobre a licença para acompanhamento e assistência de filho ou dependente em tratamento de saúde e assegurar a validade do atestado de acompanhamento para fins trabalhistas.",
+          "summary_hash": "8bdb89d2a95cce",
+          "template_revision": "premium-editorial-v1",
+          "title": "PL 6251/2026",
+          "topics": [
+            "saude"
+          ],
+          "version": "a6ab30d9f4c38a"
+        },
+        {
+          "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+          "caption": "O que está previsto nesta proposta?\n\nPL 6252/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-12-11. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2664812\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664812\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2664812/8f1a5ecf796bd3/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
+          "cards": [
+            "docs/media/camara-2664812/8f1a5ecf796bd3/premium-editorial-v1/01.jpg",
+            "docs/media/camara-2664812/8f1a5ecf796bd3/premium-editorial-v1/02.jpg",
+            "docs/media/camara-2664812/8f1a5ecf796bd3/premium-editorial-v1/03.jpg",
+            "docs/media/camara-2664812/8f1a5ecf796bd3/premium-editorial-v1/04.jpg",
+            "docs/media/camara-2664812/8f1a5ecf796bd3/premium-editorial-v1/05.jpg",
+            "docs/media/camara-2664812/8f1a5ecf796bd3/premium-editorial-v1/06.jpg",
+            "docs/media/camara-2664812/8f1a5ecf796bd3/premium-editorial-v1/07.jpg"
+          ],
+          "discovery_source_count": 0,
+          "editorial_score": 61,
+          "evidence": {
+            "checked_at": "2026-12-12T23:58:25.635461-03:00",
+            "claims": [
+              {
+                "basis": "identificacao_da_proposicao",
+                "field": "title"
+              },
+              {
+                "basis": "ementa_oficial_atribuida",
+                "field": "summary"
+              },
+              {
+                "basis": "registro_de_tramitacao",
+                "field": "stage"
+              }
+            ],
+            "content_sha256": "bd89d946d953fc43a9e509975f45c57c9a492bfdb9b53f7a67fbe3a5394b9433",
+            "kind": "official_document_attribution",
+            "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
+            "record_date": "2026-12-11",
+            "schema": 1,
+            "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664812"
+          },
+          "explore_signal_count": 0,
+          "id": "camara:2664812",
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2664812",
+          "source_name": "Câmara dos Deputados",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664812",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-11",
+          "status": "ready",
+          "summary": "Altera a Lei nº 11.340, de 7 de agosto de 2006, para disciplinar a identificação e a interrupção do rastreamento da ofendida ou de seus dependentes em situação de violência doméstica e familiar.",
+          "summary_hash": "e1330d58d514ae",
+          "template_revision": "premium-editorial-v1",
+          "title": "PL 6252/2026",
+          "topics": [
+            "seguranca"
+          ],
+          "version": "8f1a5ecf796bd3"
+        }
+      ],
+      "max_calls": 1,
+      "model": "gemini-3.5-flash-lite",
+      "publish_allowed": false,
+      "run_id": "49249619028",
+      "status": "reserved"
     }
   ]
 }
