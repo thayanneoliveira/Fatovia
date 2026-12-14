@@ -62,10 +62,11 @@ def references(evidence):
     return []
 
 
-def validate_context_references(context, ids, catalog, *, metadata=""):
+def validate_context_references(context, ids, catalog, *, metadata="", operative_ids=None):
     if (not isinstance(ids,list) or not 1<=len(ids)<=6 or
             any(not isinstance(k,str) or k not in catalog for k in ids)
-            or len(set(ids))!=len(ids) or not any(k.startswith("D") for k in ids)):
+            or len(set(ids))!=len(ids) or not any(
+                k.startswith("D") if operative_ids is None else k in operative_ids for k in ids)):
         raise ValueError("caption context needs verified operative evidence IDs")
     excerpts=[catalog[k] for k in ids]
     if numerals(context)-numerals(" ".join([metadata,*excerpts])):

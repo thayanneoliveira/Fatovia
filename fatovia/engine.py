@@ -73,6 +73,9 @@ def from_camara(record, stage):
 
 
 def validate_candidate(item):
+    from . import cnj_carousel_pilot as cnj
+    if cnj.is_cnj(item):
+        return [] if cnj.valid(item) else ["Dossiê CNJ ou identidade documental inválida"]
     if str(item.get("id","")).startswith("civic:"):
         from .civic import valid
         return [] if valid(item) else ["Indicador oficial inválido"]

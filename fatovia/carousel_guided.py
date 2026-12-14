@@ -26,9 +26,17 @@ def read(path,key):
 def enabled(policy):
     return policy.get("autonomy_contract",{}).get("carousel_narrative",{}).get("status")=="enabled_after_ci"
 def source(item):
+    from . import cnj_carousel_pilot as cnj
     d={k:item.get(k) for k in ("id","version","title","summary","stage","stage_date","source_url","public_url","observation")}
+    if cnj.is_cnj(item):
+        d.update(topic_id=item.get("topic_id"),dossier_sha256=cnj.DOSSIER,claims_sha256=cnj.CLAIMS)
     return d
 def catalog(item, source_context=None):
+    from . import cnj_carousel_pilot as cnj
+    if cnj.is_cnj(item):
+        if source_context is not None:
+            raise ValueError("CNJ must use its documentary dossier")
+        return cnj.catalog(item)
     d={k:{"excerpt":v,"url":item["source_url"]} for k,v in source_spans(item).items()}
     if str(item["id"]).startswith("civic:"):
         from .civic import cards,METHODS,key
@@ -50,6 +58,18 @@ def _guard_annual_need(text):
 
 def _caption_refs(item,draft,context,evidence,annual_need):
     contract=draft.get("operative_caption_contract")
+    from . import cnj_carousel_pilot as cnj
+    if cnj.is_cnj(item):
+        if contract!=cnj.CAPTION_CONTRACT or context is not None:
+            raise ValueError("CNJ caption dossier binding required")
+        from .reel_social_caption import validate_context_references
+        ids=validate_context_references(draft["caption_context"],draft.get("caption_evidence"),
+                 {k:v["excerpt"] for k,v in evidence.items()},metadata=item["title"],
+                 operative_ids={"C1","C2","C3"})
+        if not ids:
+            raise ValueError("CNJ caption evidence missing")
+        reject_unbound_attribution(draft["caption_context"],[evidence[k]["excerpt"] for k in ids])
+        return ids
     if contract is None:
         return None   # Historical draft bytes, matrices, and independent reviews remain exact.
     if contract not in (LEGACY_CAPTION_CONTRACT,OPERATIVE_CAPTION_CONTRACT) or context is None or not item["id"].startswith("camara:"):
@@ -161,7 +181,10 @@ def select(item,now,drafts=None,reviews=None):
 def caption(item,d):
     civic=item["id"].startswith("civic:")
     context="Fonte oficial: "+item["public_url"]+"\nAPI: "+item["source_url"]
-    if civic:
+    from . import cnj_carousel_pilot as cnj
+    if cnj.is_cnj(item):
+        context=item["title"]+" | "+cnj.NORM+"\nResolução CNJ 215/2015 | "+cnj.CONSOLIDATED+"\nPainel CNJ | "+cnj.PANEL
+    elif civic:
         from .civic import METHODS,key
         context+="\nMetodologia: "+METHODS[key(item)]
     else:
@@ -174,7 +197,7 @@ def matrix(item,d):
     result={"policy":REVISION,"document_id":item["id"],"version":item["version"],"draft_sha256":sha(d),"entries":[{"location":"card_%02d"%i,"text":c["headline"]+" | "+c["body"],"visual":c["visual"],"evidence":[evidence[k] for k in c["evidence_ids"]]} for i,c in enumerate(d["cards"],1)],"caption":caption(item,d),"limitation":"Literal source binding is not entailment; independent semantic review required."}
     if d.get("operative_caption_contract")==LEGACY_CAPTION_CONTRACT:
         result["caption_evidence"]=[{"quote":row["quote"],"evidence":[evidence[k] for k in row["evidence_ids"]]} for row in d["caption_evidence"]]
-    elif d.get("operative_caption_contract")==OPERATIVE_CAPTION_CONTRACT:
+    elif d.get("operative_caption_contract") in (OPERATIVE_CAPTION_CONTRACT,"cnj-pilot-context-v1"):
         result["caption_evidence"]=[evidence[key] for key in d["caption_evidence"]]
     return result
 

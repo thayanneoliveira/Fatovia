@@ -27,3 +27,13 @@ confirmado consome a janela. Legado, horários e limites não são alterados.
 
 Ensaio exclusivamente local:
 `python -m unittest discover -s tests -p test_carousel_publish_window.py -v`.
+
+O adaptador experimental aceita apenas a Resolução CNJ 681/2026 com o
+dossiê e conjunto de afirmações congelados do piloto. O carrossel usa o
+renderizador guiado, os pareceres semântico e visual, o relatório documental
+e as mesmas cotas e conciliação de produção. A política existente ainda
+precisa listar o ID exato `cnj:res-681-2026` em `carousel_ids` após
+aprovação; esta branch não faz isso. A resposta ao portal e aos atos
+oficiais é checada diretamente; erro HTTP, alteração no texto crítico ou
+identidade divergente bloqueiam o envio. Não usar cópia em cache como prova
+de disponibilidade ao vivo nem usar o catálogo de evidências como parecer.

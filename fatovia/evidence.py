@@ -8,6 +8,9 @@ from urllib.parse import urlparse
 
 def projection(item):
     result={k:item.get(k) for k in ("id","version","title","summary","stage","stage_date","source_url","public_url","caption","cards")}
+    from . import cnj_carousel_pilot as cnj
+    if cnj.is_cnj(item):
+        result.update({k:item.get(k) for k in ("topic_id","source_name","publication_mode","pilot_evidence")})
     if str(item.get("id","")).startswith("civic:"):result["observation"]=item.get("observation")
     if item.get("guided_carousel") is not None:
         result.update(guided_carousel=item["guided_carousel"],template_revision=item.get("template_revision"))
@@ -19,6 +22,9 @@ def fingerprint(item):
 
 
 def source_ok(item):
+    from . import cnj_carousel_pilot as cnj
+    if cnj.is_cnj(item):
+        return cnj.valid(item)
     if str(item.get("id","")).startswith("civic:"):
         from .civic import valid
         return valid(item)
@@ -43,6 +49,10 @@ def seal(item, now):
                   {"field":"stage","basis":"registro_de_tramitacao"}],
         "limitations":"Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto."
     }
+    from . import cnj_carousel_pilot as cnj
+    if cnj.is_cnj(item):
+        item["evidence"]["claims"]=[{"field":"dossier","basis":"resolucao_cnj_identificada_e_congelada"}]
+        item["evidence"]["limitations"]="Confirma a regra documental, não seu cumprimento, dados individuais ou ilegalidade."
     if civic:
         item["evidence"]["claims"]=[{"field":"observation","basis":"official_series"}]
         item["evidence"]["limitations"]="Não comprova causalidade nem impacto individual."
@@ -88,6 +98,9 @@ def read_document(root,fetcher,errors=None):
 
 
 def verify_live(item, fetcher=None):
+    from . import cnj_carousel_pilot as cnj
+    if cnj.is_cnj(item):
+        return cnj.verify(item,fetcher)
     if str(item.get("id","")).startswith("civic:"):
         from .civic import verify
         from .engine import now_local
