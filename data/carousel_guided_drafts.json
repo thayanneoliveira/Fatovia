@@ -2856,6 +2856,150 @@
       },
       "source_sha256": "29a78be2c35e2542e4f499b131e95e80b0a298534e17a9337aab410350c339c7",
       "version": "8f1a5ecf796bd3"
+    },
+    {
+      "author": "gemini_carousel_author",
+      "caption_context": "O PL 6254/2026 propõe tipificar o recebimento e pagamento de vantagem econômica pela exploração comercial de relatos sobre crimes dolosos com violência ou grave ameaça. A medida prevê multa, perda dos valores e destinação prioritária para reparação civil das vítimas, resguardando o trabalho jornalístico e a livre criação de obras.",
+      "caption_evidence": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5"
+      ],
+      "cards": [
+        {
+          "body": "Um condenado por crime violento poderia receber valores por contar detalhes de sua história? O projeto propõe regras rígidas.",
+          "evidence_ids": [
+            "D1"
+          ],
+          "headline": "E se lucrar com relatos de crimes virasse crime?",
+          "label": "Histórias de crimes",
+          "role": "hook",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": ""
+          }
+        },
+        {
+          "body": "O texto trata de vantagens econômicas ajustadas em contrapartida a depoimentos e reconstituições após condenação definitiva.",
+          "evidence_ids": [
+            "D1"
+          ],
+          "headline": "O pagamento por entrevistas e livros sobre crimes",
+          "label": "Exploração comercial",
+          "role": "context",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": ""
+          }
+        },
+        {
+          "body": "O projeto propõe punir com multa quem recebe ou paga por relatos de crimes violentos após o trânsito em julgado.",
+          "evidence_ids": [
+            "D1",
+            "D2"
+          ],
+          "headline": "Receber ou pagar por relatos de crimes",
+          "label": "Tipificação e pena",
+          "role": "mechanism",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": ""
+          }
+        },
+        {
+          "body": "A condenação acarreta a perda da vantagem econômica recebida, com regras específicas para o uso desses recursos.",
+          "evidence_ids": [
+            "D4"
+          ],
+          "headline": "O destino do dinheiro obtido com relatos",
+          "label": "Perda de valores",
+          "role": "policy",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": ""
+          }
+        },
+        {
+          "body": "Os valores perdidos seriam destinados prioritariamente à satisfação de crédito de reparação civil em favor da vítima ou sucessores.",
+          "evidence_ids": [
+            "D4"
+          ],
+          "headline": "Prioridade para indenizar quem sofreu o crime",
+          "label": "Reparação à vítima",
+          "role": "consequence",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": ""
+          }
+        },
+        {
+          "body": "Despesas necessárias, trabalho comum e a apuração jornalística ou criação de obras não configuram o crime proposto.",
+          "evidence_ids": [
+            "D3"
+          ],
+          "headline": "O que fica de fora da nova tipificação",
+          "label": "Exceções da regra",
+          "role": "limit",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": ""
+          }
+        },
+        {
+          "body": "A proposta define prazos e critérios claros para evitar lucros com relatos de crimes graves e priorizar indenizações.",
+          "evidence_ids": [
+            "D2",
+            "D4",
+            "D5"
+          ],
+          "headline": "O que muda se o projeto for aprovado",
+          "label": "Próximos passos",
+          "role": "closing",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": ""
+          }
+        }
+      ],
+      "counterpoint": {
+        "reason": "O projeto possui exceções expressas para jornalismo e despesas, não havendo contraponto opositivo latente além dos limites do próprio texto.",
+        "status": "not_applicable"
+      },
+      "id": "camara:2664816",
+      "matrix": "cotidiano_politica",
+      "matrix_reason": "A pauta conecta a exploração comercial de crimes a uma discussão sobre o pagamento e recebimento de vantagens econômicas, exigindo a análise do cotidiano e da política pública envolvida.",
+      "model": "gemini-3.5-flash-lite",
+      "operative_caption_contract": "carousel-contextual-caption-v2",
+      "publish_allowed": false,
+      "revision": "guided-carousel-v2",
+      "save_cta": "Salve para entender as regras do projeto sobre relatos de crimes.",
+      "share_cta": "Compartilhe para debater a destinação de valores obtidos com histórias de crimes.",
+      "source_context": {
+        "excerpts": [
+          "Art. 1º Esta Lei tipifica o recebimento e o pagamento de vantagem econômica pela exploração comercial de relato sobre participação em crime doloso cometido com violência ou grave ameaça à pessoa e dispõe sobre a perda e a destinação dos respectivos valores. Art. 2º Receber, para si ou por interposta pessoa, após o trânsito em julgado de sentença penal condenatória por crime doloso cometido com violência ou grave ameaça à pessoa, vantagem econômica ajustada em contrapartida a depoimento, reconstituição ou cessão de direitos sobre relato de sua participação no crime, para fins de exploração comercial: Pena – multa. § 1º Incorre na mesma pena quem, ciente da condenação definitiva e da",
+          "da condenação definitiva e da finalidade do ajuste, efetua ou determina o pagamento da vantagem referida no caput, ainda que por intermédio de terceiro. § 2º Para os fins deste artigo, considera-se vantagem econômica: I – cachê, royalties ou participação na receita; II – bem ou serviço; III – quitação de dívida do condenado; ou CÂMARA DOS DEPUTADOS IV – pagamento a terceiro, desde que comprovado o benefício econômico do condenado. § 3º O disposto neste artigo aplica-se aos ajustes celebrados entre o trânsito em julgado da condenação e o término do quinto ano subsequente à extinção da punibilidade ou ao efetivo cumprimento da pena relativa ao crime narrado. Art. 3º Não configuram o crime",
+          "3º Não configuram o crime previsto no art. 2º: I – o reembolso de despesas necessárias, comprovadas e compatíveis com os valores de mercado; e II – a remuneração por trabalho prestado cuja contraprestação independa do relato da participação no crime. Parágrafo único. São livres a apuração jornalística, a entrevista, a criação e a veiculação de obra sobre o crime, independentemente de juízo sobre o seu conteúdo ou orientação editorial, vedada a suspensão da circulação da obra com fundamento nesta Lei. Art. 4º A condenação pelo crime previsto no art. 2º acarreta a perda da vantagem econômica recebida ou de seu equivalente em dinheiro, resguardados os direitos de terceiros de boa-fé e vedada a",
+          "de boa-fé e vedada a cobrança em duplicidade. § 1º Os valores perdidos serão destinados prioritariamente à satisfação de crédito de reparação civil decorrente do crime narrado, em favor da vítima ou de seus sucessores, até o limite do saldo devido em título executivo. § 2º Havendo mais de um credor, o rateio observará a proporção dos respectivos créditos. § 3º Antes da destinação dos valores, o juízo intimará a vítima ou seus sucessores identificados para que, no prazo de noventa dias, apresentem o título executivo ou comprovem o ajuizamento de ação de reparação. CÂMARA DOS DEPUTADOS § 4º Na hipótese de ação de reparação em curso, o juízo reservará o valor controvertido até o trânsito em",
+          "controvertido até o trânsito em julgado da decisão. § 5º O saldo remanescente reverterá ao fundo de que trata o art. 13 da Lei nº 7.347, de 24 de julho de 1985. Art. 5º O disposto nesta Lei aplica-se exclusivamente aos ajustes celebrados após o início de sua vigência e aos pagamentos deles decorrentes. Art. 6º Esta Lei entra em vigor após decorridos noventa dias de sua publicação."
+        ],
+        "id": "camara:2664816",
+        "pdf_sha256": "877c90068b7e4fcba244787bbac9ac6991dc29da46406f1100bef4fe81678a1f",
+        "revision": "camara-operative-text-v1",
+        "sha256": "afc961296d4a0e7d53345c9ef943639f5fed4c1444031202735bad796c7bd4b3",
+        "url": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3215119",
+        "version": "7bd8fb9fa095d2"
+      },
+      "source_sha256": "2f05b14034270a98985dc50e90262255a53f808c2a713af662bdf6fbd13b29b0",
+      "version": "7bd8fb9fa095d2"
     }
   ],
   "revision": "guided-carousel-v2"
