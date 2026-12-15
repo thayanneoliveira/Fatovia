@@ -3592,6 +3592,83 @@
       "rejected": [],
       "run_id": "49249619028",
       "status": "completed"
+    },
+    {
+      "day": "2026-12-15",
+      "documents": [
+        {
+          "id": "camara:2664816",
+          "observation": null,
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2664816",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664816",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-11",
+          "summary": "Tipifica o recebimento e o pagamento de vantagem econômica pela exploração comercial de relato sobre participação em crime praticado com violência ou grave ameaça à pessoa e dispõe sobre a destinação dos valores.",
+          "title": "PL 6254/2026",
+          "version": "7bd8fb9fa095d2"
+        }
+      ],
+      "items": [
+        {
+          "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+          "caption": "O que está previsto nesta proposta?\n\nPL 6254/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-12-11. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2664816\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664816\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2664816/7bd8fb9fa095d2/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
+          "cards": [
+            "docs/media/camara-2664816/7bd8fb9fa095d2/premium-editorial-v1/01.jpg",
+            "docs/media/camara-2664816/7bd8fb9fa095d2/premium-editorial-v1/02.jpg",
+            "docs/media/camara-2664816/7bd8fb9fa095d2/premium-editorial-v1/03.jpg",
+            "docs/media/camara-2664816/7bd8fb9fa095d2/premium-editorial-v1/04.jpg",
+            "docs/media/camara-2664816/7bd8fb9fa095d2/premium-editorial-v1/05.jpg",
+            "docs/media/camara-2664816/7bd8fb9fa095d2/premium-editorial-v1/06.jpg",
+            "docs/media/camara-2664816/7bd8fb9fa095d2/premium-editorial-v1/07.jpg"
+          ],
+          "discovery_source_count": 0,
+          "editorial_score": 61,
+          "evidence": {
+            "checked_at": "2026-12-12T23:58:25.635461-03:00",
+            "claims": [
+              {
+                "basis": "identificacao_da_proposicao",
+                "field": "title"
+              },
+              {
+                "basis": "ementa_oficial_atribuida",
+                "field": "summary"
+              },
+              {
+                "basis": "registro_de_tramitacao",
+                "field": "stage"
+              }
+            ],
+            "content_sha256": "28e02080fd91b2b3edb7a17edd66942aa8c73d0eb968d9ba4c86e6586cbc27ff",
+            "kind": "official_document_attribution",
+            "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
+            "record_date": "2026-12-11",
+            "schema": 1,
+            "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664816"
+          },
+          "explore_signal_count": 0,
+          "id": "camara:2664816",
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2664816",
+          "source_name": "Câmara dos Deputados",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664816",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-11",
+          "status": "ready",
+          "summary": "Tipifica o recebimento e o pagamento de vantagem econômica pela exploração comercial de relato sobre participação em crime praticado com violência ou grave ameaça à pessoa e dispõe sobre a destinação dos valores.",
+          "summary_hash": "84306b0af928c5",
+          "template_revision": "premium-editorial-v1",
+          "title": "PL 6254/2026",
+          "topics": [
+            "seguranca"
+          ],
+          "version": "7bd8fb9fa095d2"
+        }
+      ],
+      "max_calls": 1,
+      "model": "gemini-3.5-flash-lite",
+      "publish_allowed": false,
+      "run_id": "49472866073",
+      "status": "reserved"
     }
   ]
 }
