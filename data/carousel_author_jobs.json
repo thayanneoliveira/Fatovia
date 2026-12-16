@@ -3671,6 +3671,214 @@
       "rejected": [],
       "run_id": "49472866073",
       "status": "completed"
+    },
+    {
+      "day": "2026-12-16",
+      "documents": [
+        {
+          "id": "camara:2664981",
+          "observation": null,
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2664981",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664981",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-14",
+          "summary": "Dispõe sobre a obrigatoriedade da realização de exames psiquiátricos e psicológicos para ingresso nos órgãos de segurança pública e de avaliações periódicas durante o exercício das atividades de segurança pública, com vistas à promoção, à preservação e ao acompanhamento da saúde mental dos profissionais e à segurança da sociedade.",
+          "title": "PL 6264/2026",
+          "version": "987b98811ac5e1"
+        },
+        {
+          "id": "camara:2665209",
+          "observation": null,
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2665209",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2665209",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-14",
+          "summary": "Altera o Anexo I da Lei Complementar nº 214, de 16 de janeiro de 2025, para incluir a água mineral natural na Cesta Básica Nacional de Alimentos, reduzindo a zero as alíquotas do Imposto sobre Bens e Serviços (IBS) e da Contribuição Social sobre Bens e Serviços (CBS).",
+          "title": "PLP 348/2026",
+          "version": "86e6bf0ae0a0e7"
+        },
+        {
+          "id": "civic:ipca",
+          "observation": {
+            "period": "2026-11",
+            "value": "0.36"
+          },
+          "public_url": "https://sidra.ibge.gov.br/tabela/1737",
+          "source_url": "https://apisidra.ibge.gov.br/values/t/1737/n1/all/v/63/p/last%2012",
+          "stage": "Observação oficial",
+          "stage_date": "2026-11-01",
+          "summary": "IPCA nacional, variação mensal de 0,36% no período 2026-11. Não representa a inflação individual de cada família.",
+          "title": "Inflação e poder de compra",
+          "version": "74489e9b2d895a"
+        }
+      ],
+      "items": [
+        {
+          "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+          "caption": "O que está previsto nesta proposta?\n\nPL 6264/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-12-14. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2664981\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664981\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2664981/987b98811ac5e1/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
+          "cards": [
+            "docs/media/camara-2664981/987b98811ac5e1/premium-editorial-v1/01.jpg",
+            "docs/media/camara-2664981/987b98811ac5e1/premium-editorial-v1/02.jpg",
+            "docs/media/camara-2664981/987b98811ac5e1/premium-editorial-v1/03.jpg",
+            "docs/media/camara-2664981/987b98811ac5e1/premium-editorial-v1/04.jpg",
+            "docs/media/camara-2664981/987b98811ac5e1/premium-editorial-v1/05.jpg",
+            "docs/media/camara-2664981/987b98811ac5e1/premium-editorial-v1/06.jpg",
+            "docs/media/camara-2664981/987b98811ac5e1/premium-editorial-v1/07.jpg"
+          ],
+          "discovery_source_count": 0,
+          "editorial_score": 64,
+          "evidence": {
+            "checked_at": "2026-12-15T05:41:59.285517-03:00",
+            "claims": [
+              {
+                "basis": "identificacao_da_proposicao",
+                "field": "title"
+              },
+              {
+                "basis": "ementa_oficial_atribuida",
+                "field": "summary"
+              },
+              {
+                "basis": "registro_de_tramitacao",
+                "field": "stage"
+              }
+            ],
+            "content_sha256": "acff0eb96c7e2ed702a405ba8165590d2307a12af386dd327e6f7d3028284f69",
+            "kind": "official_document_attribution",
+            "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
+            "record_date": "2026-12-14",
+            "schema": 1,
+            "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664981"
+          },
+          "explore_signal_count": 0,
+          "id": "camara:2664981",
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2664981",
+          "source_name": "Câmara dos Deputados",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664981",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-14",
+          "status": "ready",
+          "summary": "Dispõe sobre a obrigatoriedade da realização de exames psiquiátricos e psicológicos para ingresso nos órgãos de segurança pública e de avaliações periódicas durante o exercício das atividades de segurança pública, com vistas à promoção, à preservação e ao acompanhamento da saúde mental dos profissionais e à segurança da sociedade.",
+          "summary_hash": "0ac70fb2a641b2",
+          "template_revision": "premium-editorial-v1",
+          "title": "PL 6264/2026",
+          "topics": [
+            "saude",
+            "seguranca"
+          ],
+          "version": "987b98811ac5e1"
+        },
+        {
+          "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+          "caption": "O que está previsto nesta proposta?\n\nPLP 348/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-12-14. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2665209\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2665209\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2665209/86e6bf0ae0a0e7/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
+          "cards": [
+            "docs/media/camara-2665209/86e6bf0ae0a0e7/premium-editorial-v1/01.jpg",
+            "docs/media/camara-2665209/86e6bf0ae0a0e7/premium-editorial-v1/02.jpg",
+            "docs/media/camara-2665209/86e6bf0ae0a0e7/premium-editorial-v1/03.jpg",
+            "docs/media/camara-2665209/86e6bf0ae0a0e7/premium-editorial-v1/04.jpg",
+            "docs/media/camara-2665209/86e6bf0ae0a0e7/premium-editorial-v1/05.jpg",
+            "docs/media/camara-2665209/86e6bf0ae0a0e7/premium-editorial-v1/06.jpg",
+            "docs/media/camara-2665209/86e6bf0ae0a0e7/premium-editorial-v1/07.jpg"
+          ],
+          "discovery_source_count": 0,
+          "editorial_score": 72,
+          "evidence": {
+            "checked_at": "2026-12-15T05:41:59.285517-03:00",
+            "claims": [
+              {
+                "basis": "identificacao_da_proposicao",
+                "field": "title"
+              },
+              {
+                "basis": "ementa_oficial_atribuida",
+                "field": "summary"
+              },
+              {
+                "basis": "registro_de_tramitacao",
+                "field": "stage"
+              }
+            ],
+            "content_sha256": "aee92327ee02f4513044d3275637095644bc634d6b1556e107be332e3d54ab82",
+            "kind": "official_document_attribution",
+            "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
+            "record_date": "2026-12-14",
+            "schema": 1,
+            "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2665209"
+          },
+          "explore_signal_count": 0,
+          "id": "camara:2665209",
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2665209",
+          "source_name": "Câmara dos Deputados",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2665209",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-14",
+          "status": "ready",
+          "summary": "Altera o Anexo I da Lei Complementar nº 214, de 16 de janeiro de 2025, para incluir a água mineral natural na Cesta Básica Nacional de Alimentos, reduzindo a zero as alíquotas do Imposto sobre Bens e Serviços (IBS) e da Contribuição Social sobre Bens e Serviços (CBS).",
+          "summary_hash": "e4d6ff5f37971b",
+          "template_revision": "premium-editorial-v1",
+          "title": "PLP 348/2026",
+          "topics": [
+            "economia",
+            "ambiente"
+          ],
+          "version": "86e6bf0ae0a0e7"
+        },
+        {
+          "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+          "caption": "Seu mercado subiu mais que a inflação?\n\nEm 2026-11, o IPCA nacional registrou variação mensal de 0,36%, segundo o IBGE.\n\nO IPCA é a referência do regime de metas de inflação. A política monetária busca a estabilidade de preços.\n\nO IPCA sozinho não identifica a causa de cada aumento de preço nem o resultado de uma medida pública.\n\nFonte oficial: https://sidra.ibge.gov.br/tabela/1737\nMetodologia: https://www.ibge.gov.br/explica/inflacao.php\nAPI: https://apisidra.ibge.gov.br/values/t/1737/n1/all/v/63/p/last%2012\nID editorial: civic:ipca/74489e9b2d895a/premium-editorial-v1\n#FatoVia #Economia #Cidadania #PoliticasPublicas\n\nSalve este post para consultar os indicadores. Compartilhe com quem compara o índice de inflação com o carrinho do mercado.",
+          "cards": [
+            "docs/media/civic-ipca/74489e9b2d895a/premium-editorial-v1/01.jpg",
+            "docs/media/civic-ipca/74489e9b2d895a/premium-editorial-v1/02.jpg",
+            "docs/media/civic-ipca/74489e9b2d895a/premium-editorial-v1/03.jpg",
+            "docs/media/civic-ipca/74489e9b2d895a/premium-editorial-v1/04.jpg",
+            "docs/media/civic-ipca/74489e9b2d895a/premium-editorial-v1/05.jpg",
+            "docs/media/civic-ipca/74489e9b2d895a/premium-editorial-v1/06.jpg",
+            "docs/media/civic-ipca/74489e9b2d895a/premium-editorial-v1/07.jpg"
+          ],
+          "discovery_source_count": 0,
+          "editorial_score": 80,
+          "evidence": {
+            "checked_at": "2026-12-15T05:41:59.285517-03:00",
+            "claims": [
+              {
+                "basis": "official_series",
+                "field": "observation"
+              }
+            ],
+            "content_sha256": "fdfa16d4c1eb1d149c230a57d3e924a989525401913616212ec946214b8f21d5",
+            "kind": "official_series_observation",
+            "limitations": "Não comprova causalidade nem impacto individual.",
+            "record_date": "2026-11-01",
+            "schema": 1,
+            "source": "https://apisidra.ibge.gov.br/values/t/1737/n1/all/v/63/p/last%2012"
+          },
+          "explore_signal_count": 0,
+          "id": "civic:ipca",
+          "observation": {
+            "period": "2026-11",
+            "value": "0.36"
+          },
+          "public_url": "https://sidra.ibge.gov.br/tabela/1737",
+          "source_name": "IBGE",
+          "source_url": "https://apisidra.ibge.gov.br/values/t/1737/n1/all/v/63/p/last%2012",
+          "stage": "Observação oficial",
+          "stage_date": "2026-11-01",
+          "status": "ready",
+          "summary": "IPCA nacional, variação mensal de 0,36% no período 2026-11. Não representa a inflação individual de cada família.",
+          "summary_hash": "74489e9b2d895a",
+          "template_revision": "premium-editorial-v1",
+          "title": "Inflação e poder de compra",
+          "topics": [
+            "economia"
+          ],
+          "version": "74489e9b2d895a"
+        }
+      ],
+      "max_calls": 1,
+      "model": "gemini-3.5-flash-lite",
+      "publish_allowed": false,
+      "run_id": "49714146156",
+      "status": "reserved"
     }
   ]
 }
