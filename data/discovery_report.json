@@ -1,11 +1,23 @@
 {
-  "generated_at": "2026-12-15T23:13:17.340577-03:00",
+  "generated_at": "2026-12-16T10:27:38.144688-03:00",
   "note": "Topic co-occurrence is not corroboration of an individual claim or proof of virality.",
   "publication_authorized": false,
-  "signals": [],
+  "signals": [
+    {
+      "id": "fcbcdf028d36e7eb566f",
+      "published_at": "2026-12-16T07:28:00-03:00",
+      "source": "agencia_brasil",
+      "status": "discovery_only",
+      "title": "MP e Polícia Civil combatem tráfico de animais silvestres no Rio",
+      "topics": [
+        "seguranca"
+      ],
+      "url": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/mp-e-policia-civil-combatem-trafico-de-animais-silvestres-no-rio"
+    }
+  ],
   "sources": {
     "agencia_brasil": {
-      "eligible_signals": 0,
+      "eligible_signals": 1,
       "status": "ok"
     },
     "ibge": {
@@ -17,5 +29,16 @@
       "status": "ok"
     }
   },
-  "topic_groups": []
+  "topic_groups": [
+    {
+      "document_count": 1,
+      "explore_links": 0,
+      "source_count": 1,
+      "sources": [
+        "agencia_brasil"
+      ],
+      "status": "research_required",
+      "topic": "seguranca"
+    }
+  ]
 }
