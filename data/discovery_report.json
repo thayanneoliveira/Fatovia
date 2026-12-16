@@ -1,23 +1,11 @@
 {
-  "generated_at": "2026-12-15T01:58:36.532069-03:00",
+  "generated_at": "2026-12-15T23:13:17.340577-03:00",
   "note": "Topic co-occurrence is not corroboration of an individual claim or proof of virality.",
   "publication_authorized": false,
-  "signals": [
-    {
-      "id": "1d7b1945e90048408b11",
-      "published_at": "2026-12-14T21:42:00-03:00",
-      "source": "agencia_brasil",
-      "status": "discovery_only",
-      "title": "Raoni ensinou que alegria também é forma de resistência, diz professor",
-      "topics": [
-        "educacao"
-      ],
-      "url": "https://agenciabrasil.ebc.com.br/direitos-humanos/noticia/2026-12/raoni-ensinou-que-alegria-tambem-e-forma-de-resistencia-diz-professor"
-    }
-  ],
+  "signals": [],
   "sources": {
     "agencia_brasil": {
-      "eligible_signals": 1,
+      "eligible_signals": 0,
       "status": "ok"
     },
     "ibge": {
@@ -25,20 +13,9 @@
       "status": "unavailable"
     },
     "senado": {
-      "error_type": "ParseError",
-      "status": "unavailable"
+      "eligible_signals": 0,
+      "status": "ok"
     }
   },
-  "topic_groups": [
-    {
-      "document_count": 1,
-      "explore_links": 0,
-      "source_count": 1,
-      "sources": [
-        "agencia_brasil"
-      ],
-      "status": "research_required",
-      "topic": "educacao"
-    }
-  ]
+  "topic_groups": []
 }
