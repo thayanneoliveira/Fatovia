@@ -3000,6 +3000,147 @@
       },
       "source_sha256": "2f05b14034270a98985dc50e90262255a53f808c2a713af662bdf6fbd13b29b0",
       "version": "7bd8fb9fa095d2"
+    },
+    {
+      "author": "gemini_carousel_author",
+      "caption_context": "O Projeto de Lei Complementar 348/2026 propõe incluir a água mineral natural na Cesta Básica Nacional de Alimentos, reduzindo a zero as alíquotas do IBS e da CBS. A medida altera o Anexo I da legislação vigente para abranger águas minerais naturais, gaseificadas ou não.",
+      "caption_evidence": [
+        "S1",
+        "D1",
+        "D2"
+      ],
+      "cards": [
+        {
+          "body": "Se aprovado, o projeto propõe incluir a água mineral natural na Cesta Básica Nacional de Alimentos, modificando regras tributárias.",
+          "evidence_ids": [
+            "E2",
+            "D1"
+          ],
+          "headline": "E se a água mineral custasse menos impostos?",
+          "label": "Água na Cesta Básica?",
+          "role": "hook",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Apresentar a proposta de inclusão da água mineral."
+          }
+        },
+        {
+          "body": "A legislação atual tributa a água mineral comercializada, impactando o preço final pago pelos consumidores nos estabelecimentos.",
+          "evidence_ids": [
+            "D1"
+          ],
+          "headline": "Tributos incidem sobre a água mineral engarrafada",
+          "label": "Carga Tributária Atual",
+          "role": "context",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Explicar a tributação incidente sobre o produto."
+          }
+        },
+        {
+          "body": "O projeto propõe alterar o anexo da lei complementar para reduzir a zero as alíquotas do IBS e da CBS sobre o item.",
+          "evidence_ids": [
+            "E3",
+            "D1"
+          ],
+          "headline": "Como funciona a redução de tributos federais",
+          "label": "Alíquota Zero",
+          "role": "mechanism",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Detalhar o mecanismo de zerar as alíquotas."
+          }
+        },
+        {
+          "body": "A medida insere as águas minerais naturais, gaseificadas ou não, na relação de itens essenciais da Cesta Básica Nacional de Alimentos.",
+          "evidence_ids": [
+            "E2",
+            "D1"
+          ],
+          "headline": "O alcance do Anexo I da lei",
+          "label": "Cesta Básica Nacional",
+          "role": "policy",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Mostrar a conexão com a cesta básica."
+          }
+        },
+        {
+          "body": "Com a eliminação desses tributos específicos, o preço final da água mineral poderia diminuir, dependendo da repasse do mercado.",
+          "evidence_ids": [
+            "E3",
+            "D1"
+          ],
+          "headline": "O impacto potencial no preço ao consumidor",
+          "label": "Efeitos no Consumo",
+          "role": "consequence",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Ilustrar a consequência da desoneração."
+          }
+        },
+        {
+          "body": "O projeto propõe a alíquota zero, mas a fonte não define prazos exatos de repasse nem o comportamento futuro das empresas.",
+          "evidence_ids": [
+            "D1"
+          ],
+          "headline": "O que a ementa não detalha sobre preços",
+          "label": "Limites da Proposta",
+          "role": "limit",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Delimitar o alcance da norma proposta."
+          }
+        },
+        {
+          "body": "A proposta está em fase de apresentação. Entenda a regra tributária e acompanhe as discussões legislativas sobre a cesta básica.",
+          "evidence_ids": [
+            "S1",
+            "D1"
+          ],
+          "headline": "Entenda a tramitação e acompanhe a proposta",
+          "label": "Resumo e Acompanhamento",
+          "role": "closing",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Concluir com aprendizado e CTAs."
+          }
+        }
+      ],
+      "counterpoint": {
+        "reason": "A proposta legislativa trata de alteração tributária direta sem contrapontos complexos documentados no texto.",
+        "status": "not_applicable"
+      },
+      "id": "camara:2665209",
+      "matrix": "cotidiano_politica",
+      "matrix_reason": "A pauta discute a inclusão da água mineral na cesta básica, conectando o custo de um item cotidiano a uma alteração tributária proposta.",
+      "model": "gemini-3.5-flash-lite",
+      "operative_caption_contract": "carousel-contextual-caption-v2",
+      "publish_allowed": false,
+      "revision": "guided-carousel-v2",
+      "save_cta": "Salve para entender como funcionam as mudanças na Cesta Básica.",
+      "share_cta": "Compartilhe para informar sobre a proposta para a água mineral.",
+      "source_context": {
+        "excerpts": [
+          "Art. 1º Esta Lei Complementar inclui a água mineral natural na Cesta Básica Nacional de Alimentos, para fins de redução a zero das alíquotas do Imposto sobre Bens e Serviços (IBS) e da Contribuição Social sobre Bens e Serviços (CBS). Art. 2º O Anexo I da Lei Complementar nº 214, de 16 de janeiro de 2025, passa a vigorar acrescido do seguinte item: ITEM DESCRIÇÃO 27 Águas minerais naturais, gaseificadas ou não, classificadas no código 2201.10.00 da NCM/SH. Art. 3º Esta Lei Complementar entra em vigor na data de sua publicação, observadas, quanto à produção de seus efeitos, as disposições dos §§ 9º e 11 do art. 156-A da Constituição Federal. Para verificar as assinaturas, acesse",
+          "Para verificar as assinaturas, acesse https://infoleg-autenticidade-assinatura.camara.leg.br/CD265381138200 GABINETE DEPUTADO NIKOLAS FERREIRA CÂMARA DOS DEPUTADOS"
+        ],
+        "id": "camara:2665209",
+        "pdf_sha256": "f6b1d133cbed4c0e47b30407f7f984edd677cf737dc8ae91a845678a5f2dd5e0",
+        "revision": "camara-operative-text-v1",
+        "sha256": "6011770542feb55a0d580525ef22565c5488c2aa39cf6c2821d98e1a01ba0262",
+        "url": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3216103",
+        "version": "86e6bf0ae0a0e7"
+      },
+      "source_sha256": "c99f17c0f1bea042be532e49665bcbc74c6612c5fae1304a6c081cf6b6a1ce78",
+      "version": "86e6bf0ae0a0e7"
     }
   ],
   "revision": "guided-carousel-v2"

@@ -3925,6 +3925,7 @@
           "version": "74489e9b2d895a"
         }
       ],
+      "draft_count": 1,
       "items": [
         {
           "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
@@ -4090,8 +4091,18 @@
       "max_calls": 1,
       "model": "gemini-3.5-flash-lite",
       "publish_allowed": false,
+      "rejected": [
+        {
+          "id": "camara:2664981",
+          "reason": "O documento possui múltiplos artigos complexos sobre exames psiquiátricos e psicológicos em órgãos de segurança pública que exigiriam detalhamento técnico exaustivo para abranger todas as exceções e garantias processuais sem extrapolar as fontes."
+        },
+        {
+          "id": "civic:ipca",
+          "reason": "A pauta aborda indicador inflacionário genérico (IPCA) e não uma proposição legislativa específica com trâmite documentado para os sete cards."
+        }
+      ],
       "run_id": "50015759314",
-      "status": "reserved"
+      "status": "completed"
     }
   ]
 }
