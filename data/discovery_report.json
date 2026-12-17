@@ -1,34 +1,45 @@
 {
-  "generated_at": "2026-12-17T14:53:18.844814-03:00",
+  "generated_at": "2026-12-17T18:59:03.178064-03:00",
   "note": "Topic co-occurrence is not corroboration of an individual claim or proof of virality.",
   "publication_authorized": false,
   "signals": [
     {
-      "id": "89e439adf021cc7d7570",
-      "published_at": "2026-12-17T13:39:00-03:00",
+      "id": "8d3b0a2e74188b45cfe1",
+      "published_at": "2026-12-17T16:30:00-03:00",
       "source": "agencia_brasil",
       "status": "discovery_only",
-      "title": "Lula anuncia que Padilha permanecerá à frente do Ministério da Saúde",
+      "title": "Saúde distribuirá 25 mil doses da vacina contra mpox a partir de sexta",
       "topics": [
         "saude"
       ],
-      "url": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-12/lula-anuncia-que-padilha-permanecera-frente-do-ministerio-da-saude"
+      "url": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-12/saude-distribuira-25-mil-doses-da-vacina-contra-mpox-partir-de-sexta"
     },
     {
-      "id": "11246b50099aae4358a1",
-      "published_at": "2026-12-17T11:44:00-03:00",
+      "id": "3097653d89e7f88628b3",
+      "published_at": "2026-12-17T16:18:00-03:00",
       "source": "agencia_brasil",
       "status": "discovery_only",
-      "title": "Polícia de São Paulo faz operações contra lavagem de dinheiro",
+      "title": "CMO aprova Orçamento de 2027; texto será votado ainda hoje no plenário",
       "topics": [
-        "seguranca"
+        "economia"
       ],
-      "url": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/policia-de-sao-paulo-faz-operacoes-contra-lavagem-de-dinheiro"
+      "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/cmo-aprova-orcamento-de-2027-texto-sera-votado-ainda-hoje-no-plenario"
+    },
+    {
+      "id": "3dcf80280646cf040f0d",
+      "published_at": "2026-12-17T15:50:00-03:00",
+      "source": "agencia_brasil",
+      "status": "discovery_only",
+      "title": "Governo institucionaliza Força Nacional do SUS e premia cientistas",
+      "topics": [
+        "saude"
+      ],
+      "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/governo-institucionaliza-forca-nacional-do-sus-e-premia-cientistas"
     }
   ],
   "sources": {
     "agencia_brasil": {
-      "eligible_signals": 2,
+      "eligible_signals": 3,
       "status": "ok"
     },
     "ibge": {
@@ -42,7 +53,7 @@
   },
   "topic_groups": [
     {
-      "document_count": 1,
+      "document_count": 2,
       "explore_links": 0,
       "source_count": 1,
       "sources": [
@@ -59,7 +70,7 @@
         "agencia_brasil"
       ],
       "status": "research_required",
-      "topic": "seguranca"
+      "topic": "economia"
     }
   ]
 }
