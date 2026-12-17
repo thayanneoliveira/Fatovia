@@ -1,11 +1,45 @@
 {
-  "generated_at": "2026-12-16T19:10:12.334494-03:00",
+  "generated_at": "2026-12-16T23:19:45.897367-03:00",
   "note": "Topic co-occurrence is not corroboration of an individual claim or proof of virality.",
   "publication_authorized": false,
-  "signals": [],
+  "signals": [
+    {
+      "id": "58816676ed787b76576f",
+      "published_at": "2026-12-16T21:04:00-03:00",
+      "source": "agencia_brasil",
+      "status": "discovery_only",
+      "title": "Médicos do SUS poderão usar receitas com desenhos a partir de janeiro",
+      "topics": [
+        "saude"
+      ],
+      "url": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-12/medicos-do-sus-poderao-usar-receitas-com-desenhos-partir-de-janeiro"
+    },
+    {
+      "id": "9404ddb48e76c48e7cf3",
+      "published_at": "2026-12-16T20:47:00-03:00",
+      "source": "agencia_brasil",
+      "status": "discovery_only",
+      "title": "Imposto de 12% sobre exportação de petróleo é estendido por 60 dias",
+      "topics": [
+        "economia"
+      ],
+      "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/imposto-de-12-sobre-exportacao-de-petroleo-e-estendido-por-60-dias"
+    },
+    {
+      "id": "b26484136f477fdde9f8",
+      "published_at": "2026-12-16T19:37:00-03:00",
+      "source": "agencia_brasil",
+      "status": "discovery_only",
+      "title": "Chuva bloqueia Marginal Tietê e prefeitura suspende rodízio em SP",
+      "topics": [
+        "saude"
+      ],
+      "url": "https://agenciabrasil.ebc.com.br/meio-ambiente/noticia/2026-12/chuva-bloqueia-marginal-tiete-e-prefeitura-suspende-rodizio-em-sp"
+    }
+  ],
   "sources": {
     "agencia_brasil": {
-      "eligible_signals": 0,
+      "eligible_signals": 3,
       "status": "ok"
     },
     "ibge": {
@@ -17,5 +51,26 @@
       "status": "ok"
     }
   },
-  "topic_groups": []
+  "topic_groups": [
+    {
+      "document_count": 2,
+      "explore_links": 0,
+      "source_count": 1,
+      "sources": [
+        "agencia_brasil"
+      ],
+      "status": "research_required",
+      "topic": "saude"
+    },
+    {
+      "document_count": 1,
+      "explore_links": 0,
+      "source_count": 1,
+      "sources": [
+        "agencia_brasil"
+      ],
+      "status": "research_required",
+      "topic": "economia"
+    }
+  ]
 }
