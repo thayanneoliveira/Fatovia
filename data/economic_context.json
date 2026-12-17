@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T18:51:00.421893-03:00",
+  "generated_at": "2026-12-17T15:31:05.724942-03:00",
   "limitations": [
     "No causal attribution",
     "No comparison across unlike units or frequencies",
@@ -10,255 +10,41 @@
   "series": {
     "16122": {
       "count": 12,
+      "error_type": "JSONDecodeError",
       "frequency": "monthly",
       "limitation": "Medida de núcleo, não IPCA cheio nem inflação particular de cada família.",
       "max_age_days": 75,
       "metadata": "https://dadosabertos.bcb.gov.br/dataset/16122-indice-nacional-de-precos-ao-consumidor---amplo-ipca---nucleo-de-dupla-ponderacao",
       "name": "IPCA - núcleo de dupla ponderação",
-      "observations": [
-        {
-          "period": "2025-12",
-          "source_date": "2025-12-01",
-          "value": "0.40"
-        },
-        {
-          "period": "2026-01",
-          "source_date": "2026-01-01",
-          "value": "0.46"
-        },
-        {
-          "period": "2026-02",
-          "source_date": "2026-02-01",
-          "value": "0.58"
-        },
-        {
-          "period": "2026-03",
-          "source_date": "2026-03-01",
-          "value": "0.46"
-        },
-        {
-          "period": "2026-04",
-          "source_date": "2026-04-01",
-          "value": "0.51"
-        },
-        {
-          "period": "2026-05",
-          "source_date": "2026-05-01",
-          "value": "0.38"
-        },
-        {
-          "period": "2026-06",
-          "source_date": "2026-06-01",
-          "value": "0.15"
-        },
-        {
-          "period": "2026-07",
-          "source_date": "2026-07-01",
-          "value": "0.17"
-        },
-        {
-          "period": "2026-08",
-          "source_date": "2026-08-01",
-          "value": "0.14"
-        },
-        {
-          "period": "2026-09",
-          "source_date": "2026-09-01",
-          "value": "0.37"
-        },
-        {
-          "period": "2026-10",
-          "source_date": "2026-10-01",
-          "value": "0.19"
-        },
-        {
-          "period": "2026-11",
-          "source_date": "2026-11-01",
-          "value": "0.25"
-        }
-      ],
       "publication_authorized": false,
       "query_params": {
         "formato": "json"
       },
-      "response_sha256": "f091f4caaf41426c82966e4c176e9d9ceade349b803480b4e2e8c39ca2247b44",
-      "retrieved_at": "2026-12-16T18:51:00.421893-03:00",
+      "retrieved_at": "2026-12-17T15:31:05.724942-03:00",
       "series": "16122",
       "source_url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.16122/dados/ultimos/12",
-      "status": "ok",
+      "status": "unavailable",
       "unit": "% mensal",
       "use": "economic_context_only"
     },
     "432": {
       "count": 30,
+      "error_type": "JSONDecodeError",
       "frequency": "daily",
       "limitation": "Meta anualizada, não taxa efetiva de empréstimos nem rendimento diário.",
       "max_age_days": 7,
       "metadata": "https://dadosabertos.bcb.gov.br/dataset/432-taxa-de-juros---meta-selic-definida-pelo-copom",
       "name": "Meta Selic definida pelo Copom",
-      "observations": [
-        {
-          "period": "2026-11-17",
-          "source_date": "2026-11-17",
-          "value": "13.75"
-        },
-        {
-          "period": "2026-11-18",
-          "source_date": "2026-11-18",
-          "value": "13.75"
-        },
-        {
-          "period": "2026-11-19",
-          "source_date": "2026-11-19",
-          "value": "13.75"
-        },
-        {
-          "period": "2026-11-20",
-          "source_date": "2026-11-20",
-          "value": "13.75"
-        },
-        {
-          "period": "2026-11-21",
-          "source_date": "2026-11-21",
-          "value": "13.75"
-        },
-        {
-          "period": "2026-11-22",
-          "source_date": "2026-11-22",
-          "value": "13.75"
-        },
-        {
-          "period": "2026-11-23",
-          "source_date": "2026-11-23",
-          "value": "13.75"
-        },
-        {
-          "period": "2026-11-24",
-          "source_date": "2026-11-24",
-          "value": "13.75"
-        },
-        {
-          "period": "2026-11-25",
-          "source_date": "2026-11-25",
-          "value": "13.75"
-        },
-        {
-          "period": "2026-11-26",
-          "source_date": "2026-11-26",
-          "value": "13.75"
-        },
-        {
-          "period": "2026-11-27",
-          "source_date": "2026-11-27",
-          "value": "13.75"
-        },
-        {
-          "period": "2026-11-28",
-          "source_date": "2026-11-28",
-          "value": "13.75"
-        },
-        {
-          "period": "2026-11-29",
-          "source_date": "2026-11-29",
-          "value": "13.75"
-        },
-        {
-          "period": "2026-11-30",
-          "source_date": "2026-11-30",
-          "value": "13.75"
-        },
-        {
-          "period": "2026-12-01",
-          "source_date": "2026-12-01",
-          "value": "13.75"
-        },
-        {
-          "period": "2026-12-02",
-          "source_date": "2026-12-02",
-          "value": "13.75"
-        },
-        {
-          "period": "2026-12-03",
-          "source_date": "2026-12-03",
-          "value": "13.75"
-        },
-        {
-          "period": "2026-12-04",
-          "source_date": "2026-12-04",
-          "value": "13.75"
-        },
-        {
-          "period": "2026-12-05",
-          "source_date": "2026-12-05",
-          "value": "13.75"
-        },
-        {
-          "period": "2026-12-06",
-          "source_date": "2026-12-06",
-          "value": "13.75"
-        },
-        {
-          "period": "2026-12-07",
-          "source_date": "2026-12-07",
-          "value": "13.75"
-        },
-        {
-          "period": "2026-12-08",
-          "source_date": "2026-12-08",
-          "value": "13.75"
-        },
-        {
-          "period": "2026-12-09",
-          "source_date": "2026-12-09",
-          "value": "13.75"
-        },
-        {
-          "period": "2026-12-10",
-          "source_date": "2026-12-10",
-          "value": "13.75"
-        },
-        {
-          "period": "2026-12-11",
-          "source_date": "2026-12-11",
-          "value": "13.75"
-        },
-        {
-          "period": "2026-12-12",
-          "source_date": "2026-12-12",
-          "value": "13.75"
-        },
-        {
-          "period": "2026-12-13",
-          "source_date": "2026-12-13",
-          "value": "13.75"
-        },
-        {
-          "period": "2026-12-14",
-          "source_date": "2026-12-14",
-          "value": "13.75"
-        },
-        {
-          "period": "2026-12-15",
-          "source_date": "2026-12-15",
-          "value": "13.75"
-        },
-        {
-          "period": "2026-12-16",
-          "source_date": "2026-12-16",
-          "value": "13.75"
-        }
-      ],
       "publication_authorized": false,
       "query_params": {
-        "dataFinal": "16/12/2026",
-        "dataInicial": "17/11/2026",
+        "dataFinal": "17/12/2026",
+        "dataInicial": "18/11/2026",
         "formato": "json"
       },
-      "response_sha256": "f497bd7cb6ec0e1c213fc7d48deede62832dc64e904e4ab03c98d54b72e7c717",
-      "retrieved_at": "2026-12-16T18:51:00.421893-03:00",
+      "retrieved_at": "2026-12-17T15:31:05.724942-03:00",
       "series": "432",
       "source_url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados",
-      "status": "ok",
+      "status": "unavailable",
       "unit": "% a.a.",
       "use": "economic_context_only"
     }
