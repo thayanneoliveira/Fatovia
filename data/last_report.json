@@ -1,7 +1,7 @@
 {
   "already_published": 40,
   "errors": [],
-  "found": 28,
+  "found": 29,
   "pending": 8,
   "publication": "DISABLED",
   "recommended_daily_limit": 4,
@@ -12,8 +12,25 @@
     21
   ],
   "scan_diagnostics": {
-    "carousel_discovery_exclusions": [],
-    "carousel_retired": [],
+    "carousel_discovery_exclusions": [
+      {
+        "id": "civic:ipca",
+        "reason": "source_attempt_limit",
+        "version": "74489e9b2d895a"
+      }
+    ],
+    "carousel_retired": [
+      {
+        "id": "civic:ipca",
+        "reason": "source_attempt_limit",
+        "version": "74489e9b2d895a"
+      },
+      {
+        "id": "camara:2664981",
+        "reason": "source_attempt_limit",
+        "version": "987b98811ac5e1"
+      }
+    ],
     "civic_sources": {},
     "detail_status_used": 25,
     "expired_or_unsealed_removed": 0,
@@ -21,13 +38,26 @@
     "history_errors": 0,
     "history_http_errors": {},
     "history_missing": 0,
-    "invalid": 1,
+    "invalid": 0,
     "records": 100,
     "stale": 0,
     "topic_matches": 26,
-    "verified": 24
+    "verified": 25
   },
-  "selected": [],
-  "staged": 0,
-  "timestamp": "2026-12-16T20:26:46.544597-03:00"
+  "selected": [
+    {
+      "discover_sources": 0,
+      "explore": 0,
+      "id": "civic:energia",
+      "score": 80
+    },
+    {
+      "discover_sources": 0,
+      "explore": 0,
+      "id": "camara:2666619",
+      "score": 74
+    }
+  ],
+  "staged": 2,
+  "timestamp": "2026-12-17T08:42:51.419035-03:00"
 }
