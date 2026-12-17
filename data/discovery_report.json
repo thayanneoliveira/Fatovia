@@ -1,8 +1,31 @@
 {
-  "generated_at": "2026-12-16T23:19:45.897367-03:00",
+  "generated_at": "2026-12-17T07:54:40.775402-03:00",
   "note": "Topic co-occurrence is not corroboration of an individual claim or proof of virality.",
   "publication_authorized": false,
   "signals": [
+    {
+      "id": "a60142916a3c38bacf29",
+      "published_at": "2026-12-17T07:02:00-03:00",
+      "source": "agencia_brasil",
+      "status": "discovery_only",
+      "title": "MPRJ e Polícia fazem operação contra contraventor e crime organizado",
+      "topics": [
+        "seguranca"
+      ],
+      "url": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/mprj-e-policia-fazem-operacao-contra-contraventor-e-crime-organizado"
+    },
+    {
+      "id": "37d1b6800ea5baa3f26d",
+      "published_at": "2026-12-16T21:30:00-03:00",
+      "source": "agencia_brasil",
+      "status": "discovery_only",
+      "title": "Professor André Aires, espancado no Rio, recebe alta hospitalar",
+      "topics": [
+        "saude",
+        "educacao"
+      ],
+      "url": "https://agenciabrasil.ebc.com.br/direitos-humanos/noticia/2026-12/professor-andre-aires-espancado-no-rio-recebe-alta-hospitalar"
+    },
     {
       "id": "58816676ed787b76576f",
       "published_at": "2026-12-16T21:04:00-03:00",
@@ -24,22 +47,11 @@
         "economia"
       ],
       "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/imposto-de-12-sobre-exportacao-de-petroleo-e-estendido-por-60-dias"
-    },
-    {
-      "id": "b26484136f477fdde9f8",
-      "published_at": "2026-12-16T19:37:00-03:00",
-      "source": "agencia_brasil",
-      "status": "discovery_only",
-      "title": "Chuva bloqueia Marginal Tietê e prefeitura suspende rodízio em SP",
-      "topics": [
-        "saude"
-      ],
-      "url": "https://agenciabrasil.ebc.com.br/meio-ambiente/noticia/2026-12/chuva-bloqueia-marginal-tiete-e-prefeitura-suspende-rodizio-em-sp"
     }
   ],
   "sources": {
     "agencia_brasil": {
-      "eligible_signals": 3,
+      "eligible_signals": 4,
       "status": "ok"
     },
     "ibge": {
@@ -71,6 +83,26 @@
       ],
       "status": "research_required",
       "topic": "economia"
+    },
+    {
+      "document_count": 1,
+      "explore_links": 0,
+      "source_count": 1,
+      "sources": [
+        "agencia_brasil"
+      ],
+      "status": "research_required",
+      "topic": "educacao"
+    },
+    {
+      "document_count": 1,
+      "explore_links": 0,
+      "source_count": 1,
+      "sources": [
+        "agencia_brasil"
+      ],
+      "status": "research_required",
+      "topic": "seguranca"
     }
   ]
 }
