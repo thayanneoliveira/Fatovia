@@ -2,7 +2,7 @@
   "already_published": 40,
   "errors": [],
   "found": 29,
-  "pending": 8,
+  "pending": 5,
   "publication": "DISABLED",
   "recommended_daily_limit": 4,
   "recommended_hours": [
@@ -19,18 +19,7 @@
         "version": "74489e9b2d895a"
       }
     ],
-    "carousel_retired": [
-      {
-        "id": "civic:ipca",
-        "reason": "source_attempt_limit",
-        "version": "74489e9b2d895a"
-      },
-      {
-        "id": "camara:2664981",
-        "reason": "source_attempt_limit",
-        "version": "987b98811ac5e1"
-      }
-    ],
+    "carousel_retired": [],
     "civic_sources": {},
     "detail_status_used": 25,
     "expired_or_unsealed_removed": 0,
@@ -48,16 +37,28 @@
     {
       "discover_sources": 0,
       "explore": 0,
-      "id": "civic:energia",
+      "id": "camara:2667301",
       "score": 80
     },
     {
       "discover_sources": 0,
       "explore": 0,
-      "id": "camara:2666619",
-      "score": 74
+      "id": "camara:2667249",
+      "score": 79
+    },
+    {
+      "discover_sources": 0,
+      "explore": 0,
+      "id": "camara:2667362",
+      "score": 71
+    },
+    {
+      "discover_sources": 1,
+      "explore": 0,
+      "id": "camara:2667242",
+      "score": 68
     }
   ],
-  "staged": 2,
-  "timestamp": "2026-12-17T08:42:51.419035-03:00"
+  "staged": 4,
+  "timestamp": "2026-12-17T18:16:03.370073-03:00"
 }
