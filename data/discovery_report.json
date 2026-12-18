@@ -1,11 +1,23 @@
 {
-  "generated_at": "2026-12-17T22:27:28.758833-03:00",
+  "generated_at": "2026-12-18T05:05:18.504280-03:00",
   "note": "Topic co-occurrence is not corroboration of an individual claim or proof of virality.",
   "publication_authorized": false,
-  "signals": [],
+  "signals": [
+    {
+      "id": "9fbe268af1031a557884",
+      "published_at": "2026-12-17T22:41:00-03:00",
+      "source": "agencia_brasil",
+      "status": "discovery_only",
+      "title": "Congresso aprova orçamento para 2027 com despesas de R$ 7,5 trilhões",
+      "topics": [
+        "economia"
+      ],
+      "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/congresso-aprova-orcamento-para-2027-com-despesas-de-r-75-trilhoes"
+    }
+  ],
   "sources": {
     "agencia_brasil": {
-      "eligible_signals": 0,
+      "eligible_signals": 1,
       "status": "ok"
     },
     "ibge": {
@@ -17,5 +29,16 @@
       "status": "ok"
     }
   },
-  "topic_groups": []
+  "topic_groups": [
+    {
+      "document_count": 1,
+      "explore_links": 0,
+      "source_count": 1,
+      "sources": [
+        "agencia_brasil"
+      ],
+      "status": "research_required",
+      "topic": "economia"
+    }
+  ]
 }
