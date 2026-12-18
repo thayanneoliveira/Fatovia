@@ -1,34 +1,45 @@
 {
-  "generated_at": "2026-12-18T11:56:59.238785-03:00",
+  "generated_at": "2026-12-18T17:28:58.691200-03:00",
   "note": "Topic co-occurrence is not corroboration of an individual claim or proof of virality.",
   "publication_authorized": false,
   "signals": [
     {
-      "id": "cebdc3dbe11591a1bf02",
-      "published_at": "2026-12-18T10:03:00-03:00",
+      "id": "7986ba47dba01a679fb1",
+      "published_at": "2026-12-18T15:40:00-03:00",
       "source": "agencia_brasil",
       "status": "discovery_only",
-      "title": "Mulheres de 15 a 49 anos avaliam saúde física e mental como muito boa",
+      "title": "Receita Federal terá concurso com 146 vagas e salário de R$ 22 mil",
+      "topics": [
+        "economia"
+      ],
+      "url": "https://agenciabrasil.ebc.com.br/concursos/noticia/2026-12/receita-tera-concurso-com-146-vagas-e-salario-de-ate-r-22-mil"
+    },
+    {
+      "id": "076ce7377d3023740e36",
+      "published_at": "2026-12-18T15:36:00-03:00",
+      "source": "agencia_brasil",
+      "status": "discovery_only",
+      "title": "Boletim médico informa que estado de saúde de Sarney é estável",
       "topics": [
         "saude"
       ],
-      "url": "https://agenciabrasil.ebc.com.br/direitos-humanos/noticia/2026-12/mulheres-de-15-49-anos-avaliam-saude-fisica-e-mental-como-muito-boa"
+      "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/boletim-medico-informa-que-estado-de-saude-de-sarney-e-estavel"
     },
     {
-      "id": "be1646e3afe4080f4f43",
-      "published_at": "2026-12-18T10:01:00-03:00",
+      "id": "2f689ec60768464368e8",
+      "published_at": "2026-12-18T14:24:00-03:00",
       "source": "agencia_brasil",
       "status": "discovery_only",
-      "title": "IBGE: 4 milhões de brasileiras sofreram violência sexual até os 9 anos",
+      "title": "Ex-presidente José Sarney é transferido para hospital em São Paulo",
       "topics": [
-        "seguranca"
+        "saude"
       ],
-      "url": "https://agenciabrasil.ebc.com.br/direitos-humanos/noticia/2026-12/ibge-4-milhoes-de-brasileiras-sofreram-violencia-sexual-ate-os-9-anos"
+      "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/ex-presidente-jose-sarney-e-transferido-para-hospital-em-sao-paulo"
     }
   ],
   "sources": {
     "agencia_brasil": {
-      "eligible_signals": 2,
+      "eligible_signals": 3,
       "status": "ok"
     },
     "ibge": {
@@ -42,7 +53,7 @@
   },
   "topic_groups": [
     {
-      "document_count": 1,
+      "document_count": 2,
       "explore_links": 0,
       "source_count": 1,
       "sources": [
@@ -59,7 +70,7 @@
         "agencia_brasil"
       ],
       "status": "research_required",
-      "topic": "seguranca"
+      "topic": "economia"
     }
   ]
 }
