@@ -4103,6 +4103,279 @@
       ],
       "run_id": "50015759314",
       "status": "completed"
+    },
+    {
+      "day": "2026-12-18",
+      "documents": [
+        {
+          "id": "camara:2667362",
+          "observation": null,
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2667362",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667362",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-17",
+          "summary": "Institui linha de crédito, no âmbito do Programa Nacional de Apoio às Microempresas e Empresas de Pequeno Porte (Pronampe), destinada a microempresas e empresas de pequeno porte que atuem como autoescolas, autoriza aporte adicional de recursos no Fundo Garantidor de Operações (FGO) para a garantia dessas operações e estabelece condições diferenciadas de parcelamento de débitos tributários, previdenciários, do Simples Nacional e relativos ao Fundo de Garantia do Tempo de Serviço (FGTS) para essas empresas.",
+          "title": "PL 6459/2026",
+          "version": "8315d737aea22b"
+        },
+        {
+          "id": "camara:2667242",
+          "observation": null,
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2667242",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667242",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-17",
+          "summary": "Altera o Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), a Lei nº 7.716, de 5 de janeiro de 1989, e a Lei nº 8.072, de 25 de julho de 1990, para agravar a resposta penal à violência grave praticada contra pessoa, povo ou comunidade indígena por motivo étnico ou com finalidade de intimidação, expulsão, deslocamento ou impedimento do exercício de direitos.",
+          "title": "PL 6400/2026",
+          "version": "a4a8da762cca36"
+        },
+        {
+          "id": "camara:2667243",
+          "observation": null,
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2667243",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667243",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-17",
+          "summary": "Altera a Lei nº 15.344, de 12 de janeiro de 2026, e a Lei nº 9.394, de 20 de dezembro de 1996, para instituir diagnóstico nacional da escassez docente, residência docente remunerada, programa de indução profissional, incentivos para áreas e localidades de difícil provimento e mecanismos de melhoria das condições de trabalho e de permanência no magistério público da educação básica.",
+          "title": "PL 6401/2026",
+          "version": "23ea4965357d67"
+        },
+        {
+          "id": "camara:2667434",
+          "observation": null,
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2667434",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667434",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-17",
+          "summary": "Institui o Marco Legal das Tecnologias Quânticas e da Inteligência Artificial Quântica, dispõe sobre a transição para a criptografia pós-quântica e altera a Lei nº 8.078, de 11 de setembro de 1990 (Código de Defesa do Consumidor), e a Lei nº 13.709, de 14 de agosto de 2018 (Lei Geral de Proteção de Dados Pessoais).",
+          "title": "PL 6463/2026",
+          "version": "4f749e046c9757"
+        }
+      ],
+      "items": [
+        {
+          "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+          "caption": "O que está previsto nesta proposta?\n\nPL 6459/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-12-17. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2667362\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667362\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2667362/8315d737aea22b/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
+          "cards": [
+            "docs/media/camara-2667362/8315d737aea22b/premium-editorial-v1/01.jpg",
+            "docs/media/camara-2667362/8315d737aea22b/premium-editorial-v1/02.jpg",
+            "docs/media/camara-2667362/8315d737aea22b/premium-editorial-v1/03.jpg",
+            "docs/media/camara-2667362/8315d737aea22b/premium-editorial-v1/04.jpg",
+            "docs/media/camara-2667362/8315d737aea22b/premium-editorial-v1/05.jpg",
+            "docs/media/camara-2667362/8315d737aea22b/premium-editorial-v1/06.jpg",
+            "docs/media/camara-2667362/8315d737aea22b/premium-editorial-v1/07.jpg"
+          ],
+          "discovery_source_count": 0,
+          "editorial_score": 71,
+          "evidence": {
+            "checked_at": "2026-12-17T18:16:03.370073-03:00",
+            "claims": [
+              {
+                "basis": "identificacao_da_proposicao",
+                "field": "title"
+              },
+              {
+                "basis": "ementa_oficial_atribuida",
+                "field": "summary"
+              },
+              {
+                "basis": "registro_de_tramitacao",
+                "field": "stage"
+              }
+            ],
+            "content_sha256": "c4003213e073a52570198c7c00b26c2e1d8db9dd47a021570957fd214ad91546",
+            "kind": "official_document_attribution",
+            "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
+            "record_date": "2026-12-17",
+            "schema": 1,
+            "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667362"
+          },
+          "explore_signal_count": 0,
+          "id": "camara:2667362",
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2667362",
+          "source_name": "Câmara dos Deputados",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667362",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-17",
+          "status": "ready",
+          "summary": "Institui linha de crédito, no âmbito do Programa Nacional de Apoio às Microempresas e Empresas de Pequeno Porte (Pronampe), destinada a microempresas e empresas de pequeno porte que atuem como autoescolas, autoriza aporte adicional de recursos no Fundo Garantidor de Operações (FGO) para a garantia dessas operações e estabelece condições diferenciadas de parcelamento de débitos tributários, previdenciários, do Simples Nacional e relativos ao Fundo de Garantia do Tempo de Serviço (FGTS) para essas empresas.",
+          "summary_hash": "9267e9a74a7bf1",
+          "template_revision": "premium-editorial-v1",
+          "title": "PL 6459/2026",
+          "topics": [
+            "educacao",
+            "economia"
+          ],
+          "version": "8315d737aea22b"
+        },
+        {
+          "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+          "caption": "O que está previsto nesta proposta?\n\nPL 6400/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-12-17. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2667242\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667242\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2667242/a4a8da762cca36/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
+          "cards": [
+            "docs/media/camara-2667242/a4a8da762cca36/premium-editorial-v1/01.jpg",
+            "docs/media/camara-2667242/a4a8da762cca36/premium-editorial-v1/02.jpg",
+            "docs/media/camara-2667242/a4a8da762cca36/premium-editorial-v1/03.jpg",
+            "docs/media/camara-2667242/a4a8da762cca36/premium-editorial-v1/04.jpg",
+            "docs/media/camara-2667242/a4a8da762cca36/premium-editorial-v1/05.jpg",
+            "docs/media/camara-2667242/a4a8da762cca36/premium-editorial-v1/06.jpg",
+            "docs/media/camara-2667242/a4a8da762cca36/premium-editorial-v1/07.jpg"
+          ],
+          "discovery_source_count": 1,
+          "editorial_score": 68,
+          "evidence": {
+            "checked_at": "2026-12-17T18:16:03.370073-03:00",
+            "claims": [
+              {
+                "basis": "identificacao_da_proposicao",
+                "field": "title"
+              },
+              {
+                "basis": "ementa_oficial_atribuida",
+                "field": "summary"
+              },
+              {
+                "basis": "registro_de_tramitacao",
+                "field": "stage"
+              }
+            ],
+            "content_sha256": "f33aa992ba871e4b851ad135a0202a6a8ed2e3b3e346bd4a47826f1635683bd5",
+            "kind": "official_document_attribution",
+            "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
+            "record_date": "2026-12-17",
+            "schema": 1,
+            "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667242"
+          },
+          "explore_signal_count": 0,
+          "id": "camara:2667242",
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2667242",
+          "source_name": "Câmara dos Deputados",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667242",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-17",
+          "status": "ready",
+          "summary": "Altera o Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), a Lei nº 7.716, de 5 de janeiro de 1989, e a Lei nº 8.072, de 25 de julho de 1990, para agravar a resposta penal à violência grave praticada contra pessoa, povo ou comunidade indígena por motivo étnico ou com finalidade de intimidação, expulsão, deslocamento ou impedimento do exercício de direitos.",
+          "summary_hash": "cdd2554226796e",
+          "template_revision": "premium-editorial-v1",
+          "title": "PL 6400/2026",
+          "topics": [
+            "seguranca"
+          ],
+          "version": "a4a8da762cca36"
+        },
+        {
+          "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+          "caption": "O que está previsto nesta proposta?\n\nPL 6401/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-12-17. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2667243\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667243\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2667243/23ea4965357d67/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
+          "cards": [
+            "docs/media/camara-2667243/23ea4965357d67/premium-editorial-v1/01.jpg",
+            "docs/media/camara-2667243/23ea4965357d67/premium-editorial-v1/02.jpg",
+            "docs/media/camara-2667243/23ea4965357d67/premium-editorial-v1/03.jpg",
+            "docs/media/camara-2667243/23ea4965357d67/premium-editorial-v1/04.jpg",
+            "docs/media/camara-2667243/23ea4965357d67/premium-editorial-v1/05.jpg",
+            "docs/media/camara-2667243/23ea4965357d67/premium-editorial-v1/06.jpg",
+            "docs/media/camara-2667243/23ea4965357d67/premium-editorial-v1/07.jpg"
+          ],
+          "discovery_source_count": 0,
+          "editorial_score": 68,
+          "evidence": {
+            "checked_at": "2026-12-17T23:22:07.865095-03:00",
+            "claims": [
+              {
+                "basis": "identificacao_da_proposicao",
+                "field": "title"
+              },
+              {
+                "basis": "ementa_oficial_atribuida",
+                "field": "summary"
+              },
+              {
+                "basis": "registro_de_tramitacao",
+                "field": "stage"
+              }
+            ],
+            "content_sha256": "9f7b50dde97252cba530eaf60673a720df8aa875397ebf0879f9202e29529399",
+            "kind": "official_document_attribution",
+            "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
+            "record_date": "2026-12-17",
+            "schema": 1,
+            "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667243"
+          },
+          "explore_signal_count": 0,
+          "id": "camara:2667243",
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2667243",
+          "source_name": "Câmara dos Deputados",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667243",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-17",
+          "status": "ready",
+          "summary": "Altera a Lei nº 15.344, de 12 de janeiro de 2026, e a Lei nº 9.394, de 20 de dezembro de 1996, para instituir diagnóstico nacional da escassez docente, residência docente remunerada, programa de indução profissional, incentivos para áreas e localidades de difícil provimento e mecanismos de melhoria das condições de trabalho e de permanência no magistério público da educação básica.",
+          "summary_hash": "e22a4097b138f2",
+          "template_revision": "premium-editorial-v1",
+          "title": "PL 6401/2026",
+          "topics": [
+            "educacao"
+          ],
+          "version": "23ea4965357d67"
+        },
+        {
+          "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+          "caption": "O que está previsto nesta proposta?\n\nPL 6463/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-12-17. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2667434\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667434\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2667434/4f749e046c9757/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
+          "cards": [
+            "docs/media/camara-2667434/4f749e046c9757/premium-editorial-v1/01.jpg",
+            "docs/media/camara-2667434/4f749e046c9757/premium-editorial-v1/02.jpg",
+            "docs/media/camara-2667434/4f749e046c9757/premium-editorial-v1/03.jpg",
+            "docs/media/camara-2667434/4f749e046c9757/premium-editorial-v1/04.jpg",
+            "docs/media/camara-2667434/4f749e046c9757/premium-editorial-v1/05.jpg",
+            "docs/media/camara-2667434/4f749e046c9757/premium-editorial-v1/06.jpg",
+            "docs/media/camara-2667434/4f749e046c9757/premium-editorial-v1/07.jpg"
+          ],
+          "discovery_source_count": 0,
+          "editorial_score": 67,
+          "evidence": {
+            "checked_at": "2026-12-17T23:22:07.865095-03:00",
+            "claims": [
+              {
+                "basis": "identificacao_da_proposicao",
+                "field": "title"
+              },
+              {
+                "basis": "ementa_oficial_atribuida",
+                "field": "summary"
+              },
+              {
+                "basis": "registro_de_tramitacao",
+                "field": "stage"
+              }
+            ],
+            "content_sha256": "b44e94be6991e59452001a1a4170743a3e813d5517600f4760f1b7adada22c1f",
+            "kind": "official_document_attribution",
+            "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
+            "record_date": "2026-12-17",
+            "schema": 1,
+            "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667434"
+          },
+          "explore_signal_count": 0,
+          "id": "camara:2667434",
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2667434",
+          "source_name": "Câmara dos Deputados",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667434",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-17",
+          "status": "ready",
+          "summary": "Institui o Marco Legal das Tecnologias Quânticas e da Inteligência Artificial Quântica, dispõe sobre a transição para a criptografia pós-quântica e altera a Lei nº 8.078, de 11 de setembro de 1990 (Código de Defesa do Consumidor), e a Lei nº 13.709, de 14 de agosto de 2018 (Lei Geral de Proteção de Dados Pessoais).",
+          "summary_hash": "d743b0f8294f53",
+          "template_revision": "premium-editorial-v1",
+          "title": "PL 6463/2026",
+          "topics": [
+            "tecnologia"
+          ],
+          "version": "4f749e046c9757"
+        }
+      ],
+      "max_calls": 1,
+      "model": "gemini-3.5-flash-lite",
+      "publish_allowed": false,
+      "run_id": "50261906168",
+      "status": "reserved"
     }
   ]
 }
