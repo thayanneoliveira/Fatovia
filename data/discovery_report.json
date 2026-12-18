@@ -1,23 +1,34 @@
 {
-  "generated_at": "2026-12-18T05:05:18.504280-03:00",
+  "generated_at": "2026-12-18T11:56:59.238785-03:00",
   "note": "Topic co-occurrence is not corroboration of an individual claim or proof of virality.",
   "publication_authorized": false,
   "signals": [
     {
-      "id": "9fbe268af1031a557884",
-      "published_at": "2026-12-17T22:41:00-03:00",
+      "id": "cebdc3dbe11591a1bf02",
+      "published_at": "2026-12-18T10:03:00-03:00",
       "source": "agencia_brasil",
       "status": "discovery_only",
-      "title": "Congresso aprova orçamento para 2027 com despesas de R$ 7,5 trilhões",
+      "title": "Mulheres de 15 a 49 anos avaliam saúde física e mental como muito boa",
       "topics": [
-        "economia"
+        "saude"
       ],
-      "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/congresso-aprova-orcamento-para-2027-com-despesas-de-r-75-trilhoes"
+      "url": "https://agenciabrasil.ebc.com.br/direitos-humanos/noticia/2026-12/mulheres-de-15-49-anos-avaliam-saude-fisica-e-mental-como-muito-boa"
+    },
+    {
+      "id": "be1646e3afe4080f4f43",
+      "published_at": "2026-12-18T10:01:00-03:00",
+      "source": "agencia_brasil",
+      "status": "discovery_only",
+      "title": "IBGE: 4 milhões de brasileiras sofreram violência sexual até os 9 anos",
+      "topics": [
+        "seguranca"
+      ],
+      "url": "https://agenciabrasil.ebc.com.br/direitos-humanos/noticia/2026-12/ibge-4-milhoes-de-brasileiras-sofreram-violencia-sexual-ate-os-9-anos"
     }
   ],
   "sources": {
     "agencia_brasil": {
-      "eligible_signals": 1,
+      "eligible_signals": 2,
       "status": "ok"
     },
     "ibge": {
@@ -38,7 +49,17 @@
         "agencia_brasil"
       ],
       "status": "research_required",
-      "topic": "economia"
+      "topic": "saude"
+    },
+    {
+      "document_count": 1,
+      "explore_links": 0,
+      "source_count": 1,
+      "sources": [
+        "agencia_brasil"
+      ],
+      "status": "research_required",
+      "topic": "seguranca"
     }
   ]
 }
