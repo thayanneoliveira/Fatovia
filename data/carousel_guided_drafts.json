@@ -3141,6 +3141,136 @@
       },
       "source_sha256": "c99f17c0f1bea042be532e49665bcbc74c6612c5fae1304a6c081cf6b6a1ce78",
       "version": "86e6bf0ae0a0e7"
+    },
+    {
+      "author": "gemini_carousel_author",
+      "caption_context": "A ANEEL registrou a bandeira tarifária verde para dezembro de 2026. O sistema indica condições favoráveis de custo de geração, sem cobrança de adicional na fatura, embora o valor total da conta dependa do consumo individual.",
+      "caption_evidence": [
+        "civic:energia",
+        "C1",
+        "C2",
+        "C4",
+        "C6"
+      ],
+      "cards": [
+        {
+          "body": "E se a cor da bandeira tarifária indicar apenas o custo de geração, sem determinar sozinha o valor final da fatura?",
+          "evidence_ids": [
+            "E1",
+            "C6"
+          ],
+          "headline": "A bandeira verde garante conta mais barata?",
+          "label": "Conta de luz",
+          "role": "hook",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Questionar a percepção sobre o impacto da bandeira verde na conta."
+          }
+        },
+        {
+          "body": "Para dezembro de 2026, a base oficial da ANEEL registra o acionamento da bandeira tarifária verde em todo o sistema.",
+          "evidence_ids": [
+            "E1",
+            "C2"
+          ],
+          "headline": "Qual é a regra oficial para o período?",
+          "label": "Bandeira vigente",
+          "role": "context",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Apresentar o dado oficial da ANEEL para o mês."
+          }
+        },
+        {
+          "body": "A bandeira funciona como um indicador regulatório das condições de custo da geração de energia elétrica no país.",
+          "evidence_ids": [
+            "C1",
+            "C3"
+          ],
+          "headline": "O que a bandeira tarifária realmente sinaliza?",
+          "label": "Sinal de custo",
+          "role": "mechanism",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Explicar a função regulatória das bandeiras tarifárias."
+          }
+        },
+        {
+          "body": "A bandeira verde significa que não há acréscimo de cobrança por bandeira, diferentemente das bandeiras amarela e vermelha.",
+          "evidence_ids": [
+            "C4"
+          ],
+          "headline": "O que muda na cobrança com a cor verde?",
+          "label": "Sem adicional",
+          "role": "policy",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Esclarecer a ausência de taxa adicional na bandeira verde."
+          }
+        },
+        {
+          "body": "A orientação oficial é conferir o período de faturamento, o volume de consumo registrado e o adicional da bandeira, quando houver.",
+          "evidence_ids": [
+            "C5"
+          ],
+          "headline": "O que o consumidor deve observar na conta?",
+          "label": "Leitura da fatura",
+          "role": "consequence",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Mostrar os elementos práticos a verificar na fatura de energia."
+          }
+        },
+        {
+          "body": "A cor da bandeira isolada não determina o valor total de uma conta de luz, que depende do consumo e de outros encargos.",
+          "evidence_ids": [
+            "C6"
+          ],
+          "headline": "O que a bandeira verde não prova?",
+          "label": "Limite do dado",
+          "role": "limit",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Delimitar o alcance analítico do indicador tarifário."
+          }
+        },
+        {
+          "body": "A bandeira verde indica custos menores de geração e não acrescenta taxas, mas o valor final depende do consumo. Acompanhe os dados da ANEEL.",
+          "evidence_ids": [
+            "C1",
+            "C4",
+            "C6"
+          ],
+          "headline": "O que aprendemos sobre a bandeira verde?",
+          "label": "Resumo da pauta",
+          "role": "closing",
+          "visual": {
+            "kind": "none",
+            "labels": [],
+            "purpose": "Concluir com aprendizado e CTAs."
+          }
+        }
+      ],
+      "counterpoint": {
+        "reason": "O indicador da ANEEL é um dado técnico objetivo de regulação tarifária sem conflito interpretativo que exija contraponto.",
+        "status": "not_applicable"
+      },
+      "id": "civic:energia",
+      "matrix": "quebra_percepcao",
+      "matrix_reason": "A pauta quebra a percepção comum sobre a relação entre bandeiras tarifárias e o valor total da conta de luz.",
+      "model": "gemini-3.5-flash-lite",
+      "publish_allowed": false,
+      "revision": "guided-carousel-v2",
+      "save_cta": "Salve para conferir como ler a conta de luz.",
+      "share_cta": "Compartilhe para explicar o significado da bandeira verde.",
+      "source_sha256": "73f37d15610e451fb1428b251e1cafd87209318a11089d7106591a98291cc3e5",
+      "version": "98b104303fd0a4"
     }
   ],
   "revision": "guided-carousel-v2"
