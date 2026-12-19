@@ -65,3 +65,22 @@ def canonical_carousel(raw):
     if not isinstance(cards,list) or len(cards)!=7 or any(not isinstance(c,dict) for c in cards):
         raise ValueError("seven cards required")
     return {**raw,"cards":[{**{k:v for k,v in c.items() if k!="alternate_headline"},"role":"hook" if i==0 else "closing" if i==6 else c.get("role")} for i,c in enumerate(cards)]}
+
+
+def bind_offered_sources(schema, catalogs, *, carousel):
+    """Constrain provider choices. Local validation still binds each exact source."""
+    if not catalogs:
+        return schema
+    fields = schema["properties"]
+    name, ident = ("drafts", "id") if carousel else ("manuscripts", "source_id")
+    draft = fields[name]["items"]["properties"]
+    ids = sorted({key[0] for key in catalogs})
+    draft[ident] = string(ids)
+    fields["rejected"]["items"]["properties"][ident] = string(ids)
+    evidence = sorted({k for catalog in catalogs.values() for k in catalog})
+    if carousel:
+        draft["version"] = string(sorted({key[1] for key in catalogs}))
+        draft["cards"]["items"]["properties"]["evidence_ids"] = arr(string(evidence), 1, 4)
+    if "caption_evidence" in draft and evidence:
+        draft["caption_evidence"] = arr(string(evidence), 1, 6)
+    return schema

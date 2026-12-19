@@ -1478,6 +1478,104 @@
           "reason": "O desfecho não fecha a pergunta do início, não enuncia a distinção entre calendário e fim da necessidade, nem oferece uma pergunta específica para discussão; chamadas genéricas não substituem a síntese."
         }
       }
+    },
+    {
+      "id": "civic:energia",
+      "version": "98b104303fd0a4",
+      "draft_sha256": "58c7b8e310c83daa6ff5b0ac7bbceb8e7d2acb847fe1ea3ce96ba65120b1e42b",
+      "source_sha256": "73f37d15610e451fb1428b251e1cafd87209318a11089d7106591a98291cc3e5",
+      "contract": "carousel-semantic-v1",
+      "reviewer": "fatovia_supervisor",
+      "decision": "rejected",
+      "checked_at": "2026-12-19T10:54:41.479483-03:00",
+      "publish_allowed": false,
+      "cards": [
+        {
+          "quote": "A bandeira verde garante conta mais barata?",
+          "reason": "A dúvida liga a cor ao total da conta sem prometer economia.",
+          "decision": "approved",
+          "card": 1
+        },
+        {
+          "quote": "Qual é a regra oficial para o período?",
+          "reason": "Retire “em todo o sistema”. E1 e C2 registram mês e cor sem definir abrangência territorial.",
+          "decision": "rejected",
+          "card": 2
+        },
+        {
+          "quote": "O que a bandeira tarifária realmente sinaliza?",
+          "reason": "A relação entre custo de geração e sinal regulatório está em C1 e C3.",
+          "decision": "approved",
+          "card": 3
+        },
+        {
+          "quote": "O que muda na cobrança com a cor verde?",
+          "reason": "C4 distingue o adicional da bandeira de outros componentes da fatura.",
+          "decision": "approved",
+          "card": 4
+        },
+        {
+          "quote": "O que o consumidor deve observar na conta?",
+          "reason": "C5 é dica de leitura da equipe. Retire a atribuição de orientação oficial sem texto que a comprove.",
+          "decision": "rejected",
+          "card": 5
+        },
+        {
+          "quote": "O que a bandeira verde não prova?",
+          "reason": "A ressalva evita deduzir o total da conta apenas pela cor.",
+          "decision": "approved",
+          "card": 6
+        },
+        {
+          "quote": "O que aprendemos sobre a bandeira verde?",
+          "reason": "Troque custos menores por condições de geração e limite a ausência de acréscimo ao adicional de bandeira. Não há comparação temporal na fonte.",
+          "decision": "rejected",
+          "card": 7
+        }
+      ],
+      "criteria": {
+        "factual_accuracy": {
+          "quote": "em todo o sistema",
+          "reason": "Retire “em todo o sistema”. E1 e C2 registram mês e cor sem definir abrangência territorial.",
+          "decision": "rejected"
+        },
+        "neutrality": {
+          "quote": "garante conta mais barata",
+          "reason": "A dúvida liga a cor ao total da conta sem prometer economia.",
+          "decision": "approved"
+        },
+        "continuity": {
+          "quote": "O que muda na cobrança",
+          "reason": "A sequência passa da observação mensal ao efeito na fatura.",
+          "decision": "approved"
+        },
+        "clarity": {
+          "quote": "A orientação oficial",
+          "reason": "C5 é dica de leitura da equipe. Retire a atribuição de orientação oficial sem texto que a comprove.",
+          "decision": "rejected"
+        },
+        "one_idea_per_card": {
+          "quote": "A cor da bandeira isolada",
+          "reason": "A ressalva evita deduzir o total da conta apenas pela cor.",
+          "decision": "approved"
+        },
+        "contextual_counterpoint": {
+          "quote": "não determina o valor total",
+          "reason": "Basta explicar o limite do indicador, sem inventar disputa.",
+          "decision": "approved",
+          "applicability": "not_applicable"
+        },
+        "visual_relevance": {
+          "quote": "bandeiras amarela e vermelha",
+          "reason": "A distinção entre cores ajuda a entender o adicional.",
+          "decision": "approved"
+        },
+        "closing": {
+          "quote": "custos menores de geração",
+          "reason": "Troque custos menores por condições de geração e limite a ausência de acréscimo ao adicional de bandeira. Não há comparação temporal na fonte.",
+          "decision": "rejected"
+        }
+      }
     }
   ]
 }

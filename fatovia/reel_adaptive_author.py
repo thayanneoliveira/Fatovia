@@ -21,7 +21,7 @@ MAX_CONTEXT_LOADS = 6
 MAX_RESPONSE = 300000
 AUTHOR = "gemini_contextual_author"
 from .editorial_source_scope import sufficient_for_author
-from .author_schema import reel_schema, canonical_reel
+from .author_schema import reel_schema, canonical_reel, bind_offered_sources
 from .reel_guided import REVISION as GUIDED_REVISION, MATRICES, EVIDENCE_SCHEME, SOURCE_CONTEXT, source_spans, literal_source_anchor, compile_manuscript
 from .reel_social_caption import BRIEF as CAPTION_BRIEF, REVISION as CAPTION_REVISION, CAPTION_EVIDENCE_BRIEF, evidence_catalog, validate_evidence
 PROMPT = """Escreva UM Reel original em português brasileiro, para quem desconhece o assunto.
@@ -178,6 +178,16 @@ def request_model(documents, key, post=requests.post, *, model=MODEL, prompt=Non
           "contents":[{"role":"user","parts":[{"text":json.dumps(payload,ensure_ascii=False)}]}],
           "generationConfig":{"responseMimeType":"application/json","temperature":0.5,"maxOutputTokens":max_tokens}}
     if schema is not None or prompt is None:body["generationConfig"]["responseJsonSchema"]=reel_schema(operative) if schema is None else schema
+    if operative and schema is None and prompt is None:
+        catalogs = {(d["id"], d["version"]): evidence_catalog(d, source_spans(d)) for d in documents}
+        config = body["generationConfig"]
+        config["responseJsonSchema"] = bind_offered_sources(config["responseJsonSchema"], catalogs, carousel=False)
+        body["systemInstruction"]["parts"][0]["text"] += (
+            " Confira os trechos adjacentes antes de narrar qualquer teto. Se houver limite menor para um grupo, "
+            "explique os dois na mesma passagem. Distinga carência do empréstimo e do parcelamento. "
+            "Um contraponto pode decorrer do desenho da regra, mesmo sem disputa partidária. "
+            "Use apenas IDs distintos do source_spans do documento escolhido na legenda."
+        )
     response=post(ENDPOINT+model+":generateContent",headers={"x-goog-api-key":key,"Content-Type":"application/json"},
                   json=body,timeout=(10,180),allow_redirects=False,stream=True)
     try:

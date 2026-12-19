@@ -775,6 +775,106 @@
         "source_stage": "Apresentação de Proposição",
         "source_stage_date": "2026-12-07"
       }
+    },
+    {
+      "plan_sha256": "4d22b2d66ef65bc4151c84ce36ddcf96dfbbcc668ee0cc1e5197362e1d3be0ed",
+      "id": "reel:editorial-camara-2667362",
+      "version": "964b63380adb2a",
+      "script_sha256": "696a6176586b02f20a879c4b580b1e9e9798328207609bccf45d347793db8a5f",
+      "caption_sha256": "ef61016cf83ca2e84839ef4a99a725f881ece48f60a2a01c3561fe21189801d2",
+      "source_sha256": "1f67d3bc1a68f39515fca1e6c55c30449c04a9340a6b4ae1b76976889d2537b1",
+      "criteria": {
+        "factual_accuracy": {
+          "quote": "em até 120 meses",
+          "reason": "O trecho D9 restringe certas contribuições sociais a 60 parcelas. A generalização altera o prazo para parte das dívidas.",
+          "decision": "rejected",
+          "repair": {
+            "action": "restore_condition",
+            "evidence_ids": [
+              "D9",
+              "D8",
+              "D6"
+            ],
+            "instruction": "Indique o corte temporal do débito, até 120 parcelas em geral e até 60 para as contribuições sociais especificadas no projeto."
+          }
+        },
+        "neutrality": {
+          "quote": "Para tentar mudar esse cenário",
+          "reason": "O objetivo é apresentado como tentativa, sem endosso ou promessa de sucesso.",
+          "decision": "approved"
+        },
+        "specific_explanation": {
+          "quote": "motivo isolado para a recusa",
+          "reason": "D4 veda o uso isolado ou preponderante da inadimplência. A omissão esconde a diferença entre um fator e o fator principal.",
+          "decision": "rejected",
+          "repair": {
+            "action": "clarify_mechanism",
+            "evidence_ids": [
+              "D4"
+            ],
+            "instruction": "Explique em linguagem comum que o registro não poderia ser o único nem o principal motivo da recusa."
+          }
+        },
+        "narrative_quality": {
+          "quote": "dívidas ativadas",
+          "reason": "A expressão não identifica uma condição prevista e confunde o público sobre quais dívidas entram.",
+          "decision": "rejected",
+          "repair": {
+            "action": "clarify_narration",
+            "evidence_ids": [
+              "D8",
+              "D9"
+            ],
+            "instruction": "Substitua a expressão por débitos elegíveis e diferencie a primeira parcela após 90 dias da carência do crédito."
+          }
+        },
+        "balanced_questions": {
+          "quote": "Se o projeto for aprovado como está",
+          "reason": "A pergunta deixa clara a condição de aprovação e não orienta o público a apoiar a medida.",
+          "decision": "approved"
+        },
+        "source_context": {
+          "quote": "linha de crédito exclusiva para centros de formação de condutores",
+          "reason": "A abertura hipotética não delimita os beneficiários. D1 e D2 exigem micro ou pequena empresa credenciada.",
+          "decision": "rejected",
+          "repair": {
+            "action": "restore_condition",
+            "evidence_ids": [
+              "D1",
+              "D2"
+            ],
+            "instruction": "Delimite a linha a microempresas e empresas de pequeno porte que atuem como autoescolas credenciadas."
+          }
+        },
+        "contextual_counterpoint": {
+          "quote": "qualquer negativa de empréstimo",
+          "reason": "O dever de fundamentar a recusa já evidencia que o empréstimo pode ser negado, sem atribuir posição a terceiros.",
+          "decision": "approved",
+          "applicability": "not_applicable",
+          "perspectives_checked": []
+        },
+        "social_caption": {
+          "quote": "enfrentam desafios específicos de fluxo de caixa",
+          "reason": "A legenda generaliza dificuldades de todas as empresas sem dados e recorre a termos abstratos como passivos acumulados.",
+          "decision": "rejected",
+          "repair": {
+            "action": "rewrite_social_caption",
+            "evidence_ids": [
+              "D4",
+              "D5"
+            ],
+            "instruction": "Apresente uma hipótese cotidiana e contraste a justificativa escrita com a possibilidade de negativa. Preserve uma pergunta aberta."
+          }
+        }
+      },
+      "reviewer": "fatovia_supervisor",
+      "revision": "semantic-review-contract-v1",
+      "scope": "independent_pre_render",
+      "checked_at": "2026-12-19T10:54:41.479483-03:00",
+      "decision": "rejected",
+      "publish_allowed": false,
+      "run_id": "50486608288",
+      "artifact_id": 17309202593
     }
   ]
 }

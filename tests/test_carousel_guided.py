@@ -135,7 +135,17 @@ class GuidedCarouselTests(unittest.TestCase):
         call=Mock(return_value={"drafts":[self.draft],"rejected":[]})
         result,rejected=author.generate({"items":[self.item]},"fake",call=call)
         self.assertEqual(len(result),1);self.assertFalse(rejected)
-        self.assertEqual(call.call_args.kwargs["schema"],schema)
+        sent=call.call_args.kwargs["schema"]
+        props=sent["properties"]["drafts"]["items"]["properties"]
+        self.assertEqual(props["id"]["enum"],[self.item["id"]])
+        self.assertEqual(props["version"]["enum"],[self.item["version"]])
+        self.assertEqual(props["caption_evidence"]["items"]["enum"],sorted(g.catalog(self.item)))
+        self.assertEqual(props["cards"]["maxItems"],7)
+        self.assertEqual(props["cards"]["minItems"],7)
+        bad={**self.draft,"version":"1.0"}
+        result,rejected=author.generate({"items":[self.item]},"fake",call=lambda *a,**kw:{"drafts":[bad]})
+        self.assertFalse(result)
+        self.assertEqual(rejected,[{"id":self.item["id"],"reason":"provider source version mismatch"}])
         call=Mock(return_value={"drafts":[self.draft],"rejected":[{"id":self.item["id"],"reason":"contradictory"}]})
         result,rejected=author.generate({"items":[self.item]},"fake",call=call)
         self.assertFalse(result);self.assertEqual(rejected[0]["reason"],"ambiguous duplicate provider outcome")
