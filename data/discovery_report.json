@@ -1,8 +1,19 @@
 {
-  "generated_at": "2026-12-18T22:13:04.717101-03:00",
+  "generated_at": "2026-12-19T04:47:37.134742-03:00",
   "note": "Topic co-occurrence is not corroboration of an individual claim or proof of virality.",
   "publication_authorized": false,
   "signals": [
+    {
+      "id": "db68d02af331106af604",
+      "published_at": "2026-12-18T22:59:00-03:00",
+      "source": "agencia_brasil",
+      "status": "discovery_only",
+      "title": "Lula critica orçamento de R$ 68 bilhões para emendas parlamentares",
+      "topics": [
+        "economia"
+      ],
+      "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/lula-critica-orcamento-de-r-68-bilhoes-para-emendas-parlamentares"
+    },
     {
       "id": "ec670a0f1574df2347a4",
       "published_at": "2026-12-18T20:42:00-03:00",
@@ -24,17 +35,6 @@
         "tecnologia"
       ],
       "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/governo-lanca-projeto-para-ampliar-cidadania-digital-em-favelas"
-    },
-    {
-      "id": "507e08b327ac7ba3cd9a",
-      "published_at": "2026-12-18T18:42:00-03:00",
-      "source": "agencia_brasil",
-      "status": "discovery_only",
-      "title": "STF mantém início da reforma tributária em janeiro de 2027",
-      "topics": [
-        "economia"
-      ],
-      "url": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/stf-mantem-inicio-da-reforma-tributaria-em-janeiro-de-2027"
     }
   ],
   "sources": {
