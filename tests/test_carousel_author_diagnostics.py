@@ -80,6 +80,7 @@ class CarouselAuthorDiagnosticsTests(unittest.TestCase):
                          "version":candidates[-1]["version"],"code":"not_evaluated_capacity",
                          "live_checked":False})
 
+    @patch("fatovia.politizei.exclusive",new=lambda:False)
     def test_reserve_cli_logs_global_stop_without_writes_or_private_values(self):
         output = io.StringIO()
         with patch("sys.argv",["carousel_author","reserve"]), \
@@ -101,6 +102,7 @@ class CarouselAuthorDiagnosticsTests(unittest.TestCase):
         self.assertNotIn("sensitive-example-key",output.getvalue())
         save.assert_not_called()
 
+    @patch("fatovia.politizei.exclusive",new=lambda:False)
     def test_failed_produce_preserves_only_bounded_provider_diagnostics(self):
         from fatovia.carousel_provider import AuthorResponseError
         cases = [

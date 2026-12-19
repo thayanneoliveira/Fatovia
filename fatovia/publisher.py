@@ -235,7 +235,7 @@ def resume_checkpoint(state, now):
     return {"action":"prepared","id":item["id"],"version":item["version"],"format":kind,"resumed":True}
 
 
-def prepare(state, now, cfg):
+def prepare(state, now, cfg, *, editorial=None):
     if not cfg["enabled"]:
         return {"action": "disabled", "reason": "IG_PUBLISH_ENABLED não está true"}
     if not cfg["token"] or not cfg["ig_id"].isdigit():
@@ -256,6 +256,7 @@ def prepare(state, now, cfg):
             isolated=[]
         if isolated:save(STATE_PATH,state)
         candidates=[p for p in state.get("pending",[])+state.get("reel_pending",[]) if not mf.blocked_item(state,p,now) and mf.allowed(state,p,now) and (mf.reel_qualified(p) if mf.kind(p)=="reel" else qualified(p,now) and approved(p,now))]
+        if editorial:candidates=[p for p in candidates if editorial(p,now)]
         target=os.getenv("FATOVIA_EXACT_REEL_TARGET","")
         if target:
             candidates=[p for p in candidates if p["id"]==target and mf.kind(p)=="reel"]
@@ -289,7 +290,7 @@ def prepare(state, now, cfg):
                 state.setdefault("withdrawn_publications",[]).append({**old[0],"withdrawn_verified_at":now.isoformat(),"reason":"owner_requested_replacement"})
                 request["status"]="deletion_verified"
                 save(STATE_PATH,state)
-    item = choose_due(state, now, approval_check=lambda p,t: approved(p,t) and pilot_allowed(state,p,t), pilot_window=True)
+    item = choose_due(state, now, approval_check=lambda p,t: (not editorial or editorial(p,t)) and approved(p,t) and pilot_allowed(state,p,t), pilot_window=True)
     if not item:
         return {"action": "idle", "reason": "Nenhuma pauta verificada e elegível neste horário"}
     state["publishing"] = {
@@ -590,12 +591,15 @@ def reconcile(state, now, cfg, client=None):
 def main():
     if len(sys.argv) != 2 or sys.argv[1] not in {"status", "prepare", "stage", "publish_staged", "reconcile", "probe"}:
         raise SystemExit("Uso: python -m fatovia.publisher status|prepare|stage|publish_staged|reconcile|probe")
+    from .politizei import accepts
     cmd = sys.argv[1]
     state = load(STATE_PATH)
     cfg = config()
     now = now_local()
     try:
-        if cmd == "status":
+        if cmd in ("stage","publish_staged") and not accepts(media_item(state),now):
+            result=hold_transaction(state,media_item(state),now,"prepublish","politizei_date_or_version")
+        elif cmd == "status":
             result = {
                 "action": "status", "enabled": cfg["enabled"],
                 "credentials_present": bool(cfg["token"] and cfg["ig_id"]),
@@ -611,7 +615,7 @@ def main():
             verify_media([PAGE_ROOT + "/media/healthcheck.jpg"])
             result = {"action": "hosting_verified", "status": "JPEG_PUBLIC_OK"}
         elif cmd == "prepare":
-            result = prepare(state, now, cfg)
+            result = prepare(state, now, cfg, editorial=accepts)
         elif cmd == "stage":
             result = stage_delivery(state, now, cfg)
         elif cmd == "publish_staged":

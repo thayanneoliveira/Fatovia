@@ -425,6 +425,11 @@ def main():
     docket, reviews, state = load_docket(), load_reviews(), load("data/state.json")
     args.out.mkdir(parents=True, exist_ok=True)
     path = args.out / REQUEST_NAME
+    from .politizei import exclusive
+    if exclusive():
+        save(path, None)
+        print("Revisions belong to Muse / Politizei")
+        return
     if args.stage == "prepare":
         request = prepare(docket, reviews, state, policy, ledger, now, run_id)
         save(path, request)

@@ -153,7 +153,9 @@ def assessment(item,draft,now,reviews=None):
     except (ValueError,KeyError,TypeError,AttributeError):return "invalid_independent_review"
 def select(item,now,drafts=None,reviews=None):
     rows=[d for d in (read(DRAFTS,"drafts") if drafts is None else drafts) if d.get("id")==item["id"] and d.get("version")==item["version"] and d.get("source_sha256")==sha(source(item))]
+    from .politizei import current
     for d in reversed(rows):
+        if drafts is None and not current(d,"carousel",now):continue
         try:
             if assessment(item,d,now,reviews)=="semantic_approved":return d
         except (ValueError,KeyError,TypeError):continue

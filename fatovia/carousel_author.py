@@ -272,6 +272,10 @@ def generate(job,key,call=request_model,*,capture_path=None,context_for=official
     return drafts,rejected
 def main():
     p=argparse.ArgumentParser();p.add_argument("stage",choices=("reserve","produce"));a=p.parse_args();now=now_local()
+    from .politizei import exclusive
+    if exclusive():
+        _diagnostic_line(a.stage,"politizei_external_editor")
+        return
     run_id=os.environ["GITHUB_RUN_ID"]
     policy=load("data/multiformat_experiment.json")
     if not enabled(policy):

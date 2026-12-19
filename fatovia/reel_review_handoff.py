@@ -113,6 +113,11 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--out",type=Path,required=True)
     args = p.parse_args()
+    from .politizei import exclusive
+    if exclusive():
+        with open(os.environ["GITHUB_OUTPUT"],"a") as output:
+            output.write("waiting=false\n")
+        return
     token = os.environ.get("GH_TOKEN","")
     if not token or os.environ.get("GITHUB_REPOSITORY") != REPO or os.environ.get("GITHUB_REF") != "refs/heads/main":
         raise RuntimeError("trusted main workflow only")

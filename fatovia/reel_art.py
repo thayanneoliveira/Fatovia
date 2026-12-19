@@ -30,29 +30,94 @@ def prop(a,x,y,k,kind,t):
 def human(a,x,y,k,seed,role,t,walk=False):
     rng=random.Random(seed+str(role))
     skin=rng.choice(["#92563b","#c68d66","#e1b18b","#734b36"]);hair=rng.choice(["#2f2926","#624334","#9d9b92"]);shirt=rng.choice(["#a55250","#365c80","#56826b","#c49a4f","#795f88"])
-    h=rng.choice([0,1,2]);s=math.sin(t*4)*10*k if walk else 2*math.sin(t*2)*k
-    for sign in (-1,1):
-        a.line([(x+sign*14*k,y-75*k),(x+sign*18*k+s*.4,y-36*k),(x+sign*(18*k+s),y)],D,16*k)
-    a.poly([(x-32*k,y-151*k),(x+32*k,y-151*k),(x+25*k,y-71*k),(x-25*k,y-71*k)],shirt)
-    for sign in (-1,1):
-        a.line([(x+sign*30*k,y-140*k),(x+sign*44*k,y-105*k),(x+sign*(34*k+s),y-88*k)],skin,13*k)
-    cy=y-180*k
-    if h==0:a.e(x-32*k,cy-29*k,64*k,68*k,hair)
+    h=rng.randrange(3)
+    step=math.sin(t*5)*11 if walk else 0
+    a.e(x-45*k,y-4*k,90*k,11*k,"#7f9c8e")
+    def dot(u,w,r,b,color):
+        a.e(x+(u-r)*k,y+(w-b)*k,2*r*k,2*b*k,color)
+    def stroke(points,color,width):
+        a.line([(x+u*k,y+w*k) for u,w in points],color,width*k)
+    for side in (-1,1):
+        foot=side*(17+step)
+        lift=abs(step)*.34 if step*side>0 else 0
+        stroke([(side*13,-78),(side*16+step*.5,-44),(foot,-8-lift)],D,18)
+        a.box(x+(foot-10)*k,y-(12+lift)*k,24*k,13*k,C,5*k)
+        stroke([(foot-9,-1-lift),(foot+13,-1-lift)],"#384b49",2)
+    if h==0:dot(0,-169,31,44,hair)
     if h==1:
-        for j in range(7):a.e(x-31*k+j*8*k,cy-29*k,17*k,20*k,hair)
-    a.e(x-25*k,cy-25*k,50*k,55*k,skin)
-    a.e(x-26*k,cy-29*k,52*k,(13 if h==2 else 20)*k,hair)
-    for sign in (-1,1):a.e(x+sign*10*k-2*k,cy,4*k,4*k,D)
-    a.line([(x-5*k,cy+15*k),(x+5*k,cy+15*k)],D,2*k)
-    if h==2:
-        for sign in (-1,1):a.box(x+sign*11*k-10*k,cy-4*k,20*k,12*k,None,2*k,D)
+        for j in range(7):
+            dot((j-3)*8,-197+abs(j-3)*3,11,14,hair)
+    stroke([(0,-164),(0,-137)],skin,18)
+    for side in (-1,1):
+        wrist=side*36-step
+        elbow=side*43-step*.5
+        stroke([(elbow,-111),(wrist,-87)],skin,11)
+        dot(wrist,-86,6.5,8,skin)
+        stroke([(side*24,-137),(elbow,-108)],shirt,17)
+        dot(side*24,-137,9,9,shirt)
+        stroke([(elbow-side*9,-106),(elbow+side*6,-114)],C,3)
+    a.box(x-31*k,y-146*k,62*k,80*k,shirt,12*k)
+    for side in (-1,1):
+        a.poly([(x+side*u*k,y+w*k) for u,w in [(0,-142),(14,-148),(20,-139),(9,-130)]],C)
+    stroke([(0,-140),(0,-68)],D,.8)
+    for j in range(4):dot(3,-124+14*j,1.3,1.3,C)
+    stroke([(10,-115),(23,-115)],C,2)
+    for side in (-1,1):dot(side*24,-178,5,7,skin)
+    dot(0,-181,25,28,skin)
+    if h==1:
+        for j in range(6):dot((j-2.5)*8,-202+abs(j-2.5)*1.4,8,8,hair)
+    else:
+        dot(-5,-203,20,8,hair)
+        dot(16,-201,9,8,hair)
+        dot(-22,-195,4,9,hair)
+        if h==0:dot(14,-214,12,11,hair)
+    blink=(t+role*.6)%3.1<.11
+    for side in (-1,1):
+        u=side*10
+        stroke([(u-4,-187),(u,-188),(u+4,-187)],hair,1.7)
+        if blink:stroke([(u-3,-181),(u+3,-181)],D,1.7)
+        else:
+            dot(u,-181,3.6,3.7,C)
+            dot(u+.6,-181,2.3,2.9,"#231e20")
+            dot(u+1,-182,.65,.65,C)
+    stroke([(0,-179),(-1,-174),(2,-174)],"#623e33",1.2)
+    stroke([(-6,-168),(-2,-166),(3,-166),(6,-168)],"#482831",1.7)
+
+def interior(a,accent,t):
+    # Window, skyline, shelves and a plant stay behind the actors.
+    a.box(0,548,540,412,"#aec2ac")
+    a.box(0,536,540,12,C)
+    a.box(24,202,214,270,C,9)
+    a.box(35,214,192,246,"#9cc9d0")
+    a.e(58,244,51,51,"#ffe4a0")
+    for j in range(5):
+        top=318+(j*37)%80
+        a.box(35+39*j,top,36,460-top,"#719592")
+        for row in range(3):
+            for col in range(2):a.box(41+39*j+col*14,top+10+row*17,7,10,C)
+    a.box(126,214,8,246,C)
+    a.box(34,332,194,7,C)
+    a.box(15,465,231,10,accent,3)
+    for j in range(8):
+        height=35+j*9%30
+        a.box(331+j*17,302-height,14,height,[G,C,Y,"#ae5944"][j%4],2)
+        a.box(333+j*17,289,10,3,"#a4b7ac")
+    a.box(310,302,186,10,accent,3)
+    for j in range(5):
+        u=66+(j-2)*15+math.sin(t+j)*2
+        w=552-abs(j-2)*(-12)
+        a.line([(66,615),(u,w)],G,3)
+        a.e(u-10,w-28,20,37,[G,"#57866b"][j%2])
+    a.box(43,600,46,58,"#af6148",8)
+    a.box(38,596,56,12,"#d78d63",4)
+
 def document(a,x,y,w,h,title,seed):
     a.box(x+7,y+9,w,h,"#a4b4a2",8);a.box(x,y,w,h,C,8);a.box(x,y,w,50,G,8);a.text(x+w/2,y+25,title,19,C)
     for j in range(5):a.line([(x+20,y+78+j*33),(x+w-20-(j%3)*20,y+78+j*33)],"#b0baad",3)
 SCENE_INDEX={name:i for i,name in enumerate(("human_hook","context_detail","street","document","document_detail","mechanism","mechanism_detail","people","tradeoff","comparison","questions","reflection"))}
 def scene_index(plan,i):
     from .adaptive_contract import adaptive
-    return SCENE_INDEX[plan["shots"][i]["kind"]] if adaptive(plan) else i
+    return SCENE_INDEX[plan["shots"][i]["kind"]] if adaptive(plan) or plan.get("manuscript_origin")=="politizei" else i
 
 
 # Procedural, non-graphic visuals with fixed copy and no external assets.
@@ -129,7 +194,7 @@ def scene(plan,i,t):
     from .adaptive_contract import adaptive
     is_adaptive=adaptive(plan)
     intents=plan.get("scene_intents")
-    if is_adaptive and isinstance(intents,list) and 0<=i<len(intents):
+    if (is_adaptive or plan.get("manuscript_origin")=="politizei") and isinstance(intents,list) and 0<=i<len(intents):
         wanted=intents[i]
         kind=intent_kind(wanted)
         if kind:
@@ -145,32 +210,56 @@ def scene(plan,i,t):
     def p(x,y,k=1):prop(a,x,y,k,kind,t)
     def h(x,y,k=1,role=0,walk=False):human(a,x,y,k,seed,role,t,walk)
     if i==0:
-        a.box(0,525,540,225,accent);h(250,665,2.2,0);p(380,375,1.25)
+        interior(a,accent,t);h(220,690,2.12,0);p(405,436,1.08)
     elif i==1:
-        a.box(0,580,540,170,contrast);p(270,440,2.3);a.line([(540,650),(382,544),(345,495+math.sin(t)*5)],"#bd8b68",25)
+        a.box(0,565,540,395,accent)
+        a.box(72,256,396,328,C,18)
+        a.box(99,278,69,10,contrast,4)
+        for n in range(3):a.box(100+n*23,540,14,8,accent,3)
+        p(270,421,1.72)
+        a.e(380,525,42,42,Y)
+        a.line([(390,544),(399,554),(413,535)],G,4)
     elif i==2:
         for j in range(5):
             x=j*112;ht=155+int(seed[j],16)*9;a.box(x,565-ht,105,ht,accent,3)
-            for k in range(3):a.box(x+12+k*27,500-ht,15,35,C)
-        a.box(0,565,540,180,"#aeb9a3");h(95+70*q,710,1.5,0,True);h(435-55*q,710,1.5,1,True)
+            for row in range(4):
+                for k in range(3):a.box(x+12+k*29,580-ht+row*30,16,19,C if (j+row+k)%3 else "#91b8b8")
+            a.box(x+38,520,30,45,D,3)
+        a.box(0,565,540,395,"#aeb9a3");a.box(0,611,540,9,C);h(95+70*q,710,1.5,0,True);h(435-55*q,710,1.5,1,True)
     elif i==3:
         document(a,80,240,380,420,plan["source"]["title"],seed);p(400,630,.65)
     elif i==4:
         document(a,35,220,315,420,"EVIDÊNCIA" if plan.get("scope")=="editorial_draft" else "PROPOSTA",seed);a.e(220,360,190,190,D);a.e(230,370,170,170,C);a.line([(384,520),(475,610)],D,25);p(315,448,.65)
     elif i==5:
-        a.box(40,305,180,215,C,15);a.box(320,305,180,215,C,15);p(130,408,.9);p(410,408,.9)
+        a.box(40,305,180,215,C,15);a.box(320,305,180,215,C,15);p(130,408,.9);a.box(363,351,94,116,"#bbd3c2",6)
+        for n in range(3):
+            a.box(375,369+n*32,16,16,C,3)
+            a.box(401,375+n*32,41,5,G,2)
+            if t>.5+n*.35:a.line([(376,376+n*32),(382,383+n*32),(394,367+n*32)],G,3)
         a.line([(230,414),(310,414)],G,6);a.poly([(310,414),(292,399),(292,429)],G);a.e(230+60*q,410,8,8,Y)
         if not is_adaptive:a.text(130,560,"ANTES",18);a.text(410,560,"HIPÓTESE",18)
     elif i==6:
-        a.box(0,565,540,175,accent);p(110,500,.95);p(405,500,.95);h(270,600,1.7,1)
-        a.line([(115,375),(270,300),(405,375)],D,4)
+        a.box(0,555,540,405,accent)
+        for u in (99,441):
+            a.box(u-73,345,146,185,C,15)
+            a.line([(u,345),(u,244),(270,244)],G,3)
+            a.e(u-7,338,14,14,Y)
+        a.e(259,233,22,22,G)
+        p(99,448,.88)
+        a.box(396,373,90,126,"#aac4b6",6)
+        a.box(408,390,65,9,G,2)
+        for n in range(4):
+            a.box(409,411+n*19,9,9,C,2)
+            a.box(424,413+n*19,44,4,G,1)
+            if t>.35*n:a.line([(409,414+n*19),(413,418+n*19),(419,408+n*19)],D,2)
+        h(270,667,1.74,1)
     elif i==7:
-        a.box(0,540,540,200,"#aabca8");a.box(45,240,450,60,C,12);a.text(270,270,"CONTEXTO E CONSEQUÊNCIAS" if plan.get("scope")=="editorial_draft" else "PROPOSTA ≠ LEI EM VIGOR",20);h(150,690,1.65,0);h(385,690,1.65,1)
+        interior(a,accent,t);a.box(45,240,450,60,C,12);a.text(270,270,"CONTEXTO E CONSEQUÊNCIAS" if plan.get("scope")=="editorial_draft" else "PROPOSTA ≠ LEI EM VIGOR",20);h(150,690,1.65,0);h(385,690,1.65,1)
     elif i==8:
         for j in range(3):a.box(37+j*165,310,136,230,C,9);p(105+j*165,415,.65);a.text(105+j*165,575,"" if is_adaptive else ["CUSTO","ACESSO","EXECUÇÃO"][j],17)
         a.line([(105,615),(270,670),(435,615)],D,3)
     elif i==9:
-        a.box(0,300,260,375,accent,8);a.box(280,250,260,425,contrast,8);h(130,630,1.4,0);h(410,630,1.7,2);p(130,345,.6);p(410,305,.6)
+        a.box(0,300,260,375,accent,8);a.box(280,250,260,425,contrast,8);p(130,345,.6);p(410,305,.6);h(130,655,1.07,0);h(410,655,1.24,2)
     elif i==10:
         a.box(40,240,460,330,C,15);a.text(270,320,"O QUE FALTA SABER?",25)
         a.e(190,380,160,160,accent);a.text(270,460,"?",65,C);h(112,715,1.25,0)

@@ -31,7 +31,8 @@ def main():
     now=now_local();state=load("data/state.json")
     rows=read(DRAFTS,"drafts");reviews=read(REVIEWS,"reviews")
     result=[];rejected=[];sources=[];drafts=[]
-    for p,d in pending_previews(state,rows,reviews,now):
+    from .politizei import current
+    for p,d in pending_previews(state,[d for d in rows if current(d,"carousel",now)],reviews,now):
         if len(result)>=4:break
         try:
             if not verify_live(p):raise ValueError("source_changed_or_unavailable")

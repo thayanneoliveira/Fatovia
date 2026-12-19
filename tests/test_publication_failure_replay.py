@@ -90,6 +90,8 @@ class PublicationFailureReplay(unittest.TestCase):
                 (pub,"isolate_rejected",lambda *a:[]),
             ):
                 stack.enter_context(patch.object(obj,key,replacement))
+            # Replay the transport after an editorial admission, with synthetic items.
+            stack.enter_context(patch("fatovia.politizei.accepts",return_value=True))
             # Retain the production MetaClient and prevent all external transport.
             stack.enter_context(patch("requests.sessions.Session.request",side_effect=api.request))
             stack.enter_context(patch.dict(os.environ,{},clear=True))

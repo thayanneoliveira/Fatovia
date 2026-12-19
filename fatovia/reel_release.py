@@ -79,5 +79,8 @@ def release(bundle,review,stage,now=None,source_check=verify_live,editorial_chec
     return {"status":"queued_after_host_verification","id":ident,"sha256":digest}
 def main():
     ap=argparse.ArgumentParser();ap.add_argument("--bundle",required=True);ap.add_argument("--review",required=True);ap.add_argument("--stage",choices=["host","queue"],required=True);args=ap.parse_args()
+    from .politizei import accepts
+    plan=load(Path(args.bundle)/"plan.json")
+    if not accepts({**plan,"format":"reel"},now_local()):raise ValueError("missing current Politizei manuscript")
     print(release(args.bundle,load(args.review),args.stage))
 if __name__=="__main__":main()

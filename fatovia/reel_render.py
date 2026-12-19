@@ -101,6 +101,8 @@ def main():
     if adaptive(plan):
         policy_check(load("data/multiformat_experiment.json"))
         review_seal(plan,load_reviews(),now_local())
+    from .politizei import accepts
+    if not accepts({**plan,"format":"reel"},now_local()):raise ValueError("missing current Politizei manuscript")
     audio=generate(plan["script"],args.cache)
     render(plan,audio,args.out)
 if __name__=="__main__":main()

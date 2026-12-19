@@ -328,7 +328,8 @@ def main():
     deferred=[]
     docs=packet(load(a.out/"research.json"),now,excluded=excluded,deferred=deferred)
     save(a.out/"adaptive_author_packet.json",{"revision":REVISION,"guided_revision":GUIDED_REVISION,"evidence_scheme":EVIDENCE_SCHEME,"documents":docs,"deferred_sources":deferred,"publish_allowed":False})
-    if a.packet_only:
+    from .politizei import exclusive
+    if a.packet_only or exclusive():
         result={"revision":REVISION,"guided_revision":GUIDED_REVISION,"evidence_scheme":EVIDENCE_SCHEME,"status":"awaiting_contextual_author","candidates":[],"rejected":[],"publish_allowed":False,"api_calls":0}
     else:
         result=author(docs,now,load("data/gemini_free_tier.json"))
