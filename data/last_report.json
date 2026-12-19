@@ -1,7 +1,7 @@
 {
   "already_published": 40,
   "errors": [],
-  "found": 27,
+  "found": 29,
   "pending": 8,
   "publication": "DISABLED",
   "recommended_daily_limit": 4,
@@ -12,12 +12,15 @@
     21
   ],
   "scan_diagnostics": {
-    "carousel_discovery_exclusions": [],
+    "carousel_discovery_exclusions": [
+      {
+        "id": "civic:ipca",
+        "reason": "source_attempt_limit",
+        "version": "74489e9b2d895a"
+      }
+    ],
     "carousel_retired": [],
-    "civic_sources": {
-      "emprego": "ReadTimeout",
-      "ipca": "ReadTimeout"
-    },
+    "civic_sources": {},
     "detail_status_used": 25,
     "expired_or_unsealed_removed": 0,
     "guided_migrated": 0,
@@ -32,5 +35,5 @@
   },
   "selected": [],
   "staged": 0,
-  "timestamp": "2026-12-19T11:35:15.988832-03:00"
+  "timestamp": "2026-12-19T11:37:10.839923-03:00"
 }
