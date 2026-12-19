@@ -1,67 +1,34 @@
 {
-  "generated_at": "2026-12-19T11:03:21.851969-03:00",
+  "generated_at": "2026-12-19T15:19:50.921018-03:00",
   "note": "Topic co-occurrence is not corroboration of an individual claim or proof of virality.",
   "publication_authorized": false,
   "signals": [
     {
-      "id": "2e9f06d2e7ebb6efe6a4",
-      "published_at": "2026-12-19T09:24:00-03:00",
+      "id": "f16442b4342980656bd8",
+      "published_at": "2026-12-19T14:08:00-03:00",
       "source": "agencia_brasil",
       "status": "discovery_only",
-      "title": "Receita recupera R$ 30 bilhões em negociações tributárias",
+      "title": "Moraes revoga prisão de ex-chefe da Polícia Civil do Rio",
       "topics": [
-        "economia"
+        "seguranca"
       ],
-      "url": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/receita-recupera-r-30-bilhoes-em-negociacoes-tributarias"
+      "url": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/moraes-revoga-prisao-de-ex-chefe-da-policia-civil-do-rio"
     },
     {
-      "id": "8520a69af8e752509f0a",
-      "published_at": "2026-12-19T08:42:00-03:00",
+      "id": "fe1233fbec57cb64063c",
+      "published_at": "2026-12-19T11:06:00-03:00",
       "source": "agencia_brasil",
       "status": "discovery_only",
-      "title": "Wi-Fi Brasil leva internet a 2.845 municípios e amplia acesso à saúde",
+      "title": "Caminhos da Reportagem mostra educação bilíngue na fronteira",
       "topics": [
-        "saude"
+        "educacao"
       ],
-      "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/wi-fi-brasil-leva-internet-2845-municipios-e-amplia-acesso-saude"
-    },
-    {
-      "id": "db68d02af331106af604",
-      "published_at": "2026-12-18T22:59:00-03:00",
-      "source": "agencia_brasil",
-      "status": "discovery_only",
-      "title": "Lula critica orçamento de R$ 68 bilhões para emendas parlamentares",
-      "topics": [
-        "economia"
-      ],
-      "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/lula-critica-orcamento-de-r-68-bilhoes-para-emendas-parlamentares"
-    },
-    {
-      "id": "ec670a0f1574df2347a4",
-      "published_at": "2026-12-18T20:42:00-03:00",
-      "source": "agencia_brasil",
-      "status": "discovery_only",
-      "title": "Ministério da Saúde entrega a SP 3 mil frascos de vacina contra mpox",
-      "topics": [
-        "saude"
-      ],
-      "url": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-12/ministerio-da-saude-entrega-sp-3-mil-frascos-de-vacina-contra-mpox"
-    },
-    {
-      "id": "99e15ff2ead12c1057a9",
-      "published_at": "2026-12-18T20:23:00-03:00",
-      "source": "agencia_brasil",
-      "status": "discovery_only",
-      "title": "Governo lança projeto para ampliar cidadania digital em favelas",
-      "topics": [
-        "tecnologia"
-      ],
-      "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/governo-lanca-projeto-para-ampliar-cidadania-digital-em-favelas"
+      "url": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-12/caminhos-da-reportagem-mostra-educacao-bilingue-na-fronteira"
     }
   ],
   "sources": {
     "agencia_brasil": {
-      "eligible_signals": 5,
+      "eligible_signals": 2,
       "status": "ok"
     },
     "ibge": {
@@ -75,24 +42,14 @@
   },
   "topic_groups": [
     {
-      "document_count": 2,
+      "document_count": 1,
       "explore_links": 0,
       "source_count": 1,
       "sources": [
         "agencia_brasil"
       ],
       "status": "research_required",
-      "topic": "economia"
-    },
-    {
-      "document_count": 2,
-      "explore_links": 0,
-      "source_count": 1,
-      "sources": [
-        "agencia_brasil"
-      ],
-      "status": "research_required",
-      "topic": "saude"
+      "topic": "educacao"
     },
     {
       "document_count": 1,
@@ -102,7 +59,7 @@
         "agencia_brasil"
       ],
       "status": "research_required",
-      "topic": "tecnologia"
+      "topic": "seguranca"
     }
   ]
 }
