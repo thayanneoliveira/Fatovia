@@ -4407,6 +4407,277 @@
       ],
       "run_id": "50261906168",
       "status": "completed"
+    },
+    {
+      "day": "2026-12-19",
+      "documents": [
+        {
+          "id": "camara:2667627",
+          "observation": null,
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2667627",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667627",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-18",
+          "summary": "Institui o Marco Legal da Emergência Climática; institui o Sistema Único de Segurança Climática — SUSC; dispõe sobre a mitigação, a adaptação, a ação antecipatória, o Estado de Emergência Climática e os Territórios de Insegurança Climática Estrutural; estabelece instrumentos especiais de contratação pública, planejamento territorial, financiamento e proteção financeira contra riscos climáticos; dispõe sobre infrações e sanções administrativas; altera as Leis nº 10.257, de 10 de julho de 2001, nº 12.187, de 29 de dezembro de 2009, nº 12.340, de 1º de dezembro de 2010, nº 12.608, de 10 de abril de 2012, e nº 14.133, de 1º de abril de 2021; e dá outras providências.",
+          "title": "PL 6479/2026",
+          "version": "4bd635d1b837f4"
+        },
+        {
+          "id": "camara:2667468",
+          "observation": null,
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2667468",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667468",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-18",
+          "summary": "Institui a Política Antirracista nas instituições de ensino superior, públicas e privadas, compreendendo universidades, institutos federais (IFs), centros federais de educação tecnológica (CEFETs) e faculdades, e estabelece diretrizes para a prevenção e o enfrentamento do racismo, a promoção da igualdade racial, o acolhimento das vítimas e a apuração de práticas discriminatórias no ambiente universitário.",
+          "title": "PL 6468/2026",
+          "version": "147dca72a4117f"
+        },
+        {
+          "id": "camara:2667301",
+          "observation": null,
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2667301",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667301",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-17",
+          "summary": "Altera a Lei nº 12.114, de 9 de dezembro de 2009, para instituir, no âmbito do Fundo Nacional sobre Mudança do Clima, a categoria de programação específica denominada Fundo Nacional de Agroflorestas, e dá outras providências.",
+          "title": "PL 6430/2026",
+          "version": "72243da21e97f2"
+        },
+        {
+          "id": "civic:energia",
+          "observation": {
+            "period": "2026-12",
+            "value": "verde"
+          },
+          "public_url": "https://dadosabertos.aneel.gov.br/dataset/bandeiras-tarifarias",
+          "source_url": "https://dadosabertos.aneel.gov.br/dataset/7f43a020-6dc5-44b8-80b4-d97eaa94436c/resource/0591b8f6-fe54-437b-b72b-1aa2efd46e42/download/bandeira-tarifaria-acionamento.csv",
+          "stage": "Observação oficial",
+          "stage_date": "2026-12-01",
+          "summary": "ANEEL: bandeira tarifária verde registrada para 2026-12. A bandeira indica condições de custo da geração de eletricidade.",
+          "title": "Bandeiras tarifárias e conta de luz",
+          "version": "98b104303fd0a4"
+        }
+      ],
+      "items": [
+        {
+          "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+          "caption": "O que está previsto nesta proposta?\n\nPL 6479/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-12-18. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2667627\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667627\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2667627/4bd635d1b837f4/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
+          "cards": [
+            "docs/media/camara-2667627/4bd635d1b837f4/premium-editorial-v1/01.jpg",
+            "docs/media/camara-2667627/4bd635d1b837f4/premium-editorial-v1/02.jpg",
+            "docs/media/camara-2667627/4bd635d1b837f4/premium-editorial-v1/03.jpg",
+            "docs/media/camara-2667627/4bd635d1b837f4/premium-editorial-v1/04.jpg",
+            "docs/media/camara-2667627/4bd635d1b837f4/premium-editorial-v1/05.jpg",
+            "docs/media/camara-2667627/4bd635d1b837f4/premium-editorial-v1/06.jpg",
+            "docs/media/camara-2667627/4bd635d1b837f4/premium-editorial-v1/07.jpg"
+          ],
+          "discovery_source_count": 1,
+          "editorial_score": 74,
+          "evidence": {
+            "checked_at": "2026-12-18T23:15:04.668980-03:00",
+            "claims": [
+              {
+                "basis": "identificacao_da_proposicao",
+                "field": "title"
+              },
+              {
+                "basis": "ementa_oficial_atribuida",
+                "field": "summary"
+              },
+              {
+                "basis": "registro_de_tramitacao",
+                "field": "stage"
+              }
+            ],
+            "content_sha256": "75bd3ba04a06310b4f2f5bd9ef30cb8937c5d4076e4518e52e19f5cdd186d24f",
+            "kind": "official_document_attribution",
+            "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
+            "record_date": "2026-12-18",
+            "schema": 1,
+            "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667627"
+          },
+          "explore_signal_count": 0,
+          "id": "camara:2667627",
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2667627",
+          "source_name": "Câmara dos Deputados",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667627",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-18",
+          "status": "ready",
+          "summary": "Institui o Marco Legal da Emergência Climática; institui o Sistema Único de Segurança Climática — SUSC; dispõe sobre a mitigação, a adaptação, a ação antecipatória, o Estado de Emergência Climática e os Territórios de Insegurança Climática Estrutural; estabelece instrumentos especiais de contratação pública, planejamento territorial, financiamento e proteção financeira contra riscos climáticos; dispõe sobre infrações e sanções administrativas; altera as Leis nº 10.257, de 10 de julho de 2001, nº 12.187, de 29 de dezembro de 2009, nº 12.340, de 1º de dezembro de 2010, nº 12.608, de 10 de abril de 2012, e nº 14.133, de 1º de abril de 2021; e dá outras providências.",
+          "summary_hash": "c1a3fb6965b85f",
+          "template_revision": "premium-editorial-v1",
+          "title": "PL 6479/2026",
+          "topics": [
+            "saude"
+          ],
+          "version": "4bd635d1b837f4"
+        },
+        {
+          "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+          "caption": "O que está previsto nesta proposta?\n\nPL 6468/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-12-18. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2667468\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667468\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2667468/147dca72a4117f/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
+          "cards": [
+            "docs/media/camara-2667468/147dca72a4117f/premium-editorial-v1/01.jpg",
+            "docs/media/camara-2667468/147dca72a4117f/premium-editorial-v1/02.jpg",
+            "docs/media/camara-2667468/147dca72a4117f/premium-editorial-v1/03.jpg",
+            "docs/media/camara-2667468/147dca72a4117f/premium-editorial-v1/04.jpg",
+            "docs/media/camara-2667468/147dca72a4117f/premium-editorial-v1/05.jpg",
+            "docs/media/camara-2667468/147dca72a4117f/premium-editorial-v1/06.jpg",
+            "docs/media/camara-2667468/147dca72a4117f/premium-editorial-v1/07.jpg"
+          ],
+          "discovery_source_count": 0,
+          "editorial_score": 69,
+          "evidence": {
+            "checked_at": "2026-12-18T23:15:04.668980-03:00",
+            "claims": [
+              {
+                "basis": "identificacao_da_proposicao",
+                "field": "title"
+              },
+              {
+                "basis": "ementa_oficial_atribuida",
+                "field": "summary"
+              },
+              {
+                "basis": "registro_de_tramitacao",
+                "field": "stage"
+              }
+            ],
+            "content_sha256": "d06db2c8c6f12f7b8f32b961097552e6bef104d3226c12d502b2c50247699f81",
+            "kind": "official_document_attribution",
+            "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
+            "record_date": "2026-12-18",
+            "schema": 1,
+            "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667468"
+          },
+          "explore_signal_count": 0,
+          "id": "camara:2667468",
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2667468",
+          "source_name": "Câmara dos Deputados",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667468",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-18",
+          "status": "ready",
+          "summary": "Institui a Política Antirracista nas instituições de ensino superior, públicas e privadas, compreendendo universidades, institutos federais (IFs), centros federais de educação tecnológica (CEFETs) e faculdades, e estabelece diretrizes para a prevenção e o enfrentamento do racismo, a promoção da igualdade racial, o acolhimento das vítimas e a apuração de práticas discriminatórias no ambiente universitário.",
+          "summary_hash": "9dd791f729c028",
+          "template_revision": "premium-editorial-v1",
+          "title": "PL 6468/2026",
+          "topics": [
+            "educacao"
+          ],
+          "version": "147dca72a4117f"
+        },
+        {
+          "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+          "caption": "O que está previsto nesta proposta?\n\nPL 6430/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-12-17. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2667301\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667301\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2667301/72243da21e97f2/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
+          "cards": [
+            "docs/media/camara-2667301/72243da21e97f2/premium-editorial-v1/01.jpg",
+            "docs/media/camara-2667301/72243da21e97f2/premium-editorial-v1/02.jpg",
+            "docs/media/camara-2667301/72243da21e97f2/premium-editorial-v1/03.jpg",
+            "docs/media/camara-2667301/72243da21e97f2/premium-editorial-v1/04.jpg",
+            "docs/media/camara-2667301/72243da21e97f2/premium-editorial-v1/05.jpg",
+            "docs/media/camara-2667301/72243da21e97f2/premium-editorial-v1/06.jpg",
+            "docs/media/camara-2667301/72243da21e97f2/premium-editorial-v1/07.jpg"
+          ],
+          "discovery_source_count": 0,
+          "editorial_score": 77,
+          "evidence": {
+            "checked_at": "2026-12-18T23:15:04.668980-03:00",
+            "claims": [
+              {
+                "basis": "identificacao_da_proposicao",
+                "field": "title"
+              },
+              {
+                "basis": "ementa_oficial_atribuida",
+                "field": "summary"
+              },
+              {
+                "basis": "registro_de_tramitacao",
+                "field": "stage"
+              }
+            ],
+            "content_sha256": "bf3951de46f9eb5be73b88130ed71dd14289956ab91b26ea8dc5118039c43d77",
+            "kind": "official_document_attribution",
+            "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
+            "record_date": "2026-12-17",
+            "schema": 1,
+            "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667301"
+          },
+          "explore_signal_count": 0,
+          "id": "camara:2667301",
+          "public_url": "https://www.camara.leg.br/propostas-legislativas/2667301",
+          "source_name": "Câmara dos Deputados",
+          "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667301",
+          "stage": "Apresentação de Proposição",
+          "stage_date": "2026-12-17",
+          "status": "ready",
+          "summary": "Altera a Lei nº 12.114, de 9 de dezembro de 2009, para instituir, no âmbito do Fundo Nacional sobre Mudança do Clima, a categoria de programação específica denominada Fundo Nacional de Agroflorestas, e dá outras providências.",
+          "summary_hash": "c675003099e1a8",
+          "template_revision": "premium-editorial-v1",
+          "title": "PL 6430/2026",
+          "topics": [
+            "ambiente"
+          ],
+          "version": "72243da21e97f2"
+        },
+        {
+          "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+          "caption": "O que a cor da bandeira diz sobre a sua conta de luz?\n\nPara 2026-12, a base oficial da ANEEL registra a bandeira verde.\n\nA ANEEL aciona mensalmente a bandeira conforme critérios regulatórios e condições de geração.\n\nA cor da bandeira não determina sozinha o valor total de uma conta de luz.\n\nFonte oficial: https://dadosabertos.aneel.gov.br/dataset/bandeiras-tarifarias\nMetodologia: https://www.gov.br/aneel/pt-br/assuntos/tarifas/bandeiras-tarifarias\nAPI: https://dadosabertos.aneel.gov.br/dataset/7f43a020-6dc5-44b8-80b4-d97eaa94436c/resource/0591b8f6-fe54-437b-b72b-1aa2efd46e42/download/bandeira-tarifaria-acionamento.csv\nID editorial: civic:energia/98b104303fd0a4/premium-editorial-v1\n#FatoVia #Economia #Cidadania #PoliticasPublicas\n\nSalve este post para consultar os indicadores. Compartilhe com quem abre a conta de luz como se fosse um filme de suspense.",
+          "cards": [
+            "docs/media/civic-energia/98b104303fd0a4/premium-editorial-v1/01.jpg",
+            "docs/media/civic-energia/98b104303fd0a4/premium-editorial-v1/02.jpg",
+            "docs/media/civic-energia/98b104303fd0a4/premium-editorial-v1/03.jpg",
+            "docs/media/civic-energia/98b104303fd0a4/premium-editorial-v1/04.jpg",
+            "docs/media/civic-energia/98b104303fd0a4/premium-editorial-v1/05.jpg",
+            "docs/media/civic-energia/98b104303fd0a4/premium-editorial-v1/06.jpg",
+            "docs/media/civic-energia/98b104303fd0a4/premium-editorial-v1/07.jpg"
+          ],
+          "discovery_source_count": 0,
+          "editorial_score": 80,
+          "evidence": {
+            "checked_at": "2026-12-17T08:42:51.419035-03:00",
+            "claims": [
+              {
+                "basis": "official_series",
+                "field": "observation"
+              }
+            ],
+            "content_sha256": "4f3cd2f44e9a9611ad861ad0492b65e712913972158f61816b0f37e0d1fe8355",
+            "kind": "official_series_observation",
+            "limitations": "Não comprova causalidade nem impacto individual.",
+            "record_date": "2026-12-01",
+            "schema": 1,
+            "source": "https://dadosabertos.aneel.gov.br/dataset/7f43a020-6dc5-44b8-80b4-d97eaa94436c/resource/0591b8f6-fe54-437b-b72b-1aa2efd46e42/download/bandeira-tarifaria-acionamento.csv"
+          },
+          "explore_signal_count": 0,
+          "id": "civic:energia",
+          "observation": {
+            "period": "2026-12",
+            "value": "verde"
+          },
+          "public_url": "https://dadosabertos.aneel.gov.br/dataset/bandeiras-tarifarias",
+          "source_name": "ANEEL",
+          "source_url": "https://dadosabertos.aneel.gov.br/dataset/7f43a020-6dc5-44b8-80b4-d97eaa94436c/resource/0591b8f6-fe54-437b-b72b-1aa2efd46e42/download/bandeira-tarifaria-acionamento.csv",
+          "stage": "Observação oficial",
+          "stage_date": "2026-12-01",
+          "status": "ready",
+          "summary": "ANEEL: bandeira tarifária verde registrada para 2026-12. A bandeira indica condições de custo da geração de eletricidade.",
+          "summary_hash": "98b104303fd0a4",
+          "template_revision": "premium-editorial-v1",
+          "title": "Bandeiras tarifárias e conta de luz",
+          "topics": [
+            "infraestrutura"
+          ],
+          "version": "98b104303fd0a4"
+        }
+      ],
+      "max_calls": 1,
+      "model": "gemini-3.5-flash-lite",
+      "publish_allowed": false,
+      "run_id": "50468192338",
+      "status": "reserved"
     }
   ]
 }
