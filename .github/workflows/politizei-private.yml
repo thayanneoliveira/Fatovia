@@ -2,7 +2,7 @@ name: FatoVia | Politizei private edition
 on:
   push:
     branches: [main]
-    paths: ['intake/politizei/*.md', 'intake/politizei/revisions/2026-12-19-reel.txt']
+    paths: ['intake/politizei/*.md', 'production/politizei/cards.py']
 permissions:
   contents: read
 jobs:
@@ -22,32 +22,13 @@ jobs:
           name: muse-private-drafts
           path: edition.json
           retention-days: 7
-      - name: Verify isolated preview date and approved free tier
-        if: github.run_attempt == 1 && github.event.before == '874ef832cdd5c862b58642fc577abee97ebbe980'
-        id: cost
-        env:
-          FATOVIA_GEMINI_API_KEY: ${{ secrets.FATOVIA_GEMINI_API_KEY }}
-          FREE_OVERRIDE: ${{ vars.FATOVIA_GEMINI_FREE_TIER_VERIFIED }}
+      - name: Private layout proofs with per-piece diagnostics
         run: |
-          test "$(TZ=America/Sao_Paulo date +%F)" = 2026-12-19
-          python -m fatovia.free_tier
-      - name: Produce one private audio proof
-        if: steps.cost.outputs.verified == 'true'
-        env:
-          FATOVIA_GEMINI_FREE_TIER_VERIFIED: ${{ steps.cost.outputs.verified }}
-          FATOVIA_GEMINI_API_KEY: ${{ secrets.FATOVIA_GEMINI_API_KEY }}
-        run: |
-          python - <<'PY'
-          from fatovia.narration import generate, STYLE
-          from pathlib import Path
-          s=Path("intake/politizei/revisions/2026-12-19-reel.txt").read_text()
-          for a,b in [('R$ 122','cento e vinte e dois reais'),('2027','dois mil e vinte e sete'),('R$ 1.743','mil setecentos e quarenta e três reais'),('R$ 1.621','mil seiscentos e vinte e um reais'),('5%','cinco por cento'),('R$ 81,05','oitenta e um reais e cinco centavos'),('R$ 87,15','oitenta e sete reais e quinze centavos'),('R$ 871,50','oitocentos e setenta e um reais e cinquenta centavos'),('R$ 218','duzentos e dezoito reais'),('R$ 706','setecentos e seis reais')]:
-              s=s.replace(a,b)
-          generate(s,Path("voice"),STYLE+" Read verbatim, at a lively 158 words per minute, in Brazilian Portuguese.")
-          PY
+          python -m pip install reportlab pymupdf
+          python production/politizei/cards.py edition.json private-cards
+          cat private-cards/report.json
       - uses: actions/upload-artifact@v4
-        if: steps.cost.outputs.verified == 'true'
         with:
-          name: private-voice
-          path: voice/*.wav
-          retention-days: 2
+          name: muse-private-cards
+          path: private-cards/
+          retention-days: 7

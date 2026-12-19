@@ -1,0 +1,137 @@
+from reportlab.pdfgen.canvas import Canvas
+from reportlab.pdfbase import pdfmetrics as pm
+from reportlab.pdfbase.ttfonts import TTFont
+from reportlab.lib.colors import HexColor
+from pathlib import Path
+import json,re,fitz
+import sys
+root=Path(sys.argv[2])
+root.mkdir(parents=True,exist_ok=True)
+from os import environ
+for name,face,file in [('b','lato','700Bold'),('r','lato','400Regular'),('s','lora','700Bold')]:
+ path=Path(environ.get("MUSE_FONT_ROOT","/usr/share/fonts/truetype/artifacts"))/face/(face.title()+"_"+file+".ttf")
+ if not path.is_file():
+  path=Path("/usr/share/fonts/truetype/dejavu")/{"s":"DejaVuSerif-Bold.ttf","b":"DejaVuSans-Bold.ttf","r":"DejaVuSans.ttf"}[name]
+ pm.registerFont(TTFont(name,str(path)))
+G='#062F26'; C='#FFF8E7'; A='#D0EC7E'; B='#285E50'
+ed=json.load(open(sys.argv[1]))
+if ed.get("publish_allowed") is not False:raise ValueError("private only")
+dated=ed["source_sha256"]=="737551183e3c27d1d19a5a1184336b6bb3db1250a24e003276a2a136c9a85e8e"
+names=['Entregadores','SUS','Agua','Orcamento']
+kinds=['Trabalho por aplicativo','Saúde reprodutiva','Saneamento','Dinheiro público']
+source=['PL 3.683/2024','PL 4.526/2021','PL 1.922/2022','STF   /   PSV 150']
+labels=[['Na porta','O impasse','A proposta','O que saiu','As exceções','Como cobrar'],['A espera','A investigação','A proposta','O cuidado','O limite','Como cobrar'],['O pedido','Dois prazos','O acerto','A proteção','O teto social','Como cobrar'],['Exemplo ilustrativo','O custo','A estimativa','A compensação','O contraponto','Como cobrar']]
+def ink(col):c.setFillColor(HexColor(col))
+def txt(x,y,t,font,size,col):
+ ink(col);c.setFont(font,size);c.drawString(x,1350-y,t)
+def line(x,y,u,v,col,w=2):
+ c.setStrokeColor(HexColor(col));c.setLineWidth(w);c.line(x,1350-y,u,1350-v)
+def box(x,y,w,h,col,r=0):
+ ink(col);c.roundRect(x,1350-y-h,w,h,r,fill=1,stroke=0)
+def circle(x,y,r,col):
+ ink(col);c.circle(x,1350-y,r,fill=1,stroke=0)
+def wrap(t,f,z,w=908):
+ lines=[]
+ for wd in t.split():
+  if not lines or pm.stringWidth(lines[-1]+' '+wd,f,z)>w:lines.append(wd)
+  else:lines[-1]+=' '+wd
+ if len(lines)>1 and len(lines[-1])<9 and len(lines[-2].split())>2:
+  head,tail=lines[-2].rsplit(' ',1)
+  if pm.stringWidth(tail+' '+lines[-1],f,z)<=w:lines[-2],lines[-1]=head,tail+' '+lines[-1]
+ return lines
+def spot(n):
+ # Graphic vignettes on the covers
+ line(86,1117,994,1117,B,3)
+ if n==0:
+  for x in (570,864):
+   circle(x,1040,77,A);circle(x,1040,57,G);circle(x,1040,14,C)
+  for x,y,u,v in [(570,1040,674,912),(674,912,758,1040),(570,1040,758,1040),(758,1040,828,901),(864,1040,828,901),(828,901,774,901),(674,912,646,876),(612,876,685,876)]:line(x,y,u,v,C,12)
+  box(398,755,196,179,A,18);box(399,803,195,9,G);box(475,787,48,37,G,7)
+ elif n==1:
+  box(460,823,455,290,C,28);box(460,851,455,54,A);box(655,796,65,60,C,16)
+  for x in (536,632,728,824):
+   for y in (961,1040):circle(x,y,18,B)
+  circle(824,1040,56,A);line(796,1039,818,1059,G,9);line(818,1059,853,1019,G,9)
+ elif n==2:
+  box(442,798,362,62,C,18);box(728,813,83,99,C,15);box(426,766,35,128,A,6);box(565,745,38,66,A);box(500,723,168,27,A,10)
+  p=c.beginPath();p.moveTo(770,1350-936);p.curveTo(735,1350-996,660,1350-1084,770,1350-1115);p.curveTo(880,1350-1084,805,1350-996,770,1350-936);ink('#8AD9DB');c.drawPath(p,stroke=0,fill=1)
+ else:
+  box(475,759,275,353,C,6)
+  for j in range(6):box(511,801+44*j,[150,193,135][j%3],11,B,2)
+  box(700,868,224,247,A,19);box(726,895,173,54,G,4)
+  for i in range(3):
+   for j in range(3):circle(749+j*62,982+47*i,14,G)
+def revise(t):
+ return t.replace('*(situação ilustrativa)*','(situação ilustrativa)').replace('Um projeto aprovado na Câmara','Um projeto aprovado na CCJ da Câmara').replace('O projeto segue para o Senado.','O projeto pode seguir ao Senado se não houver recurso ao Plenário da Câmara.').replace('Agora, é o Senado votar.','Sem recurso na Câmara, cabe ao Senado votar.').replace('O STF fechou esse entendimento numa súmula vinculante — uma regra de interpretação que juízes e a administração pública terão de seguir.','O STF aprovou uma proposta de súmula vinculante. O efeito sobre a Justiça e a administração pública depende da publicação oficial.').replace('A súmula não proíbe gastar','O texto não proíbe gastar').replace('Ela proíbe aprovar','Ele proíbe aprovar').replace('Mas não podia usar','Mas nem sempre pode usar').replace('O substitutivo manteve só água e banheiro.', 'Dessa lista, ficaram água e banheiro.').replace('O custo aparece depois, espalhado','O custo pode aparecer depois, espalhado')
+def render(n,row):
+ global c
+ if row["problems"]:raise ValueError(str(row["problems"]))
+ path=root/names[n];path.mkdir(exist_ok=True)
+ pdf=path/(names[n]+'.pdf');c=Canvas(str(pdf),pagesize=(1080,1350));c.setTitle(kinds[n]+' • FatoVia')
+ for i,raw in enumerate(row['cards']):
+  t=revise(raw) if dated else raw;dark=i in (0,6);bg=G if dark else C;fg=C if dark else G;ac=A if dark else B
+  box(0,0,1080,1350,bg)
+  c.drawImage('assets/fatovia-approved.png',82,1190,96,96,mask='auto')
+  txt(203,123,kinds[n].upper(),'b',28,fg)
+  txt(906,123,f'0{i+1} / 07','b',26,fg)
+  line(86,190,994,190,ac)
+  if i==0:
+   title,*rest=t.split('\n\n')
+   for z in range(88,61,-2):
+    ls=wrap(title,'s',z)
+    if len(ls)*z*1.2+(150 if rest else 0)<462:break
+   y=259
+   if len(ls)*z*1.2+(150 if rest else 0)>=462:raise ValueError('cover overflow')
+   for j,l in enumerate(ls):
+    y+=z*1.19;txt(86,y,l,'s',z,ac if j==len(ls)-1 else fg)
+   if rest:
+    for l in wrap(rest[0],'r',46):
+     y+=63;txt(86,y+19,l,'r',46,fg)
+   if dated:spot(n)
+   else:txt(86,1020,'Deslize para continuar →','b',35,A)
+  else:
+   txt(86,263,labels[n][i-1].upper(),'b',30,ac)
+   t=t.replace('\n\n','\n')
+   lead,sep,tail=t.partition('\n')
+   if len(lead)>137:
+    m=re.search(r'[.!?] ',lead)
+    if m:lead,tail=lead[:m.start()+1],lead[m.end():]+'\n'+tail
+   for z in range(53,37,-1):
+    hz=int(1.29*z)
+    h=wrap(lead,'s',hz)
+    ps=[wrap(p,'r',z) for p in tail.splitlines() if p.strip()]
+    height=len(h)*hz*1.2+sum(len(lines)*z*1.25+34 for lines in ps)
+    if height<=857:break
+   if height>865:raise ValueError('text overflow')
+   y=302+(850-height)*.28
+   for l in h:
+    y+=hz*1.2;txt(86,y,l,'s',hz,fg)
+   for j,ls in enumerate(ps):
+    y+=34
+    for l in ls:
+     y+=z*1.25;txt(86,y,l,'r',z,ac if i==6 and j==len(ps)-1 else fg)
+   if y>=1180:raise ValueError('footer overlap')
+  line(86,1209,994,1209,ac)
+  txt(86,1275,'@fato.via','b',30,fg);txt(391,1275,source[n],'b',26,ac)
+  for j in range(7):circle(800+j*31,1266,9 if i==j else 5,ac if i==j else '#8BA491')
+  c.showPage()
+ c.save()
+ doc=fitz.open(pdf)
+ for i,page in enumerate(doc):
+  page.get_pixmap().save(path/f'{i+1:02}.jpg',jpg_quality=94)
+ print(names[n],len(doc))
+
+rows=[row for row in ed["pieces"] if row["format"]=="carousel"]
+if not dated:
+ names=[f"carousel-{n+1}" for n in range(len(rows))]
+ kinds=["Política no cotidiano"]*len(rows)
+ source=[ed["date"]]*len(rows)
+ labels=[["Contexto","Em detalhe","Entenda","Na prática","O que observar","Como cobrar"]]*len(rows)
+result=[]
+for n,row in enumerate(rows):
+ try:
+  render(n,row)
+  result.append({"piece":row["name"],"status":"private_preview","publish_allowed":False})
+ except Exception as error:
+  result.append({"piece":row["name"],"status":"needs_layout_review","reason":str(error),"publish_allowed":False})
+(root/"report.json").write_text(json.dumps(result,ensure_ascii=False,indent=2))
