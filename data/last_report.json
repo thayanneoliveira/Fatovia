@@ -1,7 +1,9 @@
 {
   "already_published": 40,
-  "errors": [],
-  "found": 28,
+  "errors": [
+    "Radar indisponível (ConnectTimeout)"
+  ],
+  "found": 2,
   "pending": 5,
   "publication": "DISABLED",
   "recommended_daily_limit": 4,
@@ -15,46 +17,13 @@
     "carousel_discovery_exclusions": [],
     "carousel_retired": [],
     "civic_sources": {
-      "ipca": "ReadTimeout"
+      "emprego": "ValueError",
+      "ipca": "ValueError"
     },
-    "detail_status_used": 25,
     "expired_or_unsealed_removed": 0,
-    "guided_migrated": 0,
-    "history_errors": 0,
-    "history_http_errors": {},
-    "history_missing": 0,
-    "invalid": 0,
-    "records": 100,
-    "stale": 0,
-    "topic_matches": 26,
-    "verified": 25
+    "guided_migrated": 0
   },
-  "selected": [
-    {
-      "discover_sources": 0,
-      "explore": 0,
-      "id": "camara:2667301",
-      "score": 77
-    },
-    {
-      "discover_sources": 1,
-      "explore": 0,
-      "id": "camara:2667627",
-      "score": 74
-    },
-    {
-      "discover_sources": 0,
-      "explore": 0,
-      "id": "camara:2667468",
-      "score": 69
-    },
-    {
-      "discover_sources": 1,
-      "explore": 0,
-      "id": "camara:2667362",
-      "score": 68
-    }
-  ],
-  "staged": 4,
-  "timestamp": "2026-12-18T23:15:04.668980-03:00"
+  "selected": [],
+  "staged": 0,
+  "timestamp": "2026-12-19T07:48:24.886582-03:00"
 }
