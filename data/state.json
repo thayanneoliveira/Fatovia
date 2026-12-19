@@ -1715,6 +1715,168 @@
         "economia"
       ],
       "version": "8315d737aea22b"
+    },
+    {
+      "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+      "caption": "O que está previsto nesta proposta?\n\nPL 6465/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-12-17. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2667447\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667447\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2667447/310dd2b043384c/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
+      "cards": [
+        "docs/media/camara-2667447/310dd2b043384c/premium-editorial-v1/01.jpg",
+        "docs/media/camara-2667447/310dd2b043384c/premium-editorial-v1/02.jpg",
+        "docs/media/camara-2667447/310dd2b043384c/premium-editorial-v1/03.jpg",
+        "docs/media/camara-2667447/310dd2b043384c/premium-editorial-v1/04.jpg",
+        "docs/media/camara-2667447/310dd2b043384c/premium-editorial-v1/05.jpg",
+        "docs/media/camara-2667447/310dd2b043384c/premium-editorial-v1/06.jpg",
+        "docs/media/camara-2667447/310dd2b043384c/premium-editorial-v1/07.jpg"
+      ],
+      "discovery_source_count": 1,
+      "editorial_score": 64,
+      "evidence": {
+        "checked_at": "2026-12-19T10:56:01.090037-03:00",
+        "claims": [
+          {
+            "basis": "identificacao_da_proposicao",
+            "field": "title"
+          },
+          {
+            "basis": "ementa_oficial_atribuida",
+            "field": "summary"
+          },
+          {
+            "basis": "registro_de_tramitacao",
+            "field": "stage"
+          }
+        ],
+        "content_sha256": "9622383a97e361a67d5468fb54fab43e545138a5ff55841fd70029021ef781a7",
+        "kind": "official_document_attribution",
+        "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
+        "record_date": "2026-12-17",
+        "schema": 1,
+        "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667447"
+      },
+      "explore_signal_count": 0,
+      "id": "camara:2667447",
+      "public_url": "https://www.camara.leg.br/propostas-legislativas/2667447",
+      "source_name": "Câmara dos Deputados",
+      "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667447",
+      "stage": "Apresentação de Proposição",
+      "stage_date": "2026-12-17",
+      "status": "ready",
+      "summary": "Estabelece normas gerais sobre a estabilização de risco nas intervenções policiais, disciplina sua orientação por manuais operacionais institucionais, estabelece parâmetros para a fundada suspeita e para as ordens policiais de segurança, tipifica o embaraço material à intervenção policial e a desobediência a ordem policial de segurança e altera o Decreto-Lei nº 2.848, de 7 de dezembro de 1940, o Decreto-Lei nº 3.689, de 3 de outubro de 1941, e a Lei nº 13.675, de 11 de junho de 2018.",
+      "summary_hash": "5d5417a30c3d26",
+      "template_revision": "premium-editorial-v1",
+      "title": "PL 6465/2026",
+      "topics": [
+        "saude"
+      ],
+      "version": "310dd2b043384c"
+    },
+    {
+      "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+      "caption": "O que está previsto nesta proposta?\n\nPL 6476/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-12-18. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2667618\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667618\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2667618/9f36bcf0bd09fa/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
+      "cards": [
+        "docs/media/camara-2667618/9f36bcf0bd09fa/premium-editorial-v1/01.jpg",
+        "docs/media/camara-2667618/9f36bcf0bd09fa/premium-editorial-v1/02.jpg",
+        "docs/media/camara-2667618/9f36bcf0bd09fa/premium-editorial-v1/03.jpg",
+        "docs/media/camara-2667618/9f36bcf0bd09fa/premium-editorial-v1/04.jpg",
+        "docs/media/camara-2667618/9f36bcf0bd09fa/premium-editorial-v1/05.jpg",
+        "docs/media/camara-2667618/9f36bcf0bd09fa/premium-editorial-v1/06.jpg",
+        "docs/media/camara-2667618/9f36bcf0bd09fa/premium-editorial-v1/07.jpg"
+      ],
+      "discovery_source_count": 1,
+      "editorial_score": 63,
+      "evidence": {
+        "checked_at": "2026-12-19T10:56:01.090037-03:00",
+        "claims": [
+          {
+            "basis": "identificacao_da_proposicao",
+            "field": "title"
+          },
+          {
+            "basis": "ementa_oficial_atribuida",
+            "field": "summary"
+          },
+          {
+            "basis": "registro_de_tramitacao",
+            "field": "stage"
+          }
+        ],
+        "content_sha256": "aec673a896bfc262dfdbc056c02f47c234b03c74be026d87acb607fb11793e8a",
+        "kind": "official_document_attribution",
+        "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
+        "record_date": "2026-12-18",
+        "schema": 1,
+        "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667618"
+      },
+      "explore_signal_count": 0,
+      "id": "camara:2667618",
+      "public_url": "https://www.camara.leg.br/propostas-legislativas/2667618",
+      "source_name": "Câmara dos Deputados",
+      "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667618",
+      "stage": "Apresentação de Proposição",
+      "stage_date": "2026-12-18",
+      "status": "ready",
+      "summary": "Altera a Lei nº 13.105, de 16 de março de 2015, Código de Processo Civil, e o Decreto-Lei nº 3.689, de 3 de outubro de 1941, Código de Processo Penal, para disciplinar o marco inicial, a suspensão e a prorrogação excepcional do prazo para prolação de sentença após o encerramento da instrução.",
+      "summary_hash": "4df856448a78ec",
+      "template_revision": "premium-editorial-v1",
+      "title": "PL 6476/2026",
+      "topics": [
+        "saude"
+      ],
+      "version": "9f36bcf0bd09fa"
+    },
+    {
+      "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+      "caption": "O que está previsto nesta proposta?\n\nPL 3761/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-12-18. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2667563\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667563\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2667563/888739d75d8541/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
+      "cards": [
+        "docs/media/camara-2667563/888739d75d8541/premium-editorial-v1/01.jpg",
+        "docs/media/camara-2667563/888739d75d8541/premium-editorial-v1/02.jpg",
+        "docs/media/camara-2667563/888739d75d8541/premium-editorial-v1/03.jpg",
+        "docs/media/camara-2667563/888739d75d8541/premium-editorial-v1/04.jpg",
+        "docs/media/camara-2667563/888739d75d8541/premium-editorial-v1/05.jpg",
+        "docs/media/camara-2667563/888739d75d8541/premium-editorial-v1/06.jpg",
+        "docs/media/camara-2667563/888739d75d8541/premium-editorial-v1/07.jpg"
+      ],
+      "discovery_source_count": 0,
+      "editorial_score": 63,
+      "evidence": {
+        "checked_at": "2026-12-19T10:56:01.090037-03:00",
+        "claims": [
+          {
+            "basis": "identificacao_da_proposicao",
+            "field": "title"
+          },
+          {
+            "basis": "ementa_oficial_atribuida",
+            "field": "summary"
+          },
+          {
+            "basis": "registro_de_tramitacao",
+            "field": "stage"
+          }
+        ],
+        "content_sha256": "604b80d149835a380e3f05607a74249c803725c56439996868e5d2eaae4b8a73",
+        "kind": "official_document_attribution",
+        "limitations": "Não confirma veracidade das alegações do projeto, aprovação, execução ou impacto.",
+        "record_date": "2026-12-18",
+        "schema": 1,
+        "source": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667563"
+      },
+      "explore_signal_count": 0,
+      "id": "camara:2667563",
+      "public_url": "https://www.camara.leg.br/propostas-legislativas/2667563",
+      "source_name": "Câmara dos Deputados",
+      "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667563",
+      "stage": "Apresentação de Proposição",
+      "stage_date": "2026-12-18",
+      "status": "ready",
+      "summary": "Altera a Lei nº 10.558, de 13 de novembro de 2002, para dispor sobre a Rede Nacional de Cursinhos Populares (Rede CPOP), no âmbito do Programa Diversidade na Universidade, e a Lei nº 12.933, de 26 de dezembro de 2013, para estender aos estudantes da Rede CPOP o benefício da meia-entrada.",
+      "summary_hash": "9255c8c8718a62",
+      "template_revision": "premium-editorial-v1",
+      "title": "PL 3761/2026",
+      "topics": [
+        "educacao"
+      ],
+      "version": "888739d75d8541"
     }
   ],
   "publication_holds": [
