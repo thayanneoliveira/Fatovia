@@ -1,8 +1,41 @@
 {
-  "generated_at": "2026-12-19T15:19:50.921018-03:00",
+  "generated_at": "2026-12-19T19:58:03.823756-03:00",
   "note": "Topic co-occurrence is not corroboration of an individual claim or proof of virality.",
   "publication_authorized": false,
   "signals": [
+    {
+      "id": "455e2bcb6022477841bd",
+      "published_at": "2026-12-19T18:20:00-03:00",
+      "source": "agencia_brasil",
+      "status": "discovery_only",
+      "title": "Setor produtivo elogia adiamento da reforma tributária pelo governo",
+      "topics": [
+        "economia"
+      ],
+      "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/setor-produtivo-elogia-adiamento-da-reforma-tributaria-pelo-governo"
+    },
+    {
+      "id": "35a0e49d894024bb654d",
+      "published_at": "2026-12-19T17:54:00-03:00",
+      "source": "agencia_brasil",
+      "status": "discovery_only",
+      "title": "Fachin cria colegiado com poder de suspender pagamento de precatórios",
+      "topics": [
+        "saude"
+      ],
+      "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/fachin-cria-colegiado-com-poder-de-suspender-pagamento-de-precatorios"
+    },
+    {
+      "id": "88bc0bcc8a96bda755f7",
+      "published_at": "2026-12-19T17:26:00-03:00",
+      "source": "agencia_brasil",
+      "status": "discovery_only",
+      "title": "Governo aceita aumentar período de testes da reforma tributária",
+      "topics": [
+        "economia"
+      ],
+      "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/governo-aceita-aumentar-periodo-de-testes-da-reforma-tributaria"
+    },
     {
       "id": "f16442b4342980656bd8",
       "published_at": "2026-12-19T14:08:00-03:00",
@@ -13,22 +46,11 @@
         "seguranca"
       ],
       "url": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/moraes-revoga-prisao-de-ex-chefe-da-policia-civil-do-rio"
-    },
-    {
-      "id": "fe1233fbec57cb64063c",
-      "published_at": "2026-12-19T11:06:00-03:00",
-      "source": "agencia_brasil",
-      "status": "discovery_only",
-      "title": "Caminhos da Reportagem mostra educação bilíngue na fronteira",
-      "topics": [
-        "educacao"
-      ],
-      "url": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-12/caminhos-da-reportagem-mostra-educacao-bilingue-na-fronteira"
     }
   ],
   "sources": {
     "agencia_brasil": {
-      "eligible_signals": 2,
+      "eligible_signals": 4,
       "status": "ok"
     },
     "ibge": {
@@ -42,6 +64,16 @@
   },
   "topic_groups": [
     {
+      "document_count": 2,
+      "explore_links": 0,
+      "source_count": 1,
+      "sources": [
+        "agencia_brasil"
+      ],
+      "status": "research_required",
+      "topic": "economia"
+    },
+    {
       "document_count": 1,
       "explore_links": 0,
       "source_count": 1,
@@ -49,7 +81,7 @@
         "agencia_brasil"
       ],
       "status": "research_required",
-      "topic": "educacao"
+      "topic": "saude"
     },
     {
       "document_count": 1,
