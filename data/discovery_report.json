@@ -1,8 +1,30 @@
 {
-  "generated_at": "2026-12-19T04:47:37.134742-03:00",
+  "generated_at": "2026-12-19T11:03:21.851969-03:00",
   "note": "Topic co-occurrence is not corroboration of an individual claim or proof of virality.",
   "publication_authorized": false,
   "signals": [
+    {
+      "id": "2e9f06d2e7ebb6efe6a4",
+      "published_at": "2026-12-19T09:24:00-03:00",
+      "source": "agencia_brasil",
+      "status": "discovery_only",
+      "title": "Receita recupera R$ 30 bilhões em negociações tributárias",
+      "topics": [
+        "economia"
+      ],
+      "url": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/receita-recupera-r-30-bilhoes-em-negociacoes-tributarias"
+    },
+    {
+      "id": "8520a69af8e752509f0a",
+      "published_at": "2026-12-19T08:42:00-03:00",
+      "source": "agencia_brasil",
+      "status": "discovery_only",
+      "title": "Wi-Fi Brasil leva internet a 2.845 municípios e amplia acesso à saúde",
+      "topics": [
+        "saude"
+      ],
+      "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/wi-fi-brasil-leva-internet-2845-municipios-e-amplia-acesso-saude"
+    },
     {
       "id": "db68d02af331106af604",
       "published_at": "2026-12-18T22:59:00-03:00",
@@ -39,7 +61,7 @@
   ],
   "sources": {
     "agencia_brasil": {
-      "eligible_signals": 3,
+      "eligible_signals": 5,
       "status": "ok"
     },
     "ibge": {
@@ -53,7 +75,7 @@
   },
   "topic_groups": [
     {
-      "document_count": 1,
+      "document_count": 2,
       "explore_links": 0,
       "source_count": 1,
       "sources": [
@@ -63,7 +85,7 @@
       "topic": "economia"
     },
     {
-      "document_count": 1,
+      "document_count": 2,
       "explore_links": 0,
       "source_count": 1,
       "sources": [
