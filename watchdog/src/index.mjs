@@ -72,6 +72,7 @@ export function decideProduction(state,policy,runs,now,gate){
   const ids=fmt==="reel"?owner.reel_ids:owner.carousel_ids;
   const eligible=(fmt==="reel"?state.reel_pending:state.pending).some(x=>{
     if(x.status!=="ready"||(owner.excluded_ids||[]).includes(x.id)||state.published.some(p=>p.id===x.id&&p.version===x.version))return false;
+    if(policy.editorial_desk==="Muse/Politizei"&&!onEdition(x,fmt,day))return false;
     const related=unresolved.filter(a=>a.transaction.id===x.id);
     if(related.some(a=>a.kind==="uncertain"))return false;
     const exact=related.filter(a=>a.transaction.version===x.version);
@@ -123,6 +124,11 @@ async function file(env,stage,path,ref){
 }
 
 const FACTORY="/actions/workflows/reel-factory.yml";
+export function onEdition(item,fmt,day){
+  const meta=(fmt==="reel"?item:item.guided_carousel)?.politizei;
+  return meta?.editor==="Muse"&&meta.space==="Politizei"&&meta.format===fmt&&meta.date===day
+    &&/^[a-f0-9]{64}$/.test(meta.binding)&&/^[a-f0-9]{64}$/.test(meta.source_sha256);
+}
 export function factoryDecision(state,policy,runs,now,freeTier){
   const local=new Date(now.getTime()-10800000),day=local.toISOString().slice(0,10),h=local.getUTCHours(),m=local.getUTCMinutes();
   const out=(reason,action="observe")=>({reason,action,day,target:"reel_factory"});
@@ -131,7 +137,7 @@ export function factoryDecision(state,policy,runs,now,freeTier){
   if(!Array.isArray(state.reel_pending)||!Array.isArray(state.published)||!Array.isArray(runs))return out("invalid_factory_snapshot","attention");
   const narrative=policy.autonomy_contract?.adaptive_narrative;
   if(narrative&&(narrative.evidence_scheme!=="numbered-source-spans-v1"||narrative.guided_revision!=="guided-narrative-v1"||narrative.perspective_policy!=="contextual-counterpoint-v1"||JSON.stringify(narrative.matrices)!==JSON.stringify(["perspectives","discovery","perception_reality","domino","investigation"])||narrative.max_author_calls!==2||JSON.stringify(narrative.author_models)!==JSON.stringify(["gemini-3.5-flash-lite","gemini-3.8-flash"])))return out("invalid_adaptive_author_budget","attention");
-  if(state.reel_pending.some(x=>x.status==="ready"))return out("reel_already_queued");
+  if(state.reel_pending.some(x=>x.status==="ready"&&(policy.editorial_desk!=="Muse/Politizei"||onEdition(x,"reel",day))))return out("reel_already_queued");
   if(state.published.some(x=>x.format==="reel"&&Number.isFinite(Date.parse(x.published_at))&&new Date(Date.parse(x.published_at)-10800000).toISOString().slice(0,10)===day))return out("reel_already_published");
   if((state.blackout_dates||[]).includes(day))return out("blackout");
   if(runs.some(r=>r.status!=="completed"))return out("factory_active");
@@ -176,6 +182,7 @@ export function carouselAuthorDecision(policy,jobs,runs,now,freeTier){
   const gate=policy?.autonomy_contract?.carousel_narrative;
   if(policy?.status!=="approved"||policy?.max_spend_brl!==0||gate?.status!=="enabled_after_ci"||gate?.legacy_fallback!==false||gate?.max_spend_brl!==0||gate?.max_author_calls_per_day!==1)return out("carousel_author_policy_not_approved","attention");
   if(!Array.isArray(jobs)||!Array.isArray(runs)||jobs.some(x=>typeof x?.day!=="string")||runs.some(x=>!Number.isFinite(Date.parse(x?.created_at))))return out("invalid_carousel_author_snapshot","attention");
+  if(policy.editorial_desk==="Muse/Politizei")return out("politizei_external_editor");
   if(jobs.some(x=>x.day===day))return out("carousel_author_already_reserved");
   if(runs.some(x=>x.status!=="completed"))return out("carousel_author_active");
   const attempts=runs.filter(x=>localDay(Date.parse(x.created_at))===day);

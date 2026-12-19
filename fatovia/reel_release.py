@@ -61,6 +61,10 @@ def release(bundle,review,stage,now=None,source_check=verify_live,editorial_chec
         return {"status":"host_staged","path":str(path),"sha256":digest}
     if not mf.safe_file(path,"docs/media/reels") or sha(path)!=digest:raise ValueError("not hosted locally")
     ready={"id":ident,"version":ver,"format":"reel","status":"ready","caption":plan["caption"],"voice":"Algenib","visual_revision":"V6","source_urls":[s["url"] for s in plan["sources"]],"script_sha256":plan["script_sha256"],"video_sha256":digest,"video_path":str(path),"topics":item["topics"],"title":plan["hook"],"editorial_score":item.get("editorial_score",0)}
+    if plan.get("manuscript_origin")=="politizei":
+        from .reel_editorial import load_docket,canonical,hash_text,choose
+        ready["politizei"]=next(r["politizei"] for r in load_docket()["candidates"]
+                                if hash_text(canonical(choose(r)))==plan["dossier_sha256"])
     if handoff:ready.update(manuscript_origin=plan["manuscript_origin"],adaptive_handoff=handoff)
     if not mf.reel_qualified(ready) or not mf.owner_authorized(ready,policy):raise ValueError("publisher not authorized")
     with requests.get(mf.reel_url(ready),stream=True,timeout=(8,45),allow_redirects=False) as response:

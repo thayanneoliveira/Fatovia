@@ -643,3 +643,16 @@ test("author can recover alongside an unchanged Reel decision",()=>{
  assert.equal(factoryDecision(factoryState,factoryPolicy,[],authorNow,"true").reason,"outside_factory_recovery_window");
  assert.equal(decideProduction(prodState,prodPolicy,[],new Date("2026-12-03T17:25:00Z"),"true").action,"dispatch");
 });
+
+import {onEdition} from './src/index.mjs';
+test("Muse desk does not reassign copy when the legacy author misses a run",()=>{
+  assert.equal(carouselAuthorDecision({...authorPolicy,editorial_desk:"Muse/Politizei"},[],[],authorNow,"true").reason,"politizei_external_editor");
+});
+test("only the matching BRT edition is eligible for recovery",()=>{
+  const day="2026-12-19";
+  const politizei={editor:"Muse",space:"Politizei",date:day,format:"reel",binding:"c".repeat(64),source_sha256:"a".repeat(64)};
+  assert.equal(onEdition({politizei},"reel",day),true);
+  assert.equal(onEdition({politizei},"reel","2026-12-20"),false);
+  assert.equal(onEdition({guided_carousel:{politizei}},"carousel",day),false);
+  assert.equal(onEdition({guided_carousel:{politizei:{...politizei,format:"carousel"}}},"carousel",day),true);
+});
