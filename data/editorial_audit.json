@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T18:11:01.963958-03:00",
+  "generated_at": "2026-12-18T23:16:09.220060-03:00",
   "limitations": "Legacy templates receive documentary-only review. Guided-carousel-v2 additionally requires independently bound semantic and actual visual review; mechanical reconstruction is not semantic approval.",
   "policy": "documentary-template-v4-didactic",
   "reviews": [
@@ -13,7 +13,7 @@
         "f15d711dd28affde320637318874fad6ce84ce6db8a543ccc1781897008e8ec4",
         "5829bb43197ea4739557c4acc4a826433cf756fa5719a1f5ae3daf76fbea0725"
       ],
-      "checked_at": "2026-12-18T18:11:01.963958-03:00",
+      "checked_at": "2026-12-18T23:16:09.220060-03:00",
       "claim_matrix": {
         "document_id": "civic:energia",
         "entries": [
@@ -113,7 +113,7 @@
       "version": "98b104303fd0a4"
     },
     {
-      "checked_at": "2026-12-18T18:11:01.963958-03:00",
+      "checked_at": "2026-12-18T23:16:09.220060-03:00",
       "decision": "rejected",
       "id": "camara:2667301",
       "issues": [
@@ -123,17 +123,27 @@
       "version": "72243da21e97f2"
     },
     {
-      "checked_at": "2026-12-18T18:11:01.963958-03:00",
+      "checked_at": "2026-12-18T23:16:09.220060-03:00",
       "decision": "rejected",
-      "id": "camara:2667249",
+      "id": "camara:2667627",
       "issues": [
         "source_unavailable_or_changed"
       ],
       "policy": "documentary-template-v4-didactic",
-      "version": "576d0addd963fb"
+      "version": "4bd635d1b837f4"
     },
     {
-      "checked_at": "2026-12-18T18:11:01.963958-03:00",
+      "checked_at": "2026-12-18T23:16:09.220060-03:00",
+      "decision": "rejected",
+      "id": "camara:2667468",
+      "issues": [
+        "source_unavailable_or_changed"
+      ],
+      "policy": "documentary-template-v4-didactic",
+      "version": "147dca72a4117f"
+    },
+    {
+      "checked_at": "2026-12-18T23:16:09.220060-03:00",
       "decision": "rejected",
       "id": "camara:2667362",
       "issues": [
@@ -141,46 +151,6 @@
       ],
       "policy": "documentary-template-v4-didactic",
       "version": "8315d737aea22b"
-    },
-    {
-      "checked_at": "2026-12-18T18:11:01.963958-03:00",
-      "decision": "rejected",
-      "id": "camara:2667242",
-      "issues": [
-        "source_unavailable_or_changed"
-      ],
-      "policy": "documentary-template-v4-didactic",
-      "version": "a4a8da762cca36"
-    },
-    {
-      "checked_at": "2026-12-18T18:11:01.963958-03:00",
-      "decision": "rejected",
-      "id": "camara:2667243",
-      "issues": [
-        "source_unavailable_or_changed"
-      ],
-      "policy": "documentary-template-v4-didactic",
-      "version": "23ea4965357d67"
-    },
-    {
-      "checked_at": "2026-12-18T18:11:01.963958-03:00",
-      "decision": "rejected",
-      "id": "camara:2667434",
-      "issues": [
-        "source_unavailable_or_changed"
-      ],
-      "policy": "documentary-template-v4-didactic",
-      "version": "4f749e046c9757"
-    },
-    {
-      "checked_at": "2026-12-18T18:11:01.963958-03:00",
-      "decision": "rejected",
-      "id": "camara:2667246",
-      "issues": [
-        "source_unavailable_or_changed"
-      ],
-      "policy": "documentary-template-v4-didactic",
-      "version": "ba7d2667733d89"
     }
   ]
 }
