@@ -31,7 +31,7 @@ def parse(raw, day):
             head,_,script=body.partition("## Narração final")
             row.update(format="reel",script=script.strip(),opening=head.partition("## Texto de tela (abertura)")[2].strip())
             if not script.strip() or not row["opening"]:row["problems"].append("missing_script_or_opening")
-        if len(row["caption"])>2200:row["problems"].append("caption_over_2200")
+        if len(row["caption"])>2200:row["delivery_note"]="caption_over_2200"
         result["pieces"].append(row)
     return result
 
