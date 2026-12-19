@@ -3271,6 +3271,133 @@
       "share_cta": "Compartilhe para explicar o significado da bandeira verde.",
       "source_sha256": "73f37d15610e451fb1428b251e1cafd87209318a11089d7106591a98291cc3e5",
       "version": "98b104303fd0a4"
+    },
+    {
+      "author": "chatgpt_editorial_recovery",
+      "caption_context": "Na próxima vez que alguém disser que a luz ficou mais cara, vale perguntar o que mudou na fatura. O consumo aumentou? Os períodos comparados têm a mesma duração? Houve cobrança de bandeira? Se você tivesse só a cor do mês, qual dessas perguntas conseguiria responder?",
+      "caption_evidence": [
+        "C4",
+        "C5",
+        "C6"
+      ],
+      "cards": [
+        {
+          "label": "Conta de luz",
+          "headline": "Bandeira verde e a conta subiu. Como assim?",
+          "body": "Imagine abrir a fatura e encontrar um valor maior, mesmo com a bandeira verde. Onde você olharia primeiro?",
+          "evidence_ids": [
+            "C1",
+            "C6"
+          ],
+          "role": "hook",
+          "visual": {
+            "kind": "none",
+            "labels": []
+          }
+        },
+        {
+          "label": "Dezembro de 2026",
+          "headline": "O que a ANEEL registrou neste mês?",
+          "body": "Para dezembro de 2026, a agência registrou bandeira verde. A cor dá uma pista sobre uma parte da cobrança.",
+          "evidence_ids": [
+            "C2",
+            "C4"
+          ],
+          "role": "context",
+          "visual": {
+            "kind": "none",
+            "labels": []
+          }
+        },
+        {
+          "label": "Como funciona",
+          "headline": "A cor acompanha o custo de gerar energia",
+          "body": "A ANEEL define a bandeira a cada mês de acordo com as condições de geração e as regras do setor.",
+          "evidence_ids": [
+            "C1",
+            "C3"
+          ],
+          "role": "mechanism",
+          "visual": {
+            "kind": "none",
+            "labels": []
+          }
+        },
+        {
+          "label": "Na fatura",
+          "headline": "O que muda quando a cor é verde?",
+          "body": "Com a verde, o adicional de bandeira é zero. Com a amarela ou a vermelha, há cobrança extra.",
+          "evidence_ids": [
+            "C4"
+          ],
+          "role": "policy",
+          "visual": {
+            "kind": "comparison",
+            "labels": [
+              "Verde · sem adicional",
+              "Amarela ou vermelha · extra"
+            ],
+            "purpose": "Comparar a cobrança adicional por cor da bandeira."
+          }
+        },
+        {
+          "label": "Compare duas contas",
+          "headline": "Comece pelo período de cada fatura",
+          "body": "Confira as datas e compare o consumo registrado nas duas contas. Depois, procure a linha do adicional de bandeira.",
+          "evidence_ids": [
+            "C5"
+          ],
+          "role": "consequence",
+          "visual": {
+            "kind": "none",
+            "labels": []
+          }
+        },
+        {
+          "label": "Faça o teste",
+          "headline": "E se você tiver usado mais energia?",
+          "body": "Mesmo com o adicional zerado, um consumo maior pode elevar a conta. A cor sozinha não explica a diferença.",
+          "evidence_ids": [
+            "C4",
+            "C5",
+            "C6"
+          ],
+          "role": "limit",
+          "visual": {
+            "kind": "none",
+            "labels": []
+          }
+        },
+        {
+          "label": "Para lembrar",
+          "headline": "Qual parte da conta ficou mais cara?",
+          "body": "A bandeira informa se houve adicional. Para investigar a diferença no total, o que você encontrou ao comparar as faturas?",
+          "evidence_ids": [
+            "C4",
+            "C5",
+            "C6"
+          ],
+          "role": "closing",
+          "visual": {
+            "kind": "none",
+            "labels": []
+          }
+        }
+      ],
+      "counterpoint": {
+        "reason": "O indicador da ANEEL é um dado técnico objetivo de regulação tarifária sem conflito interpretativo que exija contraponto.",
+        "status": "not_applicable"
+      },
+      "id": "civic:energia",
+      "matrix": "quebra_percepcao",
+      "matrix_reason": "Parte de uma fatura hipotética e separa o adicional do consumo para orientar a comparação entre períodos.",
+      "model": "ChatGPT",
+      "publish_allowed": false,
+      "revision": "guided-carousel-v2",
+      "save_cta": "Salve para comparar suas próximas faturas.",
+      "share_cta": "Compartilhe com quem divide a conta de luz com você.",
+      "source_sha256": "73f37d15610e451fb1428b251e1cafd87209318a11089d7106591a98291cc3e5",
+      "version": "98b104303fd0a4"
     }
   ],
   "revision": "guided-carousel-v2"
