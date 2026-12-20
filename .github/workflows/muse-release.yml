@@ -60,6 +60,11 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "FatoVia: disponibilizar mídia conferida [skip ci]"
+          # Auto-commits from the radar may advance main while media downloads.
+          # Rebase only when the exact inputs, reviews, code and media did not change.
+          git fetch origin main
+          git diff --quiet HEAD^ FETCH_HEAD -- fatovia intake/politizei production/politizei data/muse_reviews data/muse_ready assets data/multiformat_experiment.json docs/media/politizei docs/media/reels || exit 1
+          git rebase FETCH_HEAD
           git push origin HEAD:main
           echo "deploy=true" >> "$GITHUB_OUTPUT"
   pages:
@@ -71,3 +76,39 @@ jobs:
       contents: read
       id-token: write
     uses: ./.github/workflows/pages.yml
+
+  verify:
+    needs: pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - run: |
+          pip install -q -r requirements.txt
+          python - <<'PY'
+          import requests,time
+          from pathlib import Path
+          from fatovia.muse_release import ready,now_local
+          from fatovia.publisher import public_urls
+          from fatovia.multiformat import reel_url
+          failures=[]
+          for p in ready(now_local()):
+              pairs=[(p['video_path'],reel_url(p))] if p['format']=='reel' else list(zip(p['cards'],public_urls(p)))
+              for path,url in pairs:
+                  for attempt in range(3):
+                      try:
+                          r=requests.get(url,timeout=25,allow_redirects=False)
+                          if r.status_code==200 and r.content==Path(path).read_bytes():break
+                      except requests.RequestException:pass
+                      time.sleep(6)
+                  else:
+                      failures.append(path)
+                      break
+              else:print(p['id'],p['version'],'public bytes verified')
+          if failures:raise SystemExit(str(failures))
+          PY
