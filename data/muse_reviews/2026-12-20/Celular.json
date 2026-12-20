@@ -1,0 +1,65 @@
+{
+  "decision": "approved",
+  "criteria": {
+    "facts": true,
+    "stage": true,
+    "caption": true,
+    "media": true,
+    "neutrality": true,
+    "brand": true,
+    "audio": true,
+    "sync": true
+  },
+  "evidence": "Aprovação do PL 2.366/2026 na Câmara em 16/12/2026 e envio ao Senado confirmados pelo Parecer de Plenário (etapa: tramitação legislativa, legenda e áudio). A requisição emergencial de registros de acesso e dados cadastrais sem autorização judicial prévia, com comunicação ao juiz em 48 horas e eliminação em caso de negativa, consta no art. 4º, § 4º, do substitutivo e na fonte Agência Câmara. A exceção de controle para dados cadastrais e informações sobre o incidente (data e hora) está fundamentada no art. 4º, § 4º. A exigência de ordem judicial para conteúdo das conversas e a proibição de desbloqueio do aparelho constam no Marco Civil da Internet (art. 10, § 2º) e no relatório da relatora Renata Abreu.",
+  "media_notes": "O Reel possui 89 segundos de duração, respeitando o limite de 120s. A narração é clara, sem ruídos e perfeitamente sincronizada com as legendas e cenas ilustrativas. Os cards mantêm a identidade visual em verde e creme, incluem a marca FatoVia no canto superior esquerdo e o cabeçalho 'PL 2.366/2026' no canto superior direito, sem utilização de travessões. A oitava tela (encerramento) exibe o logotipo da FatoVia centralizado seguido de '@fato.via', conforme o padrão editorial exigido.",
+  "citations": [
+    {
+      "claim": "registros de acesso a aplicações de internet e aos dados cadastrais",
+      "document": 0,
+      "quote": "Os dados assim fornecidos limitam-se aos registros de acesso a aplicações de internet e aos dados cadastrais estritamente necessários para afastar a emergência"
+    },
+    {
+      "claim": "registros de acesso a aplicações de internet e aos dados cadastrais",
+      "document": 1,
+      "quote": "Os dados fornecidos nos termos deste artigo limitam-se aos registros de acesso a aplicações de internet e aos dados cadastrais estritamente necessários para afastar a emergência"
+    },
+    {
+      "claim": "controle judicial quanto às informações sobre o incidente",
+      "document": 0,
+      "quote": "O controle a ser exercido pelo juiz deverá ocorrer em 48 horas do recebimento dos dados, com análise da legalidade do procedimento. Se houver negativa judicial, os dados deverão ser eliminados. Entretanto, o texto de Renata Abreu dispensa o controle judicial quanto às informações sobre o incidente, sua data e horário e aos dados cadastrais dos usuários envolvidos."
+    },
+    {
+      "claim": "controle judicial quanto às informações sobre o incidente",
+      "document": 1,
+      "quote": "O fornecimento de conteúdo ou de registros sem ordem judicial prévia deverá ser comunicado, pela autoridade que os receber, ao juízo competente no prazo de 48 (quarenta e oito) horas, contado do recebimento, para fins de controle judicial da legalidade do procedimento, devendo ser eliminados os dados em caso de negativa judicial, dispensado-se o controle judicial quanto às informações sobre o incidente, sua data e horário e aos dados cadastrais dos usuários envolvidos."
+    },
+    {
+      "claim": "Projeto de Lei 2366/26",
+      "document": 0,
+      "quote": "De autoria do deputado Guilherme Derrite (PP-SP), o Projeto de Lei 2366/26 foi aprovado com substitutivo da relatora, deputada Renata Abreu (Pode-SP)."
+    }
+  ],
+  "reviewer": "independent_media_auditor",
+  "model": "gemini-3.5-flash-lite",
+  "manifest_sha256": "1b91249fbdb7ad514cd25293d4b129a1a846a83468caaab0dd872e1862c85da3",
+  "run_id": 50650341689,
+  "checked_at": "2026-12-20T13:38:02.337138-03:00",
+  "audit_run": 50651352210,
+  "documents": [
+    {
+      "url": "https://www.camara.leg.br/noticias/1330766-camara-aprova-regras-para-colaboracao-de-provedores-de-internet-com-investigacoes-criminais",
+      "retrieved_from": "https://www.camara.leg.br/noticias/1330766-camara-aprova-regras-para-colaboracao-de-provedores-de-internet-com-investigacoes-criminais",
+      "version": "4f314efed96719fc6b77fcc8374796ea28a0056df151d55526aa6e22c25735fe"
+    },
+    {
+      "url": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3218717",
+      "retrieved_from": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3218717",
+      "version": "e0d1184671db483918a3cff122e949bab861991ce0a0fcfb10aeb43bc36f846a"
+    },
+    {
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l12965.htm",
+      "retrieved_from": "https://www2.camara.leg.br/legin/fed/lei/2014/lei-12965-23-abril-2014-778630-normaatualizada-pl.pdf",
+      "version": "f54f994380d3bdf7e487deff355b5d16aab1ca752b5e6bd11fc04ec0a78a4407"
+    }
+  ]
+}
