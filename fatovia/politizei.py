@@ -41,6 +41,9 @@ def current(row, fmt, now):
 
 
 def accepts(item, now):
+    if item.get('muse_slug'):
+        from .muse_release import valid
+        return valid(item,now)
     if item.get("format") != "reel":
         from .carousel_guided import caption
         draft = item.get("guided_carousel")

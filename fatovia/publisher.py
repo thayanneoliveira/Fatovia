@@ -20,6 +20,7 @@ from .editorial_audit import approved, verify_hosted
 from .pilot import allowed as pilot_allowed, window_slot
 from .reel_publish_permit import ENV as ONE_OFF_ENV, matches as one_off_match
 from . import multiformat as mf
+from . import muse_release as muse
 
 from .engine import TZ, MIN_PUBLICATION_GAP_HOURS, daily_limit, load, now_local, preferred_hours, save, validate_candidate
 
@@ -53,7 +54,15 @@ def config():
     }
 
 
+def sensitive_caption(text):
+    # A generic request for an accessible reporting channel alleges no misconduct.
+    return bool(SENSITIVE_SUBJECT.search(re.sub(
+        r"\bcanal de denúncia acessível ao trabalhador\b", "", text, flags=re.I)))
+
 def qualified(item, now):
+    if item.get('muse_slug'):
+        return (mf.kind(item)=='carousel' and muse.valid(item,now)
+                and not sensitive_caption(item['caption']) and len(public_urls(item))==7)
     if item.get("status") != "ready" or validate_candidate(item) or not sealed(item, now):
         return False
     try:
@@ -176,6 +185,7 @@ def hold_transaction(state,item,now,kind,phase,error=None):
                     if type(e.get(k)) is int:record["meta_"+k]=e[k]
             except (ValueError,TypeError,AttributeError):pass
     state.setdefault("publication_holds",[]).append(record)
+    if item.get("muse_slug"):state.pop("muse_pending",None)
     state["publishing"]=None
     save(STATE_PATH,state)
     return {"action":"isolated","id":item["id"],"kind":kind,"phase":phase}
@@ -227,7 +237,7 @@ def resume_checkpoint(state, now):
             and mf.slot(started)==kind==mf.slot(local)):
         return None
     if mf.blocked_item(state,item,now) or not mf.allowed(state,item,now) or not (
-        mf.reel_qualified(item) if kind=="reel" else qualified(item,now) and approved(item,now)
+        mf.reel_qualified(item) if kind=="reel" else qualified(item,now) and (item.get("muse_slug") or approved(item,now))
     ):
         return None
     tx["resumed_at"]=now.isoformat()
@@ -256,6 +266,9 @@ def prepare(state, now, cfg, *, editorial=None):
             isolated=[]
         if isolated:save(STATE_PATH,state)
         candidates=[p for p in state.get("pending",[])+state.get("reel_pending",[]) if not mf.blocked_item(state,p,now) and mf.allowed(state,p,now) and (mf.reel_qualified(p) if mf.kind(p)=="reel" else qualified(p,now) and approved(p,now))]
+        if editorial and not one_off:
+            candidates.extend(p for p in muse.ready(now) if mf.allowed(state,p,now)
+                              and (mf.reel_qualified(p) if mf.kind(p)=='reel' else qualified(p,now)))
         if editorial:candidates=[p for p in candidates if editorial(p,now)]
         target=os.getenv("FATOVIA_EXACT_REEL_TARGET","")
         if target:
@@ -269,6 +282,7 @@ def prepare(state, now, cfg, *, editorial=None):
         candidates.sort(key=lambda p:(0 if p.get("template_revision")==GUIDED else 1,-p.get("editorial_score",0),p["id"]))
         if not candidates:return {"action":"idle","reason":"Nenhuma midia multiformato com marca, evidencia, revisao e cota validadas","isolated":isolated}
         item=candidates[0]
+        if item.get('muse_slug'):state['muse_pending']=[item]
         state["publishing"]={"id":item["id"],"version":item["version"],"format":mf.kind(item),"started_at":now.isoformat(),"status":"checkpointed","protocol":2}
         save(STATE_PATH,state)
         return {"action":"prepared","id":item["id"],"version":item["version"],"format":mf.kind(item)}
@@ -308,7 +322,7 @@ def media_item(state):
     tx = state.get("publishing")
     if not tx:
         raise PublicationError("Nenhuma transação em aberto")
-    matching = [x for x in state.get("pending", []) + state.get("reel_pending", []) if
+    matching = [x for x in state.get("pending", []) + state.get("reel_pending", []) + state.get("muse_pending", []) if
                 x.get("id") == tx.get("id") and x.get("version") == tx.get("version")]
     if len(matching) != 1:
         raise PublicationError("Registro editorial ausente ou ambíguo")
@@ -369,7 +383,11 @@ class MetaClient:
 
     def existing(self, item):
         key = marker(item)
-        matches = [m for m in self.recent() if key in (m.get("caption") or "").splitlines() and m.get("id")]
+        recent=self.recent()
+        if item.get('muse_slug') and any(line.startswith('ID editorial: '+item['id']+'/') and line!=key
+                for m in recent for line in (m.get('caption') or '').splitlines()):
+            raise PublicationError('Outra versão já publicada')
+        matches = [m for m in recent if key in (m.get("caption") or "").splitlines() and m.get("id")]
         if len(matches) > 1:
             raise PublicationError("Marcador editorial duplicado na Meta", "meta_duplicate_marker")
         return matches[0] if matches else None
@@ -447,6 +465,7 @@ def finalize(state, item, mid, permalink, now):
                         if not (x.get("id") == item["id"] and x.get("version") == item["version"])]
     if mf.kind(item)=="reel":
         state["reel_pending"]=[x for x in state.get("reel_pending",[]) if (x.get("id"),x.get("version"))!=(item["id"],item["version"])]
+    if item.get("muse_slug"):state.pop("muse_pending",None)
     state["publishing"] = None
     request=state.get("replacement_request") or {}
     if (item.get("id"),item.get("version"))==(request.get("id"),request.get("version")) and request.get("status")=="deletion_verified":
@@ -486,13 +505,21 @@ def stage_delivery(state, now, cfg, client=None, http=None, source_check=verify_
             raise PublicationError("Cota, marca ou aprovacoes multiformato invalidas","multiformat_gate")
     elif is_reel or not pilot_allowed(state,item,now):
         raise PublicationError("Limite, prazo ou conteúdo do piloto fora da autorização")
+    if item.get('muse_slug') and not muse.source_ok(item,now):
+        raise PublicationError("Trechos não localizados na fonte oficial")
     if is_reel:
         if not mf.verify_reel_hosted(item,now,state,http=http):
             raise PublicationError("MP4 publico nao corresponde ao arquivo aprovado","reel_hosting")
     else:
-        if not approved(item, now) or not verify_hosted(item, now):
+        if item.get('muse_slug'):
+            session=http or requests.Session()
+            for path,url in zip(item['cards'],public_urls(item),strict=True):
+                r=session.get(url,timeout=20,allow_redirects=False)
+                if r.status_code!=200 or r.content!=Path(path).read_bytes():
+                    raise PublicationError("JPEG público divergente")
+        elif not approved(item, now) or not verify_hosted(item, now):
             raise PublicationError("Parecer independente ausente, vencido ou bytes publicados divergentes")
-        if not source_check(item):
+        if not item.get("muse_slug") and not source_check(item):
             raise PublicationError("Fonte oficial mudou ou não respondeu; envio bloqueado")
         urls = public_urls(item)
         verify_media(urls, http=http)
@@ -542,6 +569,8 @@ def publish_staged(state,now,cfg,client=None,*,clock=None):
     except (PublicationError,requests.RequestException) as exc:
         if isinstance(exc,requests.HTTPError) and exc.response is not None and exc.response.status_code in (401,403):raise
         return hold_transaction(state,item,now,"prepublish","recheck_parent",exc)
+    if item.get('muse_slug') and not muse.current_head():
+        return hold_transaction(state,item,now,"prepublish","changed_release")
     checked_at=clock() if clock else now
     if os.getenv(ONE_OFF_ENV) and not one_off_match(item,checked_at if clock else datetime.now(TZ)):
         return hold_transaction(state,item,checked_at,"prepublish","one_off_expired")

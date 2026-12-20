@@ -153,6 +153,9 @@ def owner_authorized(item, policy):
     if criteria.get("status") != "enabled_after_ci" or criteria.get("max_spend_brl") != 0 or criteria.get("daily_caps") != CAPS:
         return False
     if fmt == "carousel":
+        if item.get('muse_slug'):
+            return (criteria.get('carousel') is True and policy.get('editorial_desk')=='Muse/Politizei'
+                    and bool(re.fullmatch(r'politizei-\d{4}-\d{2}-\d{2}-[a-z0-9_-]+',item_id)))
         return criteria.get("carousel") is True and bool(re.fullmatch(r"(?:camara:[0-9]+|civic:(?:selic|ipca|emprego|energia))", item_id))
     return (criteria.get("reel") is True and criteria.get("v5_pipeline_homologated") is True
             and bool(re.fullmatch(r"reel:[a-z0-9_-]+", item_id)))
@@ -163,7 +166,7 @@ def allowed(state,item,now,policy=None):
         fmt=kind(item)
         if fmt=="carousel":
             from .carousel_guided import REVISION as GUIDED, enabled
-            if not enabled(p) or item.get("template_revision")!=GUIDED:
+            if not enabled(p) or (not item.get("muse_slug") and item.get("template_revision")!=GUIDED):
                 return False
         if (blocked_item(state,item,now) or not owner_authorized(item,p) or not transition_authorized(state,now,p) or p["status"] not in ("prepared_guarded", "approved") or p["daily_caps"]!=CAPS or p["max_spend_brl"]!=0
                 or now.astimezone(TZ).date()<date.fromisoformat(p["start_date"]) or not quota(state,now,fmt,item)):
@@ -172,6 +175,10 @@ def allowed(state,item,now,policy=None):
         logo=p["approved_logo"]
         if not valid_hash(logo["sha256"]) or not safe_file(logo["path"],"assets") or sha_file(logo["path"])!=logo["sha256"]:return False
         if approved_logo() is None:return False
+        if item.get('muse_slug'):
+            from .muse_release import valid
+            return (p.get('editorial_desk')=='Muse/Politizei' and valid(item,now)
+                    and all(x['id']!=item['id'] for x in state.get('published',[])))
         if fmt=="carousel":
             # Independent auditor reconstructs actual final card with approved logo, checks live evidence,
             # then binds both the source-content seal and exact rendered bytes.

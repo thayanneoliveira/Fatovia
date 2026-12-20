@@ -1,0 +1,128 @@
+"""Promote only exact independently reviewed Politizei artifacts. Never post here."""
+from datetime import datetime
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import json,re,shutil,subprocess
+from .engine import TZ,now_local
+from .muse_package import issue,manifest,sha
+from .muse_sources import live
+from . import multiformat as mf
+
+def require(condition,reason):
+    if not condition:raise ValueError(reason)
+
+def review(day,slug,now):
+    require(re.fullmatch('[a-zA-Z0-9_-]+',slug),'slug')
+    packet=issue(day)
+    row,=[r for r in packet['pieces'] if r['slug']==slug]
+    require(day==now.astimezone(TZ).date().isoformat()==row['day'] and
+            row['origin']==packet['source_sha256'],'edition')
+    decision=json.loads(Path('data/muse_reviews',day,slug+'.json').read_bytes())
+    when=datetime.fromisoformat(decision['checked_at'])
+    keys='facts stage caption media neutrality brand'
+    if row['format']=='reel':keys+=' audio sync'
+    require(decision['decision']=='approved' and decision['reviewer']=='fatovia_supervisor'
+            and when.tzinfo and when.astimezone(TZ).date().isoformat()==day and when<=now
+            and type(decision['run_id']) is int and decision['run_id']>0
+            and isinstance(decision['evidence'],str) and len(decision['evidence'].strip())>=40
+            and all(decision['criteria'][k] is True for k in keys.split()),'independent review')
+    return row,decision
+
+def paths(row,version):
+    require(re.fullmatch('[0-9a-f]{14}',version),'version')
+    if row['format']=='reel':
+        return [Path('docs/media/reels',f"politizei-{row['day']}-{row['slug']}-{version}.mp4")]
+    return [Path('docs/media/politizei',row['day'],row['slug'],version,f'{i:02}.jpg') for i in range(1,8)]
+
+def reconstruct(row,decision,files):
+    m=manifest(row,files)
+    raw=(json.dumps(m,ensure_ascii=False,indent=2)+'\n').encode()
+    require(sha(raw)==decision['manifest_sha256'],'unreviewed bytes')
+    if row['format']=='carousel':
+        from PIL import Image
+        for p in files:
+            with Image.open(p) as img:
+                require(img.format=='JPEG' and img.size==(1080,1350) and p.stat().st_size<=8000000,'JPEG')
+                img.verify()
+    else:
+        require(0<files[0].stat().st_size<=mf.MAX_VIDEO,'video size')
+    return m,raw
+
+def candidate(slug,now):
+    day=now.astimezone(TZ).date().isoformat()
+    row,d=review(day,slug,now)
+    receipt=json.loads(Path('data/muse_ready',day,slug+'.json').read_bytes())
+    require(receipt['run_id']==d['run_id'] and receipt['manifest_sha256']==d['manifest_sha256'],'receipt')
+    files=paths(row,receipt['version'])
+    m,_=reconstruct(row,d,files)
+    require(m['version']==receipt['version'],'version mismatch')
+    item=dict(id=m['id'],version=m['version'],caption=m['caption'],format=row['format'],
+              muse_slug=slug,status='ready',title=row['name'],summary_hash=row['origin'],
+              evidence={'content_sha256':d['manifest_sha256']},source=row['source'])
+    if row['format']=='reel':
+        item.update(video_path=str(files[0]),video_sha256=m['media'][0],voice='Algenib',
+                    visual_revision='V6',script_sha256=sha(row['script'].encode()))
+    else:
+        item.update(cards=list(map(str,files)),editorial_score=1 if slug=='Atendimento' else 0)
+    return item
+
+ERRORS=(KeyError,TypeError,ValueError,OSError,AttributeError)
+def valid(item,now):
+    try:return item==candidate(item['muse_slug'],now)
+    except ERRORS:return False
+
+def ready(now):
+    for path in sorted(Path('data/muse_ready',now.astimezone(TZ).date().isoformat()).glob('*.json')):
+        try:yield candidate(path.stem,now)
+        except ERRORS:continue
+
+def current_head():
+    try:
+        subprocess.run(['git','fetch','--quiet','origin','main'],check=True,timeout=25)
+        return subprocess.run(['git','diff','--quiet','HEAD','FETCH_HEAD','--','intake/politizei',
+            'production/politizei','data/muse_reviews','data/muse_ready','data/multiformat_experiment.json',
+            'fatovia','data/state.json','docs/media/politizei','docs/media/reels','assets']).returncode==0
+    except (OSError,subprocess.SubprocessError):return False
+
+def source_ok(item,now):
+    row,_=review(now.astimezone(TZ).date().isoformat(),item['muse_slug'],now)
+    return live(row)
+
+def promote(row,d,folder):
+    files=[folder/'reel.mp4'] if row['format']=='reel' else sorted(folder.glob('*.jpg'))
+    m,raw=reconstruct(row,d,files)
+    require(raw==(folder/'manifest.json').read_bytes() and m['caption']==(folder/'caption.txt').read_text(),'artifact')
+    require(live(row),'source unavailable')
+    receipt=Path('data/muse_ready',row['day'],row['slug']+'.json')
+    for src,dst in zip(files,paths(row,m['version']),strict=True):
+        dst.parent.mkdir(parents=True,exist_ok=True)
+        shutil.copyfile(src,dst)
+    receipt.parent.mkdir(parents=True,exist_ok=True)
+    receipt.write_text(json.dumps(dict(version=m['version'],run_id=d['run_id'],manifest_sha256=d['manifest_sha256']))+'\n')
+
+def download(row,d,folder):
+    run=str(d['run_id'])
+    reel=row['format']=='reel'
+    info=json.loads(subprocess.check_output(['gh','api','repos/{owner}/{repo}/actions/runs/'+run]))
+    workflow='muse-reel' if reel else 'muse-production'
+    require(info['head_branch']=='main' and info['head_repository']['full_name'].lower()=='thayanneoliveira/fatovia'
+            and info['event'] in ('push','workflow_dispatch','workflow_run')
+            and info['path']==f'.github/workflows/{workflow}.yml','untrusted source')
+    subprocess.run(['gh','run','download',run,'-n','exact-reel' if reel else 'exact-carousels','-D',folder],check=True)
+    promote(row,d,Path(folder,row['slug']))
+
+if __name__=='__main__':
+    now=now_local()
+    day=now.date().isoformat()
+    for file in Path('data/muse_reviews',day).glob('*.json'):
+        try:
+            if json.loads(file.read_text())['decision']!='approved':continue
+            row,d=review(day,file.stem,now)
+            try:
+                candidate(file.stem,now)
+                continue
+            except ERRORS:pass
+            with TemporaryDirectory() as folder:download(row,d,folder)
+            print('Verified',candidate(file.stem,now)['id'])
+        except Exception as exc:
+            print('::warning::',file.stem,type(exc).__name__,str(exc)[:150])
