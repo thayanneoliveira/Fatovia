@@ -1,0 +1,53 @@
+name: FatoVia | Reel do Politizei
+on:
+  workflow_run:
+    workflows: ['FatoVia | Provas do Politizei']
+    types: [completed]
+    branches: [main]
+  push:
+    branches: [main]
+    paths: ['.github/workflows/muse-reel.yml', 'production/politizei/reel.py']
+  workflow_dispatch:
+    inputs:
+      proof:
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  render:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.event != 'pull_request')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PROOF: ${{ github.event.workflow_run.id || inputs.proof || '50630547690' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ env.PROOF }}
+          name: private-audio
+          path: voice
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ env.PROOF }}
+          name: private-timing
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          pip install -q -r requirements.txt
+          PYTHONPATH=. python production/politizei/reel.py "$(TZ=America/Sao_Paulo date +%F)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exact-reel
+          path: video/
+          if-no-files-found: error
+          retention-days: 7

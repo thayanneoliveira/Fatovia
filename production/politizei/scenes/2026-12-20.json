@@ -1,0 +1,97 @@
+{
+  "script_sha256": "93c17c6eb4582549f3ef00935edfbc0e5f61b0325ee6947bdd4672fa6754d4ef",
+  "reference": "PL 2.366/2026",
+  "scenes": [
+    [
+      0,
+      "CENAS ILUSTRATIVAS",
+      "Em uma emergência, quem pode pedir seus dados sem juiz?",
+      "Uma família espera notícias.",
+      "call"
+    ],
+    [
+      19,
+      "CENAS ILUSTRATIVAS",
+      "Que rastro fica?",
+      "Registro de acesso ao aplicativo",
+      "data"
+    ],
+    [
+      46,
+      "PROPOSTA NA CÂMARA",
+      "Dois lados da mesma história",
+      "Urgência e privacidade",
+      "decision"
+    ],
+    [
+      56,
+      "MARCO CIVIL",
+      "A regra de hoje",
+      "Registros de acesso exigem ordem judicial.",
+      "lock"
+    ],
+    [
+      74,
+      "O QUE MUDARIA",
+      "Uma exceção para emergências",
+      "Risco atual ou iminente",
+      "clock"
+    ],
+    [
+      104,
+      "O PEDIDO",
+      "Quem solicita os dados?",
+      "O pedido vai ao provedor.",
+      "data"
+    ],
+    [
+      122,
+      "O LIMITE",
+      "E as conversas?",
+      "O pedido não libera o aparelho.",
+      "lock"
+    ],
+    [
+      145,
+      "REGISTROS DE ACESSO",
+      "O controle viria depois",
+      "O juiz verificaria a legalidade.",
+      "decision"
+    ],
+    [
+      161,
+      "PRAZO PROPOSTO",
+      "Para comunicar o juiz",
+      "A partir do recebimento dos dados",
+      "clock"
+    ],
+    [
+      175,
+      "SE O JUIZ NEGAR",
+      "Eliminar os dados",
+      "Como comprovar a eliminação?",
+      "audit"
+    ],
+    [
+      191,
+      "A RESSALVA",
+      "O que fica fora desse controle?",
+      "Cadastro e informações do incidente, como data e hora",
+      "decision"
+    ],
+    [
+      213,
+      "AINDA NÃO É LEI",
+      "Próxima etapa",
+      "Senado Federal",
+      "senate"
+    ],
+    [
+      228,
+      "PRESTAÇÃO DE CONTAS",
+      "Quem vai conferir?",
+      "Urgência, prazo e eliminação dos dados",
+      "audit"
+    ]
+  ]
+}
