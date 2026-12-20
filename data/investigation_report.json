@@ -2,56 +2,19 @@
   "dossiers": [
     {
       "decision": "research_only",
-      "dossier_sha256": "7bb185f98ba61b65f89285514f2239c18655bfd4e180b6e1803a6da8ef68ce7f",
-      "evidence": [
-        {
-          "frequency": "monthly",
-          "limitation": "Índice geral nacional mensal; não representa inflação individual, núcleo ou acumulado anual.",
-          "metric": "IPCA - Variação mensal",
-          "period": "2026-11",
-          "query_params": {},
-          "response_sha256": "7d1b5c8bf09004198c60c0b22ff39405011b4aad008ff5653aef720176b95fef",
-          "source_url": "https://apisidra.ibge.gov.br/values/t/1737/n1/all/v/63/p/last%2012",
-          "unit": "%",
-          "value": "0.36"
-        },
-        {
-          "frequency": "monthly",
-          "limitation": "Medida de núcleo, não IPCA cheio nem inflação particular de cada família.",
-          "metric": "IPCA - núcleo de dupla ponderação",
-          "period": "2026-11",
-          "query_params": {
-            "formato": "json"
-          },
-          "response_sha256": "f091f4caaf41426c82966e4c176e9d9ceade349b803480b4e2e8c39ca2247b44",
-          "source_url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.16122/dados/ultimos/12",
-          "unit": "% mensal",
-          "value": "0.25"
-        }
-      ],
-      "id": "inflacao_medidas",
-      "publication_authorized": false,
-      "question": "Por que IPCA cheio e núcleo de inflação são medidas diferentes?",
-      "unresolved": [
-        "Composição dos índices",
-        "Sem conclusão sobre causas ou inflação individual"
-      ]
-    },
-    {
-      "decision": "research_only",
-      "dossier_sha256": "b3a89b10b75763d51598e4dbdf73298f20a861f56a906de1f59341e122559785",
+      "dossier_sha256": "3c01e1b6b7d9e394ff3e6d077cbca47d7117423ff9ce34e04c106de557033d0c",
       "evidence": [
         {
           "frequency": "daily",
           "limitation": "Meta anualizada, não taxa efetiva de empréstimos nem rendimento diário.",
           "metric": "Meta Selic definida pelo Copom",
-          "period": "2026-12-19",
+          "period": "2026-12-20",
           "query_params": {
-            "dataFinal": "19/12/2026",
-            "dataInicial": "20/11/2026",
+            "dataFinal": "20/12/2026",
+            "dataInicial": "21/11/2026",
             "formato": "json"
           },
-          "response_sha256": "344537bf34ba2283a7fe976d27828b57efd5975e0fca2dcd5afee26aff634734",
+          "response_sha256": "664b420c26dba2f1eb275d77b1315a887d6a39d61a9b821d277be057eaeede58",
           "source_url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados",
           "unit": "% a.a.",
           "value": "13.75"
@@ -65,51 +28,9 @@
         "Transmissão monetária",
         "Sem inferência de impacto individual"
       ]
-    },
-    {
-      "decision": "research_only",
-      "dossier_sha256": "7224c992afb295e505ceb4cc734d1445166c288f09ecd5e7ff2590b4ec9dfac5",
-      "evidence": [
-        {
-          "frequency": "quarterly",
-          "limitation": "PNAD Contínua trimestral, pessoas de 14 anos ou mais; não é número absoluto de pessoas nem taxa mensal.",
-          "metric": "Taxa de desocupação",
-          "period": "2025-Q3",
-          "query_params": {},
-          "response_sha256": "43beddbc2cf12d803824b32c8b1022b2410c86fce6e02e3a791ff95cdde2710d",
-          "source_url": "https://apisidra.ibge.gov.br/values/t/4099/n1/all/v/4099/p/last%208",
-          "unit": "%",
-          "value": "5.6"
-        },
-        {
-          "frequency": "quarterly",
-          "limitation": "PNAD Contínua trimestral, pessoas de 14 anos ou mais; não é número absoluto de pessoas nem taxa mensal.",
-          "metric": "Taxa de desocupação",
-          "period": "2026-Q3",
-          "query_params": {},
-          "response_sha256": "43beddbc2cf12d803824b32c8b1022b2410c86fce6e02e3a791ff95cdde2710d",
-          "source_url": "https://apisidra.ibge.gov.br/values/t/4099/n1/all/v/4099/p/last%208",
-          "unit": "%",
-          "value": "5.2"
-        },
-        {
-          "formula": "taxa atual - taxa do mesmo trimestre do ano anterior",
-          "metric": "diferença em pontos percentuais",
-          "unit": "p.p.",
-          "value": "-0.4"
-        }
-      ],
-      "id": "desocupacao_periodos",
-      "publication_authorized": false,
-      "question": "Como mudou a taxa de desocupação em relação ao mesmo trimestre anterior?",
-      "unresolved": [
-        "Margens de erro",
-        "Composição da força de trabalho",
-        "Sem atribuição a uma política específica"
-      ]
     }
   ],
-  "generated_at": "2026-12-19T14:43:41.518817-03:00",
+  "generated_at": "2026-12-20T14:51:27.383110-03:00",
   "limitations": "Descriptive context; no cross-source causal conclusions. Dossiers require editorial review.",
   "publication_authorized": false
 }
