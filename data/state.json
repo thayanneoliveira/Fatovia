@@ -1451,56 +1451,6 @@
   "pending": [
     {
       "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
-      "caption": "O que a cor da bandeira diz sobre a sua conta de luz?\n\nPara 2026-12, a base oficial da ANEEL registra a bandeira verde.\n\nA ANEEL aciona mensalmente a bandeira conforme critérios regulatórios e condições de geração.\n\nA cor da bandeira não determina sozinha o valor total de uma conta de luz.\n\nFonte oficial: https://dadosabertos.aneel.gov.br/dataset/bandeiras-tarifarias\nMetodologia: https://www.gov.br/aneel/pt-br/assuntos/tarifas/bandeiras-tarifarias\nAPI: https://dadosabertos.aneel.gov.br/dataset/7f43a020-6dc5-44b8-80b4-d97eaa94436c/resource/0591b8f6-fe54-437b-b72b-1aa2efd46e42/download/bandeira-tarifaria-acionamento.csv\nID editorial: civic:energia/98b104303fd0a4/premium-editorial-v1\n#FatoVia #Economia #Cidadania #PoliticasPublicas\n\nSalve este post para consultar os indicadores. Compartilhe com quem abre a conta de luz como se fosse um filme de suspense.",
-      "cards": [
-        "docs/media/civic-energia/98b104303fd0a4/premium-editorial-v1/01.jpg",
-        "docs/media/civic-energia/98b104303fd0a4/premium-editorial-v1/02.jpg",
-        "docs/media/civic-energia/98b104303fd0a4/premium-editorial-v1/03.jpg",
-        "docs/media/civic-energia/98b104303fd0a4/premium-editorial-v1/04.jpg",
-        "docs/media/civic-energia/98b104303fd0a4/premium-editorial-v1/05.jpg",
-        "docs/media/civic-energia/98b104303fd0a4/premium-editorial-v1/06.jpg",
-        "docs/media/civic-energia/98b104303fd0a4/premium-editorial-v1/07.jpg"
-      ],
-      "discovery_source_count": 0,
-      "editorial_score": 80,
-      "evidence": {
-        "checked_at": "2026-12-17T08:42:51.419035-03:00",
-        "claims": [
-          {
-            "basis": "official_series",
-            "field": "observation"
-          }
-        ],
-        "content_sha256": "4f3cd2f44e9a9611ad861ad0492b65e712913972158f61816b0f37e0d1fe8355",
-        "kind": "official_series_observation",
-        "limitations": "Não comprova causalidade nem impacto individual.",
-        "record_date": "2026-12-01",
-        "schema": 1,
-        "source": "https://dadosabertos.aneel.gov.br/dataset/7f43a020-6dc5-44b8-80b4-d97eaa94436c/resource/0591b8f6-fe54-437b-b72b-1aa2efd46e42/download/bandeira-tarifaria-acionamento.csv"
-      },
-      "explore_signal_count": 0,
-      "id": "civic:energia",
-      "observation": {
-        "period": "2026-12",
-        "value": "verde"
-      },
-      "public_url": "https://dadosabertos.aneel.gov.br/dataset/bandeiras-tarifarias",
-      "source_name": "ANEEL",
-      "source_url": "https://dadosabertos.aneel.gov.br/dataset/7f43a020-6dc5-44b8-80b4-d97eaa94436c/resource/0591b8f6-fe54-437b-b72b-1aa2efd46e42/download/bandeira-tarifaria-acionamento.csv",
-      "stage": "Observação oficial",
-      "stage_date": "2026-12-01",
-      "status": "ready",
-      "summary": "ANEEL: bandeira tarifária verde registrada para 2026-12. A bandeira indica condições de custo da geração de eletricidade.",
-      "summary_hash": "98b104303fd0a4",
-      "template_revision": "premium-editorial-v1",
-      "title": "Bandeiras tarifárias e conta de luz",
-      "topics": [
-        "infraestrutura"
-      ],
-      "version": "98b104303fd0a4"
-    },
-    {
-      "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
       "caption": "O que está previsto nesta proposta?\n\nPL 6430/2026\n\nA ementa consta na Câmara e o registro de andamento tem data de 2026-12-17. Uma proposta não equivale a uma lei aprovada nem a benefício implementado.\n\nFonte: https://www.camara.leg.br/propostas-legislativas/2667301\nAPI oficial: https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667301\n\nFatoVia | Conteúdo informativo elaborado automaticamente.\nID editorial: camara:2667301/72243da21e97f2/premium-editorial-v1\n#FatoVia #PoliticasPublicas #CongressoNacional\n\nSalve este post para acompanhar a tramitação. Compartilhe com quem quer entender esta proposta antes de opinar.",
       "cards": [
         "docs/media/camara-2667301/72243da21e97f2/premium-editorial-v1/01.jpg",
@@ -4153,6 +4103,69 @@
           "economia"
         ],
         "version": "ba7d2667733d89"
+      }
+    },
+    {
+      "audit": {
+        "checked_at": "2026-12-20T10:23:36.946310-03:00",
+        "decision": "rejected",
+        "id": "civic:energia",
+        "issues": [
+          "source_unavailable_or_changed"
+        ],
+        "policy": "documentary-template-v4-didactic",
+        "version": "98b104303fd0a4"
+      },
+      "isolated_at": "2026-12-20T13:03:28.009923-03:00",
+      "item": {
+        "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
+        "caption": "O que a cor da bandeira diz sobre a sua conta de luz?\n\nPara 2026-12, a base oficial da ANEEL registra a bandeira verde.\n\nA ANEEL aciona mensalmente a bandeira conforme critérios regulatórios e condições de geração.\n\nA cor da bandeira não determina sozinha o valor total de uma conta de luz.\n\nFonte oficial: https://dadosabertos.aneel.gov.br/dataset/bandeiras-tarifarias\nMetodologia: https://www.gov.br/aneel/pt-br/assuntos/tarifas/bandeiras-tarifarias\nAPI: https://dadosabertos.aneel.gov.br/dataset/7f43a020-6dc5-44b8-80b4-d97eaa94436c/resource/0591b8f6-fe54-437b-b72b-1aa2efd46e42/download/bandeira-tarifaria-acionamento.csv\nID editorial: civic:energia/98b104303fd0a4/premium-editorial-v1\n#FatoVia #Economia #Cidadania #PoliticasPublicas\n\nSalve este post para consultar os indicadores. Compartilhe com quem abre a conta de luz como se fosse um filme de suspense.",
+        "cards": [
+          "docs/media/civic-energia/98b104303fd0a4/premium-editorial-v1/01.jpg",
+          "docs/media/civic-energia/98b104303fd0a4/premium-editorial-v1/02.jpg",
+          "docs/media/civic-energia/98b104303fd0a4/premium-editorial-v1/03.jpg",
+          "docs/media/civic-energia/98b104303fd0a4/premium-editorial-v1/04.jpg",
+          "docs/media/civic-energia/98b104303fd0a4/premium-editorial-v1/05.jpg",
+          "docs/media/civic-energia/98b104303fd0a4/premium-editorial-v1/06.jpg",
+          "docs/media/civic-energia/98b104303fd0a4/premium-editorial-v1/07.jpg"
+        ],
+        "discovery_source_count": 0,
+        "editorial_score": 80,
+        "evidence": {
+          "checked_at": "2026-12-17T08:42:51.419035-03:00",
+          "claims": [
+            {
+              "basis": "official_series",
+              "field": "observation"
+            }
+          ],
+          "content_sha256": "4f3cd2f44e9a9611ad861ad0492b65e712913972158f61816b0f37e0d1fe8355",
+          "kind": "official_series_observation",
+          "limitations": "Não comprova causalidade nem impacto individual.",
+          "record_date": "2026-12-01",
+          "schema": 1,
+          "source": "https://dadosabertos.aneel.gov.br/dataset/7f43a020-6dc5-44b8-80b4-d97eaa94436c/resource/0591b8f6-fe54-437b-b72b-1aa2efd46e42/download/bandeira-tarifaria-acionamento.csv"
+        },
+        "explore_signal_count": 0,
+        "id": "civic:energia",
+        "observation": {
+          "period": "2026-12",
+          "value": "verde"
+        },
+        "public_url": "https://dadosabertos.aneel.gov.br/dataset/bandeiras-tarifarias",
+        "source_name": "ANEEL",
+        "source_url": "https://dadosabertos.aneel.gov.br/dataset/7f43a020-6dc5-44b8-80b4-d97eaa94436c/resource/0591b8f6-fe54-437b-b72b-1aa2efd46e42/download/bandeira-tarifaria-acionamento.csv",
+        "stage": "Observação oficial",
+        "stage_date": "2026-12-01",
+        "status": "ready",
+        "summary": "ANEEL: bandeira tarifária verde registrada para 2026-12. A bandeira indica condições de custo da geração de eletricidade.",
+        "summary_hash": "98b104303fd0a4",
+        "template_revision": "premium-editorial-v1",
+        "title": "Bandeiras tarifárias e conta de luz",
+        "topics": [
+          "infraestrutura"
+        ],
+        "version": "98b104303fd0a4"
       }
     }
   ],
