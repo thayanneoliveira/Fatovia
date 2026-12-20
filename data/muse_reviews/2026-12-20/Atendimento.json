@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "criteria": {
+    "facts": true,
+    "stage": true,
+    "caption": true,
+    "media": true,
+    "neutrality": true,
+    "brand": true
+  },
+  "evidence": "Todas as afirmações contidas na legenda, nos cards e nas fontes oficiais conferem com precisão. A aprovação na Comissão de Direitos Humanos do Senado em 17/12/2026, por unanimidade e em caráter terminativo e turno suplementar, está documentada. A exigência de atendimento presencial permanente e profissionais capacitados para o Estatuto da Pessoa Idosa (PL 1.159/2026) consta integralmente na fonte oficial. A distinção de serviços sem alternativa de fornecedor (como água e energia elétrica), a atuação das empresas exclusivamente digitais e o trâmite para a Câmara dos Deputados foram rigorosamente respeitados.",
+  "media_notes": "Card 01: Fundo verde escuro com texto em creme. Legibilidade perfeita, margens adequadas, logotipo FatoVia visível, indicador de páginas correto e ausência de travessões. Card 02: Fundo creme com texto verde escuro. Legibilidade excelente. Card 03: Fundo creme com texto verde escuro. Legibilidade excelente. Card 04: Fundo creme com texto verde escuro. Legibilidade excelente. Card 05: Fundo creme com texto verde escuro. Legibilidade excelente. Card 06: Fundo creme com texto verde escuro. Legibilidade excelente. Card 07: Fundo verde escuro com texto creme. Fechamento rigoroso com os ícones de salvamento e compartilhamento ao lado de 'Salve para cobrar atendimento presencial.' e 'Compartilhe com quem cuida de uma pessoa idosa.', conforme as diretrizes.",
+  "citations": [
+    {
+      "claim": "atendimento presencial e suporte humano",
+      "document": 0,
+      "quote": "A Comissão de Direitos Humanos (CDH) aprovou, nesta quinta-feira (17), um projeto de lei que altera o Estatuto da Pessoa Idosa para garantir atendimento presencial e suporte humano no acesso a serviços essenciais"
+    },
+    {
+      "claim": "profissionais capacitados",
+      "document": 0,
+      "quote": "o PL 1.159/2026 , do senador Jader Barbalho (MDB-PA), determina que as instituições mantenham atendimento presencial permanentemente disponível às pessoas idosas, com profissionais capacitados para auxiliá-las no uso de terminais de autoatendimento e aplicativos."
+    },
+    {
+      "claim": "sem alternativa de fornecedor",
+      "document": 0,
+      "quote": "Nos serviços sem alternativa de fornecedor, como água e energia elétrica, o atendimento presencial deverá ser mantido."
+    },
+    {
+      "claim": "caso não haja recurso",
+      "document": 0,
+      "quote": "O projeto segue para a Câmara dos Deputados, caso não haja recurso para votação no Plenário do Senado."
+    }
+  ],
+  "reviewer": "independent_media_auditor",
+  "model": "gemini-3.5-flash-lite",
+  "manifest_sha256": "6c80f13c21ff8e006b129df0fa15c4d3118381367ec6fd19a4ecccf10f974422",
+  "run_id": 50630547690,
+  "checked_at": "2026-12-20T13:35:54.584186-03:00",
+  "audit_run": 50651137270,
+  "documents": [
+    {
+      "url": "https://www12.senado.leg.br/noticias/materias/2026/12/17/cdh-aprova-garantia-de-atendimento-presencial-a-idosos-em-servicos-essenciais",
+      "version": "799d74f8e75cbc83698dc6bc70b3c77431bf31778aeeb9ccf9ff322e74de0f53"
+    }
+  ]
+}
