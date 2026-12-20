@@ -10,6 +10,12 @@ A Muse entrega a edição diária em `intake/politizei/AAAA-MM-DD.md`. A data é
 4. O fluxo de entrega baixa a prova revisada, reconstitui o manifesto e confere os trechos oficiais. O conteúdo de docs segue para o Pages. A confirmação da hospedagem exige que os bytes públicos sejam iguais aos revisados.
 5. O publicador reconfere o dia, a combinação exata, a conta, a janela e a cota. Persiste a reserva e depois o contêiner antes de publicar. A prova de publicação fica em data/state.json, em published, com media_id e permalink. Um trabalho verde ou um endereço do Pages não comprova entrega ao Instagram.
 
+## Direção de cena dos Reels
+
+A produção mantém a locução e o texto final da Muse. O plano liga cada ação a um trecho exato da fala. Em `scenes`, use o índice inicial da palavra, a etapa documental, o objetivo do plano, o detalhe a mostrar e o tipo de ação visual. Escolha pelo que muda na tela: alguém pega um objeto, o pedido avança de uma mesa para outra, o relógio corre, ou a câmera aproxima o dado que explica a fala. A pauta decide os ambientes, ações e enquadramentos; não encadear o mesmo arranjo mudando título e desenho. O render 2D não imprime um rótulo permanente de “cenas ilustrativas”. Se houver risco de confundir exemplo com caso real, deixe essa distinção no texto narrado e devolva ajustes de sentido à Muse para nova versão.
+
+A legenda fica na área inferior reservada, fora do rosto e da ação. O parecer visual identifica uma ação que ajuda a entender cada trecho decisivo (abertura, virada, desfecho), sem contar transições como qualidade. Compare com o som desligado e em tela pequena. Se só o texto mudou de posição, devolva ao plano de cenas. Mudança visual exige parecer da mídia exata; não refazer a locução intacta.
+
 ## Janelas e incidentes
 
 Carrosséis às 8h, 11h, 17h e 20h. Reel às 14h. Cada janela termina no minuto 45. O intervalo de três horas conta a partir do horário efetivo. Uma publicação às 14h27 impede a próxima até 17h27. As tentativas seguem o limite do dia e a janela original.

@@ -40,71 +40,139 @@ plan=json.loads(Path('production/politizei/scenes',day+'.json').read_text())
 assert plan['script_sha256']==sha(row['script'].encode())
 scenes=plan['scenes']
 starts=[aligned[j]['start'] for j,*_ in scenes]
-assert starts==sorted(starts) and scenes[0][0]==0
+if scenes[0][0]!=0 or any(a>=b for a,b in zip(starts,starts[1:])):
+ raise ValueError('scene anchors must advance with the narration')
+# Compose action in the full vertical frame. Captions have a fixed safe
+# strip, but the image never sits in a reusable title/card/subtitle shell.
 def frame(t):
  a=v.A(Image.new('RGB',(1080,1920),D))
  if t>=duration:
   badge(a,528,890,350);a.text(264,590,'@fato.via',24,L);return a.im
  i=max(0,bisect.bisect_right(starts,t)-1)
  _,tag,title,detail,kind=scenes[i]
- dt=t-starts[i];q=v.ease(dt*2);phase=math.sin(dt*2)
+ dt=t-starts[i];next_t=starts[i+1] if i+1<len(starts) else duration
+ u=v.ease(min(1,dt/max(.5,(next_t-starts[i])*.73)))
  txt,box,line,cir=a.text,a.box,a.line,a.e
- badge(a,134,180,94)
- txt(111,90,'FATO.VIA',16,C,True,'lm');txt(469,90,plan['reference'],13,T,True,'rm')
- line([(44,131),(476,131)],G,2);line([(44,131),(44+432*t/duration,131)],L,2)
- txt(257,169,tag,15,T)
- ls=v.wrap_cache(title,31,435)
- if len(ls)>3:raise ValueError('title overflow')
- for n,l in enumerate(ls):txt(258,226+n*39+(1-q)*7,l,31,C,2)
- box(50,350,412,249,M,19)
- def phone(x,y):
-  box(x-58,y-99,116,198,D,15);box(x-51,y-92,102,182,C,10)
-  box(x-18,y-88,36,6,D,3);box(x-16,y+79,32,4,D,2)
- def lock(x,y):
-  box(x-31,y-50,62,73,G,27);box(x-20,y-38,40,62,M,17)
-  box(x-49,y-14,98,73,D,11);cir(x-8,y+7,16,16,L);box(x-4,y+14,8,23,L,3)
- if kind=='call':
-  human(a,145,574,.91,'ff10',0,t)
-  x=337;y=476+4*phase;phone(x,y)
-  cir(x-29,y-44,58,58,T);txt(x,y-14,'?',32,D)
-  for j in range(3):cir(x-25+20*j,y+35+4*math.sin(t*5+j),9,9,G)
- elif kind=='data':
-  phone(142,475)
-  for j in range(3):
-   box(110,424+34*j,64,21,T,4)
-   txt(142,434+34*j,['IP','DATA','HORA'][j],11,D)
-   box(297,405+47*j,113,38,G,6);cir(310,418+47*j,10,10,L);line([(330,423+47*j),(392,423+47*j)],T,3)
-   cir(206+76*((dt*.45+j/3)%1),459,9,9,G)
- elif kind=='lock':
-  phone(155,475);lock(342,473+phase*3)
-  for j in range(3):box(117+13*(j%2),422+j*36,62,26,[T,L,T][j],8)
- elif kind=='clock':
-  cir(158,396,152,152,G);cir(166,404,136,136,C)
+ def phone(x,y,s):
+  box(x-59*s,y-107*s,118*s,214*s,'#122426',17*s)
+  box(x-51*s,y-97*s,102*s,194*s,M,12*s)
+  box(x-18*s,y-92*s,36*s,7*s,G,3*s)
+  box(x-38*s,y-42*s,76*s,29*s,T,8*s)
+  box(x-38*s,y+3*s,51*s,12*s,'#658579',4*s)
+  box(x-14*s,y+78*s,28*s,5*s,G,2*s)
+ def lock(x,y,s):
+  box(x-33*s,y-58*s,66*s,88*s,T,27*s)
+  box(x-22*s,y-46*s,44*s,66*s,'#214655',18*s)
+  box(x-52*s,y-13*s,104*s,83*s,D,12*s)
+  cir(x-8*s,y+12*s,16*s,16*s,L);box(x-4*s,y+20*s,8*s,22*s,L,3*s)
+ def grid(offset=0):
   for j in range(12):
-   angle=math.pi*j/6;cir(231+57*math.sin(angle),469-57*math.cos(angle),6,6,G)
-  line([(234,473),(234,437)],G,6);line([(234,473),(234+52*math.sin(dt),473-52*math.cos(dt))],D,4)
-  txt(365,474,('48 h' if tag=='PRAZO PROPOSTO' else 'SOS'),31,D,2)
- elif kind=='decision':
-  for j in range(2):
-   x=85+j*182;box(x,405,160,142,C,10);txt(x+80,443,['PEDIDO','CONTROLE'][j],14,G)
-   if dt>j*.8:
-    for k in range(3):line([(x+21,475+k*20),(x+135-k*12,475+k*20)],G,4)
+   line([(0,270+j*45),(540,215+j*45)],'#315461',1)
+  for j in range(8):
+   line([(85*j,180),(85*j-95,925)],'#315461',1)
+ def desk(y,color='#806659'):
+  a.poly([(0,y+45),(540,y),(540,918),(0,950)],color)
+  for j in range(6):
+   line([(0,y+72+j*29),(540,y+29+j*29)],'#947765',1)
+ def document(x,y,w=179,h=229,palette=C):
+  box(x+7,y+9,w,h,'#233433',11);box(x,y,w,h,palette,10)
+  box(x+21,y+30,w-43,10,G,3)
+  for j in range(5):
+   z=y+round(h*(.35+j*.1));line([(x+21,z),(x+w-20-(j%3)*10,z)],'#6d9584',2)
+ if kind=='call':
+  # Stay with the person: the phone travels into the foreground.
+  vbg='#34574f';box(0,0,540,960,vbg)
+  box(307,171,198,285,'#152d3c',5)
+  for j in range(9):
+   x=317+j*20; y=343+(j*j*11)%50
+   box(x,y,18,101-(y-343),'#2a4b54')
+   for k in range(2):box(x+4,y+12+k*16,4,5,'#d8b681')
+  for j in range(11):
+   x=314+(j*29+int(t*19))%176;y=178+(j*25+int(t*49))%254
+   line([(x,y),(x-3,y+11)],'#6e9a96',1)
+  line([(407,171),(407,452)],'#527069',3)
+  a.poly([(106,270),(28,596),(253,596),(150,270)],'#566b55')
+  line([(123,247),(123,514)],'#838468',6)
+  a.poly([(86,219),(155,219),(174,267),(66,267)],'#ebc495')
+  box(32,483,468,190,'#547e72',22)
+  human(a,202,675,1.64,row['slug'],0,t);human(a,354,671,1.47,row['slug'],1,t)
+  desk(635,'#715948')
+  x=353-44*u+math.sin(dt*21)*4*math.exp(-dt);y=660-112*u
+  a.line([(231,564),(271,590),(x-22,y+42)],'#bd8a6c',15)
+  phone(x,y,.69+.12*u)
+ elif kind=='data':
+  box(0,0,540,960,'#193a46');grid()
+  desk(645)
+  box(190,244,294,408,'#13272e',17);box(201,255,272,379,'#244c57',12)
+  box(303,644,65,49,'#15272d',6);box(250,689,168,16,'#15272d',6)
+  box(201,714,292,53,'#26383d',8)
+  for j in range(12):
+   for k in range(3):box(211+22*j,722+12*k,14,6,'#668186',1)
+  human(a,111,734,1.32,row['slug'],2,t)
+  line([(137,609),(170,691),(174+86*u,741)],'#c08b6b',14)
+  for k,label in enumerate(v.wrap_cache(title,15,222)[:2]):txt(337,286+k*22,label,15,C,True)
+  for j in range(3):
+   p=v.ease(max(0,min(1,3*u-j)))
+   if p>0:
+    y=353+74*j
+    box(221+14*(1-p),y,233,58,'#39616b',7)
+    line([(237,y+19),(431,y+19)],T,3);line([(237,y+38),(399-j*23,y+38)],'#8baba3',2)
+ elif kind=='lock':
+  box(0,0,540,960,'#214655');grid()
+  # The screen and closed lock are two separate objects. Resist implying unlock.
+  phone(145-15*u,531,1.40+.14*u)
+  lock(375,507+26*(1-u),1.22)
+  box(298,663,147,14,'#557e80',7)
+ elif kind=='clock':
+  box(0,0,540,960,'#534b3e');desk(323,'#715343')
+  document(101,424,341,293,'#fbefcf')
+  cir(111,216,318,318,'#152e29');cir(127,232,286,286,C)
+  for j in range(12):
+   ang=math.pi*j/6;cir(266+116*math.sin(ang),371-116*math.cos(ang),8,8,G)
+  ang=dt*1.35
+  line([(270,375),(257,304)],G,8)
+  line([(270,375),(270+98*math.sin(ang),375-98*math.cos(ang))],D,5)
+  cir(264,369,12,12,G)
+  if tag=='PRAZO PROPOSTO':txt(272,622,'48 h',46,D,2)
+ elif kind in ('decision','audit'):
+  box(0,0,540,960,'#332e29');desk(179)
+  if kind=='decision':
+   # Track a request document to the other side of the desk.
+   document(232,428,229,278,'#b3cfb9')
+   document(50+112*u,301+43*u,203,282)
+   txt(150+112*u,505+43*u,'PEDIDO',23,D)
+  else:
+   document(83,212,376,486,'#f7ecd4')
+   for j in range(4):
+    y=378+64*j
+    box(137,y,26,26,T,5)
+    line([(192,y+12),(399,y+12)],G,3)
+    q=max(0,min(1,u*4-j))
+    if q>.1:line([(139,y+13),(146,y+18),(157,y+18-16*q)],D,4)
+   a.poly([(442,559),(482,579),(320+78*u,638-52*u),(303+78*u,624-52*u)],'#d1b06e')
  elif kind=='senate':
-  a.poly([(110,430),(256,365),(402,430)],G)
-  for j in range(5):box(130+56*j,441,27,87,G,3)
-  box(104,536,304,17,D,3)
- elif kind=='audit':
-  box(146,372,201,201,C,10)
-  for j in range(4):
-   box(168,399+42*j,19,19,T,3);line([(203,407+42*j),(318,407+42*j)],G,4)
-   if dt>j*.65:line([(168,405+42*j),(176,415+42*j),(190,396+42*j)],D,4)
+  box(0,0,540,960,'#406774')
+  cir(341,171,110,110,'#ebc794')
+  for j in range(10):
+   box(j*58,461+(j*39)%113,52,167,'#5d818a')
+  a.poly([(0,590),(540,554),(540,960),(0,960)],'#638574')
+  a.poly([(78,468),(271,343),(466,468)],'#e5dabc')
+  for j in range(5):
+   box(114+j*63,474,34,121,'#fbefce',4)
+   box(108+j*63,591,47,11,'#e5dabc',2)
+  for j in range(5):box(90-j*9,601+j*9,353+j*18,7,'#d9d3b1',0)
+  # The moving document signals the next legislative step, not enactment.
+  x=45+125*u; y=613+45*(1-u)
+  document(x,y,106,123)
  else:raise ValueError('unreviewed scene type')
- sub=v.wrap_cache(detail,17,424)
- if len(sub)>2:raise ValueError('detail overflow')
- for j,l in enumerate(sub):txt(256,635+j*26,l,17,L)
- cap=v.wrap_cache(' '.join(groups[max(0,bisect.bisect_right(ts,t)-1)][0]),22,414)
+ badge(a,108,132,62)
+ txt(77,65,'FATO.VIA',13,C,True,'lm');txt(471,65,plan['reference'],12,C,True,'rm')
+ if kind=='senate' or tag=='AINDA NÃO É LEI':
+  box(150,706,240,36,D,11);txt(270,724,'PROJETO, NÃO LEI',15,L)
+ cap=v.wrap_cache(' '.join(groups[max(0,bisect.bisect_right(ts,t)-1)][0]),22,388)
  if len(cap)>3:raise ValueError('caption overflow')
- for j,l in enumerate(cap):txt(256,735+j*30,l,22,C)
+ box(57,786,416,106,D,12)
+ for j,l in enumerate(cap):txt(265,833+(j-(len(cap)-1)/2)*25,l,22,C)
  return a.im
 
 target=out/'reel.mp4'
