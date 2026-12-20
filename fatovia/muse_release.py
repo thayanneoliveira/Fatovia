@@ -11,6 +11,18 @@ from . import multiformat as mf
 def require(condition,reason):
     if not condition:raise ValueError(reason)
 
+def independent(decision,row):
+    if decision['reviewer']=='fatovia_supervisor':return True
+    if decision['reviewer']!='independent_media_auditor':return False
+    from .carousel_provider import MODEL
+    docs=decision['documents']
+    return (decision['model']==MODEL and type(decision['audit_run']) is int and decision['audit_run']>0
+            and [d['url'] for d in docs]==[row['source']]+row.get('additional',[])
+            and all(mf.valid_hash(d['version']) for d in docs) and len(decision['media_notes'])>90
+            and len(decision['citations'])>=len(row['claims'])
+            and all(c['claim'] and len(c['quote'])>=12 and 0<=c['document']<len(docs)
+                    for c in decision['citations']))
+
 def review(day,slug,now):
     require(re.fullmatch('[a-zA-Z0-9_-]+',slug),'slug')
     packet=issue(day)
@@ -21,7 +33,7 @@ def review(day,slug,now):
     when=datetime.fromisoformat(decision['checked_at'])
     keys='facts stage caption media neutrality brand'
     if row['format']=='reel':keys+=' audio sync'
-    require(decision['decision']=='approved' and decision['reviewer']=='fatovia_supervisor'
+    require(decision['decision']=='approved' and independent(decision,row)
             and when.tzinfo and when.astimezone(TZ).date().isoformat()==day and when<=now
             and type(decision['run_id']) is int and decision['run_id']>0
             and isinstance(decision['evidence'],str) and len(decision['evidence'].strip())>=40
@@ -101,6 +113,10 @@ def promote(row,d,folder):
     receipt.write_text(json.dumps(dict(version=m['version'],run_id=d['run_id'],manifest_sha256=d['manifest_sha256']))+'\n')
 
 def download(row,d,folder):
+    if d['reviewer']=='independent_media_auditor':
+        audit=json.loads(subprocess.check_output(['gh','api','repos/{owner}/{repo}/actions/runs/'+str(d['audit_run'])]))
+        require(audit['path']=='.github/workflows/muse-audit.yml' and audit['head_branch']=='main'
+                and audit['conclusion']=='success','audit not completed')
     run=str(d['run_id'])
     reel=row['format']=='reel'
     info=json.loads(subprocess.check_output(['gh','api','repos/{owner}/{repo}/actions/runs/'+run]))

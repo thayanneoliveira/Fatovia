@@ -29,13 +29,16 @@ sem reticências) para cada afirmação factual. Não aprove sem inspecionar a m
 
 def document(url):
     require(re.fullmatch(r'https://(?:www\.camara\.leg\.br|www12\.senado\.leg\.br|www\.planalto\.gov\.br)/[^\s]+',url),'origin')
-    resp=requests.get(url,timeout=30)
+    print('Reading',url,flush=True)
+    resp=requests.get(url,timeout=(10,60))
     resp.raise_for_status()
     if resp.content.startswith(b'%PDF'):
         text=' '.join(page.extract_text() for page in PdfReader(io.BytesIO(resp.content)).pages)
     else:
         soup=BeautifulSoup(resp.content,'html.parser')
-        text=(soup.find('article') or soup.find('main') or soup).get_text(' ',strip=True)
+        text=max((tag.get_text(' ',strip=True) for tag in soup.select('article,main,#parent-fieldname-text,#conteudo,body')),key=len,default='')
+        if url.endswith('l12965.htm'):
+            text=' '.join(p.get_text(' ',strip=True) for p in soup.find_all('p') if not p.find(['strike','del']))
     require(len(text)>300,'source unavailable')
     return dict(url=url,version=sha(resp.content),text=' '.join(text.split()))
 

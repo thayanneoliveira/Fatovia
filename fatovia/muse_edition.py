@@ -6,7 +6,7 @@ from pathlib import Path
 
 def parse(raw, day):
     text=raw.decode("utf-8").replace("\r\n","\n")
-    prefix,*blocks=re.split(r"(?m)^## (?=(?:Carrossel|Reel) — )",text)
+    prefix,*blocks=re.split(r"(?m)^## (?=(?:Carrossel|Reel)\s*[—–:-]\s*)",text)
     if day.strftime("%d/%m/%Y") not in prefix or not blocks:
         raise ValueError("Missing issue date or pieces")
     context=re.search(r'## 1\) CONTEXTO FIXO.*?```text\n(.*?)\n```',prefix,re.S)

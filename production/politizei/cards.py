@@ -103,6 +103,7 @@ def revise(t):
 def render(n,row):
  global c
  if row["problems"]:raise ValueError(str(row["problems"]))
+ if not re.fullmatch(r"[A-Za-z0-9_-]+",names[n]) or names.count(names[n])!=1:raise ValueError("invalid slug")
  path=root/names[n];path.mkdir(exist_ok=True)
  pdf=path/(names[n]+'.pdf');c=Canvas(str(pdf),pagesize=(1080,1350));c.setTitle(kinds[n]+' • FatoVia')
  for i,raw in enumerate(row['cards']):
@@ -110,6 +111,8 @@ def render(n,row):
   calls=[]
   if i==6:
    t,calls=actions(t,n)
+   if not dated and (not calls[0].startswith('Salve para ') or not calls[1].startswith('Compartilhe ')):
+    raise ValueError('invalid closing')
    if dated:
     calls[1]=['Compartilhe com quem faz ou recebe entregas.','Compartilhe em particular com quem precisa.','Compartilhe com quem depende da tarifa social.','Compartilhe com quem cobra transparência.'][n]
   dark=i in (0,6);bg=G if dark else C;fg=C if dark else G;ac=A if dark else B
@@ -190,9 +193,9 @@ def render(n,row):
 
 rows=[row for row in ed["pieces"] if row["format"]=="carousel"]
 if not dated:
- names=[f"carousel-{n+1}" for n in range(len(rows))]
- kinds=["Política no cotidiano"]*len(rows)
- source=[ed["date"]]*len(rows)
+ names=[r.get("slug",f"carousel-{n+1}") for n,r in enumerate(rows)]
+ kinds=[r.get("section","Política no cotidiano") for r in rows]
+ source=[r.get("reference",ed["date"]) for r in rows]
  labels=[["Contexto","Em detalhe","Entenda","Na prática","O que observar","Como cobrar"]]*len(rows)
 if today:
  names=['Aprendiz','Autismo','Garis','Atendimento']
