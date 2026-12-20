@@ -1,0 +1,99 @@
+name: FatoVia | Provas do Politizei
+on:
+  push:
+    branches: [main]
+    paths: ['production/politizei/issues/*.json', '.github/workflows/muse-production.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: muse-proofs
+  cancel-in-progress: false
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install -q -r requirements.txt reportlab pymupdf
+          day=$(TZ=America/Sao_Paulo date +%F)
+          echo "DAY=$day" >> "$GITHUB_ENV"
+          python -m fatovia.muse_package "$day" > edition.json
+          python production/politizei/cards.py edition.json package
+          python -m fatovia.muse_package "$day" package
+          cat package/report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exact-carousels
+          path: package/
+          retention-days: 7
+      - name: Check daily voice input
+        id: voice
+        run: |
+          python - <<'PY'
+          import json,hashlib,os
+          scripts=[r["script"] for r in json.load(open("edition.json"))["pieces"] if r["format"]=="reel" and not r["problems"]]
+          if len(scripts)==1:
+              open("script.txt","w").write(scripts[0])
+              print("key="+hashlib.sha256(scripts[0].encode()).hexdigest(),file=open(os.environ["GITHUB_OUTPUT"],"a"))
+          PY
+      - uses: actions/cache@v4
+        id: cache
+        if: steps.voice.outputs.key != ''
+        with:
+          path: voice
+          key: muse-voice-${{ steps.voice.outputs.key }}
+      - name: Verify zero cost
+        id: cost
+        if: steps.voice.outputs.key != '' && steps.cache.outputs.cache-hit != 'true' && github.run_attempt == 1
+        env:
+          FATOVIA_GEMINI_API_KEY: ${{ secrets.FATOVIA_GEMINI_API_KEY }}
+          FREE_OVERRIDE: ${{ vars.FATOVIA_GEMINI_FREE_TIER_VERIFIED }}
+        run: python -m fatovia.free_tier
+      - name: Private narration
+        if: steps.cost.outputs.verified == 'true'
+        env:
+          FATOVIA_GEMINI_FREE_TIER_VERIFIED: ${{ steps.cost.outputs.verified }}
+          FATOVIA_GEMINI_API_KEY: ${{ secrets.FATOVIA_GEMINI_API_KEY }}
+        run: |
+          python - <<'PY'
+          from fatovia.narration import generate, STYLE
+          from pathlib import Path
+          generate(Path("script.txt").read_text(),Path("voice"),STYLE+" Read verbatim at 158 words per minute in Brazilian Portuguese.")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: steps.voice.outputs.key != ''
+        with:
+          name: private-audio
+          path: voice/
+          if-no-files-found: error
+          retention-days: 3
+      - name: Align audio
+        if: steps.voice.outputs.key != ''
+        run: |
+          pip install -q faster-whisper scipy
+          python - <<'PY'
+          from faster_whisper import WhisperModel
+          import glob,json
+          from scipy.io.wavfile import read
+          from scipy.signal import resample_poly
+          rate,data=read(glob.glob('voice/*.wav')[0])
+          assert rate==24000
+          audio=resample_poly(data.astype('float32')/32768,2,3)
+          model=WhisperModel("small",device="cpu",compute_type="int8",cpu_threads=4)
+          segments,_=model.transcribe(audio,language="pt",word_timestamps=True)
+          words=[[w.start,w.end,w.word] for seg in segments for w in seg.words]
+          json.dump(words,open("alignment.json","w"),ensure_ascii=False)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: steps.voice.outputs.key != ''
+        with:
+          name: private-timing
+          path: alignment.json
+          retention-days: 3
