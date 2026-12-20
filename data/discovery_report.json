@@ -1,8 +1,30 @@
 {
-  "generated_at": "2026-12-20T09:00:34.205623-03:00",
+  "generated_at": "2026-12-20T14:13:32.176245-03:00",
   "note": "Topic co-occurrence is not corroboration of an individual claim or proof of virality.",
   "publication_authorized": false,
   "signals": [
+    {
+      "id": "cd6dc0f6357ac73eed59",
+      "published_at": "2026-12-20T12:10:00-03:00",
+      "source": "agencia_brasil",
+      "status": "discovery_only",
+      "title": "TV Brasil transmite tributo a Nara Leão neste domingo, no Recordar TV",
+      "topics": [
+        "economia"
+      ],
+      "url": "https://agenciabrasil.ebc.com.br/cultura/noticia/2026-12/tv-brasil-transmite-tributo-nara-leao-neste-domingo-no-recordar-tv"
+    },
+    {
+      "id": "94f0e44ab27e525508b2",
+      "published_at": "2026-12-20T11:41:00-03:00",
+      "source": "agencia_brasil",
+      "status": "discovery_only",
+      "title": "Uso do termo “tia” cresce apesar de lei que reconhece professores",
+      "topics": [
+        "educacao"
+      ],
+      "url": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-12/uso-do-termo-tia-cresce-apesar-de-lei-que-reconhece-professores"
+    },
     {
       "id": "455e2bcb6022477841bd",
       "published_at": "2026-12-19T18:20:00-03:00",
@@ -13,28 +35,6 @@
         "economia"
       ],
       "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/setor-produtivo-elogia-adiamento-da-reforma-tributaria-pelo-governo"
-    },
-    {
-      "id": "35a0e49d894024bb654d",
-      "published_at": "2026-12-19T17:54:00-03:00",
-      "source": "agencia_brasil",
-      "status": "discovery_only",
-      "title": "Fachin cria colegiado com poder de suspender pagamento de precatórios",
-      "topics": [
-        "saude"
-      ],
-      "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/fachin-cria-colegiado-com-poder-de-suspender-pagamento-de-precatorios"
-    },
-    {
-      "id": "88bc0bcc8a96bda755f7",
-      "published_at": "2026-12-19T17:26:00-03:00",
-      "source": "agencia_brasil",
-      "status": "discovery_only",
-      "title": "Governo aceita aumentar período de testes da reforma tributária",
-      "topics": [
-        "economia"
-      ],
-      "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/governo-aceita-aumentar-periodo-de-testes-da-reforma-tributaria"
     }
   ],
   "sources": {
@@ -70,7 +70,7 @@
         "agencia_brasil"
       ],
       "status": "research_required",
-      "topic": "saude"
+      "topic": "educacao"
     }
   ]
 }
