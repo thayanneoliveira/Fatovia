@@ -57,7 +57,7 @@ jobs:
           if not re.fullmatch(r"[0-9]{5,30}", ig_id):
               sys.exit("ID Instagram nao retornado no formato esperado.")
           print("Autenticacao OK: @fato.via")
-          print("META_IG_USER_ID=" + ig_id)
+
           expected = os.environ.get("EXPECTED_ID", "").strip()
           if expected != ig_id:
               sys.exit("META_IG_USER_ID configurado nao coincide com a conta.")
@@ -65,6 +65,12 @@ jobs:
           if not isinstance(result.get("data"), list) or not result["data"]:
               sys.exit("Consulta de limite sem dados conclusivos.")
           print("Consulta de limite de publicacao OK.")
+          import datetime
+          recent=get(ig_id+"/media",{"fields":"permalink,timestamp","limit":40})
+          br=datetime.timezone(datetime.timedelta(hours=-3))
+          today=datetime.datetime.now(br).date()
+          if not isinstance(recent.get("data"),list):sys.exit("historico indisponivel")
+          print("Posts de hoje", [(m["timestamp"],m["permalink"]) for m in recent["data"] if datetime.datetime.fromisoformat(m["timestamp"]).astimezone(br).date()==today])
           print("Nenhuma publicacao realizada.")
           PY
 # Manual read-only identity recheck requested 2026-11-22
