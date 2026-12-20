@@ -1,0 +1,33 @@
+"""Check approved claim excerpts against official text again at delivery."""
+from html import unescape
+from urllib.parse import urlparse
+import re,sys,unicodedata
+import requests
+from .muse_package import issue
+
+def normalize(text):
+    return ' '.join(unicodedata.normalize('NFC',text).casefold().split())
+
+def live(row):
+    url=row['source']
+    if not re.fullmatch(r'https://(?:www\.camara|www12\.senado)\.leg\.br/noticias/[\w./-]+',url):
+        return False
+    response=requests.get(url,timeout=(5,25))
+    response.raise_for_status()
+    if urlparse(response.url).netloc!=urlparse(url).netloc or not response.url.startswith('https://'):
+        return False
+    body=response.content.decode('utf-8',errors='replace')
+    text=normalize(unescape(re.sub('<[^>]*>', '',body)))
+    misses=[i for i,(_,excerpt) in enumerate(row['claims']) if not excerpt.strip() or normalize(excerpt) not in text]
+    print(row['slug'],'missing excerpts',misses,file=sys.stderr)
+    return bool(row['claims']) and not misses
+
+if __name__=='__main__':
+    failed=[]
+    for row in issue(sys.argv[1])['pieces']:
+        try:
+            if not live(row):failed.append(row['slug'])
+        except requests.RequestException as exc:
+            print(row['slug'],type(exc).__name__,getattr(exc.response,'status_code',None))
+            failed.append(row['slug'])
+    if failed:sys.exit('Unavailable: '+str(failed))

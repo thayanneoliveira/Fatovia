@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/instagram-auth-check.yml'
+      - 'fatovia/muse_sources.py'
 permissions:
   contents: read
 jobs:
@@ -74,3 +75,13 @@ jobs:
           print("Nenhuma publicacao realizada.")
           PY
 # Manual read-only identity recheck requested 2026-11-22
+  sources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          pip install -q -r requirements.txt
+          python -m fatovia.muse_sources "$(TZ=America/Sao_Paulo date +%F)"
