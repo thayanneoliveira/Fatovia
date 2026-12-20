@@ -13,21 +13,45 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Test final card layout on the fixed private fixture
+        run: |
+          python -m pip install reportlab pymupdf
+          python -m fatovia.muse_edition 2026-12-19 > fixture.json
+          python production/politizei/cards.py fixture.json regression
+          python - <<'PYTHON'
+          import fitz, pathlib
+          files=list(pathlib.Path('regression').glob('*/*.pdf'))
+          assert len(files)==4
+          for file in files:
+              doc=fitz.open(file)
+              assert len(doc)==7
+              for i,page in enumerate(doc):
+                  for label in ('Salvar','Compartilhar'):
+                      assert bool([w for w in page.get_text('words') if w[4]==label and w[1]>1209])==(i==6)
+          PYTHON
       - name: Read today's Politizei edition
+        id: edition
         run: |
           day=$(TZ=America/Sao_Paulo date +%F)
+          if ! test -f "intake/politizei/$day.md"; then
+            echo "::notice::Awaiting Politizei edition for $day"
+            exit 0
+          fi
+          echo "present=true" >> "$GITHUB_OUTPUT"
           python -m fatovia.muse_edition "$day" > edition.json
       - uses: actions/upload-artifact@v4
+        if: steps.edition.outputs.present == 'true'
         with:
           name: muse-private-drafts
           path: edition.json
           retention-days: 7
       - name: Private layout proofs with per-piece diagnostics
+        if: steps.edition.outputs.present == 'true'
         run: |
-          python -m pip install reportlab pymupdf
           python production/politizei/cards.py edition.json private-cards
           cat private-cards/report.json
       - uses: actions/upload-artifact@v4
+        if: steps.edition.outputs.present == 'true'
         with:
           name: muse-private-cards
           path: private-cards/

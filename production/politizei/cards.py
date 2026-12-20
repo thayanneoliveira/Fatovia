@@ -30,6 +30,22 @@ def box(x,y,w,h,col,r=0):
  ink(col);c.roundRect(x,1350-y-h,w,h,r,fill=1,stroke=0)
 def circle(x,y,r,col):
  ink(col);c.circle(x,1350-y,r,fill=1,stroke=0)
+def closing_footer(ref):
+ # The last page already has 07 / 07 in its header.
+ c.saveState()
+ c.setLineJoin(1);c.setLineCap(1)
+ def outline(points):
+  for start,end in zip(points,points[1:]):
+   line(*start,*end,A,4)
+ outline([(90,1246),(121,1246),(121,1288),(105.5,1277),(90,1288),(90,1246)])
+ txt(141,1278,'Salvar','b',32,C)
+ outline([(310,1260),(357,1243),(344,1289),(331,1270),(310,1260)])
+ line(331,1270,357,1243,A,4)
+ txt(375,1278,'Compartilhar','b',32,C)
+ c.restoreState()
+ c.setFont('b',24);ink(A);c.drawRightString(994,102,ref)
+ c.setFont('b',26);ink(C);c.drawRightString(994,65,'@fato.via')
+
 def wrap(t,f,z,w=908):
  lines=[]
  for wd in t.split():
@@ -112,8 +128,11 @@ def render(n,row):
      y+=z*1.25;txt(86,y,l,'r',z,ac if i==6 and j==len(ps)-1 else fg)
    if y>=1180:raise ValueError('footer overlap')
   line(86,1209,994,1209,ac)
-  txt(86,1275,'@fato.via','b',30,fg);txt(391,1275,source[n],'b',26,ac)
-  for j in range(7):circle(800+j*31,1266,9 if i==j else 5,ac if i==j else '#8BA491')
+  if i==6:
+   closing_footer(source[n])
+  else:
+   txt(86,1275,'@fato.via','b',30,fg);txt(391,1275,source[n],'b',26,ac)
+   for j in range(7):circle(800+j*31,1266,9 if i==j else 5,ac if i==j else '#8BA491')
   c.showPage()
  c.save()
  doc=fitz.open(pdf)
