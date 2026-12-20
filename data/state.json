@@ -1448,32 +1448,6 @@
     }
   ],
   "metrics": [],
-  "muse_pending": [
-    {
-      "caption": "Tem serviço que a gente escolhe. E tem serviço do qual ninguém escapa: banco, saúde, previdência, água e energia. Quando esses serviços migram só para o aplicativo, quem não domina o celular não fica “atrasado”: fica de fora. É essa exclusão silenciosa que o PL 1.159/2026 tenta corrigir.\n\nO caminho até aqui: o projeto, do senador Jader Barbalho (MDB-PA), altera o Estatuto da Pessoa Idosa e foi aprovado em 17/12/2026 pela Comissão de Direitos Humanos do Senado, por unanimidade, em caráter terminativo e turno suplementar, no substitutivo com emendas da Comissão de Ciência e Tecnologia, relatado pela senadora Leany Lemos (PSB-DF). Caráter terminativo quer dizer que, sem recurso para o Plenário do Senado, o texto segue direto para a Câmara dos Deputados. Ainda não é lei: falta a Câmara aprovar (podendo mudar o texto) e a sanção presidencial.\n\nO que o texto prevê: atendimento presencial permanentemente disponível às pessoas idosas, com profissionais capacitados para ajudar em terminais de autoatendimento e aplicativos. Nos serviços sem alternativa de fornecedor, como água e energia elétrica, o atendimento presencial deverá ser mantido. Empresas exclusivamente digitais poderiam oferecer atendimento humano remoto e gratuito quando outro fornecedor garantir alternativa presencial para o mesmo serviço. Se sancionada e publicada, a lei só entraria em vigor 180 dias depois, prazo para adaptação e capacitação.\n\nO que cobrar, e de quem: da Câmara, pauta e votação sem transformar a garantia em recomendação; das empresas e órgãos, desde já, a informação concreta de onde o atendimento humano existe na sua cidade. Direito que ninguém sabe onde exercer vira favor e favor não é política pública.\n\nFontes: Agência Senado, CDH, PL 1.159/2026, 17/12/2026.\n\n#FatoVia #PessoaIdosa #AtendimentoPresencial #DireitosDoConsumidor #PoliticaNoCotidiano\n\nID editorial: politizei-2026-12-20-atendimento/eaac1284d86a55",
-      "cards": [
-        "docs/media/politizei/2026-12-20/Atendimento/eaac1284d86a55/01.jpg",
-        "docs/media/politizei/2026-12-20/Atendimento/eaac1284d86a55/02.jpg",
-        "docs/media/politizei/2026-12-20/Atendimento/eaac1284d86a55/03.jpg",
-        "docs/media/politizei/2026-12-20/Atendimento/eaac1284d86a55/04.jpg",
-        "docs/media/politizei/2026-12-20/Atendimento/eaac1284d86a55/05.jpg",
-        "docs/media/politizei/2026-12-20/Atendimento/eaac1284d86a55/06.jpg",
-        "docs/media/politizei/2026-12-20/Atendimento/eaac1284d86a55/07.jpg"
-      ],
-      "editorial_score": 1,
-      "evidence": {
-        "content_sha256": "6c80f13c21ff8e006b129df0fa15c4d3118381367ec6fd19a4ecccf10f974422"
-      },
-      "format": "carousel",
-      "id": "politizei-2026-12-20-atendimento",
-      "muse_slug": "Atendimento",
-      "source": "https://www12.senado.leg.br/noticias/materias/2026/12/17/cdh-aprova-garantia-de-atendimento-presencial-a-idosos-em-servicos-essenciais",
-      "status": "ready",
-      "summary_hash": "e56c64a52f35571196db6c33191bb10542680915d45b0e6bc728410c4f074dcb",
-      "title": "Carrossel — atendimento humano para idosos",
-      "version": "eaac1284d86a55"
-    }
-  ],
   "pending": [
     {
       "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
@@ -2575,18 +2549,22 @@
       "title": "Reel — dados do celular em emergência",
       "topics": [],
       "version": "ed5393ee0b0e5f"
+    },
+    {
+      "evidence_sha256": "6c80f13c21ff8e006b129df0fa15c4d3118381367ec6fd19a4ecccf10f974422",
+      "format": "carousel",
+      "id": "politizei-2026-12-20-atendimento",
+      "media_id": "17975019963208949",
+      "permalink": "https://www.instagram.com/p/DhLxSbiIwg5/",
+      "published_at": "2026-12-20T17:33:34.250791-03:00",
+      "summary": "",
+      "summary_hash": "e56c64a52f35571196db6c33191bb10542680915d45b0e6bc728410c4f074dcb",
+      "title": "Carrossel — atendimento humano para idosos",
+      "topics": [],
+      "version": "eaac1284d86a55"
     }
   ],
-  "publishing": {
-    "container_id": "18119391701156683",
-    "format": "carousel",
-    "id": "politizei-2026-12-20-atendimento",
-    "protocol": 2,
-    "staged_at": "2026-12-20T17:32:20.847037-03:00",
-    "started_at": "2026-12-20T17:32:17.570638-03:00",
-    "status": "publish_pending",
-    "version": "eaac1284d86a55"
-  },
+  "publishing": null,
   "reel_pending": [],
   "rejected_candidates": [
     {
