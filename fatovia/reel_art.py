@@ -27,7 +27,7 @@ def prop(a,x,y,k,kind,t):
         a.box(x-67*k,y-32*k,134*k,65*k,"#547a85",10*k)
         for j in range(3):a.box(x-54*k+j*38*k,y-23*k,29*k,23*k,C,3*k)
         for s in (-1,1):a.e(x+s*40*k-11*k,y+23*k,22*k,22*k,D)
-def human(a,x,y,k,seed,role,t,walk=False):
+def human(a,x,y,k,seed,role,t,walk=False,*,reach=None):
     rng=random.Random(seed+str(role))
     skin=rng.choice(["#92563b","#c68d66","#e1b18b","#734b36"]);hair=rng.choice(["#2f2926","#624334","#9d9b92"]);shirt=rng.choice(["#a55250","#365c80","#56826b","#c49a4f","#795f88"])
     h=rng.randrange(3)
@@ -51,11 +51,21 @@ def human(a,x,y,k,seed,role,t,walk=False):
     for side in (-1,1):
         wrist=side*36-step
         elbow=side*43-step*.5
-        stroke([(elbow,-111),(wrist,-87)],skin,11)
-        dot(wrist,-86,6.5,8,skin)
-        stroke([(side*24,-137),(elbow,-108)],shirt,17)
-        dot(side*24,-137,9,9,shirt)
-        stroke([(elbow-side*9,-106),(elbow+side*6,-114)],C,3)
+        if side==1 and reach is not None:
+            ru,rw=(reach[0]-x)/k,(reach[1]-y)/k
+            eu=24+(ru-24)*.46
+            ew=-137+(rw+137)*.46+10
+            stroke([(24,-137),(eu,ew),(ru,rw)],skin,11)
+            dot(eu,ew,5.5,5.5,skin)
+            dot(ru,rw,7,7,skin)
+            stroke([(24,-137),(24+(eu-24)*.76,-137+(ew+137)*.76)],shirt,17)
+            dot(24,-137,9,9,shirt)
+        else:
+            stroke([(elbow,-111),(wrist,-87)],skin,11)
+            dot(wrist,-86,6.5,8,skin)
+            stroke([(side*24,-137),(elbow,-108)],shirt,17)
+            dot(side*24,-137,9,9,shirt)
+            stroke([(elbow-side*9,-106),(elbow+side*6,-114)],C,3)
     a.box(x-31*k,y-146*k,62*k,80*k,shirt,12*k)
     for side in (-1,1):
         a.poly([(x+side*u*k,y+w*k) for u,w in [(0,-142),(14,-148),(20,-139),(9,-130)]],C)

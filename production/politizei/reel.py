@@ -95,11 +95,11 @@ def frame(t):
   line([(123,247),(123,514)],'#838468',6)
   a.poly([(86,219),(155,219),(174,267),(66,267)],'#ebc495')
   box(32,483,468,190,'#547e72',22)
-  human(a,202,675,1.64,row['slug'],0,t);human(a,354,671,1.47,row['slug'],1,t)
-  desk(635,'#715948')
-  x=353-44*u+math.sin(dt*21)*4*math.exp(-dt);y=660-112*u
-  a.line([(231,564),(271,590),(x-22,y+42)],'#bd8a6c',15)
-  phone(x,y,.69+.12*u)
+  x=328-25*u+math.sin(dt*21)*4*math.exp(-dt);y=522-40*u;s=.69+.12*u
+  human(a,354,671,1.47,row['slug'],1,t)
+  human(a,224,676,1.64,row['slug'],0,t,reach=(x-55*s,y+40*s))
+  desk(567,'#715948')
+  phone(x,y,s)
  elif kind=='data':
   box(0,0,540,960,'#193a46');grid()
   desk(645)
@@ -108,8 +108,8 @@ def frame(t):
   box(201,714,292,53,'#26383d',8)
   for j in range(12):
    for k in range(3):box(211+22*j,722+12*k,14,6,'#668186',1)
-  human(a,111,734,1.32,row['slug'],2,t)
-  line([(137,609),(170,691),(174+86*u,741)],'#c08b6b',14)
+  reach=(217+22*u,727+4*math.sin(16*dt)*u)
+  human(a,169,765,1.18,row['slug'],2,t,reach=reach)
   for k,label in enumerate(v.wrap_cache(title,15,222)[:2]):txt(337,286+k*22,label,15,C,True)
   for j in range(3):
    p=v.ease(max(0,min(1,3*u-j)))
@@ -122,7 +122,6 @@ def frame(t):
   # The screen and closed lock are two separate objects. Resist implying unlock.
   phone(145-15*u,531,1.40+.14*u)
   lock(375,507+26*(1-u),1.22)
-  box(298,663,147,14,'#557e80',7)
  elif kind=='clock':
   box(0,0,540,960,'#534b3e');desk(323,'#715343')
   document(101,424,341,293,'#fbefcf')
@@ -149,7 +148,6 @@ def frame(t):
     line([(192,y+12),(399,y+12)],G,3)
     q=max(0,min(1,u*4-j))
     if q>.1:line([(139,y+13),(146,y+18),(157,y+18-16*q)],D,4)
-   a.poly([(442,559),(482,579),(320+78*u,638-52*u),(303+78*u,624-52*u)],'#d1b06e')
  elif kind=='senate':
   box(0,0,540,960,'#406774')
   cir(341,171,110,110,'#ebc794')
