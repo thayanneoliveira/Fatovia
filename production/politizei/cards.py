@@ -30,21 +30,42 @@ def box(x,y,w,h,col,r=0):
  ink(col);c.roundRect(x,1350-y-h,w,h,r,fill=1,stroke=0)
 def circle(x,y,r,col):
  ink(col);c.circle(x,1350-y,r,fill=1,stroke=0)
-def closing_footer(ref):
- # The last page already has 07 / 07 in its header.
+today=ed["source_sha256"]=="e56c64a52f35571196db6c33191bb10542680915d45b0e6bc728410c4f074dcb"
+def clean_text(t):
+ t=re.sub(r'(?m)^\s*[—–] +','',t)
+ t=t.replace(' —,',',').replace(' — porque',', porque').replace(' — e quem',' E quem').replace('“É só pelo aplicativo” E','“É só pelo aplicativo”. E')
+ t=t.replace('virou lei — passou','virou lei. Passou')
+ t=t.replace('custo — receita nova','custo, por exemplo, com receita nova ou').replace('ou, corte permanente','ou corte permanente')
+ t=t.replace('estimativa — é ela ser','estimativa. É ela ser')
+ t=re.sub(r' +[—–] +(?=(?:e|ou|nem|para)\b)',' ',t)
+ return re.sub(r' *[—–] *',', ',t)
+
+def actions(t,n):
+ if today:
+  body=re.split(r' (?:Salve|Envie) ',t,1)[0]
+  if n==1:body+='\nPara apoio emocional, ligue 188 (CVV).'
+  return body,[
+   ['Salve para acompanhar a decisão presidencial.','Compartilhe com quem busca a primeira vaga.'],
+   ['Salve para cobrar o andamento do projeto.','Compartilhe com uma família que vive isso.'],
+   ['Salve para acompanhar a votação no Senado.','Compartilhe com quem trabalha na limpeza.'],
+   ['Salve para cobrar atendimento presencial.','Compartilhe com quem cuida de uma pessoa idosa.']
+  ][n]
+ reverse=re.search(r'(?is)\b(?:envie|compartilhe)\s+(.+?)\.?\s+(?:e\s+)?(salve para [^.!?]+[.!?]?)(.*)$',t)
+ if reverse:
+  return (t[:reverse.start()]+reverse[3]).strip(),['Salve'+reverse[2][5:].rstrip('.')+'.','Compartilhe '+reverse[1].rstrip('.')+'.']
+ m=re.search(r'(?is)\b(Salve para .+?)(?:\.?\s+(?:e\s+)?)(?:envie|compartilhe)\b(.+)$',t)
+ if not m:raise ValueError("closing needs separate save and share copy")
+ return t[:m.start()].rstrip(),[m[1].rstrip('.')+'.','Compartilhe'+m[2]]
+
+def action_icon(index,y):
  c.saveState()
  c.setLineJoin(1);c.setLineCap(1)
- def outline(points):
-  for start,end in zip(points,points[1:]):
-   line(*start,*end,A,4)
- outline([(90,1246),(121,1246),(121,1288),(105.5,1277),(90,1288),(90,1246)])
- txt(141,1278,'Salvar','b',32,C)
- outline([(310,1260),(357,1243),(344,1289),(331,1270),(310,1260)])
- line(331,1270,357,1243,A,4)
- txt(375,1278,'Compartilhar','b',32,C)
+ points=([(92,-20),(122,-20),(122,19),(107,9),(92,19),(92,-20)] if not index
+         else [(86,-6),(128,-21),(116,20),(105,3),(86,-6)])
+ for (x1,y1),(x2,y2) in zip(points,points[1:]):
+  line(x1,y+y1,x2,y+y2,A,4)
+ if index:line(105,y+3,128,y-21,A,4)
  c.restoreState()
- c.setFont('b',24);ink(A);c.drawRightString(994,102,ref)
- c.setFont('b',26);ink(C);c.drawRightString(994,65,'@fato.via')
 
 def wrap(t,f,z,w=908):
  lines=[]
@@ -85,13 +106,35 @@ def render(n,row):
  path=root/names[n];path.mkdir(exist_ok=True)
  pdf=path/(names[n]+'.pdf');c=Canvas(str(pdf),pagesize=(1080,1350));c.setTitle(kinds[n]+' • FatoVia')
  for i,raw in enumerate(row['cards']):
-  t=revise(raw) if dated else raw;dark=i in (0,6);bg=G if dark else C;fg=C if dark else G;ac=A if dark else B
+  t=clean_text(revise(raw) if dated else raw)
+  calls=[]
+  if i==6:
+   t,calls=actions(t,n)
+   if dated:
+    calls[1]=['Compartilhe com quem faz ou recebe entregas.','Compartilhe em particular com quem precisa.','Compartilhe com quem depende da tarifa social.','Compartilhe com quem cobra transparência.'][n]
+  dark=i in (0,6);bg=G if dark else C;fg=C if dark else G;ac=A if dark else B
   box(0,0,1080,1350,bg)
   c.drawImage('assets/fatovia-approved.png',82,1190,96,96,mask='auto')
   txt(203,123,kinds[n].upper(),'b',28,fg)
   txt(906,123,f'0{i+1} / 07','b',26,fg)
   line(86,190,994,190,ac)
-  if i==0:
+  if i==0 and not dated:
+   lead,_,tail=t.partition('\n')
+   for z in range(51,37,-1):
+    hz=int(z*1.48)
+    h=wrap(lead,'s',hz)
+    lines=wrap(tail,'r',z)
+    height=len(h)*hz*1.18+len(lines)*z*1.24+53
+    if height<840:break
+   if height>850:raise ValueError("cover text overflow")
+   y=235+(840-height)*.35
+   for l in h:
+    y+=hz*1.18;txt(86,y,l,'s',hz,C)
+   y+=53
+   for l in lines:
+    y+=z*1.24;txt(86,y,l,'r',z,A)
+   txt(86,1147,'Deslize para continuar →','b',31,C)
+  elif i==0:
    title,*rest=t.split('\n\n')
    for z in range(88,61,-2):
     ls=wrap(title,'s',z)
@@ -117,6 +160,9 @@ def render(n,row):
     h=wrap(lead,'s',hz)
     ps=[wrap(p,'r',z) for p in tail.splitlines() if p.strip()]
     height=len(h)*hz*1.2+sum(len(lines)*z*1.25+34 for lines in ps)
+    az=min(z,39)
+    blocks=[wrap(call,'b',az,840) for call in calls]
+    height+=sum(31+len(block)*az*1.22 for block in blocks)
     if height<=857:break
    if height>865:raise ValueError('text overflow')
    y=302+(850-height)*.28
@@ -125,14 +171,16 @@ def render(n,row):
    for j,ls in enumerate(ps):
     y+=34
     for l in ls:
-     y+=z*1.25;txt(86,y,l,'r',z,ac if i==6 and j==len(ps)-1 else fg)
+     y+=z*1.25;txt(86,y,l,'r',z,fg)
+   for j,block in enumerate(blocks):
+    y+=31
+    action_icon(j,y+az*.87)
+    for l in block:
+     y+=az*1.22;txt(154,y,l,'b',az,ac)
    if y>=1180:raise ValueError('footer overlap')
   line(86,1209,994,1209,ac)
-  if i==6:
-   closing_footer(source[n])
-  else:
-   txt(86,1275,'@fato.via','b',30,fg);txt(391,1275,source[n],'b',26,ac)
-   for j in range(7):circle(800+j*31,1266,9 if i==j else 5,ac if i==j else '#8BA491')
+  txt(86,1275,'@fato.via','b',30,fg);txt(391,1275,source[n],'b',26,ac)
+  for j in range(7):circle(800+j*31,1266,9 if i==j else 5,ac if i==j else '#8BA491')
   c.showPage()
  c.save()
  doc=fitz.open(pdf)
@@ -146,6 +194,10 @@ if not dated:
  kinds=["Política no cotidiano"]*len(rows)
  source=[ed["date"]]*len(rows)
  labels=[["Contexto","Em detalhe","Entenda","Na prática","O que observar","Como cobrar"]]*len(rows)
+if today:
+ names=['Aprendiz','Autismo','Garis','Atendimento']
+ kinds=['Primeiro emprego','Saúde mental','Limpeza urbana','Pessoa idosa']
+ source=['PL 6.461/2019','PL 5.538/2026','PL 7.687/2017','PL 1.159/2026']
 result=[]
 for n,row in enumerate(rows):
  try:

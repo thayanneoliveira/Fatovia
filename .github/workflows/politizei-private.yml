@@ -26,8 +26,15 @@ jobs:
               doc=fitz.open(file)
               assert len(doc)==7
               for i,page in enumerate(doc):
-                  for label in ('Salvar','Compartilhar'):
-                      assert bool([w for w in page.get_text('words') if w[4]==label and w[1]>1209])==(i==6)
+                  text=' '.join(page.get_text().split())
+                  assert not any(mark in text for mark in ('—','–'))
+                  if i==6:
+                      assert text.index('Salve para') < text.index('Compartilhe')
+                      assert 'Salvar' not in text and 'Compartilhar' not in text
+                      for label in ('Salve','Compartilhe'):
+                          word=next(w for w in page.get_text('words') if w[4]==label)
+                          assert word[0]>=150 and word[3]<1209
+                          assert any(d['rect'].x1<140 and abs(d['rect'].y0-word[1])<40 for d in page.get_drawings())
           PYTHON
       - name: Read today's Politizei edition
         id: edition
