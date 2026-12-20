@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "criteria": {
+    "facts": true,
+    "stage": true,
+    "caption": true,
+    "media": true,
+    "neutrality": true,
+    "brand": true
+  },
+  "evidence": "O projeto de lei que cria o Estatuto do Aprendiz (PL 6.461/2019) foi aprovado pela Câmara dos Deputados em 16/12/2026 após alterações do Senado, seguindo para sanção presidencial, conforme informado pela Agência Câmara. A emenda do Senado aprovada exclui da base de cálculo funções incompatíveis com menores de 18 anos, perigosas, insalubres ou noturnas, atividades externas e de safra. A relatora Flávia Morais estimou perda imediata de 400 mil vagas. O texto fixa a multa por descumprimento de cota em R$ 1.500 por aprendiz, sem dobro na reincidência, conforme o documento oficial.",
+  "media_notes": "Cards 1 a 7 inspecionados. Apresentam identidade visual correta (verde e creme), marca FatoVia, sem travessões nos textos, rostos sem riscos, excelente legibilidade e margens adequadas. O card 07 traz o fechamento correto com os ícones de salvamento e compartilhamento ao lado de 'Salve para acompanhar a decisão presidencial.' e 'Compartilhe com quem busca a primeira vaga.'",
+  "citations": [
+    {
+      "claim": "O Estatuto do Aprendiz (PL 6.461/2019) foi concluído na Câmara em 16/12/2026 e segue para sanção presidencial",
+      "document": 0,
+      "quote": "A Câmara dos Deputados aprovou o projeto de lei que cria o Estatuto do Aprendiz, reformulando regras para o contrato de aprendizagem e garantindo direitos do público-alvo, jovens de 14 a 24 anos e pessoas com deficiência. Foi aprovada em Plenário a emenda do Senado ao projeto. O texto segue agora para sanção presidencial. De autoria do ex-deputado André de Paula (PE) e outros , o Projeto de Lei 6461/19 foi aprovado com substitutivo da relatora, deputada Flávia Morais (MDB-GO)."
+    },
+    {
+      "claim": "Exclusão da base de cálculo de funções incompatíveis com menores de 18 anos, insalubres, perigosas, noturnas, externas ou de safra",
+      "document": 0,
+      "quote": "Outro ponto da emenda aprovada do Senado exclui da base de cálculo da cota de aprendizagem os aprendizes com contratos vigentes e: as funções cuja natureza seja incompatível com o desempenho por menores de 18 anos, incluídas aquelas vedadas por motivo de insalubridade, periculosidade ou trabalho noturno; as funções exercidas em atividades externas permanentes ou sazonais; os empregados que exerçam funções proibidas ou incompatíveis para menores de 18 anos ou que exijam formação profissional específica; e as funções exercidas sob contrato de safra e os postos de trabalho criados exclusivamente em razão das etapas do ciclo produtivo agrícola."
+    },
+    {
+      "claim": "Estimativa da relatora Flávia Morais de perda imediata de cerca de 400 mil vagas",
+      "document": 0,
+      "quote": "Para Flávia Morais, porém, a emenda provocará a perda imediata de 400 mil vagas de aprendizagem no Brasil e prejudica a entrada de adolescentes, jovens e pessoas com deficiência no mercado de trabalho."
+    },
+    {
+      "claim": "Multa por não contratar fixada em R$ 1.500 por aprendiz, sem cobrança em dobro na reincidência",
+      "document": 0,
+      "quote": "No entanto, o Plenário da Câmara acatou a emenda, que diminui de R$ 3 mil para R$ 1,5 mil, multiplicado pelo número de aprendizes que deixaram de ser contratados pela empresa a fim de cumprir a cota estipulada na legislação, acabando ainda com o dobro do valor no caso de reincidência."
+    }
+  ],
+  "reviewer": "independent_media_auditor",
+  "model": "gemini-3.5-flash-lite",
+  "manifest_sha256": "174411d173dba61750ee76e40fba61f24f7a39550196761452b24d4418a45601",
+  "run_id": 50630547690,
+  "checked_at": "2026-12-20T13:34:29.417048-03:00",
+  "audit_run": 50650987515,
+  "documents": [
+    {
+      "url": "https://www.camara.leg.br/noticias/1330505-camara-aprova-projeto-que-cria-o-estatuto-do-aprendiz",
+      "version": "b8cd97a92a0000b23b99baf6f7035b4c7d17b109c2c298d4f5784f60814776d9"
+    }
+  ]
+}

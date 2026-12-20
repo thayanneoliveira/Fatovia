@@ -1,0 +1,52 @@
+{
+  "decision": "approved",
+  "criteria": {
+    "facts": true,
+    "stage": true,
+    "caption": true,
+    "media": true,
+    "neutrality": true,
+    "brand": true
+  },
+  "evidence": "Aprovação na Câmara em 15/12/2026 e envio ao Senado confirmados no texto e na fonte oficial (Etapa: tramitação legislativa). Legenda descreve fielmente o PL 5.538/2026, de autoria do deputado Aureo Ribeiro (Solidariedade-RJ) e substitutivo do relator Duarte Jr. (Avante-MA).",
+  "media_notes": "Card 01: Fundo verde escuro com tipografia em creme, identidade visual mantida, marca FatoVia visível, sem travessões, indicador de página '01 / 07', marcadores de posição no rodapé e chamada correta. Card 02: Fundo creme com texto verde, '02 / 07'. Card 03: Fundo creme, '03 / 07'. Card 04: Fundo creme, '04 / 07'. Card 05: Fundo creme, '05 / 07'. Card 06: Fundo creme, '06 / 07'. Card 07: Fundo verde escuro, '07 / 07', com fechamento por ícones ao lado de 'Salve para cobrar o andamento do projeto.' e 'Compartilhe com uma família que vive isso.' conforme as diretrizes.",
+  "citations": [
+    {
+      "claim": "especificidades da adolescência e da vida adulta",
+      "document": 0,
+      "quote": "A Câmara dos Deputados aprovou projeto de lei que inclui a prevenção da depressão, da automutilação e do suicídio entre as diretrizes da Política Nacional de Proteção dos Direitos da Pessoa com Transtorno do Espectro Autista."
+    },
+    {
+      "claim": "formas de contato não orais",
+      "document": 0,
+      "quote": "Para isso, terão de estar disponíveis adaptações comunicacionais e sensoriais, inclusive formas de contato não orais, como mensagens de texto e chat"
+    },
+    {
+      "claim": "capacitação",
+      "document": 0,
+      "quote": "Quanto às equipes de saúde e de assistência social e aos atendentes dos serviços de apoio emocional, deverá haver capacitação para identificação precoce de sofrimento psíquico, depressão e risco de suicídio em pessoas com TEA."
+    },
+    {
+      "claim": "fator de proteção mental",
+      "document": 0,
+      "quote": "A inclusão desse grupo no mundo do trabalho é vista pelo projeto como fator de proteção mental, contanto que haja condições de acesso, adaptação razoável e permanência"
+    },
+    {
+      "claim": "Lei Fernanda Fialho",
+      "document": 0,
+      "quote": "O projeto, se virar lei, será conhecido como Lei Fernanda Fialho, em homenagem à influenciadora que morreu em outubro de 2026, aos 29 anos."
+    }
+  ],
+  "reviewer": "independent_media_auditor",
+  "model": "gemini-3.5-flash-lite",
+  "manifest_sha256": "5f242bb5439456c01ae6062be40f3bd0e5a3b229282ecdba22ecde360a859c4b",
+  "run_id": 50630547690,
+  "checked_at": "2026-12-20T13:34:35.735280-03:00",
+  "audit_run": 50650987515,
+  "documents": [
+    {
+      "url": "https://www.camara.leg.br/noticias/1330109-camara-aprova-projeto-que-preve-medidas-de-prevencao-da-depressao-e-do-suicidio-de-pessoas-com-tea",
+      "version": "5a2c9adeeb5efb9671da888a898088eb1f42acbdfa1d1495573b3be1c292e26d"
+    }
+  ]
+}

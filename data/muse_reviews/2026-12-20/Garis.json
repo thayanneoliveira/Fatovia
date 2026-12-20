@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "criteria": {
+    "facts": true,
+    "stage": true,
+    "caption": true,
+    "media": true,
+    "neutrality": true,
+    "brand": true
+  },
+  "evidence": "Aprovação do projeto pela Câmara em 16/12/2026 confirmado na etapa e legenda com base no documento 0. O texto prevê sanções de advertência ou multa para discriminação contra profissionais de limpeza pública, conforme etapa e legenda.",
+  "media_notes": "Card 01: Fundo verde escuro com elementos em creme e verde, marca FatoVia visível, sem travessões, texto legível e sem riscos no rosto. Card 02: Fundo creme, tipografia clara, sem travessões. Card 03: Fundo creme, valores detalhados corretamente. Card 04: Fundo creme, inabilitação por cem dias descrita com clareza. Card 05: Fundo creme, etapa e status do projeto corretos. Card 06: Fundo creme, reflexão sobre fiscalização sem sensacionalismo. Card 07: Fundo verde escuro com fechamento contendo os ícones corretos ao lado de Salve para acompanhar a votação no Senado e Compartilhe com quem trabalha na limpeza.",
+  "citations": [
+    {
+      "claim": "discriminação contra profissionais de limpeza pública",
+      "document": 0,
+      "quote": "A Câmara dos Deputados aprovou projeto de lei que estabelece sanções de advertência ou multa para a discriminação contra profissionais de limpeza pública."
+    },
+    {
+      "claim": "cinco salários mínimos",
+      "document": 0,
+      "quote": "Se o infrator for entidade privada, a multa será de cinco salários mínimos, sendo o dobro na reincidência."
+    },
+    {
+      "claim": "inabilitada por 100 dias",
+      "document": 0,
+      "quote": "ficará inabilitada por 100 dias para a celebração de novos contratos com a administração pública ou para acessar créditos concedidos por bancos oficiais e suas instituições financeiras"
+    },
+    {
+      "claim": "deputado Reimont",
+      "document": 0,
+      "quote": "Projeto de Lei 7687/17 foi aprovado na forma do substitutivo do relator, deputado Reimont (PT-RJ)."
+    }
+  ],
+  "reviewer": "independent_media_auditor",
+  "model": "gemini-3.5-flash-lite",
+  "manifest_sha256": "aa85784015f165e767aa479f0a0b5daaa19aae4773fdcd84fd4750ac2b989013",
+  "run_id": 50630547690,
+  "checked_at": "2026-12-20T13:34:44.657570-03:00",
+  "audit_run": 50650987515,
+  "documents": [
+    {
+      "url": "https://www.camara.leg.br/noticias/1330711-camara-aprova-multa-para-quem-discriminar-profissionais-de-limpeza-publica",
+      "version": "5acb3dfe9bdd5ffe1ae28011320c61fcefa8eeb433a37c8a9bf75d617bf9dbb6"
+    }
+  ]
+}
