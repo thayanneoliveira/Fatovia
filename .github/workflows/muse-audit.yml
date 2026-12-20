@@ -1,0 +1,66 @@
+name: FatoVia | Revisão independente da mídia
+on:
+  workflow_run:
+    workflows: ['FatoVia | Provas do Politizei','FatoVia | Reel do Politizei']
+    branches: [main]
+    types: [completed]
+  push:
+    branches: [main]
+    paths: ['.github/workflows/muse-audit.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  examine:
+    if: github.run_attempt == 1 && ((github.event_name == 'push' && github.actor == 'thayanneoliveira') || (github.event_name == 'workflow_run' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.event != 'pull_request'))
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: exact-reel
+            workflow: FatoVia | Reel do Politizei
+            original: '50650341689'
+          - name: exact-carousels
+            workflow: FatoVia | Provas do Politizei
+            original: '50630547690'
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    env:
+      PROOF: ${{ github.event.workflow_run.id || matrix.original }}
+    steps:
+      - uses: actions/checkout@v4
+        if: github.event.workflow_run.name == matrix.workflow || github.event_name == 'push'
+        with:
+          ref: main
+      - name: Selecionar edição
+        id: day
+        if: github.event.workflow_run.name == matrix.workflow || github.event_name == 'push'
+        run: |
+          if [ "$GITHUB_EVENT_NAME" != push ] || [ "$(TZ=America/Sao_Paulo date +%F)" = 2026-12-20 ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/download-artifact@v4
+        if: steps.day.outputs.enabled
+        with:
+          name: ${{ matrix.name }}
+          github-token: ${{ github.token }}
+          run-id: ${{ env.PROOF }}
+          path: proof
+      - if: steps.day.outputs.enabled
+        run: pip install -q -r requirements.txt beautifulsoup4
+      - if: steps.day.outputs.enabled
+        env:
+          FATOVIA_GEMINI_API_KEY: ${{ secrets.FATOVIA_GEMINI_API_KEY }}
+          FREE_OVERRIDE: ${{ vars.FATOVIA_GEMINI_FREE_TIER_VERIFIED }}
+        run: python -m fatovia.muse_auditor "$PROOF"
+      - if: steps.day.outputs.enabled
+        run: |
+          test -d data/muse_reviews || exit 0
+          git add data/muse_reviews
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "FatoVia: registrar avaliação externa da mídia exata [skip ci]"
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
