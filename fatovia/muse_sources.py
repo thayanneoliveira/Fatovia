@@ -12,7 +12,11 @@ def live(row):
     url=row['source']
     if not re.fullmatch(r'https://(?:www\.camara|www12\.senado)\.leg\.br/noticias/[\w./-]+',url):
         return False
-    response=requests.get(url,timeout=(5,25))
+    session=requests.Session()
+    from urllib3.util.retry import Retry
+    session.mount('https://',requests.adapters.HTTPAdapter(max_retries=Retry(
+        total=2,connect=2,read=1,backoff_factor=1,status_forcelist=(502,503,504))))
+    response=session.get(url,timeout=(8,20))
     response.raise_for_status()
     if urlparse(response.url).netloc!=urlparse(url).netloc or not response.url.startswith('https://'):
         return False

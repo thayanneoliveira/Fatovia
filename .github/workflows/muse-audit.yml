@@ -24,7 +24,7 @@ jobs:
             workflow: FatoVia | Provas do Politizei
             original: '50630547690'
     runs-on: ubuntu-latest
-    timeout-minutes: 17
+    timeout-minutes: 16
     env:
       PROOF: ${{ github.event.workflow_run.id || matrix.original }}
     steps:

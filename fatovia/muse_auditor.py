@@ -30,7 +30,10 @@ sem reticências) para cada afirmação factual. Não aprove sem inspecionar a m
 def document(url):
     require(re.fullmatch(r'https://(?:www\.camara\.leg\.br|www12\.senado\.leg\.br|www\.planalto\.gov\.br)/[^\s]+',url),'origin')
     print('Reading',url,flush=True)
-    resp=requests.get(url,timeout=(10,60))
+    source=url
+    if url=='https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l12965.htm':
+        source='https://www2.camara.leg.br/legin/fed/lei/2014/lei-12965-23-abril-2014-778630-normaatualizada-pl.pdf'
+    resp=requests.get(source,timeout=(10,45))
     resp.raise_for_status()
     if resp.content.startswith(b'%PDF'):
         text=' '.join(page.extract_text() for page in PdfReader(io.BytesIO(resp.content)).pages)
@@ -40,7 +43,7 @@ def document(url):
         if url.endswith('l12965.htm'):
             text=' '.join(p.get_text(' ',strip=True) for p in soup.find_all('p') if not p.find(['strike','del']))
     require(len(text)>300,'source unavailable')
-    return dict(url=url,version=sha(resp.content),text=' '.join(text.split()))
+    return dict(url=url,retrieved_from=resp.url,version=sha(resp.content),text=' '.join(text.split()))
 
 def audit(row,folder,run,key,day):
     dest=Path('data/muse_reviews',day,row['slug']+'.json')
@@ -76,7 +79,7 @@ def audit(row,folder,run,key,day):
     receipt={k:verdict.get(k) for k in ['decision','criteria','evidence','media_notes','citations']}
     receipt.update(reviewer='independent_media_auditor',model=MODEL,manifest_sha256=sha(raw),run_id=int(run),
                    checked_at=now_local().isoformat(),audit_run=int(os.environ['GITHUB_RUN_ID']),
-                   documents=[dict(url=d['url'],version=d['version']) for d in docs])
+                   documents=[dict(url=d['url'],retrieved_from=d['retrieved_from'],version=d['version']) for d in docs])
     dest.parent.mkdir(parents=True,exist_ok=True)
     dest.write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+'\n')
     print(row['slug'],verdict['decision'],flush=True)
