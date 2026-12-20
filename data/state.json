@@ -1448,6 +1448,27 @@
     }
   ],
   "metrics": [],
+  "muse_pending": [
+    {
+      "caption": "Quando alguém está em risco, esperar pode custar uma vida. Quando o Estado abre o rastro digital de uma pessoa sem juiz, o custo é outro: privacidade e devido processo. O PL 2.366/2026 tenta equilibrar essas duas urgências. O equilíbrio mora nos detalhes.\n\nO caminho até aqui: de autoria do deputado Guilherme Derrite (PP-SP), com substitutivo da relatora Renata Abreu (Podemos-SP), o projeto foi aprovado pela Câmara em 16/12/2026, em regime de urgência, e segue para o Senado. Ainda não é lei: se os senadores alterarem o texto, ele volta à Câmara; aprovado, ainda precisa de sanção. \n\nO que o texto prevê é uma requisição dirigida ao provedor. Não é uma autorização para desbloquear o aparelho. Em emergência, delegado, Ministério Público e, no âmbito das suas atribuições, as polícias legislativas da Câmara e do Senado poderiam requisitar os registros de acesso e dados cadastrais necessários para afastar o risco. A regra inclui risco atual ou iminente à vida, à integridade física ou psíquica ou à dignidade sexual e crimes de violência ou maus-tratos contra animais.\n\nPara os registros, a autoridade teria até 48 horas do recebimento para comunicar o juízo. Uma negativa judicial exigiria a eliminação dos dados. O texto dispensa esse controle para dados cadastrais e informações do incidente, inclusive data e hora. A entrega do conteúdo das conversas exige ordem judicial.\n\nO que cobrar do Senado? Que explique quem fiscaliza cada pedido, como comprovar a eliminação e quais números estarão nos relatórios públicos. Exceção sem prestação de contas vira regra silenciosa.\n\nFontes: Agência Câmara, PL 2.366/2026, parecer de Plenário e Marco Civil da Internet, arts. 10 e 15.\n\n#FatoVia #Privacidade #MarcoCivil #Internet #SegurancaPublica\n\nID editorial: reel:politizei-2026-12-20-celular/ed5393ee0b0e5f",
+      "evidence": {
+        "content_sha256": "1b91249fbdb7ad514cd25293d4b129a1a846a83468caaab0dd872e1862c85da3"
+      },
+      "format": "reel",
+      "id": "reel:politizei-2026-12-20-celular",
+      "muse_slug": "Celular",
+      "script_sha256": "93c17c6eb4582549f3ef00935edfbc0e5f61b0325ee6947bdd4672fa6754d4ef",
+      "source": "https://www.camara.leg.br/noticias/1330766-camara-aprova-regras-para-colaboracao-de-provedores-de-internet-com-investigacoes-criminais",
+      "status": "ready",
+      "summary_hash": "e56c64a52f35571196db6c33191bb10542680915d45b0e6bc728410c4f074dcb",
+      "title": "Reel — dados do celular em emergência",
+      "version": "ed5393ee0b0e5f",
+      "video_path": "docs/media/reels/politizei-2026-12-20-Celular-ed5393ee0b0e5f.mp4",
+      "video_sha256": "a4d0f56e0e76fa5df875066b8e8ae34fb7ea19e28b1bba417a9d62e00813a3a9",
+      "visual_revision": "V6",
+      "voice": "Algenib"
+    }
+  ],
   "pending": [
     {
       "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
@@ -2538,7 +2559,14 @@
       "version": "1a9c4cfce5ed17"
     }
   ],
-  "publishing": null,
+  "publishing": {
+    "format": "reel",
+    "id": "reel:politizei-2026-12-20-celular",
+    "protocol": 2,
+    "started_at": "2026-12-20T14:10:29.828729-03:00",
+    "status": "checkpointed",
+    "version": "ed5393ee0b0e5f"
+  },
   "reel_pending": [],
   "rejected_candidates": [
     {
