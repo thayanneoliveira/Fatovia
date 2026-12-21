@@ -19,9 +19,9 @@ jobs:
   render:
     if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.event != 'pull_request')
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 28
     env:
-      PROOF: ${{ github.event.workflow_run.id || inputs.proof || '50630547690' }}
+      PROOF: ${{ github.event.workflow_run.id || inputs.proof || '50782254650' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -42,8 +42,8 @@ jobs:
           name: private-timing
       - run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
-          pip install -q -r requirements.txt
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core libegl1 libgl1-mesa-dri
+          pip install -q -r requirements.txt moderngl trimesh scipy faster-whisper
           PYTHONPATH=. python production/politizei/reel.py "$(TZ=America/Sao_Paulo date +%F)"
       - uses: actions/upload-artifact@v4
         with:

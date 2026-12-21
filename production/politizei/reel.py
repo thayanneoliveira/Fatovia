@@ -17,10 +17,11 @@ seal=json.loads(fp.with_suffix('.json').read_text())
 request=payload(row['script'],STYLE+" Read verbatim at 158 words per minute in Brazilian Portuguese.")
 assert seal['request_sha256']==sha(json.dumps(request,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode())
 assert seal['voice']=='Algenib' and sha(fp.read_bytes())==seal['sha256']
-duration=validate_wav(fp.read_bytes())['duration_seconds']
-if not 15<=duration<=118.4:raise ValueError('duration')
-words=[dict(start=a,end=b,text=c.strip()) for a,b,c in json.loads(Path('alignment.json').read_text()) if a<b]
+from pace import pace,alignment
+fp,duration=pace(fp,row['script'])
+if not 15<=duration<=120:raise ValueError('duration')
 script='\n'.join(row['script'].strip().splitlines()).replace('\n\n','\n')
+words=[dict(start=a,end=b,text=c.strip()) for a,b,c in alignment(fp,duration,script) if a<b]
 aligned,audit=timed_captions(script,len(script.splitlines()),words,duration)
 groups=phrase_groups(aligned)
 ts=[w[0]['start'] for _,w in groups]
@@ -38,6 +39,11 @@ def badge(a,x,y,z):
  a.im.paste(logo.resize((z,z)),(x-z//2,y-z//2),mask)
 plan=json.loads(Path('production/politizei/scenes',day+'.json').read_text())
 assert plan['script_sha256']==sha(row['script'].encode())
+if plan.get('renderer')=='market-3d':
+ from vertical import render
+ final=render(row,plan,aligned,groups,fp,duration,out)
+ if final:write(row,[final])
+ sys.exit()
 scenes=plan['scenes']
 starts=[aligned[j]['start'] for j,*_ in scenes]
 assert starts==sorted(starts) and scenes[0][0]==0

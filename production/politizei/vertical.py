@@ -1,0 +1,73 @@
+"""First-frame hook, measured subtitle bounds and audio-led cuts."""
+from market import scene,font,W,H
+from PIL import Image,ImageDraw
+from bisect import bisect_right
+from pathlib import Path
+import json,math,subprocess,sys
+
+def wrap(text,z,width):
+    lines=[]
+    for w in text.split():
+        if not lines or font(z).getlength(lines[-1]+' '+w)>width:lines.append(w)
+        else:lines[-1]+=' '+w
+    if len(lines)>1 and len(lines[-1])<8 and len(lines[-2].split())>2:
+        a,b=lines[-2].rsplit(' ',1)
+        if font(z).getlength(b+' '+lines[-1])<=width:lines[-2],lines[-1]=a,b+' '+lines[-1]
+    return lines
+
+def render(row,plan,aligned,groups,fp,duration,out):
+    assert row['opening'] and row['script'].endswith('?') and row['direction']
+    shots=plan['scenes']
+    starts=[next(a['start'] for a in aligned if a['reference_end']>idx) for idx,*_ in shots]
+    starts[0]=0
+    assert starts==sorted(set(starts)) and shots[0][0]==0
+    ts=[ws[0]['start'] for _,ws in groups]
+    hook=wrap(row['opening'],66,838)
+    assert len(hook)<=3 and ' '.join(hook)==' '.join(row['opening'].split())
+    def panel(im,lines,z,y,fade=1,center=True):
+        layer=Image.new('RGBA',im.size)
+        d=ImageDraw.Draw(layer)
+        width=max(font(z).getlength(l) for l in lines)
+        assert width<=850 and y+50+len(lines)*(z+12)<=1510
+        x=505 if center else 82
+        left=x-width/2-27 if center else x-24
+        assert left>=48 and left+width+54<=970
+        d.rounded_rectangle((left,y,left+width+54,y+42+len(lines)*(z+12)),radius=31,fill=(5,35,32,int(234*fade)))
+        for j,line in enumerate(lines):
+            color=(213,245,152) if z==66 and j==len(lines)-1 else (255,251,235)
+            d.text((x,y+20+j*(z+12)+(z+12)//2),line,font=font(z),anchor='mm' if center else 'lm',fill=(*color,int(255*fade)))
+        im.paste(layer,mask=layer.getchannel('A'))
+    def frame(t):
+        j=bisect_right(starts,t)-1
+        _,kind,banner=shots[j]
+        im=scene(t,kind,t-starts[j])
+        d=ImageDraw.Draw(im)
+        d.rounded_rectangle((64,170,308,234),radius=30,fill='#082f2a')
+        d.text((186,201),'@fato.via',font=font(38),anchor='mm',fill='#d2f593')
+        if t<3.25:panel(im,hook,66,263,min(1,(3.25-t)*4),False)
+        else:
+            if banner:panel(im,[banner],40,290)
+            g=max(0,bisect_right(ts,t)-1)
+            text=' '.join(groups[g][0])
+            if j==len(shots)-1:text=' '.join(row['script'].split()[shots[j][0]:]).capitalize()
+            lines=wrap(text,53,836)
+            assert len(lines)<=3
+            panel(im,lines,53,1410-(len(lines)-1)*65)
+        return im
+    dur=min(duration+.72,120)
+    assert duration<=dur
+    cover=frame(0)
+    cover.save(out/'cover.jpg',quality=96)
+    sheet=Image.new('RGB',(900,320*math.ceil(len(shots)/5)))
+    for j,t in enumerate(starts):
+        sheet.paste(frame(t+.45).resize((180,320)),(j%5*180,j//5*320))
+    sheet.save(out/'storyboard.jpg',quality=94)
+    (out/'direction.json').write_text(json.dumps(dict(hook=row['opening'],cuts=starts,word_count=len(aligned),duration=dur),ensure_ascii=False))
+    if '--test' in sys.argv:return
+    target=out/'reel.mp4'
+    cmd=['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1080x1920','-r','24','-i','-','-i',str(fp),'-c:v','libx264','-threads','3','-preset','veryfast','-crf','17','-pix_fmt','yuv420p','-af','loudnorm=I=-16:TP=-1.5:LRA=11,apad','-t',str(dur),'-ar','48000','-c:a','aac','-b:a','160k','-movflags','+faststart',str(target)]
+    with subprocess.Popen(cmd,stdin=subprocess.PIPE) as proc:
+        for n in range(math.ceil(dur*24)):proc.stdin.write(frame(n/24).tobytes())
+    if proc.returncode:raise ValueError('encoder failed')
+    subprocess.run(['ffmpeg','-v','error','-xerror','-i',str(target),'-f','null','-'],check=True)
+    return target
