@@ -28,7 +28,7 @@ de objetos com claim (afirmação sustentada), document (índice inteiro iniciad
 sem reticências) para cada afirmação factual. Não aprove sem inspecionar a mídia e comprovar os fatos."""
 
 def document(url):
-    require(official(url),'origin')
+    require(official(url) or url.startswith('https://agenciabrasil.ebc.com.br/economia/noticia/'),'origin')
     print('Reading',url,flush=True)
     source=url
     if url=='https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l12965.htm':

@@ -6,7 +6,7 @@ on:
     branches: [main]
   push:
     branches: [main]
-    paths: ['.github/workflows/muse-reel.yml', 'production/politizei/reel.py', 'production/politizei/market.py', 'production/politizei/vertical.py','production/politizei/pace.py']
+    paths: ['production/politizei/delivery/*.json']
   workflow_dispatch:
     inputs:
       proof:
@@ -17,11 +17,11 @@ permissions:
   actions: read
 jobs:
   render:
-    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.event != 'pull_request')
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.event != 'pull_request')
     runs-on: ubuntu-latest
     timeout-minutes: 28
     env:
-      PROOF: ${{ github.event.workflow_run.id || inputs.proof || '50782254650' }}
+      PROOF: ${{ github.event.workflow_run.id || inputs.proof }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -46,6 +46,52 @@ jobs:
           pip install -q -r requirements.txt moderngl trimesh scipy faster-whisper
           PYTHONPATH=. python production/politizei/reel.py "$(TZ=America/Sao_Paulo date +%F)"
       - uses: actions/upload-artifact@v4
+        with:
+          name: exact-reel
+          path: video/
+          if-no-files-found: error
+          retention-days: 7
+
+  revision:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Locate original render
+        id: revision
+        run: |
+          day=$(TZ=America/Sao_Paulo date +%F)
+          path="production/politizei/delivery/$day.json"
+          test -f "$path" || exit 0
+          echo "proof=$(jq -er '.run|numbers' "$path")" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        if: steps.revision.outputs.proof
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.revision.outputs.proof }}
+          name: exact-reel
+          path: video
+      - if: steps.revision.outputs.proof
+        run: |
+          pip install -q -r requirements.txt
+          python - <<'PY'
+          from fatovia.muse_package import *
+          day=now_local().date().isoformat()
+          patch=json.loads(Path('production/politizei/delivery',day+'.json').read_text())
+          row,=[r for r in issue(day)['pieces'] if r['format']=='reel']
+          path=Path('video',row['slug'])
+          mp4=path/'reel.mp4'
+          old=json.loads((path/'manifest.json').read_text())
+          assert old['media']==[sha(mp4.read_bytes())]==[patch['video_sha256']]
+          assert digest(old['piece'])==patch['original']
+          assert row==dict(old['piece'],caption=patch['caption'],additional=patch['additional'])
+          write(row,[mp4])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: steps.revision.outputs.proof
         with:
           name: exact-reel
           path: video/

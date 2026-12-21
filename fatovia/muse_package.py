@@ -11,6 +11,12 @@ def issue(day):
     packet=json.loads(Path('production/politizei/issues',day+'.json').read_text())
     if not (packet['source_sha256']==ed['source_sha256'] and packet['publish_allowed'] is False and packet['date']==day and packet['author']=='Muse' and [r['name'] for r in packet['pieces']]==[r['name'] for r in ed['pieces']]):
         raise ValueError('stale source edition')
+    override=Path('production/politizei/delivery',day+'.json')
+    if override.exists():
+        patch=json.loads(override.read_text())
+        for row in packet['pieces']:
+            if row['format']=='reel' and digest(row)==patch['original']:
+                row.update(caption=patch['caption'],additional=patch['additional'])
     return packet
 def manifest(row,files):
     if (not re.fullmatch('[A-Za-z0-9_-]+',row['slug']) or row['publish_allowed'] is not False or row['problems'] or
