@@ -17,6 +17,17 @@ def issue(day):
         for row in packet['pieces']:
             if row['format']=='reel' and digest(row)==patch['original']:
                 row.update(caption=patch['caption'],additional=patch['additional'])
+    # A changed legislative stage invalidates only the affected Muse proof.
+    holds=Path('production/politizei/problems',day+'.json')
+    if holds.exists():
+        record=json.loads(holds.read_bytes())
+        if record['source_sha256']==ed['source_sha256']:
+            for row in packet['pieces']:
+                entry=record['pieces'].get(row['slug'])
+                if entry and entry['name']==row['name']:
+                    for problem in entry['problems']:
+                        if problem not in row['problems']:
+                            row['problems'].append(problem)
     return packet
 def manifest(row,files):
     if (not re.fullmatch('[A-Za-z0-9_-]+',row['slug']) or row['publish_allowed'] is not False or row['problems'] or
