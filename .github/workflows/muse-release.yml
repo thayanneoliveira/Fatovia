@@ -63,7 +63,7 @@ jobs:
           # Auto-commits from the radar may advance main while media downloads.
           # Rebase only when the exact inputs, reviews, code and media did not change.
           git fetch origin main
-          git diff --quiet HEAD^ FETCH_HEAD -- fatovia intake/politizei production/politizei data/muse_reviews data/muse_ready assets data/multiformat_experiment.json docs/media/politizei docs/media/reels || exit 1
+          git diff --quiet HEAD^ FETCH_HEAD -- fatovia intake/politizei production/politizei data/muse_reviews data/muse_ready data/muse_reel_requirements assets data/multiformat_experiment.json docs/media/politizei docs/media/reels || exit 1
           git rebase FETCH_HEAD
           git push origin HEAD:main
           echo "deploy=true" >> "$GITHUB_OUTPUT"

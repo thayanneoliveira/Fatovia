@@ -21,7 +21,7 @@ identidade verde e creme, marca FatoVia, textos sem travessão. Nos 7 cards exij
 Salve para e Compartilhe. No Reel confira voz, números, inteligibilidade, conteúdo falado, pausas, sincronismo,
 limite de 120s e encerramento. Não marque como erro variações tipográficas ou de pronúncia sem efeito no sentido.
 Se faltar evidência, acesso ao conteúdo ou houver ambiguidade material, rejeite explicando o reparo específico.
-Responda somente em JSON com decision approved ou rejected, criteria com um booleano por critério solicitado,
+Use a duração medida no MP4 informada no pacote. Não estime tempos ou número de cenas. Responda somente em JSON com decision approved ou rejected, criteria com um booleano por critério solicitado,
 evidence string com fundamentação concreta por afirmação incluindo etapa e legenda, e media_notes string com
 observações específicas por card ou por cenas com tempos e avaliação do áudio. Inclua em citations uma lista
 de objetos com claim (afirmação sustentada), document (índice inteiro iniciado em zero) e quote (trecho literal da fonte,
@@ -58,6 +58,9 @@ def audit(row,folder,run,key,day):
     fields='facts stage caption media neutrality brand'.split()+(['audio','sync'] if reel else [])
     packet=dict(day=day,criteria=fields,caption=m['caption'],documents=docs,claims=row['claims'],
                 script=row.get('script'),direction=row.get('direction'),opening=row.get('opening'),reference_card_text=row.get('cards'))
+    if reel:
+        from .muse_video import measure
+        packet['technical']=measure(files[0])
     parts=[dict(text=json.dumps(packet,ensure_ascii=False))]
     for f in files:
         parts.append(dict(inlineData=dict(mimeType='video/mp4' if reel else 'image/jpeg',data=base64.b64encode(f.read_bytes()).decode())))
@@ -77,6 +80,7 @@ def audit(row,folder,run,key,day):
             require(type(c['document']) is int and 0<=c['document']<len(docs) and c['claim'] and len(c['quote'])>=12
                     and normalize(c['quote']) in normalize(docs[c['document']]['text']),'unverified citation')
     receipt={k:verdict.get(k) for k in ['decision','criteria','evidence','media_notes','citations']}
+    if reel:receipt['technical']=packet['technical']
     receipt.update(reviewer='independent_media_auditor',model=MODEL,manifest_sha256=sha(raw),run_id=int(run),
                    checked_at=now_local().isoformat(),audit_run=int(os.environ['GITHUB_RUN_ID']),
                    documents=[dict(url=d['url'],retrieved_from=d['retrieved_from'],version=d['version']) for d in docs])

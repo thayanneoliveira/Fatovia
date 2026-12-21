@@ -15,6 +15,8 @@ def test_delivery():
         print('Pending independent Reel receipt')
         return
     item,=reels
+    from .muse_video import measure
+    print('Measured from approved MP4',measure(Path(item['video_path'])))
     state=json.loads(Path('data/state.json').read_bytes())
     if state.get('publishing'):raise RuntimeError('open transaction')
     if any(p['id']==item['id'] for p in state['published']):

@@ -58,6 +58,8 @@ def reconstruct(row,decision,files):
                 img.verify()
     else:
         require(0<files[0].stat().st_size<=mf.MAX_VIDEO,'video size')
+        from .muse_video import measure
+        measure(files[0])
     return m,raw
 
 def candidate(slug,now):

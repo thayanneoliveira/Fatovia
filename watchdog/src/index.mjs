@@ -40,7 +40,44 @@ export function adaptiveEligible(item,approval,policy){
   return policy.autonomy_contract?.adaptive_narrative?.handoff_revision===ADAPTIVE_HANDOFF_REVISION&&!!s&&!!a&&s.revision===ADAPTIVE_HANDOFF_REVISION&&s.guided_revision==="guided-narrative-v1"&&s.evidence_scheme==="numbered-source-spans-v1"&&policy.autonomy_contract?.adaptive_narrative?.evidence_scheme==="numbered-source-spans-v1"&&policy.autonomy_contract?.adaptive_narrative?.guided_revision==="guided-narrative-v1"&&policy.autonomy_contract?.adaptive_narrative?.perspective_policy==="contextual-counterpoint-v1"&&["id","version","script_sha256"].every(k=>s[k]===item[k])&&["plan_sha256","review_sha256","caption_sha256","source_sha256"].every(k=>/^[a-f0-9]{64}$/.test(s[k]||""))&&Object.keys(s).length===Object.keys(a).length&&Object.keys(s).every(k=>s[k]===a[k]);
 }
 
-export function decideProduction(state,policy,runs,now,gate){
+// A receipt only asks the existing publisher to recheck its own gates.
+// No synthetic pending item, authority or approval is written to the queue.
+export function reviewedMuse(row,receipt,review,day,fmt,now){
+  if(row?.day!==day||row.format!==fmt||row.publish_allowed!==false||
+     !Array.isArray(row.problems)||row.problems.length||!/^[A-Za-z0-9_-]+$/.test(row.slug||""))return null;
+  if(!/^[a-f0-9]{14}$/.test(receipt?.version||"")||!/^[a-f0-9]{64}$/.test(receipt?.manifest_sha256||"")||
+     !Number.isSafeInteger(receipt.run_id)||receipt.run_id<=0||receipt.run_id!==review?.run_id||
+     receipt.manifest_sha256!==review.manifest_sha256||review.decision!=="approved"||
+     !["fatovia_supervisor","independent_media_auditor"].includes(review.reviewer))return null;
+  const when=Date.parse(review.checked_at);
+  if(!Number.isFinite(when)||when>now.getTime()||new Date(when-10800000).toISOString().slice(0,10)!==day)return null;
+  const required=["facts","stage","caption","media","neutrality","brand"];
+  if(fmt==="reel")required.push("audio","sync");
+  if(!required.every(k=>review.criteria?.[k]===true))return null;
+  return {id:(fmt==="reel"?"reel:":"")+"politizei-"+day+"-"+row.slug.toLowerCase(),version:receipt.version,format:fmt,day};
+}
+async function optionalFile(env,path,ref){
+  try{return await file(env,"muse",path,ref);}
+  catch(e){if(e.reason==="github_http_404")return null;throw e;}
+}
+async function receiptCandidates(env,ref,day,fmt,now){
+  const issue=await optionalFile(env,"production/politizei/issues/"+day+".json",ref);
+  if(issue?.date!==day||issue.author!=="Muse"||issue.publish_allowed!==false||!Array.isArray(issue.pieces))return [];
+  const held=await optionalFile(env,"production/politizei/problems/"+day+".json",ref);
+  const out=[];
+  for(const row of issue.pieces.slice(0,5)){
+    if(row.format!==fmt||row.origin!==issue.source_sha256||!/^[A-Za-z0-9_-]+$/.test(row.slug||""))continue;
+    if(held?.source_sha256===issue.source_sha256&&held.pieces?.[row.slug]?.problems?.length)continue;
+    const path=day+"/"+row.slug+".json";
+    const receipt=await optionalFile(env,"data/muse_ready/"+path,ref);
+    if(!receipt)continue;
+    const review=await optionalFile(env,"data/muse_reviews/"+path,ref);
+    const item=reviewedMuse(row,receipt,review,day,fmt,now);
+    if(item)out.push(item);
+  }
+  return out;
+}
+export function decideProduction(state,policy,runs,now,gate,muse=[]){
   const t=now.getTime(), local=new Date(t-10800000), day=local.toISOString().slice(0,10), h=local.getUTCHours(), m=local.getUTCMinutes();
   const out=(reason,action="observe")=>({action,reason,day});
   const caps=policy.daily_caps||{}, owner=policy.owner_per_content_authorization||{};
@@ -80,7 +117,12 @@ export function decideProduction(state,policy,runs,now,gate){
     if(fmt==="carousel")return (policy.autonomy_contract?.carousel_narrative?.status==="enabled_after_ci"&&x.template_revision===PRODUCTION_CAROUSEL_REVISION)&&((ids||[]).includes(x.id)||(policy.criteria_authorization?.status==="enabled_after_ci"&&policy.criteria_authorization?.carousel===true&&/^(?:camara:\d+|civic:(?:selic|ipca|emprego|energia))$/.test(x.id)));
     return (policy.approved_items||[]).some(p=>p.id===x.id&&p.version===x.version&&p.format==="reel"&&adaptiveEligible(x,p,policy))&&((ids||[]).includes(x.id)||(policy.v6_authorization?.status==="enabled_after_ci"&&policy.v6_authorization?.owner_profile_approved===true&&x.voice==="Algenib"&&x.visual_revision==="V6"));
   });
-  if(!eligible)return out("no_eligible_candidate");
+  const permission=fmt==="reel"?policy.v6_authorization:policy.criteria_authorization;
+  const allowedMuse=policy.editorial_desk==="Muse/Politizei"&&permission?.status==="enabled_after_ci"&&permission.max_spend_brl===0&&
+    (fmt==="reel"?permission.owner_profile_approved===true:permission.carousel===true&&policy.autonomy_contract?.carousel_narrative?.status==="enabled_after_ci")&&
+    muse.some(x=>x.day===day&&x.format===fmt&&!(owner.excluded_ids||[]).includes(x.id)&&!state.published.some(p=>p.id===x.id)&&
+      !unresolved.some(a=>a.transaction.id===x.id&&(a.kind==="uncertain"||a.transaction.version===x.version)));
+  if(!eligible&&!allowedMuse)return out("no_eligible_candidate");
   if(attempts.some(r=>["failure","timed_out","action_required","startup_failure"].includes(r.conclusion)))return out("failure_requires_diagnosis","attention");
   if(attempts.filter(r=>r.event==="workflow_dispatch").length>=2||attempts.length>=4)return out("retry_budget_reached","attention");
   if(attempts.some(r=>t-Date.parse(r.updated_at||r.created_at)<10*60000))return out("recent_attempt_cooldown");
@@ -89,7 +131,7 @@ export function decideProduction(state,policy,runs,now,gate){
 
 const BASE="https://api.github.com/repos/thayanneoliveira/Fatovia";
 const WORKFLOW="/actions/workflows/publish.yml";
-export const REVISION="watchdog-production-v9";
+export const REVISION="watchdog-production-v10";
 
 class CheckError extends Error {
   constructor(stage,reason){super(reason);this.stage=stage;this.reason=reason;}
@@ -229,7 +271,11 @@ export async function supervise(env,now=new Date()){
     if(runList.workflow_runs.length===100&&Date.parse(runList.workflow_runs[99].created_at)>now.getTime()-86400000)
       return {revision:REVISION,action:"attention",stage:"workflow_runs",reason:"run_history_incomplete"};
     const checks={github_read:"ok",mode,gate_enabled:gate.value==="true"};
-    const decision=decideProduction(state,policy,runList.workflow_runs,now,gate.value);
+    let decision=decideProduction(state,policy,runList.workflow_runs,now,gate.value);
+    if(decision.reason==="no_eligible_candidate"&&policy.editorial_desk==="Muse/Politizei"){
+      const muse=await receiptCandidates(env,ref,decision.day,h===14?"reel":"carousel",now);
+      decision=decideProduction(state,policy,runList.workflow_runs,now,gate.value,muse);
+    }
     if(decision.action!=="dispatch")return {revision:REVISION,...decision,...checks};
     if(mode!=="active")return {revision:REVISION,...decision,...checks,action:"observe",would_dispatch:true};
     const latest=await request(env,"branch_recheck","/branches/main");

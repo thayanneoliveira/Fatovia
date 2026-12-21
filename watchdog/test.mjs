@@ -656,3 +656,24 @@ test("only the matching BRT edition is eligible for recovery",()=>{
   assert.equal(onEdition({guided_carousel:{politizei}},"carousel",day),false);
   assert.equal(onEdition({guided_carousel:{politizei:{...politizei,format:"carousel"}}},"carousel",day),true);
 });
+
+import {reviewedMuse} from './src/index.mjs';
+test('Politizei: resolve receipt, protect holds, gap, expiry, mismatched review and published versions',()=>{
+ const day="2026-12-21", now=new Date(day+"T14:25:00-03:00");
+ const policy=JSON.parse(readFileSync(new URL("../data/multiformat_experiment.json",import.meta.url)));
+ const row={slug:"Test",publish_allowed:false,day,format:"reel",problems:[]};
+ const receipt={manifest_sha256:"a".repeat(64),run_id:1,version:"b".repeat(14)};
+ const review={...receipt,reviewer:"fatovia_supervisor",checked_at:day+"T11:00:00-03:00",decision:"approved",criteria:{facts:true,stage:true,caption:true,media:true,neutrality:true,brand:true,audio:true,sync:true}};
+ const candidate=reviewedMuse(row,receipt,review,day,"reel",now);
+ const snapshot={pending:[],reel_pending:[],published:[]};
+ const decide=(p={},t=now)=>decideProduction({...snapshot,...p},policy,[],t,"true",[candidate]);
+ assert.equal(decideProduction(snapshot,policy,[],now,"true").reason,"no_eligible_candidate");
+ assert.equal(decide().action,"dispatch");
+ assert.equal(decide({published:[{...candidate,version:"old",published_at:"2026-12-20T14:20:00-03:00"}]}).action,"observe");
+ assert.equal(decide({published:[{format:"carousel",published_at:day+"T11:35:00-03:00"}]}).reason,"minimum_gap");
+ assert.equal(decide({},new Date(day+"T14:50:00-03:00")).reason,"outside_window");
+ assert.equal(decide({publication_holds:[{kind:"uncertain",held_at:now.toISOString(),transaction:{...candidate,started_at:"2026-12-20T14:25:00-03:00"}}]}).action,"observe");
+ for(const change of [{decision:"rejected"},{criteria:{...review.criteria,sync:false}},{manifest_sha256:"c".repeat(64)},{checked_at:"2026-12-20T12:00:00Z"}]){
+  assert.equal(reviewedMuse(row,receipt,{...review,...change},day,"reel",now),null);
+ }
+});
