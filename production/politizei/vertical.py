@@ -52,7 +52,7 @@ def render(row,plan,aligned,groups,fp,duration,out):
             if j==len(shots)-1:text=' '.join(row['script'].split()[shots[j][0]:]).capitalize()
             lines=wrap(text,53,836)
             assert len(lines)<=3
-            panel(im,lines,53,1410-(len(lines)-1)*65)
+            panel(im,lines,53,1375-(len(lines)-1)*65)
         return im
     dur=min(duration+.72,120)
     assert duration<=dur

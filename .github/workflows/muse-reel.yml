@@ -6,7 +6,7 @@ on:
     branches: [main]
   push:
     branches: [main]
-    paths: ['.github/workflows/muse-reel.yml', 'production/politizei/reel.py']
+    paths: ['.github/workflows/muse-reel.yml', 'production/politizei/reel.py', 'production/politizei/market.py', 'production/politizei/vertical.py']
   workflow_dispatch:
     inputs:
       proof:

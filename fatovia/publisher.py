@@ -526,7 +526,9 @@ def stage_delivery(state, now, cfg, client=None, http=None, source_check=verify_
     phase="create_reel" if is_reel else "create_children"
     try:
         if is_reel:
-            parent=client.create({"media_type":"REELS","video_url":mf.reel_url(item),"caption":item["caption"],"share_to_feed":"true"})
+            params={"media_type":"REELS","video_url":mf.reel_url(item),"caption":item["caption"],"share_to_feed":"true"}
+            if item.get("muse_slug"):params["thumb_offset"]=0
+            parent=client.create(params)
         else:
             children=[client.create({"image_url":url,"is_carousel_item":"true"}) for url in urls]
             phase="wait_children"

@@ -155,7 +155,7 @@ def register(t):
  cube(0,1,.19,1,.67,.2,dark)
  cube(0,1,.410,.88,.56,.022,'64c9ad')
  for i in range(4):
-  cube(-.72+.16*(i%3),1.33-i*.22,.46,.36+.16*(i%3),.045,.02,'215858')
+  cube(-.44+.16*(i%3),1.33-i*.22,.46,.36+.16*(i%3),.045,.02,'215858')
  for i in range(3):
   for j in range(4):cube(-.73+j*.28,-.56-i*.23,.67,.103,.078,.04,cream)
  cube(.68,-.77,.68,.23,.31,.055,'f47849')
@@ -165,7 +165,7 @@ def calendar(t,label,progress):
  base=transform(0,.26,1,-.045,.13*sin(t),-.07)
  cube(0,0,-.11,1.213,1.21,.11,'ac7951',base)
  cube(0,0,.02,1.16,1.16,.03,cream,base,0,label)
- if progress<1:
+ if progress<.5:
   page=base@transform(0,1.16,.06,0,0,-pi*progress)
   cube(0,-1.16,0,1.16,1.16,.024,cream,page,0,'JANEIRO')
  for j in range(-2,3):
@@ -175,7 +175,7 @@ def scene(t,kind,dt):
  pan=.08*sin(t*1.24)
  x,y,dist=pan,.24,7.1-.105*min(dt,5)
  if kind=='opening':y=.93
- if kind=='slip':x,y,dist=.05*sin(t*2),-.9,4.48-.09*min(dt,4)
+ if kind=='slip':x,y,dist=.05*sin(t*2),-.91,4.38-.09*min(dt,4)
  if kind=='face':x,y,dist=pan,.86,5.05+.14*cos(dt)
  if kind=='goods':x,y,dist=pan,-.51,7.36-.14*min(dt,5)
  f=2.05
