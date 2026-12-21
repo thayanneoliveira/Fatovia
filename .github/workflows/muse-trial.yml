@@ -1,0 +1,30 @@
+name: FatoVia | Ensaio de entrega sem acesso à Meta
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ['FatoVia | Entrega revisada do Politizei']
+    types: [completed]
+    branches: [main]
+  push:
+    branches: [main]
+    paths: ['.github/workflows/muse-trial.yml', 'fatovia/muse_trial.py']
+permissions:
+  contents: read
+jobs:
+  trial:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install -q -r requirements.txt
+          python -m unittest discover -s tests -p test_reel_direction.py
+          python -m fatovia.muse_trial
+          git diff --exit-code -- data/state.json

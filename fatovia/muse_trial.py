@@ -1,0 +1,41 @@
+"""Rehearse a reviewed Reel against live media and an isolated Meta double."""
+import json
+from datetime import timedelta
+from pathlib import Path
+from unittest.mock import patch,Mock
+from . import publisher as pub
+from .engine import now_local
+from .politizei import accepts
+from .muse_release import ready
+
+def test_delivery():
+    today=now_local()
+    reels=[r for r in ready(today) if r['format']=='reel']
+    if not reels:
+        print('Pending independent Reel receipt')
+        return
+    item,=reels
+    state=json.loads(Path('data/state.json').read_bytes())
+    if state.get('publishing'):raise RuntimeError('open transaction')
+    if any(p['id']==item['id'] for p in state['published']):
+        print('Already published')
+        return
+    now=today.replace(hour=14,minute=37,second=0)
+    client=Mock()
+    client.existing.return_value=None
+    client.create.return_value='LOCAL_CONTAINER'
+    client.publish.return_value='LOCAL_ID'
+    client.permalink.return_value=None
+    cfg=dict(enabled=True,ig_id='1',token='ISOLATED_TEST_ONLY')
+    with patch.object(pub,'MetaClient',return_value=client),patch.object(pub,'save'),patch.object(pub.muse,'current_head',return_value=True):
+        assert pub.prepare(state,now,cfg,editorial=accepts)['action']=='prepared'
+        assert pub.media_item(state)==item
+        assert not pub.mf.allowed(state,dict(item,caption='mutated'),now)
+        assert pub.stage_delivery(state,now,cfg,client)['action']=='staged'
+        payload=client.create.call_args.args[0]
+        assert payload['thumb_offset']==0 and payload['caption']==item['caption']
+        assert pub.publish_staged(state,now,cfg,client,clock=lambda:now)['action']=='published'
+        client.publish.assert_called_once_with('LOCAL_CONTAINER')
+        assert pub.prepare(state,now+timedelta(minutes=1),cfg,editorial=accepts)['action']=='idle'
+        print('SIMULATION OK',item['id'],item['version'],'source and hosted MP4 live, Meta mocked, no external POST')
+if __name__=='__main__':test_delivery()
