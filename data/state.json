@@ -1448,27 +1448,6 @@
     }
   ],
   "metrics": [],
-  "muse_pending": [
-    {
-      "caption": "Anunciaram que o imposto novo pode começar em março. Mas, até segunda ordem, a data que vale continua sendo 1º de janeiro de 2027. Essa diferença, entre anúncio e regra, é o que decide o que aparece na sua nota.\n\nO caminho até aqui: a reforma tributária está em implantação progressiva até 2033. A CBS (federal) substituirá PIS e Cofins; o IBS (estados e municípios) substituirá gradualmente ICMS e ISS; o Imposto Seletivo incide sobre bens e serviços nocivos à saúde ou ao meio ambiente. Em 18/12/2026, o STF, por 7 votos a 3, manteve o início em 1º de janeiro ao rejeitar os pedidos liminares das confederações empresariais. Em 19/12, Ministério da Fazenda, AGU e Comitê Gestor do IBS anunciaram que proporão ao STF um acordo para prorrogar a fase de testes por janeiro e fevereiro e iniciar a cobrança plena em 1º de março de 2027.\n\nO limite que importa: acordo proposto não é acordo homologado. A própria nota conjunta avisa que, sem a aprovação do STF, permanece o calendário de 1º de janeiro e as empresas devem continuar se preparando para essa data. Se houver homologação, não há dois meses sem imposto: PIS, Cofins, IPI e IOF-Seguros seguem em vigor até 28/02/2027. A alíquota-padrão da CBS prevista para 2027 é de 10,4% (referência de 10,5% menos 0,1 ponto), mas alíquota na nota não é sinônimo automático de preço final maior ou menor. Isso depende de crédito, setor e repasse.\n\nO que cobrar, e de quem: do STF, decisão publicada antes da virada, sem deixar empresa e consumidor no escuro; da Fazenda e do Comitê Gestor do IBS, orientação prática dos dois cenários. Na primeira compra de janeiro, confira a linha dos tributos da nota: para confirmar a data, consulte a decisão publicada pelo STF.\n\nFontes: nota conjunta Ministério da Fazenda/AGU/Comitê Gestor do IBS de 19/12/2026; Agência Brasil, decisão do STF de 18/12/2026 (relator Dias Toffoli); EC 132/2023 e LC 214/2025, art. 347. Senado e Anvisa, dezembro de 2026.\n\n#FatoVia #ReformaTributaria #Impostos #NotaFiscal #Consumo #PoliticaNoCotidiano\n\nID editorial: reel:politizei-2026-12-21-imposto/6b9f4feb464a9d",
-      "evidence": {
-        "content_sha256": "285ddfe928b68a346255ec8802d9dbb7fc7b6e9dc5a1fc78ae3be01b280bd049"
-      },
-      "format": "reel",
-      "id": "reel:politizei-2026-12-21-imposto",
-      "muse_slug": "Imposto",
-      "script_sha256": "c43471cefe5ed994f268afbd007973d815f8ee247b237a11a09bb992df461371",
-      "source": "https://www.gov.br/fazenda/pt-br/canais_atendimento/imprensa/notas-conjuntas/fazenda-agu-e-o-comite-gestor-do-ibs-acolhem-pedidos-de-setores-economicos-para-propor-ao-STF-prorrogacao-inicio-da-reforma-tributaria",
-      "status": "ready",
-      "summary_hash": "f125be6c10f6cbf1eb6574c5e542fcb9077d412609f4af80f3f8a00b352be06b",
-      "title": "Reel — adiamento da reforma tributária",
-      "version": "6b9f4feb464a9d",
-      "video_path": "docs/media/reels/politizei-2026-12-21-Imposto-6b9f4feb464a9d.mp4",
-      "video_sha256": "c41eb6e093369f32ae1c9213ecb864e7e71c179afe6faee743871a6b94165256",
-      "visual_revision": "V6",
-      "voice": "Algenib"
-    }
-  ],
   "pending": [
     {
       "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
@@ -2583,18 +2562,22 @@
       "title": "Carrossel — atendimento humano para idosos",
       "topics": [],
       "version": "eaac1284d86a55"
+    },
+    {
+      "evidence_sha256": "285ddfe928b68a346255ec8802d9dbb7fc7b6e9dc5a1fc78ae3be01b280bd049",
+      "format": "reel",
+      "id": "reel:politizei-2026-12-21-imposto",
+      "media_id": "17919897552591379",
+      "permalink": "https://www.instagram.com/reel/DhOJDqpoXqE/",
+      "published_at": "2026-12-21T15:40:01.235111-03:00",
+      "summary": "",
+      "summary_hash": "f125be6c10f6cbf1eb6574c5e542fcb9077d412609f4af80f3f8a00b352be06b",
+      "title": "Reel — adiamento da reforma tributária",
+      "topics": [],
+      "version": "6b9f4feb464a9d"
     }
   ],
-  "publishing": {
-    "container_id": "18119533805156683",
-    "format": "reel",
-    "id": "reel:politizei-2026-12-21-imposto",
-    "protocol": 2,
-    "staged_at": "2026-12-21T15:39:05.484722-03:00",
-    "started_at": "2026-12-21T15:39:03.930933-03:00",
-    "status": "publish_pending",
-    "version": "6b9f4feb464a9d"
-  },
+  "publishing": null,
   "reel_pending": [],
   "rejected_candidates": [
     {
