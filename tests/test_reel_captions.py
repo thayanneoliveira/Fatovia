@@ -1,5 +1,5 @@
 import unittest
-from fatovia.reel_captions import phrase_groups,timed_captions
+from fatovia.reel_captions import phrase_groups,timed_captions,ProgressiveCaptions
 from fatovia.reel_alignment import AlignmentError
 def words(text):
     return [{"text":w,"start":i*.3,"end":i*.3+.24} for i,w in enumerate(text.split())]
@@ -37,3 +37,24 @@ class CaptionTests(unittest.TestCase):
         self.assertEqual(groups[0][0],["Quem","tem","de","provar?"])
         self.assertEqual(" ".join(w for group,_ in groups for w in group),s)
         self.assertTrue(all(len(" ".join(group))<=34 for group,_ in groups))
+
+    def test_progressive_reveal_does_not_show_future_words_even_in_final_question(self):
+        seq = words("Até janeiro. E agora?")
+        c = ProgressiveCaptions(phrase_groups(seq))
+        self.assertIsNone(c.at(-.001))
+        self.assertEqual(c.at(0), ("Até janeiro.", 1))
+        self.assertEqual(c.at(.299), ("Até janeiro.", 1))
+        self.assertEqual(c.at(.3), ("Até janeiro.", 2))
+        self.assertEqual(c.at(.6), ("E agora?", 1))
+        self.assertEqual(c.at(1.2), ("E agora?", 2))
+
+    def test_progressive_caption_respects_pauses_and_multitoken_span(self):
+        c = ProgressiveCaptions(phrase_groups([
+            {"text":"Um ponto", "start":.2, "end":.5},
+            {"text":"agora", "start":.59, "end":.78},
+            {"text":"Outro?", "start":2., "end":2.29},
+        ]))
+        self.assertEqual(c.at(.2), ("Um ponto agora", 2))
+        self.assertEqual(c.at(.6), ("Um ponto agora", 3))
+        self.assertIsNone(c.at(1.3))
+        self.assertEqual(c.at(2), ("Outro?", 1))
