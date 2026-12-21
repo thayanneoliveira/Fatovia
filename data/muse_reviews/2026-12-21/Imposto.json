@@ -1,0 +1,60 @@
+{
+  "decision": "approved",
+  "criteria": {
+    "facts": true,
+    "stage": true,
+    "caption": true,
+    "media": true,
+    "neutrality": true,
+    "brand": true,
+    "audio": true,
+    "sync": true
+  },
+  "evidence": "A alegação de que permanece valendo o calendário de início em 1º de janeiro de 2027 até aprovação do STF é respaldada pela nota conjunta do Ministério da Fazenda, AGU e Comitê Gestor do IBS (Etapa: Nota conjunta; Legenda: 'Mas, até segunda ordem, a data que vale continua sendo 1º de janeiro de 2027'). A informação sobre a rejeição dos pedidos liminares pelo STF por 7 votos a 3 em 18/12/2026 está presente nas fontes (Etapa: STF; Legenda: 'Em 18/12/2026, o STF, por 7 votos a 3, manteve o início em 1º de janeiro'). A proposta de acordo para prorrogar o período de testes até março de 2027 anunciada em 19/12 consta na nota oficial (Etapa: Anúncio do acordo; Legenda: 'Em 19/12, Ministério da Fazenda, AGU e Comitê Gestor do IBS anunciaram que proporão ao STF um acordo para prorrogar a fase de testes'). A manutenção de PIS, Cofins, IPI e IOF-Seguros até 28/02/2027 em caso de homologação é confirmada textualmente nas fontes (Etapa: Condicionantes do acordo; Legenda: 'PIS, Cofins, IPI e IOF-Seguros seguem em vigor até 28/02/2027').",
+  "media_notes": "O Reel possui exatamente 120 segundos de duração. O primeiro quadro exibe o gancho completo e legível na cor creme e verde com a marca FatoVia visível sem vinheta e sem som por mais de três segundos. A direção visual é consistente com a identidade do FatoVia, mantendo o rosto do personagem sem riscos e fontes legíveis. A narração está clara, com boa inteligibilidade, pausas corretas e sincronismo adequado com as legendas em tela. A pergunta final é feita diretamente sem vinheta posterior.",
+  "citations": [
+    {
+      "claim": "permanece valendo o calendário de início da Reforma em 1º de janeiro de 2027",
+      "document": 0,
+      "quote": "Até que o Acordo seja eventualmente aprovado pelo Supremo Tribunal Federal, permanece valendo o calendário de início da Reforma em 1º de janeiro de 2027."
+    },
+    {
+      "claim": "Caso o Acordo seja acolhido pelo Supremo Tribunal Federal",
+      "document": 0,
+      "quote": "Caso o Acordo seja acolhido pelo Supremo Tribunal Federal, o período de testes da Reforma será prorrogado até 1º de março de 2027"
+    },
+    {
+      "claim": "PIS, Cofins, IPI e IOF-Seguros seguirão em vigor até 28 de fevereiro de 2027",
+      "document": 0,
+      "quote": "Havendo a homologação do Acordo, os testes permanecerão nos meses de janeiro e fevereiro, e PIS, Cofins, IPI e IOF-Seguros seguirão em vigor até 28 de fevereiro de 2027."
+    },
+    {
+      "claim": "concluírem os ajustes nos seus sistemas operacionais",
+      "document": 0,
+      "quote": "a prorrogação servirá para as empresas se adaptarem às novas normas e concluírem os ajustes nos seus sistemas operacionais."
+    }
+  ],
+  "reviewer": "independent_media_auditor",
+  "model": "gemini-3.5-flash-lite",
+  "manifest_sha256": "1caad30958bcb3b4220629c72e6b8f4e67fb6fe0b6fda3299d2d74965d5ba1f0",
+  "run_id": 50783996346,
+  "checked_at": "2026-12-21T07:50:27.879743-03:00",
+  "audit_run": 50784067276,
+  "documents": [
+    {
+      "url": "https://www.gov.br/fazenda/pt-br/canais_atendimento/imprensa/notas-conjuntas/fazenda-agu-e-o-comite-gestor-do-ibs-acolhem-pedidos-de-setores-economicos-para-propor-ao-STF-prorrogacao-inicio-da-reforma-tributaria",
+      "retrieved_from": "https://www.gov.br/fazenda/pt-br/canais_atendimento/imprensa/notas-conjuntas/fazenda-agu-e-o-comite-gestor-do-ibs-acolhem-pedidos-de-setores-economicos-para-propor-ao-STF-prorrogacao-inicio-da-reforma-tributaria",
+      "version": "db36fe32656124d670b1e25e813a5faf7c706408f782749e4ebf85fdc838a374"
+    },
+    {
+      "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/governo-aceita-aumentar-periodo-de-testes-da-reforma-tributaria",
+      "retrieved_from": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/governo-aceita-aumentar-periodo-de-testes-da-reforma-tributaria",
+      "version": "f84fca7825bc6b44927582d9a02c986aa0052529c36667af36340e402cd479d9"
+    },
+    {
+      "url": "https://www.gov.br/anvisa/pt-br/assuntos/medicamentos/cmed/informes/disponiveis-materiais-da-3deg-audiencia-publica-sobre-a-reforma-tributaria",
+      "retrieved_from": "https://www.gov.br/anvisa/pt-br/assuntos/medicamentos/cmed/informes/disponiveis-materiais-da-3deg-audiencia-publica-sobre-a-reforma-tributaria",
+      "version": "48f69112610dcd6561704bd0b7eac4b004e909e8e3f9b0b22244adb51565d8bf"
+    }
+  ]
+}
