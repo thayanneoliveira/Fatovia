@@ -201,3 +201,40 @@ class PublicationFailureReplay(unittest.TestCase):
                 self.assertEqual(pub.prepare(current(),now,cfg,editorial=accepts)["action"],"idle")
                 self.assertEqual(api.sends,1)
                 self.assertEqual(len(json.loads(api.path.read_text())),1)
+
+    def test_muse_carousel_real_slot_and_single_download_per_card(self):
+        from fatovia.politizei import accepts
+        from unittest.mock import Mock
+        now=datetime.fromisoformat("2026-12-21T20:25:00-03:00")
+        cfg={"enabled":True,"token":"simulation-only","ig_id":"123","base":"https://graph.instagram.com/v25.0"}
+        with tempfile.TemporaryDirectory() as folder,contextlib.ExitStack() as stack:
+            checkpoint=Path(folder)/"state.json"
+            api=MetaReplay(Path(folder)/"destination.json")
+            api.path.write_text("[]")
+            history=[x for x in pub.load(pub.STATE_PATH)["published"] if datetime.fromisoformat(x["published_at"])<now.replace(hour=17)]
+            pub.save(checkpoint,{"published":history,"pending":[],"reel_pending":[],"publishing":None})
+            stack.enter_context(patch.object(pub,"STATE_PATH",checkpoint))
+            stack.enter_context(patch.object(pub.muse,"source_ok",return_value=True))
+            stack.enter_context(patch.object(pub.muse,"current_head",return_value=True))
+            stack.enter_context(patch("requests.sessions.Session.request",side_effect=api.request))
+            current=lambda:pub.load(checkpoint)
+            self.assertEqual(pub.prepare(current(),now.replace(hour=17),cfg,editorial=accepts)["action"],"idle")
+            self.assertEqual(pub.prepare(current(),now,cfg,editorial=accepts)["action"],"prepared")
+            candidate=pub.media_item(current())
+            self.assertEqual(candidate["muse_slug"],"Bets")
+            urls=pub.public_urls(candidate)
+            raw={url:Path(path).read_bytes() for url,path in zip(urls,candidate["cards"],strict=True)}
+            for bad in (dict(status_code=302),dict(content=b"bad"),dict(headers={"content-type":"text/html"})):
+                params=dict(status_code=200,headers={"content-type":"image/jpeg"},content=raw[urls[0]])
+                params.update(bad)
+                broken=Mock()
+                broken.get.return_value=Mock(**params)
+                with self.assertRaises(pub.PublicationError):pub.verify_muse_cards(candidate,urls,broken)
+            http=Mock()
+            http.get.side_effect=lambda url,**kw:Mock(status_code=200,headers={"content-type":"image/jpeg"},content=raw[url])
+            self.assertEqual(pub.stage_delivery(current(),now,cfg,http=http)["action"],"staged")
+            self.assertEqual(http.get.call_count,7)
+            http.head.assert_not_called()
+            self.assertEqual(pub.publish_staged(current(),now,cfg,clock=lambda:now)["action"],"published")
+            self.assertEqual(pub.prepare(current(),now,cfg,editorial=accepts)["action"],"idle")
+            self.assertEqual(api.sends,1)

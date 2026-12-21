@@ -217,10 +217,13 @@ class V6ProfileTests(unittest.TestCase):
 
 
 class ExtraordinaryV6Tests(unittest.TestCase):
-    def test_exact_one_day_window(self):
+    def test_retired_exceptions_require_a_current_permit(self):
         now=datetime.fromisoformat("2026-11-27T16:43:00-03:00")
         item={"id":"reel:escala-5x2-20261127","version":"88cf094dc5a501","video_sha256":"88cf094dc5a501c54510b7127347a194292a087bde6155dcca5a63af30e1da9d"}
-        self.assertTrue(mf.quota({"published":[]},now,"reel",item))
+        self.assertFalse(mf.quota({"published":[]},now,"reel",item))
+        self.assertTrue(mf.quota({"published":[]},now.replace(hour=14,minute=25),"reel",item))
+        old={"id":"reel:inflacao-precos-20261118","version":"2bd9004ce9f4cc","video_sha256":"f6148c6aef61b768dd28f2f4d35551cf6752e62cc9290a9b15d8d5e786916220"}
+        self.assertFalse(mf.quota({"published":[]},now.replace(day=24),"reel",old))
         self.assertFalse(mf.quota({"published":[]},now.replace(day=28),"reel",item))
         self.assertFalse(mf.quota({"published":[]},now,"reel",{**item,"video_sha256":"0"*64}))
         self.assertFalse(mf.quota({"published":[{"published_at":now.replace(hour=14).isoformat(),"format":"reel"}]},now,"reel",item))

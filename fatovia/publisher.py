@@ -426,6 +426,22 @@ class MetaClient:
         return result.get("permalink") if str(result.get("id")) == str(mid) else None
 
 
+def verify_muse_cards(item,urls,http=None):
+    # The complete response also proves content type, size and JPEG signature.
+    session=http or requests.Session()
+    for path,url in zip(item['cards'],urls,strict=True):
+        if not url.startswith(PAGE_ROOT + "/media/"):
+            raise PublicationError("URL fora da hospedagem permitida")
+        approved_bytes=Path(path).read_bytes()
+        if len(approved_bytes)>8_000_000 or not approved_bytes.startswith(b"\xff\xd8\xff"):
+            raise PublicationError("JPEG aprovado inválido ou acima do limite")
+        response=session.get(url,timeout=20,allow_redirects=False)
+        if (response.status_code!=200 or
+                response.headers.get('content-type','').partition(';')[0].strip().lower()!='image/jpeg' or
+                response.content!=approved_bytes):
+            raise PublicationError("JPEG público divergente")
+
+
 def verify_media(urls, http=None):
     session = http or requests.Session()
     for url in urls:
@@ -514,18 +530,15 @@ def stage_delivery(state, now, cfg, client=None, http=None, source_check=verify_
         if not mf.verify_reel_hosted(item,now,state,http=http):
             raise PublicationError("MP4 publico nao corresponde ao arquivo aprovado","reel_hosting")
     else:
-        if item.get('muse_slug'):
-            session=http or requests.Session()
-            for path,url in zip(item['cards'],public_urls(item),strict=True):
-                r=session.get(url,timeout=20,allow_redirects=False)
-                if r.status_code!=200 or r.content!=Path(path).read_bytes():
-                    raise PublicationError("JPEG público divergente")
-        elif not approved(item, now) or not verify_hosted(item, now):
-            raise PublicationError("Parecer independente ausente, vencido ou bytes publicados divergentes")
-        if not item.get("muse_slug") and not source_check(item):
-            raise PublicationError("Fonte oficial mudou ou não respondeu; envio bloqueado")
         urls = public_urls(item)
-        verify_media(urls, http=http)
+        if item.get('muse_slug'):
+            verify_muse_cards(item,urls,http)
+        else:
+            if not approved(item, now) or not verify_hosted(item, now):
+                raise PublicationError("Parecer independente ausente, vencido ou bytes publicados divergentes")
+            if not source_check(item):
+                raise PublicationError("Fonte oficial mudou ou não respondeu; envio bloqueado")
+            verify_media(urls, http=http)
     phase="create_reel" if is_reel else "create_children"
     try:
         if is_reel:
