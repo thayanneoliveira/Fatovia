@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-21T07:46:50.780167-03:00",
+  "generated_at": "2026-12-21T07:50:52.314518-03:00",
   "limitations": "Legacy templates receive documentary-only review. Guided-carousel-v2 additionally requires independently bound semantic and actual visual review; mechanical reconstruction is not semantic approval.",
   "policy": "documentary-template-v4-didactic",
   "reviews": [
     {
-      "checked_at": "2026-12-21T07:46:50.780167-03:00",
+      "checked_at": "2026-12-21T07:50:52.314518-03:00",
       "decision": "rejected",
       "id": "camara:2667301",
       "issues": [
@@ -14,27 +14,361 @@
       "version": "72243da21e97f2"
     },
     {
-      "checked_at": "2026-12-21T07:46:50.780167-03:00",
-      "decision": "rejected",
-      "id": "camara:2667627",
-      "issues": [
-        "source_unavailable_or_changed"
+      "card_sha256": [
+        "4049d0d2064f259455954dba17111837dc2231f54e1b79a9555eb70481b956d7",
+        "3d96b29d7518f541e2caf752d72bd5882c7d41ef15f20af6ccd3053c909b9ac1",
+        "fe466b8187b4faf8c251f5c9f32b4798d0ef81230b4f60a0d281121d8117b4df",
+        "4b025cdcba5245cca8129536bd2e7412f4e2a9d9db1a04cbf191e8943b5cad35",
+        "0f36f3efe0717677c5677784e94bed9c13d99a780ce6a6073166bf340a14bc15",
+        "e7e4f393766bd06155c6e1174bae6d5a7f51e1c237413227bc2a6e540cd18496",
+        "377aa06bb055141dd4185006608835fb5f5203183b7613b9b75747bb900d942f"
       ],
+      "checked_at": "2026-12-21T07:50:52.314518-03:00",
+      "claim_matrix": {
+        "document_id": "camara:2667627",
+        "entries": [
+          {
+            "evidence": {
+              "end": 12,
+              "excerpt": "PL 6479/2026",
+              "field": "title",
+              "field_sha256": "22334e822c2714d8caa7830ac45ee8e4e1990f8497a4884eacd61f6c5715d891",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667627"
+            },
+            "limitation": "Identifica a proposição, não sua aprovação.",
+            "location": "card_01",
+            "text": "PL 6479/2026",
+            "type": "document_identity"
+          },
+          {
+            "evidence": {
+              "end": 322,
+              "excerpt": "Institui o Marco Legal da Emergência Climática; institui o Sistema Único de Segurança Climática — SUSC; dispõe sobre a mitigação, a adaptação, a ação antecipatória, o Estado de Emergência Climática e os Territórios de Insegurança Climática Estrutural; estabelece instrumentos especiais de contratação pública, planejamento",
+              "field": "summary",
+              "field_sha256": "f4d591b5f83a8c4ee3d10516a74dc90066f58be661f72c9dacd29b8ab31a2dc5",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667627"
+            },
+            "limitation": "Ementa oficial, não texto integral nem prova de impacto.",
+            "location": "card_02",
+            "text": "Institui o Marco Legal da Emergência Climática; institui o Sistema Único de Segurança Climática — SUSC; dispõe sobre a mitigação, a adaptação, a ação antecipatória, o Estado de Emergência Climática e os Territórios de Insegurança Climática Estrutural; estabelece instrumentos especiais de contratação pública, planejamento",
+            "type": "attributed_excerpt"
+          },
+          {
+            "evidence": {
+              "end": 671,
+              "excerpt": "territorial, financiamento e proteção financeira contra riscos climáticos; dispõe sobre infrações e sanções administrativas; altera as Leis nº 10.257, de 10 de julho de 2001, nº 12.187, de 29 de dezembro de 2009, nº 12.340, de 1º de dezembro de 2010, nº 12.608, de 10 de abril de 2012, e nº 14.133, de 1º de abril de 2021; e dá outras providências.",
+              "field": "summary",
+              "field_sha256": "f4d591b5f83a8c4ee3d10516a74dc90066f58be661f72c9dacd29b8ab31a2dc5",
+              "start": 323,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667627"
+            },
+            "limitation": "Continuação da ementa oficial.",
+            "location": "card_03",
+            "text": "territorial, financiamento e proteção financeira contra riscos climáticos; dispõe sobre infrações e sanções administrativas; altera as Leis nº 10.257, de 10 de julho de 2001, nº 12.187, de 29 de dezembro de 2009, nº 12.340, de 1º de dezembro de 2010, nº 12.608, de 10 de abril de 2012, e nº 14.133, de 1º de abril de 2021; e dá outras providências.",
+            "type": "attributed_excerpt"
+          },
+          {
+            "evidence": {
+              "end": 26,
+              "excerpt": "Apresentação de Proposição",
+              "field": "stage",
+              "field_sha256": "7ad4f3a2409e2196a7e3ccc89d81061c388c76f096e8a3e5181944076982a9b7",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667627"
+            },
+            "limitation": "Registro de tramitação na data de referência.",
+            "location": "card_04",
+            "text": "Apresentação de Proposição",
+            "type": "procedural_record"
+          },
+          {
+            "evidence": {
+              "end": 10,
+              "excerpt": "2026-12-18",
+              "field": "stage_date",
+              "field_sha256": "ea51bc603af92fa4b107c2219101b3b23c4c06f939c39cafe8bfbcb690dd185f",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667627"
+            },
+            "limitation": "Data do andamento, não da vigência.",
+            "location": "card_04",
+            "text": "2026-12-18",
+            "type": "record_date"
+          },
+          {
+            "evidence": null,
+            "limitation": "Não atribui impacto, vigência ou financiamento.",
+            "location": "card_05",
+            "text": "A existência de um projeto não comprova aprovação, entrada em vigor, financiamento ou resultados.",
+            "type": "scope_limitation"
+          },
+          {
+            "evidence": null,
+            "limitation": "Questões para acompanhamento, não afirmações comprovadas.",
+            "location": "card_06",
+            "text": "Qual é o texto final?\n\nQuais órgãos respondem pela execução?\n\nHá custo previsto e indicadores de resultado?",
+            "type": "open_questions"
+          },
+          {
+            "evidence": {
+              "end": 12,
+              "excerpt": "PL 6479/2026",
+              "field": "title",
+              "field_sha256": "22334e822c2714d8caa7830ac45ee8e4e1990f8497a4884eacd61f6c5715d891",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667627"
+            },
+            "limitation": "Referência documental.",
+            "location": "card_07",
+            "text": "PL 6479/2026",
+            "type": "source_reference"
+          },
+          {
+            "evidence": null,
+            "limitation": "Convite não factual.",
+            "location": "card_07",
+            "text": "Compartilhe com quem quer entender esta proposta antes de opinar.",
+            "type": "contextual_cta"
+          },
+          {
+            "evidence": null,
+            "limitation": "Convite não factual.",
+            "location": "caption",
+            "text": "Compartilhe com quem quer entender esta proposta antes de opinar.",
+            "type": "contextual_cta"
+          },
+          {
+            "evidence": {
+              "end": 12,
+              "excerpt": "PL 6479/2026",
+              "field": "title",
+              "field_sha256": "22334e822c2714d8caa7830ac45ee8e4e1990f8497a4884eacd61f6c5715d891",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667627"
+            },
+            "limitation": "Identifica a proposição.",
+            "location": "caption",
+            "text": "PL 6479/2026",
+            "type": "document_identity"
+          },
+          {
+            "evidence": {
+              "end": 10,
+              "excerpt": "2026-12-18",
+              "field": "stage_date",
+              "field_sha256": "ea51bc603af92fa4b107c2219101b3b23c4c06f939c39cafe8bfbcb690dd185f",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667627"
+            },
+            "limitation": "Data registrada na fonte.",
+            "location": "caption",
+            "text": "2026-12-18",
+            "type": "record_date"
+          }
+        ],
+        "limitation": "Mapeamento do modelo fixo; não valida narrativa livre, nem o conteúdo substantivo da ementa.",
+        "policy": "documentary-claims-v2-hooks",
+        "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667627",
+        "unverified_dimensions": [
+          "legal_effect",
+          "implementation",
+          "budget",
+          "causality",
+          "social_impact"
+        ],
+        "version": "4bd635d1b837f4"
+      },
+      "claim_matrix_sha256": "9aa637168a4974a8d737500fd83bea1f5d78ed1924303e8107bc8954af7cc97e",
+      "closing_media_sha256": "377aa06bb055141dd4185006608835fb5f5203183b7613b9b75747bb900d942f",
+      "content_sha256": "75bd3ba04a06310b4f2f5bd9ef30cb8937c5d4076e4518e52e19f5cdd186d24f",
+      "decision": "approved_documentary_only",
+      "id": "camara:2667627",
+      "issues": [],
+      "logo_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
       "policy": "documentary-template-v4-didactic",
       "version": "4bd635d1b837f4"
     },
     {
-      "checked_at": "2026-12-21T07:46:50.780167-03:00",
-      "decision": "rejected",
-      "id": "camara:2667468",
-      "issues": [
-        "source_unavailable_or_changed"
+      "card_sha256": [
+        "874383bba201c319253dc88ef714e7f53b54b0b834599a6555887a91d8eaeae1",
+        "d2d4f59a57388055bd4a554a1654cd2bfb6635a69e305f703429476753d63dd2",
+        "afb1ce499214103cad96fd738791509b29b98ea2c0a961b1d54b19f82a5dea7f",
+        "981beeeb90df4452bfc31dd756c65e55a8e65ba6937f66818c85e3a6843d4272",
+        "43cdca2c1d434d9ee7557a9d16188cdd81f48bde7d779513bce204a0f2debd4d",
+        "a663c419a90992ffb7485328af294ec792d8393e6feeec486295bbe4879ce5e3",
+        "dd681feab7740d1c64a78aba18491896d90533a42628fd811d3137fca24738a0"
       ],
+      "checked_at": "2026-12-21T07:50:52.314518-03:00",
+      "claim_matrix": {
+        "document_id": "camara:2667468",
+        "entries": [
+          {
+            "evidence": {
+              "end": 12,
+              "excerpt": "PL 6468/2026",
+              "field": "title",
+              "field_sha256": "f5352e33be0162b3f7e2f45c1600814a2d07849bfdbce53a930af0f984ffb4c2",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667468"
+            },
+            "limitation": "Identifica a proposição, não sua aprovação.",
+            "location": "card_01",
+            "text": "PL 6468/2026",
+            "type": "document_identity"
+          },
+          {
+            "evidence": {
+              "end": 327,
+              "excerpt": "Institui a Política Antirracista nas instituições de ensino superior, públicas e privadas, compreendendo universidades, institutos federais (IFs), centros federais de educação tecnológica (CEFETs) e faculdades, e estabelece diretrizes para a prevenção e o enfrentamento do racismo, a promoção da igualdade racial, o acolhimento",
+              "field": "summary",
+              "field_sha256": "954212a4bdf6df7ceba5e4951b0f900a2909e38db9bc0f47cefd5ec5ad71b9f0",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667468"
+            },
+            "limitation": "Ementa oficial, não texto integral nem prova de impacto.",
+            "location": "card_02",
+            "text": "Institui a Política Antirracista nas instituições de ensino superior, públicas e privadas, compreendendo universidades, institutos federais (IFs), centros federais de educação tecnológica (CEFETs) e faculdades, e estabelece diretrizes para a prevenção e o enfrentamento do racismo, a promoção da igualdade racial, o acolhimento",
+            "type": "attributed_excerpt"
+          },
+          {
+            "evidence": {
+              "end": 408,
+              "excerpt": "das vítimas e a apuração de práticas discriminatórias no ambiente universitário.",
+              "field": "summary",
+              "field_sha256": "954212a4bdf6df7ceba5e4951b0f900a2909e38db9bc0f47cefd5ec5ad71b9f0",
+              "start": 328,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667468"
+            },
+            "limitation": "Continuação da ementa oficial.",
+            "location": "card_03",
+            "text": "das vítimas e a apuração de práticas discriminatórias no ambiente universitário.",
+            "type": "attributed_excerpt"
+          },
+          {
+            "evidence": {
+              "end": 26,
+              "excerpt": "Apresentação de Proposição",
+              "field": "stage",
+              "field_sha256": "7ad4f3a2409e2196a7e3ccc89d81061c388c76f096e8a3e5181944076982a9b7",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667468"
+            },
+            "limitation": "Registro de tramitação na data de referência.",
+            "location": "card_04",
+            "text": "Apresentação de Proposição",
+            "type": "procedural_record"
+          },
+          {
+            "evidence": {
+              "end": 10,
+              "excerpt": "2026-12-18",
+              "field": "stage_date",
+              "field_sha256": "ea51bc603af92fa4b107c2219101b3b23c4c06f939c39cafe8bfbcb690dd185f",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667468"
+            },
+            "limitation": "Data do andamento, não da vigência.",
+            "location": "card_04",
+            "text": "2026-12-18",
+            "type": "record_date"
+          },
+          {
+            "evidence": null,
+            "limitation": "Não atribui impacto, vigência ou financiamento.",
+            "location": "card_05",
+            "text": "A existência de um projeto não comprova aprovação, entrada em vigor, financiamento ou resultados.",
+            "type": "scope_limitation"
+          },
+          {
+            "evidence": null,
+            "limitation": "Questões para acompanhamento, não afirmações comprovadas.",
+            "location": "card_06",
+            "text": "Qual é o texto final?\n\nQuais órgãos respondem pela execução?\n\nHá custo previsto e indicadores de resultado?",
+            "type": "open_questions"
+          },
+          {
+            "evidence": {
+              "end": 12,
+              "excerpt": "PL 6468/2026",
+              "field": "title",
+              "field_sha256": "f5352e33be0162b3f7e2f45c1600814a2d07849bfdbce53a930af0f984ffb4c2",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667468"
+            },
+            "limitation": "Referência documental.",
+            "location": "card_07",
+            "text": "PL 6468/2026",
+            "type": "source_reference"
+          },
+          {
+            "evidence": null,
+            "limitation": "Convite não factual.",
+            "location": "card_07",
+            "text": "Compartilhe com quem quer entender esta proposta antes de opinar.",
+            "type": "contextual_cta"
+          },
+          {
+            "evidence": null,
+            "limitation": "Convite não factual.",
+            "location": "caption",
+            "text": "Compartilhe com quem quer entender esta proposta antes de opinar.",
+            "type": "contextual_cta"
+          },
+          {
+            "evidence": {
+              "end": 12,
+              "excerpt": "PL 6468/2026",
+              "field": "title",
+              "field_sha256": "f5352e33be0162b3f7e2f45c1600814a2d07849bfdbce53a930af0f984ffb4c2",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667468"
+            },
+            "limitation": "Identifica a proposição.",
+            "location": "caption",
+            "text": "PL 6468/2026",
+            "type": "document_identity"
+          },
+          {
+            "evidence": {
+              "end": 10,
+              "excerpt": "2026-12-18",
+              "field": "stage_date",
+              "field_sha256": "ea51bc603af92fa4b107c2219101b3b23c4c06f939c39cafe8bfbcb690dd185f",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667468"
+            },
+            "limitation": "Data registrada na fonte.",
+            "location": "caption",
+            "text": "2026-12-18",
+            "type": "record_date"
+          }
+        ],
+        "limitation": "Mapeamento do modelo fixo; não valida narrativa livre, nem o conteúdo substantivo da ementa.",
+        "policy": "documentary-claims-v2-hooks",
+        "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667468",
+        "unverified_dimensions": [
+          "legal_effect",
+          "implementation",
+          "budget",
+          "causality",
+          "social_impact"
+        ],
+        "version": "147dca72a4117f"
+      },
+      "claim_matrix_sha256": "201200201324fac4bd925b13f147fc24a4d5d54417ff393bb47c4b89fb7d4002",
+      "closing_media_sha256": "dd681feab7740d1c64a78aba18491896d90533a42628fd811d3137fca24738a0",
+      "content_sha256": "d06db2c8c6f12f7b8f32b961097552e6bef104d3226c12d502b2c50247699f81",
+      "decision": "approved_documentary_only",
+      "id": "camara:2667468",
+      "issues": [],
+      "logo_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
       "policy": "documentary-template-v4-didactic",
       "version": "147dca72a4117f"
     },
     {
-      "checked_at": "2026-12-21T07:46:50.780167-03:00",
+      "checked_at": "2026-12-21T07:50:52.314518-03:00",
       "decision": "rejected",
       "id": "camara:2667362",
       "issues": [
@@ -44,32 +378,519 @@
       "version": "8315d737aea22b"
     },
     {
-      "checked_at": "2026-12-21T07:46:50.780167-03:00",
-      "decision": "rejected",
-      "id": "camara:2667447",
-      "issues": [
-        "source_unavailable_or_changed"
+      "card_sha256": [
+        "eabd6b04be7800e295caef050efdbd81a624c42040cc657fffdc444aec581d2d",
+        "9bed165826c475bfe4d412a8991308d22a69e1146acfacf4ef242b23c35ae6e9",
+        "8868856577581575b408e36bc6bc0379c49df1020c71bddec10f1fd00c839550",
+        "90494f2d0a1e9025fcbe8d386b77347986c090c434a7555e4becef573202ed9f",
+        "342022a3a154bd9a158cf4b7d0b62be0f01cc26faa763347eeb4d3be9de4017d",
+        "88a5391232aac824201c63927118aecf14cdade022f208a303b0b71adcf96230",
+        "765f0dadeb3fb7de0cefb8631a6e03c9a5c5edec7b04c2cc4a000c6399a383e9"
       ],
+      "checked_at": "2026-12-21T07:50:52.314518-03:00",
+      "claim_matrix": {
+        "document_id": "camara:2667447",
+        "entries": [
+          {
+            "evidence": {
+              "end": 12,
+              "excerpt": "PL 6465/2026",
+              "field": "title",
+              "field_sha256": "6212d43b11df390870d58a79bcfc9fd0db17d3fe42e09907869a4fec0a35695a",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667447"
+            },
+            "limitation": "Identifica a proposição, não sua aprovação.",
+            "location": "card_01",
+            "text": "PL 6465/2026",
+            "type": "document_identity"
+          },
+          {
+            "evidence": {
+              "end": 327,
+              "excerpt": "Estabelece normas gerais sobre a estabilização de risco nas intervenções policiais, disciplina sua orientação por manuais operacionais institucionais, estabelece parâmetros para a fundada suspeita e para as ordens policiais de segurança, tipifica o embaraço material à intervenção policial e a desobediência a ordem policial de",
+              "field": "summary",
+              "field_sha256": "42f25745277a5361f635e2e6c25bf04c75a4dc42f963d864600c4a614617f127",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667447"
+            },
+            "limitation": "Ementa oficial, não texto integral nem prova de impacto.",
+            "location": "card_02",
+            "text": "Estabelece normas gerais sobre a estabilização de risco nas intervenções policiais, disciplina sua orientação por manuais operacionais institucionais, estabelece parâmetros para a fundada suspeita e para as ordens policiais de segurança, tipifica o embaraço material à intervenção policial e a desobediência a ordem policial de",
+            "type": "attributed_excerpt"
+          },
+          {
+            "evidence": {
+              "end": 488,
+              "excerpt": "segurança e altera o Decreto-Lei nº 2.848, de 7 de dezembro de 1940, o Decreto-Lei nº 3.689, de 3 de outubro de 1941, e a Lei nº 13.675, de 11 de junho de 2018.",
+              "field": "summary",
+              "field_sha256": "42f25745277a5361f635e2e6c25bf04c75a4dc42f963d864600c4a614617f127",
+              "start": 328,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667447"
+            },
+            "limitation": "Continuação da ementa oficial.",
+            "location": "card_03",
+            "text": "segurança e altera o Decreto-Lei nº 2.848, de 7 de dezembro de 1940, o Decreto-Lei nº 3.689, de 3 de outubro de 1941, e a Lei nº 13.675, de 11 de junho de 2018.",
+            "type": "attributed_excerpt"
+          },
+          {
+            "evidence": {
+              "end": 26,
+              "excerpt": "Apresentação de Proposição",
+              "field": "stage",
+              "field_sha256": "7ad4f3a2409e2196a7e3ccc89d81061c388c76f096e8a3e5181944076982a9b7",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667447"
+            },
+            "limitation": "Registro de tramitação na data de referência.",
+            "location": "card_04",
+            "text": "Apresentação de Proposição",
+            "type": "procedural_record"
+          },
+          {
+            "evidence": {
+              "end": 10,
+              "excerpt": "2026-12-17",
+              "field": "stage_date",
+              "field_sha256": "b84da9b0610b1d93da9433fc87eebe79f93facac78296ae7af88b739d83672dd",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667447"
+            },
+            "limitation": "Data do andamento, não da vigência.",
+            "location": "card_04",
+            "text": "2026-12-17",
+            "type": "record_date"
+          },
+          {
+            "evidence": null,
+            "limitation": "Não atribui impacto, vigência ou financiamento.",
+            "location": "card_05",
+            "text": "A existência de um projeto não comprova aprovação, entrada em vigor, financiamento ou resultados.",
+            "type": "scope_limitation"
+          },
+          {
+            "evidence": null,
+            "limitation": "Questões para acompanhamento, não afirmações comprovadas.",
+            "location": "card_06",
+            "text": "Qual é o texto final?\n\nQuais órgãos respondem pela execução?\n\nHá custo previsto e indicadores de resultado?",
+            "type": "open_questions"
+          },
+          {
+            "evidence": {
+              "end": 12,
+              "excerpt": "PL 6465/2026",
+              "field": "title",
+              "field_sha256": "6212d43b11df390870d58a79bcfc9fd0db17d3fe42e09907869a4fec0a35695a",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667447"
+            },
+            "limitation": "Referência documental.",
+            "location": "card_07",
+            "text": "PL 6465/2026",
+            "type": "source_reference"
+          },
+          {
+            "evidence": null,
+            "limitation": "Convite não factual.",
+            "location": "card_07",
+            "text": "Compartilhe com quem quer entender esta proposta antes de opinar.",
+            "type": "contextual_cta"
+          },
+          {
+            "evidence": null,
+            "limitation": "Convite não factual.",
+            "location": "caption",
+            "text": "Compartilhe com quem quer entender esta proposta antes de opinar.",
+            "type": "contextual_cta"
+          },
+          {
+            "evidence": {
+              "end": 12,
+              "excerpt": "PL 6465/2026",
+              "field": "title",
+              "field_sha256": "6212d43b11df390870d58a79bcfc9fd0db17d3fe42e09907869a4fec0a35695a",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667447"
+            },
+            "limitation": "Identifica a proposição.",
+            "location": "caption",
+            "text": "PL 6465/2026",
+            "type": "document_identity"
+          },
+          {
+            "evidence": {
+              "end": 10,
+              "excerpt": "2026-12-17",
+              "field": "stage_date",
+              "field_sha256": "b84da9b0610b1d93da9433fc87eebe79f93facac78296ae7af88b739d83672dd",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667447"
+            },
+            "limitation": "Data registrada na fonte.",
+            "location": "caption",
+            "text": "2026-12-17",
+            "type": "record_date"
+          }
+        ],
+        "limitation": "Mapeamento do modelo fixo; não valida narrativa livre, nem o conteúdo substantivo da ementa.",
+        "policy": "documentary-claims-v2-hooks",
+        "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667447",
+        "unverified_dimensions": [
+          "legal_effect",
+          "implementation",
+          "budget",
+          "causality",
+          "social_impact"
+        ],
+        "version": "310dd2b043384c"
+      },
+      "claim_matrix_sha256": "1f1d98e1e2688eb0f6a4b9c2a0312a2450df0c9a23efcf646af26edc1b77ba91",
+      "closing_media_sha256": "765f0dadeb3fb7de0cefb8631a6e03c9a5c5edec7b04c2cc4a000c6399a383e9",
+      "content_sha256": "9622383a97e361a67d5468fb54fab43e545138a5ff55841fd70029021ef781a7",
+      "decision": "approved_documentary_only",
+      "id": "camara:2667447",
+      "issues": [],
+      "logo_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
       "policy": "documentary-template-v4-didactic",
       "version": "310dd2b043384c"
     },
     {
-      "checked_at": "2026-12-21T07:46:50.780167-03:00",
-      "decision": "rejected",
-      "id": "camara:2667618",
-      "issues": [
-        "source_unavailable_or_changed"
+      "card_sha256": [
+        "08c81f21061bb9632a25cb533198185efc2546fc01c15c978254bd26a53ebe99",
+        "12d78dc0e434ee3effe0018149909805fe5dbe2ac995ca905b715d07d18073e1",
+        "2c56d50260cd79fcda846843382641d8a4a8d4760e95c24b1241de6a57825fac",
+        "5c9ded3b6f4222afce957cea4556919937f581b6d35df11ec7371ac913ec29c0",
+        "4a516b871a9292fc472c017ddb6990580d73f91d2aa97ce9ac2880b1a57f5181",
+        "94688bc4538ebf639fee499addd20dd3d5b008798b1df2dbb9f1fa2299bbd646",
+        "1f0ab9936e7800622b6bda641ec4d754a00df8d40610022321838895169374e1"
       ],
+      "checked_at": "2026-12-21T07:50:52.314518-03:00",
+      "claim_matrix": {
+        "document_id": "camara:2667618",
+        "entries": [
+          {
+            "evidence": {
+              "end": 12,
+              "excerpt": "PL 6476/2026",
+              "field": "title",
+              "field_sha256": "87cd89af163458d6dc10d372bca1f4e4d20ed9c7dec695fb872c518c6421a4dd",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667618"
+            },
+            "limitation": "Identifica a proposição, não sua aprovação.",
+            "location": "card_01",
+            "text": "PL 6476/2026",
+            "type": "document_identity"
+          },
+          {
+            "evidence": {
+              "end": 293,
+              "excerpt": "Altera a Lei nº 13.105, de 16 de março de 2015, Código de Processo Civil, e o Decreto-Lei nº 3.689, de 3 de outubro de 1941, Código de Processo Penal, para disciplinar o marco inicial, a suspensão e a prorrogação excepcional do prazo para prolação de sentença após o encerramento da instrução.",
+              "field": "summary",
+              "field_sha256": "dd64aa609a0d5d6753bbf58cbd34a9947bb1f92dc6f7382c92583984cf217788",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667618"
+            },
+            "limitation": "Ementa oficial, não texto integral nem prova de impacto.",
+            "location": "card_02",
+            "text": "Altera a Lei nº 13.105, de 16 de março de 2015, Código de Processo Civil, e o Decreto-Lei nº 3.689, de 3 de outubro de 1941, Código de Processo Penal, para disciplinar o marco inicial, a suspensão e a prorrogação excepcional do prazo para prolação de sentença após o encerramento da instrução.",
+            "type": "attributed_excerpt"
+          },
+          {
+            "evidence": null,
+            "limitation": "Não acrescenta fatos externos.",
+            "location": "card_03",
+            "text": "A ementa resume o tema. Para conhecer condições, exceções e detalhes, consulte o texto integral.",
+            "type": "template_explanation"
+          },
+          {
+            "evidence": {
+              "end": 26,
+              "excerpt": "Apresentação de Proposição",
+              "field": "stage",
+              "field_sha256": "7ad4f3a2409e2196a7e3ccc89d81061c388c76f096e8a3e5181944076982a9b7",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667618"
+            },
+            "limitation": "Registro de tramitação na data de referência.",
+            "location": "card_04",
+            "text": "Apresentação de Proposição",
+            "type": "procedural_record"
+          },
+          {
+            "evidence": {
+              "end": 10,
+              "excerpt": "2026-12-18",
+              "field": "stage_date",
+              "field_sha256": "ea51bc603af92fa4b107c2219101b3b23c4c06f939c39cafe8bfbcb690dd185f",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667618"
+            },
+            "limitation": "Data do andamento, não da vigência.",
+            "location": "card_04",
+            "text": "2026-12-18",
+            "type": "record_date"
+          },
+          {
+            "evidence": null,
+            "limitation": "Não atribui impacto, vigência ou financiamento.",
+            "location": "card_05",
+            "text": "A existência de um projeto não comprova aprovação, entrada em vigor, financiamento ou resultados.",
+            "type": "scope_limitation"
+          },
+          {
+            "evidence": null,
+            "limitation": "Questões para acompanhamento, não afirmações comprovadas.",
+            "location": "card_06",
+            "text": "Qual é o texto final?\n\nQuais órgãos respondem pela execução?\n\nHá custo previsto e indicadores de resultado?",
+            "type": "open_questions"
+          },
+          {
+            "evidence": {
+              "end": 12,
+              "excerpt": "PL 6476/2026",
+              "field": "title",
+              "field_sha256": "87cd89af163458d6dc10d372bca1f4e4d20ed9c7dec695fb872c518c6421a4dd",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667618"
+            },
+            "limitation": "Referência documental.",
+            "location": "card_07",
+            "text": "PL 6476/2026",
+            "type": "source_reference"
+          },
+          {
+            "evidence": null,
+            "limitation": "Convite não factual.",
+            "location": "card_07",
+            "text": "Compartilhe com quem quer entender esta proposta antes de opinar.",
+            "type": "contextual_cta"
+          },
+          {
+            "evidence": null,
+            "limitation": "Convite não factual.",
+            "location": "caption",
+            "text": "Compartilhe com quem quer entender esta proposta antes de opinar.",
+            "type": "contextual_cta"
+          },
+          {
+            "evidence": {
+              "end": 12,
+              "excerpt": "PL 6476/2026",
+              "field": "title",
+              "field_sha256": "87cd89af163458d6dc10d372bca1f4e4d20ed9c7dec695fb872c518c6421a4dd",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667618"
+            },
+            "limitation": "Identifica a proposição.",
+            "location": "caption",
+            "text": "PL 6476/2026",
+            "type": "document_identity"
+          },
+          {
+            "evidence": {
+              "end": 10,
+              "excerpt": "2026-12-18",
+              "field": "stage_date",
+              "field_sha256": "ea51bc603af92fa4b107c2219101b3b23c4c06f939c39cafe8bfbcb690dd185f",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667618"
+            },
+            "limitation": "Data registrada na fonte.",
+            "location": "caption",
+            "text": "2026-12-18",
+            "type": "record_date"
+          }
+        ],
+        "limitation": "Mapeamento do modelo fixo; não valida narrativa livre, nem o conteúdo substantivo da ementa.",
+        "policy": "documentary-claims-v2-hooks",
+        "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667618",
+        "unverified_dimensions": [
+          "legal_effect",
+          "implementation",
+          "budget",
+          "causality",
+          "social_impact"
+        ],
+        "version": "9f36bcf0bd09fa"
+      },
+      "claim_matrix_sha256": "6cdfe739db4d1b7477ac5bbaa645139b21f793b447a6962ec3ff6d9a299582d1",
+      "closing_media_sha256": "1f0ab9936e7800622b6bda641ec4d754a00df8d40610022321838895169374e1",
+      "content_sha256": "aec673a896bfc262dfdbc056c02f47c234b03c74be026d87acb607fb11793e8a",
+      "decision": "approved_documentary_only",
+      "id": "camara:2667618",
+      "issues": [],
+      "logo_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
       "policy": "documentary-template-v4-didactic",
       "version": "9f36bcf0bd09fa"
     },
     {
-      "checked_at": "2026-12-21T07:46:50.780167-03:00",
-      "decision": "rejected",
-      "id": "camara:2667563",
-      "issues": [
-        "source_unavailable_or_changed"
+      "card_sha256": [
+        "4fd44419e509be337230b270725f2c9e3617301ef4ed676e1148fa5e9b5417c5",
+        "e659591549348b46e6cef0a5584e589a3626db71933cb47dff267a7806b5950b",
+        "8b6272afbed5898981902728196fcc0c356bee9a413319bc408ea354d10c697b",
+        "543ca4785ab61f29686be9227085d95fc8fe89833449e8d591e9c5fa4621a6a0",
+        "3c01995ad627afac955078afd96038805ad0b074fa0bbed878f034b053be7436",
+        "63351e5ab69083aff02ef7b5533db5971bbc264e003dd47567c4f39f365911b9",
+        "b05149d96934da0eb2bd4ac30548c6d4679fe012afc0398fe83fe74b4f975451"
       ],
+      "checked_at": "2026-12-21T07:50:52.314518-03:00",
+      "claim_matrix": {
+        "document_id": "camara:2667563",
+        "entries": [
+          {
+            "evidence": {
+              "end": 12,
+              "excerpt": "PL 3761/2026",
+              "field": "title",
+              "field_sha256": "fad3fb649a377d40d01f14422cd0b3edb432849c50c9d5865c59916ee782e733",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667563"
+            },
+            "limitation": "Identifica a proposição, não sua aprovação.",
+            "location": "card_01",
+            "text": "PL 3761/2026",
+            "type": "document_identity"
+          },
+          {
+            "evidence": {
+              "end": 288,
+              "excerpt": "Altera a Lei nº 10.558, de 13 de novembro de 2002, para dispor sobre a Rede Nacional de Cursinhos Populares (Rede CPOP), no âmbito do Programa Diversidade na Universidade, e a Lei nº 12.933, de 26 de dezembro de 2013, para estender aos estudantes da Rede CPOP o benefício da meia-entrada.",
+              "field": "summary",
+              "field_sha256": "372b435c68e15b7fbbb6e9569442b9b72b2355fe0692056d0197aec27a5940a7",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667563"
+            },
+            "limitation": "Ementa oficial, não texto integral nem prova de impacto.",
+            "location": "card_02",
+            "text": "Altera a Lei nº 10.558, de 13 de novembro de 2002, para dispor sobre a Rede Nacional de Cursinhos Populares (Rede CPOP), no âmbito do Programa Diversidade na Universidade, e a Lei nº 12.933, de 26 de dezembro de 2013, para estender aos estudantes da Rede CPOP o benefício da meia-entrada.",
+            "type": "attributed_excerpt"
+          },
+          {
+            "evidence": null,
+            "limitation": "Não acrescenta fatos externos.",
+            "location": "card_03",
+            "text": "A ementa resume o tema. Para conhecer condições, exceções e detalhes, consulte o texto integral.",
+            "type": "template_explanation"
+          },
+          {
+            "evidence": {
+              "end": 26,
+              "excerpt": "Apresentação de Proposição",
+              "field": "stage",
+              "field_sha256": "7ad4f3a2409e2196a7e3ccc89d81061c388c76f096e8a3e5181944076982a9b7",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667563"
+            },
+            "limitation": "Registro de tramitação na data de referência.",
+            "location": "card_04",
+            "text": "Apresentação de Proposição",
+            "type": "procedural_record"
+          },
+          {
+            "evidence": {
+              "end": 10,
+              "excerpt": "2026-12-18",
+              "field": "stage_date",
+              "field_sha256": "ea51bc603af92fa4b107c2219101b3b23c4c06f939c39cafe8bfbcb690dd185f",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667563"
+            },
+            "limitation": "Data do andamento, não da vigência.",
+            "location": "card_04",
+            "text": "2026-12-18",
+            "type": "record_date"
+          },
+          {
+            "evidence": null,
+            "limitation": "Não atribui impacto, vigência ou financiamento.",
+            "location": "card_05",
+            "text": "A existência de um projeto não comprova aprovação, entrada em vigor, financiamento ou resultados.",
+            "type": "scope_limitation"
+          },
+          {
+            "evidence": null,
+            "limitation": "Questões para acompanhamento, não afirmações comprovadas.",
+            "location": "card_06",
+            "text": "Qual é o texto final?\n\nQuais órgãos respondem pela execução?\n\nHá custo previsto e indicadores de resultado?",
+            "type": "open_questions"
+          },
+          {
+            "evidence": {
+              "end": 12,
+              "excerpt": "PL 3761/2026",
+              "field": "title",
+              "field_sha256": "fad3fb649a377d40d01f14422cd0b3edb432849c50c9d5865c59916ee782e733",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667563"
+            },
+            "limitation": "Referência documental.",
+            "location": "card_07",
+            "text": "PL 3761/2026",
+            "type": "source_reference"
+          },
+          {
+            "evidence": null,
+            "limitation": "Convite não factual.",
+            "location": "card_07",
+            "text": "Compartilhe com quem quer entender esta proposta antes de opinar.",
+            "type": "contextual_cta"
+          },
+          {
+            "evidence": null,
+            "limitation": "Convite não factual.",
+            "location": "caption",
+            "text": "Compartilhe com quem quer entender esta proposta antes de opinar.",
+            "type": "contextual_cta"
+          },
+          {
+            "evidence": {
+              "end": 12,
+              "excerpt": "PL 3761/2026",
+              "field": "title",
+              "field_sha256": "fad3fb649a377d40d01f14422cd0b3edb432849c50c9d5865c59916ee782e733",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667563"
+            },
+            "limitation": "Identifica a proposição.",
+            "location": "caption",
+            "text": "PL 3761/2026",
+            "type": "document_identity"
+          },
+          {
+            "evidence": {
+              "end": 10,
+              "excerpt": "2026-12-18",
+              "field": "stage_date",
+              "field_sha256": "ea51bc603af92fa4b107c2219101b3b23c4c06f939c39cafe8bfbcb690dd185f",
+              "start": 0,
+              "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667563"
+            },
+            "limitation": "Data registrada na fonte.",
+            "location": "caption",
+            "text": "2026-12-18",
+            "type": "record_date"
+          }
+        ],
+        "limitation": "Mapeamento do modelo fixo; não valida narrativa livre, nem o conteúdo substantivo da ementa.",
+        "policy": "documentary-claims-v2-hooks",
+        "source_url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2667563",
+        "unverified_dimensions": [
+          "legal_effect",
+          "implementation",
+          "budget",
+          "causality",
+          "social_impact"
+        ],
+        "version": "888739d75d8541"
+      },
+      "claim_matrix_sha256": "46742616dbb8d53f9abe55806996f73d0249d1706d360af096c883891d116d7c",
+      "closing_media_sha256": "b05149d96934da0eb2bd4ac30548c6d4679fe012afc0398fe83fe74b4f975451",
+      "content_sha256": "604b80d149835a380e3f05607a74249c803725c56439996868e5d2eaae4b8a73",
+      "decision": "approved_documentary_only",
+      "id": "camara:2667563",
+      "issues": [],
+      "logo_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
       "policy": "documentary-template-v4-didactic",
       "version": "888739d75d8541"
     },
@@ -83,7 +904,7 @@
         "f15d711dd28affde320637318874fad6ce84ce6db8a543ccc1781897008e8ec4",
         "5829bb43197ea4739557c4acc4a826433cf756fa5719a1f5ae3daf76fbea0725"
       ],
-      "checked_at": "2026-12-21T07:46:50.780167-03:00",
+      "checked_at": "2026-12-21T07:50:52.314518-03:00",
       "claim_matrix": {
         "document_id": "civic:energia",
         "entries": [
