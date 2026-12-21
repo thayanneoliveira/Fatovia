@@ -6,7 +6,7 @@ on:
     branches: [main]
   push:
     branches: [main]
-    paths: ['production/politizei/delivery/*.json']
+    paths: ['production/politizei/delivery/*.json', 'docs/media/reels/politizei-*.mp4']
   workflow_dispatch:
     inputs:
       proof:
@@ -88,6 +88,19 @@ jobs:
           assert old['media']==[sha(mp4.read_bytes())]==[patch['video_sha256']]
           assert digest(old['piece'])==patch['original']
           assert row==dict(old['piece'],caption=patch['caption'],additional=patch['additional'])
+          # A one-piece replacement can be staged by the account owner, but
+          # must have its exact bytes pinned and must get its own fresh audit.
+          pin=Path('data/muse_reel_requirements',day+'.json')
+          required=json.loads(pin.read_bytes()).get(row['slug']) if pin.exists() else None
+          if required:
+              from shutil import copyfile
+              from fatovia.muse_release import paths
+              folder=Path('docs/media/reels')
+              ready=[p for p in folder.glob(f"politizei-{day}-{row['slug']}-*.mp4")
+                     if sha(p.read_bytes())==required]
+              staged,=ready
+              assert staged==paths(row,manifest(row,[staged])['version'])[0]
+              copyfile(staged,mp4)
           write(row,[mp4])
           PY
       - uses: actions/upload-artifact@v4
