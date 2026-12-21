@@ -18,9 +18,12 @@ def wrap(text,z,width):
 def render(row,plan,aligned,groups,fp,duration,out):
     assert row['opening'] and row['script'].endswith('?') and row['direction']
     shots=plan['scenes']
-    starts=[next(a['start'] for a in aligned if a['reference_end']>idx) for idx,*_ in shots]
+    starts=[next(a['start'] for a in aligned if a['reference_start']<=idx<=a['reference_end']) for idx,*_ in shots]
     starts[0]=0
+    # Keep the opening shot until the hook has faded out.
+    if len(starts)>1:starts[1]=max(3.25,starts[1])
     assert starts==sorted(set(starts)) and shots[0][0]==0
+    assert all(0<=t<duration for t in starts)
     ts=[ws[0]['start'] for _,ws in groups]
     hook=wrap(row['opening'],66,838)
     assert len(hook)<=3 and ' '.join(hook)==' '.join(row['opening'].split())
@@ -47,12 +50,14 @@ def render(row,plan,aligned,groups,fp,duration,out):
         if t<3.25:panel(im,hook,66,263,min(1,(3.25-t)*4),False)
         else:
             if banner:panel(im,[banner],40,290)
-            g=max(0,bisect_right(ts,t)-1)
-            text=' '.join(groups[g][0])
-            if j==len(shots)-1:text=' '.join(row['script'].split()[shots[j][0]:]).capitalize()
-            lines=wrap(text,53,836)
+            g=bisect_right(ts,t)-1
+            if g<0:return im
+            # Reveal only spoken words, including the closing question.
+            spoken=[w['text'] for w in groups[g][1] if w['start']<=t]
+            lines=wrap(' '.join(spoken),53,836)
             assert len(lines)<=3
-            panel(im,lines,53,1375-(len(lines)-1)*65)
+            y=258 if kind in ('buyer','goods') and not banner else 1375-(len(lines)-1)*65
+            panel(im,lines,53,y)
         return im
     dur=min(duration+.72,120)
     assert duration<=dur
@@ -63,7 +68,9 @@ def render(row,plan,aligned,groups,fp,duration,out):
         sheet.paste(frame(t+.45).resize((180,320)),(j%5*180,j//5*320))
     sheet.save(out/'storyboard.jpg',quality=94)
     (out/'direction.json').write_text(json.dumps(dict(hook=row['opening'],cuts=starts,word_count=len(aligned),duration=dur),ensure_ascii=False))
-    if '--test' in sys.argv:return
+    if '--test' in sys.argv:
+        for w in aligned:frame(w['start'])
+        return
     target=out/'reel.mp4'
     cmd=['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1080x1920','-r','24','-i','-','-i',str(fp),'-c:v','libx264','-threads','3','-preset','veryfast','-crf','17','-pix_fmt','yuv420p','-af','loudnorm=I=-16:TP=-1.5:LRA=11,apad','-t',str(dur),'-ar','48000','-c:a','aac','-b:a','160k','-movflags','+faststart',str(target)]
     with subprocess.Popen(cmd,stdin=subprocess.PIPE) as proc:

@@ -120,8 +120,12 @@ def shopper(t):
  for s in [-1,1]:
   ball(s*.95,-.54,.20,.31,.82,.35,mint,bod,s*.23)
   ball(s*.78,-.7,.702,.26,.62,.26,skin,bod,-s*.58)
+ receipt(t,bod)
+
+def receipt(t,bod,hands=True):
  slip=bod@transform(.04*sin(t*2),-.71+.05*sin(t*2.3),1.12,.03*sin(t*1.8),-.09,-.10)
  cube(0,0,0,.465,.71,.018,cream,slip,0,'NOTA')
+ if not hands:return
  for s in [-1,1]:
   ball(.5*s,-.23,.00,.168,.206,.138,skin,slip)
   ball(.422*s,-.166,.10,.077,.168,.078,skin,slip,-s*.29)
@@ -175,9 +179,10 @@ def scene(t,kind,dt):
  pan=.08*sin(t*1.24)
  x,y,dist=pan,.24,7.1-.105*min(dt,5)
  if kind=='opening':y=.93
- if kind=='slip':x,y,dist=.05*sin(t*2),-.91,4.38-.09*min(dt,4)
+ if kind=='slip':x,y,dist=.04*sin(t*2),-1.18,4.90-.06*min(dt,4)
+ if kind in ('jan','mar','flip'):y,dist=.05,7.85
  if kind=='face':x,y,dist=pan,.86,5.05+.14*cos(dt)
- if kind=='goods':x,y,dist=pan,-.51,7.36-.14*min(dt,5)
+ if kind in ('goods','buyer'):x,y,dist=pan,.86,7.55-.09*min(dt,5)
  f=2.05
  a=np.array([[f*16/9,0,0,0],[0,f,0,0],[0,0,-1.002,-.2002],[0,0,-1,0]],dtype='f4')
  program['vp'].write((a@transform(-x,-y,-dist)).T.tobytes())
@@ -185,6 +190,7 @@ def scene(t,kind,dt):
  if kind in ['jan','flip','mar']:
   calendar(t,'JANEIRO' if kind=='jan' else 'MARÇO',min(1,dt/.87) if kind=='flip' else 1)
  elif kind=='till':register(t)
+ elif kind=='slip':receipt(t,transform(-.04,-.25,0),hands=False)
  else:
   shopper(t)
   grocery()
