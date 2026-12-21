@@ -29,6 +29,7 @@ jobs:
       actions: read
     outputs:
       deploy: ${{ steps.commit.outputs.deploy }}
+      reel: ${{ steps.commit.outputs.reel }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -57,6 +58,11 @@ jobs:
           test -d data/muse_ready || exit 0
           git add data/muse_ready docs/media
           git diff --cached --quiet && exit 0
+          day=$(TZ=America/Sao_Paulo date +%F)
+          reel=$(jq -r '.pieces[] | select(.format=="reel") | .slug' "production/politizei/issues/$day.json")
+          if ! git diff --cached --quiet -- docs/media/reels || { [[ "$reel" =~ ^[a-zA-Z0-9_-]+$ ]] && ! git diff --cached --quiet -- "data/muse_ready/$day/$reel.json"; }; then
+            echo "reel=true" >> "$GITHUB_OUTPUT"
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "FatoVia: disponibilizar mídia conferida [skip ci]"
@@ -112,3 +118,10 @@ jobs:
               else:print(p['id'],p['version'],'public bytes verified')
           if failures:raise SystemExit(str(failures))
           PY
+
+  trial:
+    needs: [promote, verify]
+    if: needs.promote.outputs.reel == 'true'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/muse-trial.yml

@@ -1,10 +1,7 @@
 name: FatoVia | Ensaio de entrega sem acesso à Meta
 on:
   workflow_dispatch:
-  workflow_run:
-    workflows: ['FatoVia | Entrega revisada do Politizei']
-    types: [completed]
-    branches: [main]
+  workflow_call:
   push:
     branches: [main]
     paths: ['.github/workflows/muse-trial.yml', 'fatovia/muse_trial.py']
@@ -12,7 +9,6 @@ permissions:
   contents: read
 jobs:
   trial:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 7
     steps:

@@ -77,7 +77,8 @@ def candidate(slug,now):
         item.update(video_path=str(files[0]),video_sha256=m['media'][0],voice='Algenib',
                     visual_revision='V6',script_sha256=sha(row['script'].encode()))
     else:
-        item.update(cards=list(map(str,files)),editorial_score=1 if slug=='Atendimento' else 0)
+        order=[p['slug'] for p in issue(day)['pieces'] if p['format']=='carousel']
+        item.update(cards=list(map(str,files)),editorial_score=len(order)-order.index(slug))
     return item
 
 ERRORS=(KeyError,TypeError,ValueError,OSError,AttributeError)

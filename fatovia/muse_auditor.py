@@ -92,7 +92,7 @@ if __name__=='__main__':
     key=os.environ['FATOVIA_GEMINI_API_KEY'].strip()
     require(permitted(json.loads(Path('data/gemini_free_tier.json').read_text()),key,os.getenv('FREE_OVERRIDE','')),'cost')
     day=now_local().date().isoformat()
-    for row in sorted(issue(day)['pieces'],key=lambda x:x['slug']!='Atendimento'):
+    for row in issue(day)['pieces']:
         folder=Path('proof',row['slug'])
         if not (folder/'manifest.json').is_file():continue
         try:audit(row,folder,sys.argv[1],key,day)
