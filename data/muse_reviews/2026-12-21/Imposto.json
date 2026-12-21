@@ -10,8 +10,6 @@
     "audio": true,
     "sync": true
   },
-  "evidence": "A alegação de que permanece valendo o calendário de início em 1º de janeiro de 2027 até aprovação do STF é respaldada pela nota conjunta do Ministério da Fazenda, AGU e Comitê Gestor do IBS (Etapa: Nota conjunta; Legenda: 'Mas, até segunda ordem, a data que vale continua sendo 1º de janeiro de 2027'). A informação sobre a rejeição dos pedidos liminares pelo STF por 7 votos a 3 em 18/12/2026 está presente nas fontes (Etapa: STF; Legenda: 'Em 18/12/2026, o STF, por 7 votos a 3, manteve o início em 1º de janeiro'). A proposta de acordo para prorrogar o período de testes até março de 2027 anunciada em 19/12 consta na nota oficial (Etapa: Anúncio do acordo; Legenda: 'Em 19/12, Ministério da Fazenda, AGU e Comitê Gestor do IBS anunciaram que proporão ao STF um acordo para prorrogar a fase de testes'). A manutenção de PIS, Cofins, IPI e IOF-Seguros até 28/02/2027 em caso de homologação é confirmada textualmente nas fontes (Etapa: Condicionantes do acordo; Legenda: 'PIS, Cofins, IPI e IOF-Seguros seguem em vigor até 28/02/2027').",
-  "media_notes": "O Reel possui exatamente 120 segundos de duração. O primeiro quadro exibe o gancho completo e legível na cor creme e verde com a marca FatoVia visível sem vinheta e sem som por mais de três segundos. A direção visual é consistente com a identidade do FatoVia, mantendo o rosto do personagem sem riscos e fontes legíveis. A narração está clara, com boa inteligibilidade, pausas corretas e sincronismo adequado com as legendas em tela. A pergunta final é feita diretamente sem vinheta posterior.",
   "citations": [
     {
       "claim": "permanece valendo o calendário de início da Reforma em 1º de janeiro de 2027",
@@ -34,27 +32,28 @@
       "quote": "a prorrogação servirá para as empresas se adaptarem às novas normas e concluírem os ajustes nos seus sistemas operacionais."
     }
   ],
-  "reviewer": "independent_media_auditor",
-  "model": "gemini-3.5-flash-lite",
-  "manifest_sha256": "1caad30958bcb3b4220629c72e6b8f4e67fb6fe0b6fda3299d2d74965d5ba1f0",
-  "run_id": 50783996346,
-  "checked_at": "2026-12-21T07:50:27.879743-03:00",
-  "audit_run": 50784067276,
   "documents": [
     {
       "url": "https://www.gov.br/fazenda/pt-br/canais_atendimento/imprensa/notas-conjuntas/fazenda-agu-e-o-comite-gestor-do-ibs-acolhem-pedidos-de-setores-economicos-para-propor-ao-STF-prorrogacao-inicio-da-reforma-tributaria",
       "retrieved_from": "https://www.gov.br/fazenda/pt-br/canais_atendimento/imprensa/notas-conjuntas/fazenda-agu-e-o-comite-gestor-do-ibs-acolhem-pedidos-de-setores-economicos-para-propor-ao-STF-prorrogacao-inicio-da-reforma-tributaria",
-      "version": "db36fe32656124d670b1e25e813a5faf7c706408f782749e4ebf85fdc838a374"
+      "version": "f30eb207bf76fab0595a2f725c3d5346d281ca14ef800210e051ae4b3bb4d971"
     },
     {
       "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/governo-aceita-aumentar-periodo-de-testes-da-reforma-tributaria",
       "retrieved_from": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/governo-aceita-aumentar-periodo-de-testes-da-reforma-tributaria",
-      "version": "f84fca7825bc6b44927582d9a02c986aa0052529c36667af36340e402cd479d9"
+      "version": "2a328f8a9537de0b01a9ac9aa8ee6713f8024c5e2319202726a0ec8651489fc3"
     },
     {
       "url": "https://www.gov.br/anvisa/pt-br/assuntos/medicamentos/cmed/informes/disponiveis-materiais-da-3deg-audiencia-publica-sobre-a-reforma-tributaria",
       "retrieved_from": "https://www.gov.br/anvisa/pt-br/assuntos/medicamentos/cmed/informes/disponiveis-materiais-da-3deg-audiencia-publica-sobre-a-reforma-tributaria",
-      "version": "48f69112610dcd6561704bd0b7eac4b004e909e8e3f9b0b22244adb51565d8bf"
+      "version": "3af281b180d3780b54c314bb850db0d96994fcf58e21406398f2b2fef0d537d8"
     }
-  ]
+  ],
+  "run_id": 50818372888,
+  "prior_documentary_audit": 50784067276,
+  "manifest_sha256": "285ddfe928b68a346255ec8802d9dbb7fc7b6e9dc5a1fc78ae3be01b280bd049",
+  "reviewer": "fatovia_supervisor",
+  "checked_at": "2026-12-21T11:11:19.444804-03:00",
+  "evidence": "Parecer de supervisão isolado após a rodada automática 50818469121 não produzir veredito por erro HTTP em uma fonte. A prova exata 50818372888 mantém o mesmo texto, alegações e legenda social da versão que passou na auditoria documental 50784067276; as quatro citações desse parecer foram conferidas nos três documentos consultados novamente e a nova versão do vídeo foi examinada separadamente. O comunicado da Fazenda mantém a mudança para março condicionada ao acolhimento do STF, e a notícia oficial do STF mantém janeiro no julgamento já divulgado. A troca não afirma nova tramitação nem altera narração.",
+  "media_notes": "Versão 6b9f4feb464a9d do MP4 real: 1080 x 1920, 57,875 s, 1.389 quadros decodificados sem erro. Mesmo áudio Algenib, verificado por igualdade do fluxo AAC, e mesmos tempos de corte. O gancho inteiro permanece legível sem áudio no início e aos 3 s; marca em tela. Depois do gancho, a fala é revelada progressivamente dentro da zona de legenda: às 4,45 s 'Agora' e às 5,20 s 'Agora dizem que'; aos 54,26 s 'ela já', aos 55,52 s 'ela já traz os impostos novos' e aos 56,78 s 'ainda os antigos?'. A pergunta final não é antecipada e não há vinheta posterior. Este não é um novo parecer do Gemini."
 }
