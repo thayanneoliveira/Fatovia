@@ -58,12 +58,13 @@ def from_push(event, now, env):
     if after != env.get("GITHUB_SHA") or git("rev-list", "--parents", "-n", "1", after) != f"{after} {before}":
         return None
     path = f"data/reel_publish_permits/{now.astimezone(TZ).date().isoformat()}.json"
-    retry = path.removesuffix(".json") + "-retry.json"
+    retry_paths = [path.removesuffix(".json") + suffix for suffix in ("-retry.json", "-retry-2.json")]
     changed = git("diff", "--name-status", "--no-renames", before, after)
     if changed == f"A\t{path}":
         if git("log", "-1", "--format=%H", before, "--", path):
             return None
-    elif changed == f"A\t{retry}":
+    elif changed in {f"A\t{candidate}" for candidate in retry_paths}:
+        retry = changed.split("\t", 1)[1]
         # An exact retry can only point to the existing permit, never renew it.
         if git("log", "-1", "--format=%H", before, "--", retry):
             return None
@@ -79,6 +80,8 @@ def from_push(event, now, env):
         if not git("ls-tree", after, "--", retry).startswith("100644 blob "):
             return None
         if git("show", f"{after}:{retry}") != original:
+            return None
+        if retry == retry_paths[1] and git("show", f"{before}:{retry_paths[0]}") != original:
             return None
     else:
         return None

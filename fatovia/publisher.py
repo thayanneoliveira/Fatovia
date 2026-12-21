@@ -266,8 +266,11 @@ def prepare(state, now, cfg, *, editorial=None):
             isolated=[]
         if isolated:save(STATE_PATH,state)
         candidates=[p for p in state.get("pending",[])+state.get("reel_pending",[]) if not mf.blocked_item(state,p,now) and mf.allowed(state,p,now) and (mf.reel_qualified(p) if mf.kind(p)=="reel" else qualified(p,now) and approved(p,now))]
-        if editorial and not one_off:
-            candidates.extend(p for p in muse.ready(now) if mf.allowed(state,p,now)
+        if editorial:
+            candidates.extend(p for p in muse.ready(now)
+                              if (not one_off or one_off_match(p,now))
+                              and not mf.blocked_item(state,p,now)
+                              and mf.allowed(state,p,now)
                               and (mf.reel_qualified(p) if mf.kind(p)=='reel' else qualified(p,now)))
         if editorial:candidates=[p for p in candidates if editorial(p,now)]
         target=os.getenv("FATOVIA_EXACT_REEL_TARGET","")

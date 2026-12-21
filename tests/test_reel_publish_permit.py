@@ -102,3 +102,17 @@ class PermitTests(unittest.TestCase):
                 self.assertFalse(same_publication_inputs(AFTER))
             proc.return_value.returncode=1
             self.assertFalse(same_publication_inputs(AFTER))
+
+    def test_muse_ready_can_supply_only_the_exact_owner_permitted_item(self):
+        state={"pending":[],"reel_pending":[]}
+        cfg={"enabled":True,"token":"fixture","ig_id":"1"}
+        target={**ITEM,"muse_slug":"Example"}
+        with (patch.dict("os.environ",{ENV:RAW}),
+              patch.object(publisher,"save") as save,
+              patch.object(publisher.muse,"ready",return_value=[{**target,"version":"f"*14},target]),
+              patch.object(mf,"allowed",return_value=True),
+              patch.object(mf,"reel_qualified",return_value=True)):
+            result=publisher.prepare(state,NOW,cfg,editorial=lambda _p,_n:True)
+            self.assertEqual(result["version"],ITEM["version"])
+            self.assertEqual(state["muse_pending"],[target])
+            save.assert_called_once()
