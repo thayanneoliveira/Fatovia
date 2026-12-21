@@ -23,6 +23,12 @@ def manifest(row,files):
         len(files)!={'carousel':7,'reel':1}[row['format']] or not row['claims']):raise ValueError('incomplete proof')
     hashes=[sha(p.read_bytes()) for p in files]
     if len(set(hashes))!=len(files):raise ValueError('duplicate')
+    if row['format']=='reel':
+        pinned=Path('data/muse_reel_requirements',row['day']+'.json')
+        if pinned.exists():
+            required=json.loads(pinned.read_bytes()).get(row['slug'])
+            if required is not None and hashes!=[required]:
+                raise ValueError('Reel media version not authorized')
     version=digest([row,hashes])
     ident=('reel:' if row['format']=='reel' else '')+'politizei-'+row['day']+'-'+row['slug'].lower()
     caption=row['caption'].strip()+'\n\nID editorial: '+ident+'/'+version[:14]

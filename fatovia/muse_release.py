@@ -92,7 +92,7 @@ def current_head():
     try:
         subprocess.run(['git','fetch','--quiet','origin','main'],check=True,timeout=25)
         return subprocess.run(['git','diff','--quiet','HEAD','FETCH_HEAD','--','intake/politizei',
-            'production/politizei','data/muse_reviews','data/muse_ready','data/multiformat_experiment.json',
+            'production/politizei','data/muse_reviews','data/muse_ready','data/muse_reel_requirements','data/multiformat_experiment.json',
             'fatovia','data/state.json','docs/media/politizei','docs/media/reels','assets']).returncode==0
     except (OSError,subprocess.SubprocessError):return False
 

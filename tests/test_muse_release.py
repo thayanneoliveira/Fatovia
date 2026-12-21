@@ -40,3 +40,24 @@ class TestMuseDelivery(unittest.TestCase):
             decision['criteria']['sync']=True
             decision['checked_at']='2026-12-19T09:00:00-03:00'
             with self.assertRaises(ValueError):check()
+
+    def test_only_exact_pinned_reel_can_rebuild_manifest(self):
+        import json
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from fatovia.muse_package import manifest,sha
+        row=dict(slug='Topic',format='reel',day='2026-12-21',
+                 publish_allowed=False,problems=[],claims=['example'],
+                 caption='Example editorial caption, long enough to pass the input check.')
+        with TemporaryDirectory() as folder:
+            f=Path(folder,'reel.mp4')
+            f.write_bytes(b'old video')
+            old_manifest=manifest(row,[f])
+            with patch.object(Path,'exists',return_value=True),patch.object(
+                    Path,'read_bytes',lambda p:json.dumps({'Topic':sha(b'new video')}).encode()
+                    if p.suffix=='.json' else p.open('rb').read()):
+                with self.assertRaisesRegex(ValueError,'version not authorized'):
+                    manifest(row,[f])
+                f.write_bytes(b'new video')
+                new_manifest=manifest(row,[f])
+                self.assertNotEqual(old_manifest['version'],new_manifest['version'])
