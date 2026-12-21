@@ -3,6 +3,7 @@ Bounded estimates for short disagreements are explicitly audited. The
 independent audio review must still confirm what was actually spoken.
 """
 import difflib,math,re
+from bisect import bisect_right
 from .reel_alignment import assess,AlignmentError
 from .reel_numbers import tokens
 REVISION="editorial-caption-v1"
@@ -79,7 +80,7 @@ def timed_captions(script,shots,words,duration):
                     "requires_audio_review":True,"estimates":estimates}
 
 def phrase_groups(words):
-    """Display a whole short phrase at its first spoken word, never ASR spelling."""
+    """Group timing tokens into short readable phrases, never using ASR spelling."""
     groups=[]; run=[]
     for word in words:
         if run and (len(run)>=7 or len(" ".join(w["text"] for w in run+[word]))>34
@@ -90,3 +91,25 @@ def phrase_groups(words):
             groups.append(run); run=[]
     if run:groups.append(run)
     return [([w["text"] for w in group],group) for group in groups]
+
+class ProgressiveCaptions:
+    """Return the phrase layout and count of display words already spoken.
+
+    One audio span may represent multiple editorial words or one number.
+    Start times come from aligned speech, never from a fixed character rate.
+    """
+    def __init__(self, groups):
+        self.groups = [(" ".join(text), tuple(w["start"] for w in spans),
+                        tuple(len(" ".join(text[:i + 1]).split()) for i in range(len(text))),
+                        spans[-1]["end"]) for text, spans in groups]
+        self.starts = [starts[0] for _, starts, _, _ in self.groups]
+
+    def at(self, t):
+        i = bisect_right(self.starts, t) - 1
+        if i < 0:
+            return None
+        text, starts, counts, end = self.groups[i]
+        # Give the last line reading time, but don't hang onto a stale line through a pause.
+        if i < len(self.groups) - 1 and t > end + .42:
+            return None
+        return text, counts[bisect_right(starts, t) - 1]

@@ -3,6 +3,7 @@ from market import scene,font,W,H
 from PIL import Image,ImageDraw
 from bisect import bisect_right
 from pathlib import Path
+from fatovia.reel_captions import ProgressiveCaptions
 import json,math,subprocess,sys
 
 def wrap(text,z,width):
@@ -15,16 +16,16 @@ def wrap(text,z,width):
         if font(z).getlength(b+' '+lines[-1])<=width:lines[-2],lines[-1]=a,b+' '+lines[-1]
     return lines
 
-def render(row,plan,aligned,groups,fp,duration,out):
+def render(row,plan,aligned,groups,fp,duration,out,*,copy_audio=False):
     assert row['opening'] and row['script'].endswith('?') and row['direction']
     shots=plan['scenes']
     starts=[next(a['start'] for a in aligned if a['reference_end']>idx) for idx,*_ in shots]
     starts[0]=0
     assert starts==sorted(set(starts)) and shots[0][0]==0
-    ts=[ws[0]['start'] for _,ws in groups]
+    captions=ProgressiveCaptions(groups)
     hook=wrap(row['opening'],66,838)
     assert len(hook)<=3 and ' '.join(hook)==' '.join(row['opening'].split())
-    def panel(im,lines,z,y,fade=1,center=True):
+    def panel(im,lines,z,y,fade=1,center=True,visible_words=None):
         layer=Image.new('RGBA',im.size)
         d=ImageDraw.Draw(layer)
         width=max(font(z).getlength(l) for l in lines)
@@ -35,7 +36,18 @@ def render(row,plan,aligned,groups,fp,duration,out):
         d.rounded_rectangle((left,y,left+width+54,y+42+len(lines)*(z+12)),radius=31,fill=(5,35,32,int(234*fade)))
         for j,line in enumerate(lines):
             color=(213,245,152) if z==66 and j==len(lines)-1 else (255,251,235)
-            d.text((x,y+20+j*(z+12)+(z+12)//2),line,font=font(z),anchor='mm' if center else 'lm',fill=(*color,int(255*fade)))
+            # Reserve the final layout, but never paint words that haven't started.
+            # The prefix stays anchored to the full line instead of jumping sideways.
+            if visible_words is not None:
+                words=line.split()
+                prefix=' '.join(words[:visible_words])
+                visible_words=max(0,visible_words-len(words))
+                draw_x=x-font(z).getlength(line)/2
+                anchor='lm'
+            else:
+                prefix,draw_x,anchor=line,x,'mm' if center else 'lm'
+            if prefix:
+                d.text((draw_x,y+20+j*(z+12)+(z+12)//2),prefix,font=font(z),anchor=anchor,fill=(*color,int(255*fade)))
         im.paste(layer,mask=layer.getchannel('A'))
     def frame(t):
         j=bisect_right(starts,t)-1
@@ -47,12 +59,12 @@ def render(row,plan,aligned,groups,fp,duration,out):
         if t<3.25:panel(im,hook,66,263,min(1,(3.25-t)*4),False)
         else:
             if banner:panel(im,[banner],40,290)
-            g=max(0,bisect_right(ts,t)-1)
-            text=' '.join(groups[g][0])
-            if j==len(shots)-1:text=' '.join(row['script'].split()[shots[j][0]:]).capitalize()
-            lines=wrap(text,53,836)
-            assert len(lines)<=3
-            panel(im,lines,53,1375-(len(lines)-1)*65)
+            active=captions.at(t)
+            if active:
+                text,spoken_count=active
+                lines=wrap(text,53,836)
+                assert len(lines)<=3
+                panel(im,lines,53,1375-(len(lines)-1)*65,visible_words=spoken_count)
         return im
     dur=min(duration+.72,120)
     assert duration<=dur
@@ -65,7 +77,12 @@ def render(row,plan,aligned,groups,fp,duration,out):
     (out/'direction.json').write_text(json.dumps(dict(hook=row['opening'],cuts=starts,word_count=len(aligned),duration=dur),ensure_ascii=False))
     if '--test' in sys.argv:return
     target=out/'reel.mp4'
-    cmd=['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1080x1920','-r','24','-i','-','-i',str(fp),'-c:v','libx264','-threads','3','-preset','veryfast','-crf','17','-pix_fmt','yuv420p','-af','loudnorm=I=-16:TP=-1.5:LRA=11,apad','-t',str(dur),'-ar','48000','-c:a','aac','-b:a','160k','-movflags','+faststart',str(target)]
+    cmd=['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1080x1920','-r','24','-i','-','-i',str(fp),'-map','0:v:0','-map','1:a:0','-c:v','libx264','-threads','3','-preset','veryfast','-crf','17','-pix_fmt','yuv420p']
+    if copy_audio:
+        cmd += ['-c:a','copy']
+    else:
+        cmd += ['-af','loudnorm=I=-16:TP=-1.5:LRA=11,apad','-t',str(dur),'-ar','48000','-c:a','aac','-b:a','160k']
+    cmd += ['-movflags','+faststart',str(target)]
     with subprocess.Popen(cmd,stdin=subprocess.PIPE) as proc:
         for n in range(math.ceil(dur*24)):proc.stdin.write(frame(n/24).tobytes())
     if proc.returncode:raise ValueError('encoder failed')
