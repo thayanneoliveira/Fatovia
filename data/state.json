@@ -1448,6 +1448,32 @@
     }
   ],
   "metrics": [],
+  "muse_pending": [
+    {
+      "caption": "Proibir a atividade e continuar vendendo o anúncio dela são duas coisas que não combinam. É essa contradição que o processo tenta resolver.\n\nO caminho: as apostas de quota fixa foram proibidas pela Medida Provisória 1.394/2026, de 25/09/2026, que também impôs às plataformas o dever de impedir conteúdo que ofereça, promova ou facilite o acesso a esses sites. MP tem força de lei desde a publicação, mas é temporária e depende do Congresso; a constitucionalidade da proibição é discutida no STF. Em 18/12/2026, a AGU ajuizou ação civil pública na Justiça Federal do Distrito Federal contra Meta e TikTok.\n\nOs números do pedido: monitoramento da Secretaria Nacional de Direitos Digitais (Ministério da Justiça) nas bibliotecas públicas de anúncios encontrou 1.770 anúncios ativos na Meta entre 13/10 e 30/11/2026 e 1.372 ocorrências no TikTok em novembro, incluindo peças direcionadas a menores de 18 anos, segundo a AGU. O pedido de restituição usa o parâmetro de R$ 1 mil por anúncio: R$ 1,77 milhão da Meta e R$ 1,37 milhão do TikTok, destinados ao Fundo de Defesa de Direitos Difusos, além de danos morais coletivos a fixar. Em caráter urgente, a União pede ferramentas automatizadas de bloqueio, com multa diária mínima de R$ 1 mil por anúncio irregular, se a Justiça conceder.\n\nO que cobrar, e de quem: da Justiça Federal, decisão sobre o pedido urgente; das plataformas, transparência de quantos anúncios são barrados antes da publicação; do Congresso e do STF, o destino final da proibição.\n\nFontes: AGU, notícia e petição da ação civil pública de 18/12/2026; Secretaria Nacional de Direitos Digitais/MJSP, levantamentos citados; MP 1.394/2026 no Diário Oficial; STF, ações sobre a proibição das bets.\n\n#FatoVia #Bets #Apostas #Publicidade #Internet #PoliticaNoCotidiano\n\nID editorial: politizei-2026-12-21-bets/13958d658aef95",
+      "cards": [
+        "docs/media/politizei/2026-12-21/Bets/13958d658aef95/01.jpg",
+        "docs/media/politizei/2026-12-21/Bets/13958d658aef95/02.jpg",
+        "docs/media/politizei/2026-12-21/Bets/13958d658aef95/03.jpg",
+        "docs/media/politizei/2026-12-21/Bets/13958d658aef95/04.jpg",
+        "docs/media/politizei/2026-12-21/Bets/13958d658aef95/05.jpg",
+        "docs/media/politizei/2026-12-21/Bets/13958d658aef95/06.jpg",
+        "docs/media/politizei/2026-12-21/Bets/13958d658aef95/07.jpg"
+      ],
+      "editorial_score": 3,
+      "evidence": {
+        "content_sha256": "49dd709e7a67441f4f89a820016c31fe6d07eff2054a91635e03ce914d05c781"
+      },
+      "format": "carousel",
+      "id": "politizei-2026-12-21-bets",
+      "muse_slug": "Bets",
+      "source": "https://www.gov.br/agu/pt-br/comunicacao/noticias/agu-processa-meta-e-tiktok-por-lucrarem-com-anuncios-de-bets/",
+      "status": "ready",
+      "summary_hash": "f125be6c10f6cbf1eb6574c5e542fcb9077d412609f4af80f3f8a00b352be06b",
+      "title": "Carrossel — anúncios de bets",
+      "version": "13958d658aef95"
+    }
+  ],
   "pending": [
     {
       "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
@@ -2577,7 +2603,14 @@
       "version": "6b9f4feb464a9d"
     }
   ],
-  "publishing": null,
+  "publishing": {
+    "format": "carousel",
+    "id": "politizei-2026-12-21-bets",
+    "protocol": 2,
+    "started_at": "2026-12-21T20:21:21.872850-03:00",
+    "status": "checkpointed",
+    "version": "13958d658aef95"
+  },
   "reel_pending": [],
   "rejected_candidates": [
     {
