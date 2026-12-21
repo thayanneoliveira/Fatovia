@@ -24,9 +24,14 @@ def alignment(fp,dur,script):
     old=json.loads(path.read_text())
     if fp.name!='paced.wav' and check(old):return old
     from faster_whisper import WhisperModel
+    from scipy.io.wavfile import read
+    from scipy.signal import resample_poly
+    rate,samples=read(str(fp))
+    assert rate==24000
+    audio=resample_poly(samples.astype('float32')/32768,2,3)
     model=WhisperModel('medium',device='cpu',compute_type='int8',cpu_threads=4)
     for beam in (5,8):
-        seg,_=model.transcribe(str(fp),language='pt',word_timestamps=True,beam_size=beam,condition_on_previous_text=False)
+        seg,_=model.transcribe(audio,language='pt',word_timestamps=True,beam_size=beam,condition_on_previous_text=False)
         a=[[w.start,w.end,w.word] for s in seg for w in s.words]
         if check(a):
             path.write_text(json.dumps(a,ensure_ascii=False))
