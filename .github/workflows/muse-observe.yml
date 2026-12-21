@@ -1,0 +1,60 @@
+name: FatoVia | Conferir janelas e entregas
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/muse-observe.yml']
+  schedule:
+    - cron: '51 11,14,17,20,23 * * *'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  observe:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - run: pip install -q -r requirements.txt
+      - name: Auditar disparos nas últimas 48 horas
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          since=$(date -u -d '48 hours ago' +%FT%TZ)
+          for file in publish.yml muse-watch.yml muse-audit.yml muse-release.yml; do
+            echo "$file"
+            gh api "repos/{owner}/{repo}/actions/workflows/$file/runs?per_page=100&created=%3E%3D$since" --jq '.workflow_runs[]|[.created_at,.run_started_at,.id,.event,.conclusion]|@tsv'
+          done
+      - name: Conciliar históricos sem acesso de escrita no GitHub
+        env:
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          META_IG_USER_ID: ${{ vars.META_IG_USER_ID }}
+          META_API_HOST: ${{ vars.META_API_HOST }}
+          META_GRAPH_VERSION: v25.0
+        run: |
+          python - <<'PY'
+          from fatovia.publisher import MetaClient,config
+          from fatovia.muse_release import ready,now_local
+          import json,datetime
+          from pathlib import Path
+          t=now_local()
+          records=json.loads(Path('data/state.json').read_bytes())['published']
+          ig=MetaClient(config())
+          ig.account()
+          rows=ig.recent()
+          for day in (t-datetime.timedelta(days=1),t):
+              date=day.date().isoformat()
+              matched=[r for r in rows if datetime.datetime.fromisoformat(r['timestamp']).astimezone(t.tzinfo).date()==day.date()]
+              print('META',date,len(matched))
+              for r in matched:
+                  item=next((x for x in records if x['media_id']==r['id']),None)
+                  proof=next((p for p in ready(day.replace(hour=23,minute=59)) if item and p['id']==item['id'] and p['version']==item['version']),None)
+                  print('RESULT',r['timestamp'],r.get('permalink'),item and item['version'],'exact_caption',bool(proof and r.get('caption')==proof['caption']))
+              for x in records:
+                  if x['published_at'].startswith(date) and not any(r['id']==x['media_id'] for r in matched):
+                      print('::warning::Missing recorded media',x['id'])
+          PY
