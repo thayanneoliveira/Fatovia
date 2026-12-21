@@ -1,7 +1,9 @@
 {
-  "already_published": 42,
-  "errors": [],
-  "found": 29,
+  "already_published": 43,
+  "errors": [
+    "Radar indisponível (ConnectTimeout)"
+  ],
+  "found": 4,
   "pending": 8,
   "publication": "DISABLED",
   "recommended_daily_limit": 4,
@@ -21,19 +23,10 @@
     ],
     "carousel_retired": [],
     "civic_sources": {},
-    "detail_status_used": 25,
     "expired_or_unsealed_removed": 0,
-    "guided_migrated": 0,
-    "history_errors": 0,
-    "history_http_errors": {},
-    "history_missing": 0,
-    "invalid": 0,
-    "records": 100,
-    "stale": 0,
-    "topic_matches": 26,
-    "verified": 25
+    "guided_migrated": 0
   },
   "selected": [],
   "staged": 0,
-  "timestamp": "2026-12-21T15:37:37.858497-03:00"
+  "timestamp": "2026-12-21T16:12:25.783501-03:00"
 }
