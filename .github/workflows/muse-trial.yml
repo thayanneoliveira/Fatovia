@@ -1,6 +1,11 @@
 name: FatoVia | Ensaio de entrega sem acesso à Meta
 on:
   workflow_dispatch:
+    inputs:
+      expected_version:
+        description: 'Versão exata do Reel a ensaiar (opcional)'
+        type: string
+        required: false
   workflow_run:
     workflows: ['FatoVia | Entrega revisada do Politizei']
     types: [completed]
@@ -23,8 +28,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: |
+      - env:
+          TRIGGER: ${{ github.event_name }}
+          EXPECTED_VERSION: ${{ inputs.expected_version }}
+        run: |
           pip install -q -r requirements.txt
           python -m unittest discover -s tests -p test_reel_direction.py
-          python -m fatovia.muse_trial
+          python -m unittest discover -s tests -p test_muse_trial.py
+          if [ "$TRIGGER" = workflow_dispatch ]; then
+            args=(--require-proof)
+            if [ -n "$EXPECTED_VERSION" ]; then args+=(--expect-version "$EXPECTED_VERSION"); fi
+            python -m fatovia.muse_trial "${args[@]}"
+          else
+            python -m fatovia.muse_trial
+          fi
           git diff --exit-code -- data/state.json
