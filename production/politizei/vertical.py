@@ -1,9 +1,29 @@
 """First-frame hook, measured subtitle bounds and audio-led cuts."""
-from market import scene,font,W,H
+from datetime import date
+from importlib import import_module
+from functools import lru_cache
+from PIL import ImageFont
 from PIL import Image,ImageDraw
 from bisect import bisect_right
 from pathlib import Path
 import json,math,subprocess,sys
+
+@lru_cache(None)
+def font(n):
+    return ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',n)
+
+def scene_provider(day,plan):
+    stamp=date.fromisoformat(day).isoformat().replace('-','_')
+    if plan.get('renderer')=='market-3d':
+        name='market'
+    elif plan.get('renderer')=='edition-3d':
+        name='scene_'+stamp
+    else:
+        raise ValueError('Select a 3D scene module for this edition')
+    return import_module(name).scene
+
+def spoken_at(words,t):
+    return ' '.join(w['text'] for w in words if w['start']<=t)
 
 def wrap(text,z,width):
     lines=[]
@@ -17,6 +37,7 @@ def wrap(text,z,width):
 
 def render(row,plan,aligned,groups,fp,duration,out):
     assert row['opening'] and row['script'].endswith('?') and row['direction']
+    scene=scene_provider(row['day'],plan)
     shots=plan['scenes']
     starts=[next(a['start'] for a in aligned if a['reference_start']<=idx<=a['reference_end']) for idx,*_ in shots]
     starts[0]=0
@@ -44,6 +65,7 @@ def render(row,plan,aligned,groups,fp,duration,out):
         j=bisect_right(starts,t)-1
         _,kind,banner=shots[j]
         im=scene(t,kind,t-starts[j])
+        if im.size!=(1080,1920) or im.mode!='RGB':raise ValueError('Invalid scene frame')
         d=ImageDraw.Draw(im)
         d.rounded_rectangle((64,170,308,234),radius=30,fill='#082f2a')
         d.text((186,201),'@fato.via',font=font(38),anchor='mm',fill='#d2f593')
@@ -53,8 +75,7 @@ def render(row,plan,aligned,groups,fp,duration,out):
             g=bisect_right(ts,t)-1
             if g<0:return im
             # Reveal only spoken words, including the closing question.
-            spoken=[w['text'] for w in groups[g][1] if w['start']<=t]
-            lines=wrap(' '.join(spoken),53,836)
+            lines=wrap(spoken_at(groups[g][1],t),53,836)
             assert len(lines)<=3
             y=258 if kind in ('buyer','goods') and not banner else 1375-(len(lines)-1)*65
             panel(im,lines,53,y)

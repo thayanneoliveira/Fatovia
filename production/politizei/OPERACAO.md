@@ -29,3 +29,12 @@ Uma resposta perdida após o envio exige conciliação pelo marcador na Meta. A 
 A integração de hoje teve intervenção técnica na preparação da edição, nas cenas, na recuperação das fontes e na ligação da revisão ao publicador. As provas dos carrosséis saíram na execução 50630547690 e o MP4 na 50650341689. As avaliações independentes estão em data/muse_reviews/2026-12-20. A entrega 50651440602 conferiu as cinco peças e gravou os recibos em data/muse_ready/2026-12-20.
 
 O MP4 medido tem 90,76 segundos, 13 cenas e encerramento. Use a duração e a contagem do arquivo para os dados técnicos. O comentário qualitativo do avaliador confunde a duração da locução com a do arquivo e erra a contagem das telas. Os testes com Meta simulada demonstram as decisões de fila, sem constituir confirmação de publicação. A comprovação de autonomia exige uma nova edição processada sem intervenção.
+
+## Janela assistida de 21/12/2026
+
+A Meta confirmou o Reel às 15h40 de São Paulo na execução 50871157155. Foi uma entrega assistida com autorização excepcional. O vídeo aprovado tem 57,875 s. O arquivo de requisitos fixa a versão corrigida. Um novo parecer só vale para o manifesto efetivamente examinado.
+
+* Produção. Para cenas próprias, use `renderer` igual a `edition-3d` em scenes/AAAA-MM-DD.json e inclua scene_AAAA_MM_DD.py ao lado de vertical.py. Implemente scene(t, kind, dt) devolvendo uma imagem PIL RGB 1080 × 1920. Os tempos são segundos desde o início do vídeo e do plano. Use market-3d apenas para pautas em que o cenário de mercado faça sentido. Grave o plano, módulo e edição no mesmo commit. A capa integral, as legendas progressivas e os cortes pela fala pertencem a vertical.py.
+* Revisão. Compare voz e palavras em vários trechos. Duração das trilhas não comprova sincronia verbal. Falha HTTP do auditor exige revisão independente da prova exata. Mudança de etapa volta à Muse e afeta apenas a peça correspondente.
+* Publicação. No minuto 20 até o 40 da janela, o monitor v10 pode solicitar publish.yml se houver recibo e parecer compatíveis. O publicador revalida o conteúdo. Nunca use uma exceção passada para recuperar uma janela. Às 17h de hoje ainda não se completaram três horas desde o Reel.
+* Conciliação. Compare os disparos com o horário real, depois confira ID, legenda e link na Meta. Se faltar uma publicação histórica no retorno da API, investigue pelo ID sem reenviar. Registre separadamente bloqueio editorial, falta de disparo, intervenção e entrega confirmada. Valide autonomia na próxima edição completa sem intervenção.

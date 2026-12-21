@@ -42,3 +42,24 @@ class DirectionTest(unittest.TestCase):
             self.assertEqual(result['action'],'staged')
             self.assertEqual(client.create.call_args.args[0]['thumb_offset'],0)
             client.publish.assert_not_called()
+
+class SceneTest(unittest.TestCase):
+    def test_scene_is_bound_to_edition(self):
+        from production.politizei import vertical
+        with patch.object(vertical,'import_module') as load:
+            vertical.scene_provider('2026-12-21',dict(renderer='market-3d'))
+            load.assert_called_once_with('market')
+            load.reset_mock()
+            vertical.scene_provider('2026-12-22',dict(renderer='edition-3d'))
+            load.assert_called_once_with('scene_2026_12_22')
+            with self.assertRaises(ValueError):
+                vertical.scene_provider('2026-12-22',{})
+            with self.assertRaises(ValueError):
+                vertical.scene_provider('2026-12-22',dict(renderer='../market'))
+
+    def test_do_not_show_future_words(self):
+        from production.politizei.vertical import spoken_at
+        words=[dict(text='E',start=4.2),dict(text='agora?',start=4.8)]
+        self.assertEqual(spoken_at(words,4.19),'')
+        self.assertEqual(spoken_at(words,4.79),'E')
+        self.assertEqual(spoken_at(words,4.8),'E agora?')
