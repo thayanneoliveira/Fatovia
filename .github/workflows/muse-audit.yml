@@ -4,6 +4,8 @@ on:
     workflows: ['FatoVia | Provas do Politizei','FatoVia | Reel do Politizei']
     branches: [main]
     types: [completed]
+  schedule:
+    - cron: '46 10,13,16,19,22 * * *'
   push:
     branches: [main]
     paths: ['.github/workflows/muse-audit.yml']
@@ -12,33 +14,47 @@ permissions:
   actions: read
 jobs:
   examine:
-    if: github.run_attempt == 1 && ((github.event_name == 'push' && github.actor == 'thayanneoliveira') || (github.event_name == 'workflow_run' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.event != 'pull_request'))
+    if: github.run_attempt == 1 && (github.event_name == 'schedule' || (github.event_name == 'push' && github.actor == 'thayanneoliveira') || (github.event_name == 'workflow_run' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.event != 'pull_request'))
     strategy:
       fail-fast: false
       matrix:
         include:
           - name: exact-reel
             workflow: FatoVia | Reel do Politizei
-            original: '50650341689'
+            file: muse-reel.yml
           - name: exact-carousels
             workflow: FatoVia | Provas do Politizei
-            original: '50630547690'
+            file: muse-production.yml
+    concurrency:
+      group: audit-${{ matrix.name }}
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 16
     env:
-      PROOF: ${{ github.event.workflow_run.id || matrix.original }}
+      PROOF: ${{ github.event.workflow_run.id }}
     steps:
       - uses: actions/checkout@v4
-        if: github.event.workflow_run.name == matrix.workflow || github.event_name == 'push'
+        if: github.event_name != 'workflow_run' || github.event.workflow_run.name == matrix.workflow
         with:
           ref: main
       - name: Selecionar edição
         id: day
-        if: github.event.workflow_run.name == matrix.workflow || github.event_name == 'push'
+        if: github.event_name != 'workflow_run' || github.event.workflow_run.name == matrix.workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FLOW: ${{ matrix.file }}
+          ART: ${{ matrix.name }}
         run: |
-          if [ "$GITHUB_EVENT_NAME" != push ] || [ "$(TZ=America/Sao_Paulo date +%F)" = 2026-12-20 ]; then
-            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          set -euo pipefail
+          day=$(TZ=America/Sao_Paulo date +%F)
+          test -f "production/politizei/issues/$day.json" || exit 0
+          if [ -z "$PROOF" ]; then
+            PROOF=$(gh api "repos/{owner}/{repo}/actions/workflows/$FLOW/runs?branch=main&status=success&per_page=15" --jq ".workflow_runs | map(select(.created_at >= \"${day}T03:00:00Z\")) | .[0].id // empty")
           fi
+          test -n "$PROOF" || exit 0
+          test "$(gh api "repos/{owner}/{repo}/actions/runs/$PROOF/artifacts" --jq ".artifacts | map(select(.name == \"$ART\" and .expired == false)) | length")" = 1 || exit 0
+          echo "PROOF=$PROOF" >> "$GITHUB_ENV"
+          echo "enabled=true" >> "$GITHUB_OUTPUT"
       - uses: actions/download-artifact@v4
         if: steps.day.outputs.enabled
         with:
