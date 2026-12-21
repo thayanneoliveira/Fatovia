@@ -1,0 +1,52 @@
+name: FatoVia | Prévia privada Algenib 3D
+on:
+  push:
+    branches: ['lab/algenib-ia-3d-20261221']
+    paths: ['.github/workflows/lab-algenib-ia-3d.yml']
+permissions:
+  contents: read
+concurrency:
+  group: lab-algenib-ia-3d-20261221
+  cancel-in-progress: false
+jobs:
+  private_voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    if: github.repository == 'thayanneoliveira/Fatovia' && github.run_attempt == 1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Confirm existing zero-cost guard
+        id: cost
+        env:
+          FATOVIA_GEMINI_API_KEY: ${{ secrets.FATOVIA_GEMINI_API_KEY }}
+          FREE_OVERRIDE: ${{ vars.FATOVIA_GEMINI_FREE_TIER_VERIFIED }}
+        run: python -m fatovia.free_tier
+      - name: Render one private Algenib narration
+        env:
+          FATOVIA_GEMINI_API_KEY: ${{ secrets.FATOVIA_GEMINI_API_KEY }}
+          FATOVIA_GEMINI_FREE_TIER_VERIFIED: ${{ steps.cost.outputs.verified }}
+        run: |
+          set -euo pipefail
+          mkdir -p private
+          cat > private/script.txt <<'FATOVIA_SCRIPT'
+          Seu filho pode estar desabafando com um robô, achando que é uma pessoa de verdade. Um projeto na Câmara quer obrigar esse robô a se apresentar.
+          
+          A proposta cria regras gerais para a inteligência artificial no Brasil. Para crianças e adolescentes, o robô de conversa teria que avisar, logo no começo e a cada três horas, que ele não é gente. Também teria que sugerir pausa e barrar conteúdo sexual explícito ou incentivo a se machucar.
+          
+          Repare: não é proibir a inteligência artificial, nem tirar o celular do seu filho. É ele saber com quem está falando antes de contar o que não conta nem para você.
+          
+          E se a empresa descumprir, pelo texto em discussão, a multa pode chegar a dois por cento do que o grupo fatura no mundo todo.
+          
+          Ainda não é lei. Se a Câmara aprovar mudanças no texto que veio do Senado, ele volta para os senadores.
+          
+          Então me diz: você deixaria seu filho desabafar com um robô que não avisa que é robô?
+          FATOVIA_SCRIPT
+          python -m fatovia.narration --script private/script.txt --cache private/voice
+      - uses: actions/upload-artifact@v4
+        with:
+          name: private-algenib-ia-3d
+          path: private/
+          if-no-files-found: error
+          retention-days: 3
