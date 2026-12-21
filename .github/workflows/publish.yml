@@ -67,7 +67,6 @@ jobs:
         if: github.event_name == 'push'
         id: permit
         run: |
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA" || exit 0
           python -m fatovia.reel_publish_permit
       - name: Instalar dependencias
         if: github.event_name != 'push' || steps.permit.outputs.authorized == 'true'

@@ -4,7 +4,7 @@ from datetime import datetime, timedelta
 from unittest.mock import patch
 
 from fatovia import multiformat as mf, publisher
-from fatovia.reel_publish_permit import ENV, from_push, matches, permit
+from fatovia.reel_publish_permit import ENV, from_push, matches, permit, same_publication_inputs
 
 NOW = datetime.fromisoformat("2026-12-08T12:10:00-03:00")
 ROW = {"id":"reel:editorial-exact","version":"a"*14,"video_sha256":"b"*64,
@@ -78,3 +78,27 @@ class PermitTests(unittest.TestCase):
                 with self.assertRaises(publisher.PublicationError):
                     operation(state,NOW+timedelta(hours=1),cfg)
             client.assert_not_called()
+
+    def test_owner_retry_points_to_one_existing_unexpired_permit(self):
+        retry=PATH.removesuffix(".json")+"-retry.json"
+        original="d"*40
+        data=[f"{AFTER} {BEFORE}",f"A\t{retry}","",original,f"{original} {BEFORE}",f"A\t{PATH}","",
+              "100644 blob retry",original,"100644 blob permit",RAW]
+        with patch("fatovia.reel_publish_permit.git",side_effect=data):
+            self.assertEqual(from_push(EVENT,NOW,GITHUB),ROW)
+        for i,bad in [(2,original),(3,""),(5,f"M\t{PATH}"),(8,"e"*40)]:
+            copy=data.copy(); copy[i]=bad
+            with patch("fatovia.reel_publish_permit.git",side_effect=copy):
+                self.assertIsNone(from_push(EVENT,NOW,GITHUB))
+        with patch("fatovia.reel_publish_permit.git",side_effect=data):
+            self.assertIsNone(from_push(EVENT,NOW+timedelta(minutes=15),GITHUB))
+
+    def test_unrelated_commit_does_not_override_exact_media_or_state(self):
+        with patch("fatovia.reel_publish_permit.subprocess.run") as proc:
+            proc.return_value.returncode=0
+            with patch("fatovia.reel_publish_permit.git",return_value=""):
+                self.assertTrue(same_publication_inputs(AFTER))
+            with patch("fatovia.reel_publish_permit.git",return_value="data/state.json"):
+                self.assertFalse(same_publication_inputs(AFTER))
+            proc.return_value.returncode=1
+            self.assertFalse(same_publication_inputs(AFTER))
