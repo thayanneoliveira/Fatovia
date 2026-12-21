@@ -2586,11 +2586,13 @@
     }
   ],
   "publishing": {
+    "container_id": "18119533805156683",
     "format": "reel",
     "id": "reel:politizei-2026-12-21-imposto",
     "protocol": 2,
+    "staged_at": "2026-12-21T15:39:05.484722-03:00",
     "started_at": "2026-12-21T15:39:03.930933-03:00",
-    "status": "checkpointed",
+    "status": "publish_pending",
     "version": "6b9f4feb464a9d"
   },
   "reel_pending": [],
