@@ -8,9 +8,15 @@ from .muse_package import issue
 def normalize(text):
     return ' '.join(unicodedata.normalize('NFC',text).casefold().split())
 
+def official(url):
+    u=urlparse(url)
+    return (u.scheme=='https' and u.netloc in ('www.camara.leg.br','www12.senado.leg.br',
+        'www25.senado.leg.br','www.gov.br','noticias.stf.jus.br','www.planalto.gov.br',
+        'www.agenciabrasilia.df.gov.br') and u.path.startswith('/') and not u.fragment)
+
 def live(row):
     url=row['source']
-    if not re.fullmatch(r'https://(?:www\.camara|www12\.senado)\.leg\.br/noticias/[\w./-]+',url):
+    if not official(url):
         return False
     session=requests.Session()
     from urllib3.util.retry import Retry

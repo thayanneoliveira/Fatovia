@@ -29,6 +29,9 @@ def parse(raw, day):
             if cards[::2]!=list("1234567") or not all(row["cards"]):row["problems"].append("invalid_cards")
         else:
             head,_,script=body.partition("## Narração final")
+            direction=re.search(r"(?m)^\*\*Direção visual[^*]*\*\*\s*(.+)$",head)
+            if direction:row["direction"]=direction.group(1).strip()
+            script=re.sub(r"(?i)\s*\(\d+ palavras[;,] duração estimada de [\d,.]+ segundos?\.?\)\s*$","",script)
             row.update(format="reel",script=script.strip(),opening=head.partition("## Texto de tela (abertura)")[2].strip())
             if not script.strip() or not row["opening"]:row["problems"].append("missing_script_or_opening")
         if len(row["caption"])>2200:row["delivery_note"]="caption_over_2200"
