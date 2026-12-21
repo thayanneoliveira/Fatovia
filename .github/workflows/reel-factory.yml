@@ -5,8 +5,6 @@ on:
   push:
     branches: [main]
     paths: ['requirements.txt', 'requirements-render.txt', 'data/multiformat_experiment.json', 'data/reel_locked_scripts.json', 'fatovia/multiformat.py', 'fatovia/reel_editorial.py', 'data/reel_editorial_docket.json', 'tests/test_reel_editorial.py', 'fatovia/reel_review_request.py', '.github/workflows/reel-factory.yml', 'fatovia/reel_factory.py', 'fatovia/reel_research.py', 'fatovia/reel_adaptive_author.py', 'fatovia/carousel_source.py', 'fatovia/reel_editorial_repair.py', 'fatovia/author_schema.py', 'fatovia/adaptive_contract.py', 'fatovia/reel_guided.py', 'tests/test_reel_adaptive_author.py', 'fatovia/reel_research_draft.py', 'fatovia/reel_documentary_review.py', 'fatovia/reel_editorial_readiness.py', 'tests/test_reel_editorial_readiness.py', 'data/reel_semantic_reviews.json', 'tests/test_reel_documentary_review.py', 'tests/test_reel_research.py', 'tests/test_reel_research_draft.py', 'fatovia/reel_narrative.py', 'fatovia/reel_strategy.py', 'fatovia/reel_preview.py', 'fatovia/reel_mineral_art.py', 'fatovia/reel_art.py', 'data/reel_rare_earth_preview.json', 'tests/test_reel_strategy.py', 'data/reel_narratives.json', 'tests/test_reel_factory.py', 'tests/test_reel_narrative.py', 'fatovia/reel_render.py', 'fatovia/reel_alignment.py', 'tests/test_reel_alignment.py', 'fatovia/reel_numbers.py', 'tests/test_reel_numbers.py', 'fatovia/reel_captions.py', 'tests/test_reel_captions.py', 'fatovia/reel_release.py', 'fatovia/free_tier.py', 'data/gemini_free_tier.json']
-  schedule:
-    - cron: '5 12 * * *'
   workflow_dispatch:
 permissions:
   contents: read
@@ -142,15 +140,11 @@ jobs:
           if-no-files-found: error
           retention-days: 7
   draft:
-    if: github.ref == 'refs/heads/main' && (github.event_name != 'push' || needs.test.outputs.review_changed == 'true' || (github.event_name == 'push' && github.actor == 'thayanneoliveira' && github.run_attempt == 1 && github.event.before == '602c1e650dbc7503c1c41e79f277be0dc0703d46'))
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'push' || needs.test.outputs.review_changed == 'true')
     needs: test
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
-      - name: Conferir validade da janela extraordinaria de autoria
-        if: (github.event_name == 'push' && github.actor == 'thayanneoliveira' && github.run_attempt == 1 && github.event.before == '602c1e650dbc7503c1c41e79f277be0dc0703d46')
-        shell: bash
-        run: test "$(date -u +%Y%m%d%H%M)" -lt 202612101640
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
@@ -169,12 +163,12 @@ jobs:
         run: python -m fatovia.free_tier
       - name: Find an exact existing draft awaiting review before another author call
         id: waiting
-        if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.actor == 'thayanneoliveira' && github.run_attempt == 1 && github.event.before == '602c1e650dbc7503c1c41e79f277be0dc0703d46')) && hashFiles('reel-draft/plan.json') == '' && steps.cost.outputs.verified == 'true'
+        if: github.event_name == 'workflow_dispatch' && hashFiles('reel-draft/plan.json') == '' && steps.cost.outputs.verified == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: python -m fatovia.reel_review_handoff --out reel-draft
       - name: Author original contextual manuscripts only if no pending or approved dossier
-        if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.actor == 'thayanneoliveira' && github.run_attempt == 1 && github.event.before == '602c1e650dbc7503c1c41e79f277be0dc0703d46')) && hashFiles('reel-draft/plan.json') == '' && steps.cost.outputs.verified == 'true' && steps.waiting.outputs.waiting != 'true'
+        if: github.event_name == 'workflow_dispatch' && hashFiles('reel-draft/plan.json') == '' && steps.cost.outputs.verified == 'true' && steps.waiting.outputs.waiting != 'true'
         env:
           FATOVIA_GEMINI_FREE_TIER_VERIFIED: ${{ steps.cost.outputs.verified }}
           FATOVIA_GEMINI_API_KEY: ${{ secrets.FATOVIA_GEMINI_API_KEY }}

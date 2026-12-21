@@ -1,25 +1,30 @@
-# FatoVia Watchdog (Cloudflare Workers Free)
+# FatoVia Watchdog
 
-Independent supervisor, isolated from the Instagram token. Scope: the currently approved documentary pilot, 15–21 November 2026; Brazil UTC-3. The current GitHub publisher remains the authority, including its source, media, quota and duplicate guards.
+Cloudflare is an independent clock for the existing GitHub publisher, not a second
+publisher. The GitHub recovery workflow and the Worker both run `supervise` from
+`watchdog/src/index.mjs`. The primary `publish.yml` schedule is unchanged.
 
-## Deploy
-Cloudflare Workers & Pages > create Worker via GitHub. Select only this repository. Worker name `fatovia-watchdog`, branch `main`, root directory `watchdog`, deploy command `npx wrangler deploy`. No custom domain or paid product. Cron every five minutes from wrangler.jsonc. No public route.
+- Cloudflare ticks at :20, :25, :30, :35 and :40 in the five existing BRT windows
+  (08h, 11h, 14h, 17h, 20h). Both Wrangler configurations are equivalent.
+- The same read-only recovery rule checks a pinned branch, publication switch,
+  run history, reservations, slot and quota. It recognizes the daily reviewed
+  Muse receipt matching the edition and revision. This is a dispatch signal,
+  not a second review or publication authority. The existing publisher retains
+  exact media, evidence, branding, time, retry and Meta authorization checks.
+- Both supervisors may request a run under a race. Neither contacts Meta; the
+  single `fatovia-state` concurrency group, persisted final checkpoint before
+  `media_publish` and reconciliation of uncertain deliveries prevent duplicate posts.
+- Legacy Reel/Carousel authorship and editorial repair are not called by this
+  Worker. Manual lab entries and the reviewed Reel continuation remain available.
+- No public route or Meta credential. Cloudflare uses the existing scoped
+  `GITHUB_TOKEN` binding and only dispatches `publish.yml` on `main`.
+  `WATCHDOG_MODE=observe` disables dispatch. GitHub derives the publication switch
+  from the repository variable and uses its job token.
 
-Runtime secrets via Worker Settings, Variables and Secrets (not Build secrets): `GITHUB_TOKEN`, a fine-grained GitHub PAT restricted to this repository, Actions Read/write, Contents Read, Variables Read, Metadata Read. Use expiry, rotate/revoke when needed. Actions write is repo-wide, not restricted to publish.yml by the token; the code only calls dispatch of publish.yml on main. Never commit the token or send it in a message. The Cloudflare GitHub build integration has separate permissions; limit repo scope.
+## Verification
 
-Default observe-only. `WATCHDOG_MODE` must explicitly be set to `active` after observing logs and passing integration tests. Keep GitHub schedule and ChatGPT email monitor unchanged. For kill switch remove WATCHDOG_MODE or set observe. Revoking token disables all authenticated checks. The Python publish gate remains independent.
-
-## Behavior
-Check gate, policy and state at a pinned branch SHA, recent workflow runs, date/slot, quota, duplicate, gap and pending eligibility. Give the primary schedule a grace period; avoid in-flight jobs, limit dispatch attempts; never retry a failed run automatically or touch uncertain transactions. Use workflow_dispatch only. No arbitrary public request triggers. On failure log sanitized reason. Log delivery is not email; existing email monitor is separate. GitHub concurrence and Meta reconciliation remain mandatory. Checks are best effort, not exactly-once dispatch; lack of atomic external lock is a residual race. Cron and API limits, 10ms free CPU, token expiry and whole-GitHub outage need real validation. No automatic extension after pilot.
-
-## Tests
-`node --test watchdog/test.mjs` from repository root. The test cases check decision logic only, not deployed runtime or live API. 
-
-### Deployment from repository root (mobile-friendly)
-A matching root `wrangler.jsonc` is provided, pointing only at `watchdog/src/index.mjs`. When Cloudflare root directory is blank or `/`, use `npx wrangler deploy` with no custom build command. If using root directory `watchdog`, the nested config still works. Both configurations must keep equivalent triggers, no public routes and observe-only default. Do not merge Cloudflare-generated auto-configuration blindly. Check the deployment log for the expected Worker and verify cron before adding runtime secrets.
-
-## Diagnostic revision v2
-The initial real cron invocation emitted `supervision_failed`, without a usable cause. Version `watchdog-diagnostic-v2` emits a controlled stage and reason, never raw API response or exception. In observation mode, every cron can test authenticated GETs even outside publication windows; successful snapshots emit `github_read: ok`. Active mode still skips outside candidate hours and requires explicit activation. A 20-run page is rejected if it may omit runs from the last day. Local tests use mocked transport, not a live token. The real deployment log is required before activation. Publication gap aligned with the existing Python executor (3 hours); its other guards remain authoritative.
-
-## V4: recuperação da fábrica
-Entre 09h20 e 10h59 BRT, verifica a ausência de execução diária do gerador V6, sem despachar se já houver tentativa, Reel pronto, Reel publicado ou blackout. Exige política V6 ativa e variável de custo zero explicitamente verdadeira. Uma falha ou ausência de credencial não permite usar outro serviço pago. A entrega continua independente.
+`node --test watchdog/test.mjs` replays the missing 14h trigger against actual Muse
+receipt records and mock GitHub transport. The Python suite
+(`python -m unittest discover -s tests -p test_publication_failure_replay.py`)
+executes the original publisher against simulated Meta, including a lost
+response after acceptance and a restarted second runner.

@@ -1,8 +1,5 @@
 name: "FatoVia | Recuperação editorial isolada do Reel"
 on:
-  push:
-    branches: [main]
-    paths: ["data/reel_semantic_reviews.json"]
   workflow_dispatch:
 permissions:
   contents: write

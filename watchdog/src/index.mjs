@@ -131,7 +131,7 @@ export function decideProduction(state,policy,runs,now,gate,muse=[]){
 
 const BASE="https://api.github.com/repos/thayanneoliveira/Fatovia";
 const WORKFLOW="/actions/workflows/publish.yml";
-export const REVISION="watchdog-production-v10";
+export const REVISION="watchdog-production-v11";
 
 class CheckError extends Error {
   constructor(stage,reason){super(reason);this.stage=stage;this.reason=reason;}
@@ -165,7 +165,6 @@ async function file(env,stage,path,ref){
   catch {fail(stage,"invalid_file_json_or_base64");}
 }
 
-const FACTORY="/actions/workflows/reel-factory.yml";
 export function onEdition(item,fmt,day){
   const meta=(fmt==="reel"?item:item.guided_carousel)?.politizei;
   return meta?.editor==="Muse"&&meta.space==="Politizei"&&meta.format===fmt&&meta.date===day
@@ -190,29 +189,6 @@ export function factoryDecision(state,policy,runs,now,freeTier){
 export function attestedFreeTier(a,override=""){
   return !!(a&&a.schema===1&&a.status==="verified_free_tier"&&a.project==="FatoVia-TTS"&&a.billing==="not_configured_as_shown"&&a.max_spend_brl===0&&a.model==="gemini-3.8-flash-tts"&&a.voice==="Algenib"&&/^[a-f0-9]{64}$/.test(a.key_suffix_sha256||"")&&["","true"].includes(override));
 }
-async function factoryCostGate(env,ref){
-  let a,override="";
-  try{a=await file(env,"gemini_evidence","data/gemini_free_tier.json",ref);}catch(e){if(e instanceof CheckError&&e.reason==="github_http_404")return "false";throw e;}
-  try{const v=await request(env,"gemini_override","/actions/variables/FATOVIA_GEMINI_FREE_TIER_VERIFIED");override=v?.value;if(typeof override!=="string")return "false";}catch(e){if(!(e instanceof CheckError&&e.reason==="github_http_404"))throw e;}
-  return attestedFreeTier(a,override)?"true":"false";
-}
-async function recoverFactory(env,mode,now){
-  const branch=await request(env,"factory_branch","/branches/main"),ref=branch?.commit?.sha;
-  if(typeof ref!=="string"||!/^[a-f0-9]{40}$/i.test(ref))fail("factory_branch","invalid_branch_response");
-  const [state,policy,runList]=await Promise.all([file(env,"factory_state","data/state.json",ref),file(env,"factory_policy","data/multiformat_experiment.json",ref),request(env,"factory_runs",FACTORY+"/runs?branch=main&per_page=30")]);
-  const gate=await factoryCostGate(env,ref);
-  const d=factoryDecision(state,policy,runList?.workflow_runs,now,gate);
-  if(d.action!=="dispatch")return {revision:REVISION,...d,mode,github_read:"ok"};
-  if(mode!=="active")return {revision:REVISION,...d,mode,action:"observe",would_dispatch:true};
-  const latest=await request(env,"factory_branch_recheck","/branches/main");
-  if(latest?.commit?.sha!==ref)return {revision:REVISION,action:"observe",reason:"factory_state_changed",mode};
-  const g=await factoryCostGate(env,ref);
-  if(g!=="true")return {revision:REVISION,action:"attention",reason:"gemini_free_tier_unverified",mode};
-  await request(env,"factory_dispatch",FACTORY+"/dispatches","POST",{ref:"main"});
-  return {revision:REVISION,...d,mode,action:"dispatch_requested"};
-}
-
-const CAROUSEL_AUTHOR="/actions/workflows/carousel-author.yml";
 function authorRecoveryWindow(now){
   const local=new Date(now.getTime()-10800000), h=local.getUTCHours(), m=local.getUTCMinutes();
   return (h===6&&m<=20)||(h===9&&m<=20)||(h===12&&m<=20);
@@ -233,66 +209,61 @@ export function carouselAuthorDecision(policy,jobs,runs,now,freeTier){
   if(freeTier!=="true")return out("gemini_free_tier_unverified","attention");
   return out("carousel_author_schedule_missed","dispatch");
 }
-export async function recoverCarouselAuthor(env,now){
-  const mode=env.WATCHDOG_MODE==="active"?"active":"observe";
-  try {
-    const latest=await request(env,"carousel_author_branch","/branches/main"),ref=latest?.commit?.sha;
-    if(typeof ref!=="string"||! /^[a-f0-9]{40}$/i.test(ref))fail("carousel_author_branch","invalid_branch_response");
-    const [policy,ledger,history]=await Promise.all([file(env,"carousel_author_policy","data/multiformat_experiment.json",ref),file(env,"carousel_author_ledger","data/carousel_author_jobs.json",ref),request(env,"carousel_author_runs",CAROUSEL_AUTHOR+"/runs?branch=main&per_page=30")]);
-    const d=carouselAuthorDecision(policy,ledger?.jobs,history?.workflow_runs,now,await factoryCostGate(env,ref));
-    if(d.action!=="dispatch")return {revision:REVISION,...d,mode};
-    if(mode!=="active")return {revision:REVISION,...d,mode,action:"observe",would_dispatch:true};
-    const recheck=await request(env,"carousel_author_branch_recheck","/branches/main");
-    if(recheck?.commit?.sha!==ref)return {revision:REVISION,action:"observe",target:"carousel_author",reason:"carousel_author_state_changed",mode};
-    if(await factoryCostGate(env,ref)!=="true")return {revision:REVISION,action:"attention",target:"carousel_author",reason:"gemini_free_tier_unverified",mode};
-    await request(env,"carousel_author_dispatch",CAROUSEL_AUTHOR+"/dispatches","POST",{ref:"main"});
-    return {revision:REVISION,...d,mode,action:"dispatch_requested"};
-  } catch(error){return {...result(error),target:"carousel_author",mode};}
-}
-
-export async function supervise(env,now=new Date()){
+export async function supervise(env,now=new Date(),{repositoryGate}={}){
   try {
     const h=new Date(now.getTime()-10800000).getUTCHours();
-    if([9,10].includes(h))return await recoverFactory(env,env.WATCHDOG_MODE==="active"?"active":"observe",now);
     const candidate=[8,11,14,17,20].includes(h);
     if(!candidate&&env.WATCHDOG_MODE==="active")return {revision:REVISION,action:"observe",reason:"outside_candidate_hours"};
-    // During commissioning, exercise real read permissions even outside publishing windows.
     const mode=env.WATCHDOG_MODE==="active"?"active":"observe";
+    // Cloudflare reads the repository variable via its existing scoped token.
+    // The GitHub runner uses the same variable from the trusted Actions context.
+    const gateRead=(stage)=>repositoryGate===undefined
+      ? request(env,stage,"/actions/variables/IG_PUBLISH_ENABLED")
+      : Promise.resolve({value:repositoryGate});
+    const history=(stage)=>request(env,stage,WORKFLOW+"/runs?branch=main&per_page=100");
+    const complete=(value,stage)=>{
+      if(!Array.isArray(value?.workflow_runs))fail(stage,"invalid_snapshot");
+      if(value.workflow_runs.length===100&&Date.parse(value.workflow_runs[99].created_at)>now.getTime()-86400000)
+        fail(stage,"run_history_incomplete");
+      return value.workflow_runs;
+    };
     const branch=await request(env,"branch","/branches/main");
     const ref=branch?.commit?.sha;
     if(typeof ref!=="string"||! /^[a-f0-9]{40}$/i.test(ref))fail("branch","invalid_branch_response");
     const [state,policy,gate,runList]=await Promise.all([
       file(env,"state","data/state.json",ref),file(env,"policy","data/multiformat_experiment.json",ref),
-      request(env,"publication_gate","/actions/variables/IG_PUBLISH_ENABLED"),
-      request(env,"workflow_runs",WORKFLOW+"/runs?branch=main&per_page=100")
+      gateRead("publication_gate"),
+      history("workflow_runs")
     ]);
     if(!gate||typeof gate.value!=="string")fail("publication_gate","invalid_gate_response");
-    if(!state||!policy||!Array.isArray(runList?.workflow_runs))fail("snapshot","invalid_snapshot");
-    if(runList.workflow_runs.length===100&&Date.parse(runList.workflow_runs[99].created_at)>now.getTime()-86400000)
-      return {revision:REVISION,action:"attention",stage:"workflow_runs",reason:"run_history_incomplete"};
+    if(!state||!policy)fail("snapshot","invalid_snapshot");
+    const runs=complete(runList,"workflow_runs");
     const checks={github_read:"ok",mode,gate_enabled:gate.value==="true"};
-    let decision=decideProduction(state,policy,runList.workflow_runs,now,gate.value);
+    let muse=[];
+    let decision=decideProduction(state,policy,runs,now,gate.value);
     if(decision.reason==="no_eligible_candidate"&&policy.editorial_desk==="Muse/Politizei"){
-      const muse=await receiptCandidates(env,ref,decision.day,h===14?"reel":"carousel",now);
-      decision=decideProduction(state,policy,runList.workflow_runs,now,gate.value,muse);
+      muse=await receiptCandidates(env,ref,decision.day,h===14?"reel":"carousel",now);
+      decision=decideProduction(state,policy,runs,now,gate.value,muse);
     }
     if(decision.action!=="dispatch")return {revision:REVISION,...decision,...checks};
     if(mode!=="active")return {revision:REVISION,...decision,...checks,action:"observe",would_dispatch:true};
     const latest=await request(env,"branch_recheck","/branches/main");
     if(latest?.commit?.sha!==ref)return {revision:REVISION,action:"observe",reason:"state_changed",...checks};
     // Recheck the independent gate immediately before dispatch; publisher still enforces it.
-    const latestGate=await request(env,"gate_recheck","/actions/variables/IG_PUBLISH_ENABLED");
+    const latestGate=await gateRead("gate_recheck");
     if(latestGate?.value!=="true")return {revision:REVISION,action:"observe",reason:"publication_gate_disabled",...checks,gate_enabled:false};
+    const recent=complete(await history("workflow_runs_recheck"),"workflow_runs_recheck");
+    decision=decideProduction(state,policy,recent,now,latestGate.value,muse);
+    if(decision.action!=="dispatch")return {revision:REVISION,...decision,...checks};
+    // This narrows the trigger race, but the serialized publisher and its
+    // durable checkpoint remain the guarantees against duplicate Meta posts.
     await request(env,"dispatch",WORKFLOW+"/dispatches","POST",{ref:"main"});
     return {revision:REVISION,...decision,...checks,action:"dispatch_requested"};
   } catch(error){return result(error);}
 }
 export default {
   async scheduled(event,env){
-    const now=new Date();
-    const checks=[supervise(env,now)];
-    if(authorRecoveryWindow(now))checks.push(recoverCarouselAuthor(env,now));
-    for(const outcome of await Promise.all(checks))console.log(JSON.stringify(outcome));
+    console.log(JSON.stringify(await supervise(env,new Date())));
   },
   async fetch(){
     return new Response("FatoVia watchdog",{status:404,headers:{"Cache-Control":"no-store"}});

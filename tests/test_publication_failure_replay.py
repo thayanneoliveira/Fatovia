@@ -162,3 +162,42 @@ class PublicationFailureReplay(unittest.TestCase):
             for case in ("normal","pre_checkpoint","resume_once","disconnect","malformed","staged_unknown","deadline"):
                 with self.subTest(format=fmt,case=case):
                     self.scenario(fmt,case)
+
+    def test_two_supervisors_replay_exact_muse_reel_without_duplicate(self):
+        from fatovia.politizei import accepts
+        now=datetime.fromisoformat("2026-12-21T14:25:00-03:00")
+        cfg={"enabled":True,"token":"simulation-only","ig_id":"123","base":"https://graph.instagram.com/v25.0"}
+        for failure in (None,"disconnect"):
+            with self.subTest(failure=failure), tempfile.TemporaryDirectory() as folder, contextlib.ExitStack() as stack:
+                tmp=Path(folder)
+                api=MetaReplay(tmp/"destination.json",failure)
+                api.path.write_text("[]")
+                checkpoint=tmp/"state.json"
+                history=[x for x in pub.load(pub.STATE_PATH)["published"]
+                         if datetime.fromisoformat(x["published_at"])<now.replace(hour=0,minute=0)]
+                pub.save(checkpoint,{"pending":[],"reel_pending":[],"published":history,"publishing":None})
+                stack.enter_context(patch.object(pub,"STATE_PATH",checkpoint))
+                stack.enter_context(patch.object(pub.muse,"source_ok",return_value=True))
+                stack.enter_context(patch.object(pub.muse,"current_head",return_value=True))
+                stack.enter_context(patch.object(pub.mf,"verify_reel_hosted",return_value=True))
+                stack.enter_context(patch("requests.sessions.Session.request",side_effect=api.request))
+                stack.enter_context(patch.dict(os.environ,{},clear=True))
+                def current():return pub.load(checkpoint)
+                result=pub.prepare(current(),now,cfg,editorial=accepts)
+                self.assertEqual((result["action"],result["id"],result["version"]),
+                                 ("prepared","reel:politizei-2026-12-21-imposto","6b9f4feb464a9d"))
+                self.assertEqual(pub.stage_delivery(current(),now,cfg)["action"],"staged")
+                durable=current()
+                if failure:
+                    with self.assertRaises(requests.ConnectionError):
+                        pub.publish_staged(current(),now,cfg,clock=lambda:now)
+                    # Simulate process loss after Meta accepted. Only staged state survived.
+                    pub.save(checkpoint,durable)
+                    self.assertEqual(pub.prepare(current(),now,cfg,editorial=accepts)["action"],"reconcile")
+                    self.assertEqual(pub.reconcile(current(),now,cfg)["action"],"recovered")
+                else:
+                    self.assertEqual(pub.publish_staged(current(),now,cfg,clock=lambda:now)["action"],"published")
+                # The second run (GitHub's fatovia-state lock) reads the newly durable state.
+                self.assertEqual(pub.prepare(current(),now,cfg,editorial=accepts)["action"],"idle")
+                self.assertEqual(api.sends,1)
+                self.assertEqual(len(json.loads(api.path.read_text())),1)

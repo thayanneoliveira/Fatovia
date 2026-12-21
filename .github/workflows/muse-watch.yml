@@ -1,10 +1,7 @@
 name: FatoVia | Recuperar janela do Politizei
 on:
   schedule:
-    - cron: '13,33 11,14,17,20,23 * * *'
-  push:
-    branches: [main]
-    paths: ['.github/workflows/muse-watch.yml']
+    - cron: '23,33 11,14,17,20,23 * * *'
   workflow_dispatch:
 permissions:
   actions: write
@@ -14,60 +11,19 @@ concurrency:
   cancel-in-progress: false
 jobs:
   inspect:
-    if: github.ref == 'refs/heads/main' && vars.IG_PUBLISH_ENABLED == 'true' && github.run_attempt == 1 && (github.event_name != 'push' || github.actor == 'thayanneoliveira')
+    if: github.ref == 'refs/heads/main' && vars.IG_PUBLISH_ENABLED == 'true' && github.run_attempt == 1
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-node@v4
         with:
-          python-version: '3.12'
-      - run: pip install -q -r requirements.txt
-      - name: Conferir elegibilidade sem credenciais da Meta
+          node-version: '22'
+      - name: Aplicar a mesma regra de recuperação da Cloudflare
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          python - <<'PY'
-          import json,subprocess,time,os
-          from datetime import datetime
-          from fatovia.engine import now_local,TZ
-          from fatovia import multiformat as mf
-          from fatovia.muse_release import ready
-          from fatovia.publisher import qualified
-          def gh(*args):
-              return subprocess.check_output(['gh',*args],text=True).strip()
-          def stop(message):
-              print(message)
-              raise SystemExit(0)
-          now=now_local()
-          if not mf.slot(now):stop('Fora da janela')
-          if os.environ['GITHUB_EVENT_NAME']=='push' and now.date().isoformat()=='2026-12-20' and now.hour==14 and 7<=now.minute<10:
-              time.sleep((10-now.minute)*60-now.second)
-              now=now_local()
-          if not 10<=now.minute<=39:stop('Aguardar agendamento normal')
-          state=json.load(open('data/state.json'))
-          if state.get('publishing') or (state.get('replacement_request') or {}).get('status') in ('awaiting_deletion','deletion_verified'):
-              stop('Transação pendente, conciliação pelo publicador')
-          items=[x['id'] for x in ready(now) if mf.allowed(state,x,now) and
-                 (mf.reel_qualified(x) if x['format']=='reel' else qualified(x,now))]
-          if not items:stop('Sem mídia elegível')
-          print('Elegíveis',items)
-          runs=json.loads(gh('api','repos/{owner}/{repo}/actions/workflows/publish.yml/runs?branch=main&per_page=100'))['workflow_runs']
-          history=[]
-          for run in runs:
-              if run['status']!='completed':stop('Publicador já ativo')
-              created=datetime.fromisoformat(run['created_at']).astimezone(TZ)
-              if created.date()==now.date() and created.hour==now.hour and run['event']!='push':
-                  history.append(run)
-          print('Execuções nesta janela',[(r['id'],r['conclusion']) for r in history])
-          if len(history)>=4 or any(r['event']=='workflow_dispatch' for r in history):stop('Limite de recuperação')
-          if any(r['conclusion']!='success' or (now-datetime.fromisoformat(r['updated_at'])).total_seconds()<600 for r in history):
-              stop('Execução recente ou erro pendente')
-          if gh('api','repos/{owner}/{repo}/commits/main','--jq','.sha')!=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip():
-              stop('A fila mudou')
-          print(gh('workflow','run','publish.yml','--ref','main'))
-          print('Solicitada execução do publicador transacional')
-          PY
+          IG_PUBLISH_ENABLED: ${{ vars.IG_PUBLISH_ENABLED }}
+        run: node watchdog/run-github.mjs

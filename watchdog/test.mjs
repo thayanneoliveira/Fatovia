@@ -621,7 +621,7 @@ test("adaptive factory refuses divergent author budgets and still avoids repeat 
   assert.equal(factoryDecision(factoryState,policy,[{event:"schedule",status:"completed",created_at:"2026-11-27T12:05:00Z",conclusion:"failure"}],factoryNow,"true").reason,"factory_attempt_already_recorded");
 });
 
-import {carouselAuthorDecision,recoverCarouselAuthor} from "./src/index.mjs";
+import {carouselAuthorDecision} from "./src/index.mjs";
 const authorNow=new Date("2026-12-03T12:10:00Z");
 const authorPolicy={status:"approved",max_spend_brl:0,autonomy_contract:{carousel_narrative:{status:"enabled_after_ci",legacy_fallback:false,max_spend_brl:0,max_author_calls_per_day:1}}};
 test("missing carousel schedule starts only when free with no daily reservation",()=>{
@@ -676,4 +676,51 @@ test('Politizei: resolve receipt, protect holds, gap, expiry, mismatched review 
  for(const change of [{decision:"rejected"},{criteria:{...review.criteria,sync:false}},{manifest_sha256:"c".repeat(64)},{checked_at:"2026-12-20T12:00:00Z"}]){
   assert.equal(reviewedMuse(row,receipt,{...review,...change},day,"reel",now),null);
  }
+});
+
+test("14h replay with real Muse receipt: absent primary, two supervisors, one recovery while first is visible",async(t)=>{
+  const date="2026-12-21", now=new Date(date+"T14:25:00-03:00");
+  const data=(p)=>JSON.parse(readFileSync(new URL("../"+p,import.meta.url)));
+  const wf="/actions/workflows/publish.yml";
+  const initial=data("data/state.json");
+  const state={...initial,publishing:null,published:initial.published.filter(p=>p.published_at<date),publication_holds:[]};
+  const ref="a".repeat(40);
+  let dispatches=0, requests=[];
+  t.mock.method(globalThis,"fetch",async(url,req)=>{
+    const u=new URL(url), p=u.pathname.split("/Fatovia")[1];
+    requests.push([p,req.method]);
+    let body;
+    if(p==="/branches/main")body={commit:{sha:ref}};
+    else if(p==="/actions/variables/IG_PUBLISH_ENABLED")body={value:"true"};
+    else if(p===wf+"/runs")body={workflow_runs:dispatches===0?[]:[{status:"queued"}]};
+    else if(p===wf+"/dispatches"){
+      assert.equal(req.method,"POST");
+      assert.deepEqual(JSON.parse(req.body),{ref:"main"});
+      dispatches++;
+      return new Response(null,{status:204});
+    } else if(p.startsWith("/contents/")){
+      assert.equal(u.searchParams.get("ref"),ref);
+      const key=p.slice("/contents/".length);
+      try{body={encoding:"base64",content:Buffer.from(JSON.stringify(key==="data/state.json"?state:data(key))).toString("base64")};}
+      catch(e){if(e.code!=="ENOENT")throw e;return new Response(null,{status:404});}
+    } else throw new Error("unexpected request "+p);
+    return Response.json(body);
+  });
+  const env={GITHUB_TOKEN:"offline_test",WATCHDOG_MODE:"active"};
+  assert.equal((await supervise({...env,WATCHDOG_MODE:"observe"},now)).would_dispatch,true);
+  assert.equal(dispatches,0);
+  assert.equal((await supervise(env,now)).action,"dispatch_requested");
+  assert.equal((await supervise(env,now,{repositoryGate:"true"})).reason,"workflow_active");
+  assert.equal(dispatches,1);
+  assert.equal((await supervise(env,new Date(date+"T09:25:00-03:00"))).reason,"outside_candidate_hours");
+  assert.equal(requests.some(([p])=>p.includes("reel-factory")||p.includes("carousel-author")),false);
+});
+
+test("both supervisors may dispatch under stale shared history; workflow serializes the definitive Meta send",()=>{
+  const workflow=readFileSync(new URL("../.github/workflows/publish.yml",import.meta.url),"utf8");
+  assert.match(workflow,/group: fatovia-state\n  cancel-in-progress: false/);
+  assert.match(workflow,/ref: main\n          persist-credentials: true/);
+  assert.ok(workflow.indexOf("Persistir checkpoint definitivo")<workflow.indexOf("python -m fatovia.publisher publish_staged"));
+  assert.equal(workflow.match(/python -m fatovia.publisher publish_staged/g)?.length,1);
+  assert.match(workflow,/Conciliar transacao anterior sem novo POST/);
 });
