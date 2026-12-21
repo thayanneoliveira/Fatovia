@@ -1,0 +1,33 @@
+{
+  "decision": "approved",
+  "criteria": {
+    "facts": true,
+    "stage": true,
+    "caption": true,
+    "media": true,
+    "neutrality": true,
+    "brand": true
+  },
+  "evidence": "O texto e os cards informam corretamente as novas datas de posse estabelecidas pela EC 111/2021, com o presidente assumindo em 5 de janeiro e os governadores em 6 de janeiro de 2027, conforme confirmado pelas fontes oficiais (Agência Senado, etapa 2026-10-23). A legenda detalha a origem legislativa e o contexto prático sem incorreções factuais.",
+  "media_notes": "Cards 1 a 7 inspecionados. Apresentam identidade visual correta (verde e creme), marca FatoVia legível, ausência de travessões, tipografia adequada e margens corretas. O card 7 apresenta corretamente os ícones de salvamento e compartilhamento ao lado dos textos de chamada.",
+  "citations": [
+    {
+      "claim": "O presidente e o vice-presidente da República eleitos em 2026 serão empossados em 5 de janeiro. Os governadores e vice-governadores, em 6 de janeiro. A mudança foi estabelecida pela Emenda Constitucional 111, de 2021.",
+      "document": 0,
+      "quote": "O presidente e o vice-presidente da República eleitos em 2026 serão empossados em 5 de janeiro. Os governadores e vice-governadores, em 6 de janeiro. A mudança foi estabelecida pela Emenda Constitucional 111, de 2021 ."
+    }
+  ],
+  "reviewer": "independent_media_auditor",
+  "model": "gemini-3.5-flash-lite",
+  "manifest_sha256": "2e10f47b47b29e37c5fc86b54f5cf35c4aa46eddd8633b2213e5f5a03f9111c6",
+  "run_id": 50782254650,
+  "checked_at": "2026-12-21T07:45:33.504004-03:00",
+  "audit_run": 50783087395,
+  "documents": [
+    {
+      "url": "https://www12.senado.leg.br/noticias/materias/2026/10/23/presidente-e-governadores-eleitos-tomam-posse-em-novas-datas-em-2027",
+      "retrieved_from": "https://www12.senado.leg.br/noticias/materias/2026/10/23/presidente-e-governadores-eleitos-tomam-posse-em-novas-datas-em-2027",
+      "version": "8a1641d68035814d1b2f0a772103c17b4e1d91d2f1515f149600719769ad3e0d"
+    }
+  ]
+}

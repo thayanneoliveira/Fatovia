@@ -1,0 +1,33 @@
+{
+  "decision": "approved",
+  "criteria": {
+    "facts": true,
+    "stage": true,
+    "caption": true,
+    "media": true,
+    "neutrality": true,
+    "brand": true
+  },
+  "evidence": "A Advocacia-Geral da União (AGU) ajuizou, nesta sexta-feira (18/12), uma Ação Civil Pública (ACP) contra as multinacionais Meta e TikTok pela veiculação de anúncios pagos para impulsionar sites de bets após a proibição da atividade.",
+  "media_notes": "Cards 1 a 7 inspecionados. Seguem rigorosamente a identidade visual verde e creme do FatoVia, com margens corretas, rostos preservados quando aplicável, textos sem travessões e indicação clara de fontes e datas. O card 7 apresenta corretamente os ícones de salvamento e compartilhamento ao lado dos respectivos textos de CTA.",
+  "citations": [
+    {
+      "claim": "Meta e TikTok",
+      "document": 0,
+      "quote": "A Advocacia-Geral da União (AGU) ajuizou, nesta sexta-feira (18/12), uma Ação Civil Pública (ACP) contra as multinacionais Meta e TikTok pela veiculação de anúncios pagos para impulsionar sites de bets após a proibição da atividade."
+    }
+  ],
+  "reviewer": "independent_media_auditor",
+  "model": "gemini-3.5-flash-lite",
+  "manifest_sha256": "49dd709e7a67441f4f89a820016c31fe6d07eff2054a91635e03ce914d05c781",
+  "run_id": 50782254650,
+  "checked_at": "2026-12-21T07:44:36.270550-03:00",
+  "audit_run": 50783087395,
+  "documents": [
+    {
+      "url": "https://www.gov.br/agu/pt-br/comunicacao/noticias/agu-processa-meta-e-tiktok-por-lucrarem-com-anuncios-de-bets/",
+      "retrieved_from": "https://www.gov.br/agu/pt-br/comunicacao/noticias/agu-processa-meta-e-tiktok-por-lucrarem-com-anuncios-de-bets/",
+      "version": "1349de0c139d9f73c488327647eecba78f35e5732fcb4abe1bbd755e22c1ba77"
+    }
+  ]
+}
