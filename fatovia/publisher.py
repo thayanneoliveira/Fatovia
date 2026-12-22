@@ -233,8 +233,11 @@ def resume_checkpoint(state, now):
     kind=mf.kind(item)
     target=os.getenv("FATOVIA_EXACT_REEL_TARGET","")
     if target and (kind!="reel" or item["id"]!=target):return None
-    if not (started<=local and started.date()==local.date() and started.hour==local.hour
-            and mf.slot(started)==kind==mf.slot(local)):
+    if not (started<=local and started.date()==local.date()):
+        return None
+    # Only prior checkpoints that have never reached Meta can resume here.
+    # Muse is date-based; historical formats remain bound to their original slot.
+    if not item.get("muse_slug") and not (started.hour==local.hour and mf.slot(started)==kind==mf.slot(local)):
         return None
     if mf.blocked_item(state,item,now) or not mf.allowed(state,item,now) or not (
         mf.reel_qualified(item) if kind=="reel" else qualified(item,now) and (item.get("muse_slug") or approved(item,now))
@@ -282,7 +285,11 @@ def prepare(state, now, cfg, *, editorial=None):
                 return {"action":"idle","reason":"Nenhum Reel avulso exato e elegivel"}
         # Prefer fully reviewed guided content without changing slot or format quotas.
         from .carousel_guided import REVISION as GUIDED
-        candidates.sort(key=lambda p:(0 if p.get("template_revision")==GUIDED else 1,-p.get("editorial_score",0),p["id"]))
+        # A flexible edition has no Reel hour. Reserve its single daily Reel
+        # opportunity before carousel volume; exact and one-off filters still win.
+        candidates.sort(key=lambda p:(0 if p.get("muse_slug") and mf.kind(p)=="reel" else 1,
+                                      0 if p.get("template_revision")==GUIDED else 1,
+                                      -p.get("editorial_score",0),p["id"]))
         if not candidates:return {"action":"idle","reason":"Nenhuma midia multiformato com marca, evidencia, revisao e cota validadas","isolated":isolated}
         item=candidates[0]
         if item.get('muse_slug'):state['muse_pending']=[item]

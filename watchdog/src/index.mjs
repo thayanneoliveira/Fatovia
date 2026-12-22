@@ -60,19 +60,19 @@ async function optionalFile(env,path,ref){
   try{return await file(env,"muse",path,ref);}
   catch(e){if(e.reason==="github_http_404")return null;throw e;}
 }
-async function receiptCandidates(env,ref,day,fmt,now){
+async function receiptCandidates(env,ref,day,now){
   const issue=await optionalFile(env,"production/politizei/issues/"+day+".json",ref);
   if(issue?.date!==day||issue.author!=="Muse"||issue.publish_allowed!==false||!Array.isArray(issue.pieces))return [];
   const held=await optionalFile(env,"production/politizei/problems/"+day+".json",ref);
   const out=[];
   for(const row of issue.pieces.slice(0,5)){
-    if(row.format!==fmt||row.origin!==issue.source_sha256||!/^[A-Za-z0-9_-]+$/.test(row.slug||""))continue;
+    if(!["carousel","reel"].includes(row.format)||row.origin!==issue.source_sha256||!/^[A-Za-z0-9_-]+$/.test(row.slug||""))continue;
     if(held?.source_sha256===issue.source_sha256&&held.pieces?.[row.slug]?.problems?.length)continue;
     const path=day+"/"+row.slug+".json";
     const receipt=await optionalFile(env,"data/muse_ready/"+path,ref);
     if(!receipt)continue;
     const review=await optionalFile(env,"data/muse_reviews/"+path,ref);
-    const item=reviewedMuse(row,receipt,review,day,fmt,now);
+    const item=reviewedMuse(row,receipt,review,day,row.format,now);
     if(item)out.push(item);
   }
   return out;
@@ -87,10 +87,36 @@ export function decideProduction(state,policy,runs,now,gate,muse=[]){
   if((state.blackout_dates||[]).includes(day))return out("blackout");
   if(runs.some(r=>r.status!=="completed"))return out("workflow_active");
   if(policy.editorial_desk==="Muse/Politizei"){
+    const localDate=x=>new Date(Date.parse(x)-10800000).toISOString().slice(0,10);
+    if(state.published.some(x=>!Number.isFinite(Date.parse(x.published_at))||Date.parse(x.published_at)>t))
+      return out("invalid_history","attention");
     const recent=runs.filter(r=>r.event!=="push"&&Number.isFinite(Date.parse(r.updated_at||r.created_at))&&t-Date.parse(r.updated_at||r.created_at)<20*60000);
     if(recent.length)return out("recent_attempt_cooldown");
-    // The serialized publisher owns eligibility, quota and exact manifest checks.
-    return out(state.publishing?"transaction_requires_reconciliation":"publisher_poll_overdue","dispatch");
+    if(state.publishing)return out("transaction_requires_reconciliation","dispatch");
+    const holds=state.publication_holds||[];
+    if(!Array.isArray(holds)||holds.some(x=>!x.transaction||!Number.isFinite(Date.parse(x.transaction.started_at))||!Number.isFinite(Date.parse(x.held_at))||!["uncertain","prepublish"].includes(x.kind)))
+      return out("invalid_publication_holds","attention");
+    const unresolved=holds.filter(x=>x.resolution==null);
+    const reservations=unresolved.filter(x=>x.kind==="uncertain").map(x=>({published_at:x.transaction.started_at,format:x.transaction.format||"carousel"}));
+    const today=[...state.published,...reservations].filter(x=>localDate(x.published_at)===day);
+    if(today.length>=5)return out("quota_reached");
+    const reviewReady=muse.some(x=>{
+      const fmt=x?.format;
+      if(x?.day!==day||!["reel","carousel"].includes(fmt)||today.filter(p=>(p.format||"carousel")===fmt).length>=caps[fmt]||
+         (owner.excluded_ids||[]).includes(x.id)||state.published.some(p=>p.id===x.id))return false;
+      const related=unresolved.filter(a=>a.transaction.id===x.id);
+      const exact=related.filter(a=>a.transaction.version===x.version);
+      if(related.some(a=>a.kind==="uncertain")||exact.length>=2||exact.some(a=>localDate(a.held_at)>=day))return false;
+      const permission=fmt==="reel"?policy.v6_authorization:policy.criteria_authorization;
+      return permission?.status==="enabled_after_ci"&&permission.max_spend_brl===0&&
+        (fmt==="reel"?permission.owner_profile_approved===true:permission.carousel===true&&policy.autonomy_contract?.carousel_narrative?.status==="enabled_after_ci");
+    });
+    if(!reviewReady)return out("no_eligible_candidate");
+    const attempts=runs.filter(r=>r.event==="workflow_dispatch"&&Number.isFinite(Date.parse(r.created_at))&&t-Date.parse(r.created_at)<3600000);
+    if(attempts.length>=2)return out("retry_budget_reached","attention");
+    if(attempts.some(r=>["failure","timed_out","action_required","startup_failure"].includes(r.conclusion)))return out("failure_requires_diagnosis","attention");
+    // Receipts only qualify recovery polling; publisher owns Meta eligibility.
+    return out("publisher_poll_overdue","dispatch");
   }
   const fmt=({8:"carousel",11:"carousel",14:"reel",17:"carousel",20:"carousel"})[h];
   if(!fmt||m>40)return out("outside_window");
@@ -217,7 +243,6 @@ export function carouselAuthorDecision(policy,jobs,runs,now,freeTier){
 }
 export async function supervise(env,now=new Date(),{repositoryGate}={}){
   try {
-    const h=new Date(now.getTime()-10800000).getUTCHours();
     const mode=env.WATCHDOG_MODE==="active"?"active":"observe";
     // Cloudflare reads the repository variable via its existing scoped token.
     // The GitHub runner uses the same variable from the trusted Actions context.
@@ -246,7 +271,7 @@ export async function supervise(env,now=new Date(),{repositoryGate}={}){
     let muse=[];
     let decision=decideProduction(state,policy,runs,now,gate.value);
     if(decision.reason==="no_eligible_candidate"&&policy.editorial_desk==="Muse/Politizei"){
-      muse=await receiptCandidates(env,ref,decision.day,h===14?"reel":"carousel",now);
+      muse=await receiptCandidates(env,ref,decision.day,now);
       decision=decideProduction(state,policy,runs,now,gate.value,muse);
     }
     if(decision.action!=="dispatch")return {revision:REVISION,...decision,...checks};
