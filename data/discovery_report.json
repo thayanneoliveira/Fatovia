@@ -1,8 +1,20 @@
 {
-  "generated_at": "2026-12-21T22:54:39.252174-03:00",
+  "generated_at": "2026-12-22T07:51:20.014498-03:00",
   "note": "Topic co-occurrence is not corroboration of an individual claim or proof of virality.",
   "publication_authorized": false,
   "signals": [
+    {
+      "id": "470971a0c4c25dec5b08",
+      "published_at": "2026-12-22T06:54:00-03:00",
+      "source": "agencia_brasil",
+      "status": "discovery_only",
+      "title": "Receita abre consulta a lote da malha fina do Imposto de renda",
+      "topics": [
+        "saude",
+        "economia"
+      ],
+      "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/receita-abre-consulta-lote-da-malha-fina-do-imposto-de-renda"
+    },
     {
       "id": "a6563ebc72b3ce6b37df",
       "published_at": "2026-12-21T21:41:00-03:00",
@@ -28,7 +40,7 @@
   ],
   "sources": {
     "agencia_brasil": {
-      "eligible_signals": 2,
+      "eligible_signals": 3,
       "status": "ok"
     },
     "ibge": {
@@ -36,13 +48,13 @@
       "status": "unavailable"
     },
     "senado": {
-      "eligible_signals": 0,
-      "status": "ok"
+      "error_type": "ConnectTimeout",
+      "status": "unavailable"
     }
   },
   "topic_groups": [
     {
-      "document_count": 2,
+      "document_count": 3,
       "explore_links": 0,
       "source_count": 1,
       "sources": [
@@ -50,6 +62,16 @@
       ],
       "status": "research_required",
       "topic": "economia"
+    },
+    {
+      "document_count": 1,
+      "explore_links": 0,
+      "source_count": 1,
+      "sources": [
+        "agencia_brasil"
+      ],
+      "status": "research_required",
+      "topic": "saude"
     }
   ]
 }
