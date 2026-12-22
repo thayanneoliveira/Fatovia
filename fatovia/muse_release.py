@@ -23,6 +23,15 @@ def independent(decision,row):
             and all(c['claim'] and len(c['quote'])>=12 and 0<=c['document']<len(docs)
                     for c in decision['citations']))
 
+# Apply only to new editions; never invalidate historical exact approvals.
+def review_criteria(row):
+    keys='facts stage caption media neutrality brand'.split()
+    if row['format']=='reel':
+        keys+=['audio','sync']
+        if row['day']>='2026-12-23':
+            keys+=['visual_story','visual_variety','edge_quality']
+    return keys
+
 def review(day,slug,now):
     require(re.fullmatch('[a-zA-Z0-9_-]+',slug),'slug')
     packet=issue(day)
@@ -31,13 +40,12 @@ def review(day,slug,now):
             row['origin']==packet['source_sha256'],'edition')
     decision=json.loads(Path('data/muse_reviews',day,slug+'.json').read_bytes())
     when=datetime.fromisoformat(decision['checked_at'])
-    keys='facts stage caption media neutrality brand'
-    if row['format']=='reel':keys+=' audio sync'
+    keys=review_criteria(row)
     require(decision['decision']=='approved' and independent(decision,row)
             and when.tzinfo and when.astimezone(TZ).date().isoformat()==day and when<=now
             and type(decision['run_id']) is int and decision['run_id']>0
             and isinstance(decision['evidence'],str) and len(decision['evidence'].strip())>=40
-            and all(decision['criteria'][k] is True for k in keys.split()),'independent review')
+            and all(decision['criteria'].get(k) is True for k in keys),'independent review')
     return row,decision
 
 def paths(row,version):

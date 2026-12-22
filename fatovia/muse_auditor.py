@@ -6,7 +6,7 @@ from bs4 import BeautifulSoup
 from pypdf import PdfReader
 from .muse_package import issue,sha,manifest
 from .muse_sources import normalize,official
-from .muse_release import require
+from .muse_release import require,review_criteria
 from .free_tier import permitted
 from .engine import now_local
 from .carousel_provider import MODEL,ENDPOINT
@@ -19,7 +19,8 @@ contraponto quando pertinente, continuidade, sem sensacionalismo. Diferencie red
 Em Reel, exija que o primeiro quadro contenha o gancho completo, legível sem som por três segundos, sem duplicação. Confira a direção visual e a pergunta final sem vinheta posterior. Inspecione todos os JPEGs ou o MP4 com áudio. Exija legibilidade, margens, rosto sem riscos, ilustração coerente,
 identidade verde e creme, marca FatoVia, textos sem travessão. Nos 7 cards exija fechamento com ícones ao lado de
 Salve para e Compartilhe. No Reel confira voz, números, inteligibilidade, conteúdo falado, pausas, sincronismo,
-limite de 120s e encerramento. Não marque como erro variações tipográficas ou de pronúncia sem efeito no sentido.
+limite de 120s e encerramento.
+Para os critérios visual_story, visual_variety e edge_quality, examine o MP4 inteiro: uma história deve avançar visualmente com ações, mudanças de ambiente, enquadramento, escala, objetos contextuais ou representações gráficas que expliquem o mecanismo. Não confunda repetir um boneco, a mesma sala, relógio ou papel em posições diferentes com história, e não confunda zoom ou legenda animada com movimento narrativo. Cada recurso deve acrescentar compreensão ou emoção; similaridade natural é válida e não há obrigação de número de personagens, cenas, corte ou estilo. Observe a nitidez dos contornos dos objetos e personagens em movimento e em planos aproximados, serrilhamento, borrão, bordas flutuantes e texto ilegível. Compare começo, virada e desfecho com exemplos do que efetivamente muda e o que os elementos fazem o espectador entender; registre os tempos observados e a causa concreta de eventual reprovação em media_notes. Conteúdo informativo correto não compensa falha visual material. Se uma cena estática se justifica pelo tema, avalie seu efeito narrativo, não sua duração isolada. Não marque como erro variações tipográficas ou de pronúncia sem efeito no sentido.
 Se faltar evidência, acesso ao conteúdo ou houver ambiguidade material, rejeite explicando o reparo específico.
 Use a duração medida no MP4 informada no pacote. Não estime tempos ou número de cenas. Responda somente em JSON com decision approved ou rejected, criteria com um booleano por critério solicitado,
 evidence string com fundamentação concreta por afirmação incluindo etapa e legenda, e media_notes string com
@@ -79,7 +80,7 @@ def audit(row,folder,run,key,day):
     # The exact manifest check remains before any request.
     primary=normalize(docs[0]['text'])
     require(bool(row['claims']) and all(excerpt.strip() and normalize(excerpt) in primary for _,excerpt in row['claims']),'source check')
-    fields='facts stage caption media neutrality brand'.split()+(['audio','sync'] if reel else [])
+    fields=review_criteria(row)
     packet=dict(day=day,criteria=fields,caption=m['caption'],documents=docs,claims=row['claims'],
                 script=row.get('script'),direction=row.get('direction'),opening=row.get('opening'),reference_card_text=row.get('cards'))
     if reel:

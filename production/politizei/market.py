@@ -13,7 +13,22 @@ F='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
 @lru_cache(None)
 def font(n):return ImageFont.truetype(F,n)
 ctx=gl.create_standalone_context(backend='egl')
-fb=ctx.simple_framebuffer((W,H),components=3)
+# Multisample geometry at full output resolution. Reading the single-sample
+# resolve keeps captions at native resolution and leaves audio/timing untouched.
+class AntialiasedFramebuffer:
+    def __init__(self, context, size):
+        self.context=context
+        if context.max_samples < 4:
+            raise RuntimeError('4x MSAA unavailable: use the supported software EGL renderer')
+        self.draw=context.simple_framebuffer(size,components=3,samples=4)
+        self.resolved=context.simple_framebuffer(size,components=3)
+    def use(self):
+        self.draw.use()
+    def read(self, **kwargs):
+        self.context.copy_framebuffer(self.resolved,self.draw)
+        return self.resolved.read(**kwargs)
+
+fb=AntialiasedFramebuffer(ctx,(W,H))
 fb.use()
 ctx.enable(gl.DEPTH_TEST)
 program=ctx.program(vertex_shader="""
