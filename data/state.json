@@ -2643,6 +2643,7 @@
     }
   ],
   "publishing": {
+    "container_id": "18119661521156683",
     "distribution": {
       "basis": "deterministic_default",
       "cohort_hours": 24,
@@ -2657,8 +2658,9 @@
     "format": "carousel",
     "id": "politizei-2026-12-22-cras",
     "protocol": 2,
+    "staged_at": "2026-12-22T11:20:38.819766-03:00",
     "started_at": "2026-12-22T11:20:35.470760-03:00",
-    "status": "checkpointed",
+    "status": "publish_pending",
     "version": "edc62a129407f2"
   },
   "reel_pending": [],
