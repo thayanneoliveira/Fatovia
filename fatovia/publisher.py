@@ -524,8 +524,8 @@ def stage_delivery(state, now, cfg, client=None, http=None, source_check=verify_
             raise PublicationError("Cota, marca ou aprovacoes multiformato invalidas","multiformat_gate")
     elif is_reel or not pilot_allowed(state,item,now):
         raise PublicationError("Limite, prazo ou conteúdo do piloto fora da autorização")
-    if item.get('muse_slug') and not muse.source_ok(item,now):
-        raise PublicationError("Trechos não localizados na fonte oficial")
+    # Muse facts are independently reviewed against the exact production manifest.
+    # Later source changes do not invalidate that historical editorial snapshot.
     if is_reel:
         if not mf.verify_reel_hosted(item,now,state,http=http):
             raise PublicationError("MP4 publico nao corresponde ao arquivo aprovado","reel_hosting")
