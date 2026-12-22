@@ -17,6 +17,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 2
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -25,8 +26,16 @@ jobs:
           day=$(TZ=America/Sao_Paulo date +%F)
           echo "DAY=$day" >> "$GITHUB_ENV"
           python -m fatovia.muse_package "$day" > edition.json
-          python production/politizei/cards.py edition.json package
-          python -m fatovia.muse_package "$day" package
+          # A correction to one format must not regenerate untouched carousels.
+          # On first edition, manual recovery, or unreadable prior commits, keep
+          # full production. Compare the actual stored rows, not the edition hash.
+          mkdir -p package
+          if [ "$GITHUB_EVENT_NAME" = push ] && python -m fatovia.muse_changed_carousels "$day"; then
+            printf '%s\n' '{"status":"unchanged_carousels_preserved"}' > package/report.json
+          else
+            python production/politizei/cards.py edition.json package
+            python -m fatovia.muse_package "$day" package
+          fi
           cat package/report.json
       - uses: actions/upload-artifact@v4
         with:
