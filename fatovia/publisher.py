@@ -268,6 +268,18 @@ def prepare(state, now, cfg, *, editorial=None):
         except (OSError,ValueError,TypeError,KeyError,AttributeError):
             isolated=[]
         if isolated:save(STATE_PATH,state)
+        # An owner-requested exact Muse replacement may remove only the old
+        # active receipt, after Meta independently proves its absence.
+        replacement=None
+        if editorial and not one_off and not os.getenv("FATOVIA_EXACT_REEL_TARGET"):
+            from .muse_replacement import pending
+            def history():
+                client=MetaClient(cfg)
+                client.account()
+                return client.recent()
+            replacement=pending(state,now,candidate=muse.candidate,
+                eligible=lambda trial,item,t: mf.allowed(trial,item,t) and mf.reel_qualified(item) and editorial(item,t),
+                account_history=history)
         candidates=[p for p in state.get("pending",[])+state.get("reel_pending",[]) if not mf.blocked_item(state,p,now) and mf.allowed(state,p,now) and (mf.reel_qualified(p) if mf.kind(p)=="reel" else qualified(p,now) and approved(p,now))]
         if editorial:
             candidates.extend(p for p in muse.ready(now)
@@ -276,6 +288,7 @@ def prepare(state, now, cfg, *, editorial=None):
                               and mf.allowed(state,p,now)
                               and (mf.reel_qualified(p) if mf.kind(p)=='reel' else qualified(p,now)))
         if editorial:candidates=[p for p in candidates if editorial(p,now)]
+        if replacement is not None:candidates=[replacement]
         target=os.getenv("FATOVIA_EXACT_REEL_TARGET","")
         if target:
             candidates=[p for p in candidates if p["id"]==target and mf.kind(p)=="reel"]

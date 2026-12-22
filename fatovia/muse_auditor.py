@@ -1,6 +1,6 @@
 """Independent media reviewer. No authorship, publication credentials or release authority."""
 from pathlib import Path
-import os,base64,json,io,re,sys
+import os,base64,json,io,re,sys,time,random
 import requests
 from bs4 import BeautifulSoup
 from pypdf import PdfReader
@@ -67,6 +67,17 @@ def document(url):
     require(len(text)>300,'source unavailable')
     return dict(url=url,retrieved_from=resp.url,version=sha(resp.content),text=' '.join(text.split()))
 
+def request_review(payload,key):
+    # Retry provider capacity errors locally with the same verified dossier
+    # and media. Do not replay on quota exhaustion or validation errors.
+    for attempt,delay in enumerate((0,6,18,42)):
+        if delay:time.sleep(delay+random.uniform(0,2))
+        response=requests.post(ENDPOINT+MODEL+':generateContent',
+            headers={'x-goog-api-key':key},json=payload,timeout=160)
+        if response.status_code not in (502,503,504) or attempt==3:
+            return response
+        print('Transient media reviewer HTTP',response.status_code,'retry',attempt+1,flush=True)
+
 def audit(row,folder,run,key,day):
     dest=Path('data/muse_reviews',day,row['slug']+'.json')
     reel=row['format']=='reel'
@@ -91,7 +102,7 @@ def audit(row,folder,run,key,day):
         parts.append(dict(inlineData=dict(mimeType='video/mp4' if reel else 'image/jpeg',data=base64.b64encode(f.read_bytes()).decode())))
     payload=dict(systemInstruction={'parts':[{'text':PROMPT}]},contents=[dict(role='user',parts=parts)],
                  generationConfig=dict(temperature=0.1,maxOutputTokens=8192,responseMimeType='application/json'))
-    result=requests.post(ENDPOINT+MODEL+':generateContent',headers={'x-goog-api-key':key},json=payload,timeout=160)
+    result=request_review(payload,key)
     print(row['slug'],result.status_code,flush=True)
     result.raise_for_status()
     candidate,=result.json()['candidates']
