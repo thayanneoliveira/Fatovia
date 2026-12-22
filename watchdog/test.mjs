@@ -725,3 +725,11 @@ test("both supervisors may dispatch under stale shared history; workflow seriali
   assert.equal(workflow.match(/python -m fatovia.publisher publish_staged/g)?.length,1);
   assert.match(workflow,/Conciliar transacao anterior sem novo POST/);
 });
+
+test("Muse watchdog polls ten minutes after each publisher poll without fixed hours",()=>{
+ const worker=JSON.parse(readFileSync(new URL("../wrangler.jsonc",import.meta.url),"utf8"));
+ const workflow=readFileSync(new URL("../.github/workflows/publish.yml",import.meta.url),"utf8");
+ assert.deepEqual(worker.triggers.crons,["17,37,57 * * * *"]);
+ assert.match(workflow,/cron: "7,27,47 \* \* \* \*"/);
+ assert.equal(worker.previews.vars.WATCHDOG_MODE,"observe");
+});

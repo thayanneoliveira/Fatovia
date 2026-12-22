@@ -91,13 +91,33 @@ def ready(now):
         try:yield candidate(path.stem,now)
         except ERRORS:continue
 
-def current_head():
+def problem_binding(ref,day,slug,source_sha256):
+    path=f"production/politizei/problems/{day}.json"
+    # ls-tree distinguishes an absent ledger from a failed read of an existing one.
+    entry=subprocess.check_output(['git','ls-tree',ref,'--',path],timeout=10)
+    if not entry:return None
+    raw=subprocess.check_output(['git','show',ref+':'+path],timeout=10)
+    data=json.loads(raw)
+    require(data['source_sha256']==source_sha256 and isinstance(data['pieces'],dict),'invalid problem ledger')
+    if slug not in data['pieces']:return None
+    row=data['pieces'][slug]
+    require(isinstance(row,dict) and isinstance(row.get('problems'),list),'invalid piece problems')
+    return row
+
+def current_head(item,now):
     try:
         subprocess.run(['git','fetch','--quiet','origin','main'],check=True,timeout=25)
-        return subprocess.run(['git','diff','--quiet','HEAD','FETCH_HEAD','--','intake/politizei',
+        other=subprocess.run(['git','diff','--quiet','HEAD','FETCH_HEAD','--','intake/politizei',
             'production/politizei','data/muse_reviews','data/muse_ready','data/muse_reel_requirements','data/multiformat_experiment.json',
-            'fatovia','data/state.json','docs/media/politizei','docs/media/reels','assets']).returncode==0
-    except (OSError,subprocess.SubprocessError):return False
+            'fatovia','data/state.json','docs/media/politizei','docs/media/reels','assets',
+            ':(exclude,glob)production/politizei/problems/**'],timeout=10)
+        if other.returncode!=0:return False
+        day=now.astimezone(TZ).date().isoformat()
+        slug=item['muse_slug']
+        source_sha256=item['summary_hash']
+        require(re.fullmatch('[a-zA-Z0-9_-]+',slug) and mf.valid_hash(source_sha256),'invalid problem binding')
+        return problem_binding('HEAD',day,slug,source_sha256)==problem_binding('FETCH_HEAD',day,slug,source_sha256)
+    except (*ERRORS,subprocess.SubprocessError):return False
 
 def source_ok(item,now):
     row,_=review(now.astimezone(TZ).date().isoformat(),item['muse_slug'],now)

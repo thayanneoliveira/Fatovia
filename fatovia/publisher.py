@@ -601,7 +601,7 @@ def publish_staged(state,now,cfg,client=None,*,clock=None):
     except (PublicationError,requests.RequestException) as exc:
         if isinstance(exc,requests.HTTPError) and exc.response is not None and exc.response.status_code in (401,403):raise
         return hold_transaction(state,item,now,"prepublish","recheck_parent",exc)
-    if item.get('muse_slug') and not muse.current_head():
+    if item.get('muse_slug') and not muse.current_head(item,now):
         return hold_transaction(state,item,now,"prepublish","changed_release")
     checked_at=clock() if clock else now
     if os.getenv(ONE_OFF_ENV) and not one_off_match(item,checked_at if clock else datetime.now(TZ)):
