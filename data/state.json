@@ -2662,6 +2662,7 @@
     }
   ],
   "publishing": {
+    "container_id": "18119716754156683",
     "distribution": {
       "basis": "deterministic_default",
       "cohort_hours": 24,
@@ -2676,8 +2677,9 @@
     "format": "reel",
     "id": "reel:politizei-2026-12-22-escala",
     "protocol": 2,
+    "staged_at": "2026-12-22T18:46:26.818386-03:00",
     "started_at": "2026-12-22T18:46:23.351531-03:00",
-    "status": "checkpointed",
+    "status": "publish_pending",
     "version": "1aae22eb6b6cbd"
   },
   "reel_pending": [],
