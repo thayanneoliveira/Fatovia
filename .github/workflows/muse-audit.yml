@@ -5,10 +5,10 @@ on:
     branches: [main]
     types: [completed]
   schedule:
-    - cron: '46 10,13,16,19,22 * * *'
+    - cron: '46 * * * *'
   push:
     branches: [main]
-    paths: ['.github/workflows/muse-audit.yml']
+    paths: ['.github/workflows/muse-audit.yml', 'fatovia/muse_auditor.py']
 permissions:
   contents: write
   actions: read
