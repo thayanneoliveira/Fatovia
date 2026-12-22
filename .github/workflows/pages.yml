@@ -2,6 +2,11 @@ name: "FatoVia | Hospedagem publica de imagens"
 on:
   workflow_dispatch:
   workflow_call:
+    inputs:
+      from_muse_release:
+        description: Entrega revisada exata do Muse
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths:
@@ -21,7 +26,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   deploy:
-    if: ${{ github.event_name != 'workflow_run' || (github.event.workflow_run.event == 'workflow_dispatch' && github.event.workflow_run.conclusion == 'success') }}
+    if: ${{ inputs.from_muse_release == true || github.event_name != 'workflow_run' || (github.event.workflow_run.event == 'workflow_dispatch' && github.event.workflow_run.conclusion == 'success') }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages

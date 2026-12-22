@@ -57,7 +57,35 @@ jobs:
         run: |
           test -d data/muse_ready || exit 0
           git add data/muse_ready docs/media
-          git diff --cached --quiet && exit 0
+          if git diff --cached --quiet; then
+            # A ready receipt is not proof that Pages deployed successfully.
+            # Recover the missing hosting only, without recreating media or review.
+            python - <<'PY'
+          import json, os, requests
+          from pathlib import Path
+          from fatovia.muse_release import ready, now_local
+          from fatovia.publisher import public_urls
+          from fatovia.multiformat import reel_url
+          published={p['id'] for p in json.loads(Path('data/state.json').read_text())['published']}
+          for item in ready(now_local()):
+              if item['id'] in published: continue
+              pairs=[(item['video_path'],reel_url(item))] if item['format']=='reel' else list(zip(item['cards'],public_urls(item)))
+              for path,url in pairs:
+                  try:
+                      response=requests.get(url,timeout=15,allow_redirects=False)
+                      ok=response.status_code==200 and response.content==Path(path).read_bytes()
+                      if item['format']=='carousel': ok=ok and response.headers.get('content-type','').partition(';')[0].strip().lower()=='image/jpeg'
+                  except requests.RequestException:
+                      ok=False
+                  if not ok:
+                      print('Hosting recovery:', item['id'], path)
+                      with open(os.environ['GITHUB_OUTPUT'],'a') as output:
+                          print('deploy=true',file=output)
+                      raise SystemExit(0)
+          print('No missing reviewed media on Pages')
+          PY
+            exit 0
+          fi
           day=$(TZ=America/Sao_Paulo date +%F)
           reel=$(jq -r '.pieces[] | select(.format=="reel") | .slug' "production/politizei/issues/$day.json")
           if ! git diff --cached --quiet -- docs/media/reels || { [[ "$reel" =~ ^[a-zA-Z0-9_-]+$ ]] && ! git diff --cached --quiet -- "data/muse_ready/$day/$reel.json"; }; then
@@ -82,6 +110,8 @@ jobs:
       contents: read
       id-token: write
     uses: ./.github/workflows/pages.yml
+    with:
+      from_muse_release: true
 
   verify:
     needs: pages
