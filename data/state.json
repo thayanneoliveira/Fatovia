@@ -1461,6 +1461,27 @@
     }
   ],
   "metrics": [],
+  "muse_pending": [
+    {
+      "caption": "A segunda folga não é promessa para o ano que vem: ela já vale desde 16 de dezembro. O que pode estar atrasado é a escala da sua empresa.\n\nO caminho: a Emenda Constitucional 141/2026, promulgada em 16 de outubro de 2026, acabou com a escala 6x1 como regra geral em duas etapas. Desde 16/12/2026 são dois repousos semanais remunerados de 24 horas cada; um deles, de preferência, no domingo; e jornada máxima de 42 horas semanais, sem redução de salário. Em 16/12/2027 o teto cai para 40 horas. Entidades empresariais pediram ao STF o adiamento da mudança; em 15/12/2026 o Supremo manteve o cronograma e fixou parâmetros de transição.\n\nOs limites que evitam a cobrança errada: as duas folgas podem cair em dias separados e nem sempre no fim de semana; nesta transição, onde não houver acordo ou convenção coletiva dispondo de outro jeito, as 42 horas podem ser distribuídas em cinco dias de até 8h24, sem hora extra pelos 24 minutos além da oitava hora. Regimes especiais de trabalho e compensação de repousos por negociação coletiva seguem regras próprias no decreto e nas portarias do Ministério do Trabalho; a distribuição muda, o direito aos dois descansos, não. O divisor do salário-hora nesta etapa é 210, o que também mexe no cálculo da hora extra.\n\nO que cobrar, e de quem: da empresa, escala publicada com os dois repousos, soma semanal de até 42 horas e salário sem corte; do sindicato da categoria e da fiscalização do trabalho, conferência de quem manteve o 6x1 na prática. Guarde a escala e o holerite de dezembro: é neles que a mudança aparece primeiro.\n\nFontes para o dossiê conferir: EC 141/2026 (Congresso Nacional, promulgada em 16/10/2026); STF, julgamento das ADIs sobre a transição concluído em 15/12/2026 (relator Flávio Dino); Ministério do Trabalho e Emprego; Decreto 13.173/2026 e Portarias MTE 2.041, 2.141 e 2.184/2026.\n\n#FatoVia #Escala5x2 #FimDo6x1 #JornadaDeTrabalho #DireitosDoTrabalhador #PoliticaNoCotidiano\n\nID editorial: reel:politizei-2026-12-22-escala/0415905d3ba832",
+      "evidence": {
+        "content_sha256": "0e860f5e2c64edd7e6f8413a8ab0aab7c880999560f1a0698ada4da364a2ff19"
+      },
+      "format": "reel",
+      "id": "reel:politizei-2026-12-22-escala",
+      "muse_slug": "Escala",
+      "script_sha256": "44575a84b995d336fb0fd6f4476ff194a328bac496f27f4a29cf5c30d48476f1",
+      "source": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/fim-da-escala-6-x-1/escala-5x2",
+      "status": "ready",
+      "summary_hash": "4202bbc6ce55864270d997b2f5ef7788f0837698278ee869244636b772b1c552",
+      "title": "Reel — escala 5x2 na primeira semana",
+      "version": "0415905d3ba832",
+      "video_path": "docs/media/reels/politizei-2026-12-22-Escala-0415905d3ba832.mp4",
+      "video_sha256": "dcf96f411d2f47dc73820db2cb68f502bb38145cae6f2a0ee99772111b6336bc",
+      "visual_revision": "V6",
+      "voice": "Algenib"
+    }
+  ],
   "pending": [
     {
       "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
@@ -2640,7 +2661,25 @@
       "version": "edc62a129407f2"
     }
   ],
-  "publishing": null,
+  "publishing": {
+    "distribution": {
+      "basis": "deterministic_default",
+      "cohort_hours": 24,
+      "estimated_lifts": {},
+      "local_hour_bucket": 16,
+      "max_history_days": 60,
+      "quota_changed": false,
+      "reason": "no_competing_formats",
+      "revision": "muse-distribution-v1",
+      "selected_format": "reel"
+    },
+    "format": "reel",
+    "id": "reel:politizei-2026-12-22-escala",
+    "protocol": 2,
+    "started_at": "2026-12-22T16:29:36.010243-03:00",
+    "status": "checkpointed",
+    "version": "0415905d3ba832"
+  },
   "reel_pending": [],
   "rejected_candidates": [
     {
