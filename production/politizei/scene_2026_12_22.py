@@ -21,7 +21,7 @@ def workplace():
  for x in (-2.25,2.25):cube(x,-2.03,-.9,.095,.3,.35,'263b3a')
  cube(0,3.05,-2.5,3,.045,.28,'f7e4b1')
 
-def worker(t):
+def worker(t,relief=False):
  parent=transform(-.13,-.19,.2,0,.095*sin(t))
  for side in (-1,1):
   ball(side*.32,-1.57,.02,.29,.75,.32,'263d47',parent)
@@ -35,9 +35,10 @@ def worker(t):
   ball(s*.69,-.06,-.02,.12,.18,.12,skin,face)
   ball(s*.27,.025,.69,.12,.087,.043,'f6eed9',face)
   ball(s*.27,-.013,.731,.065,.059,.027,dark,face)
-  ball(s*.27,.206,.68,.15,.037,.035,hair,face,-s*.18)
+  ball(s*.27,.206,.68,.15,.037,.035,hair,face,s*(.05 if relief else -.18))
  ball(0,-.15,.72,.094,.107,.092,'a96044',face)
- ball(0,-.375,.69,.135,.025,.027,'704332',face)
+ for i in range(-5,6):
+  ball(i*.028,-.38+(.05 if relief else -.032)*(i/5)**2,.68,.028,.017,.026,'704332',face)
  ball(0,.565,.43,.61,.27,.30,hair,face)
  for s in [-1,1]:
   ball(s*.79,-.50,.18,.26,.66,.29,'427a83',parent,s*.22)
@@ -91,10 +92,10 @@ def pay(t):
   cube(0,-.67,.05,.45,.145,.012,'c4d98f',q)
 def scene(t,kind,dt):
  ctx.clear(.12,.27,.23,1,depth=1)
- x=.04*sin(t);y=.28;dist=7.35-.12*min(dt,3)
- if kind=='face':y=.92;dist=5.9-.07*min(dt,3)
+ x=.04*sin(t);y=.44;dist=7.85-.12*min(dt,3)
+ if kind in ('face','relief'):y=.92;dist=5.9-.07*min(dt,3)
  if kind in ('old','new','split','check'):y=.28;dist=8.4-.075*min(dt,3)
- if kind in ('clock','pay'):y=.28;dist=6.4-.08*min(dt,3)
+ if kind in ('clock','pay'):y=.28;dist=7.15-.08*min(dt,3)
  f=2.05
  vp=np.array([[f*16/9,0,0,0],[0,f,0,0],[0,0,-1.002,-.2002],[0,0,-1,0]],dtype='f4')
  program['vp'].write((vp@transform(-x,-y,-dist)).T.tobytes())
@@ -105,6 +106,6 @@ def scene(t,kind,dt):
   days=set(range(6)) if kind=='old' else {0,1,3,4,5} if kind=='split' else set(range(5))
   roster(t,days,(0,.3,1.1))
  else:
-  worker(t)
-  roster(t,set(range(6)) if kind=='opening' else set(range(5)),(-.02,-.66,1.34),.47)
+  worker(t,kind=="relief")
+  roster(t,set(range(6)) if kind=='opening' else {0,1,3,4,5},(-.02,-.66,1.34),.47)
  return Image.frombytes('RGB',(W,H),fb.read(components=3)).transpose(Image.Transpose.FLIP_TOP_BOTTOM)

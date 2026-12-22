@@ -35,6 +35,14 @@ def wrap(text,z,width):
         if font(z).getlength(b+' '+lines[-1])<=width:lines[-2],lines[-1]=a,b+' '+lines[-1]
     return lines
 
+def edition_groups(aligned, starts):
+    # Break only at script boundaries, including collapsed number spans.
+    positions={w['reference_start']:i for i,w in enumerate(aligned)}
+    if not starts or starts[0]!=0 or starts!=sorted(set(starts)) or not set(starts)<=positions.keys():
+        raise ValueError('Invalid caption boundaries')
+    cuts=[positions[i] for i in starts]+[len(aligned)]
+    return [([w['text'] for w in aligned[a:b]],aligned[a:b]) for a,b in zip(cuts,cuts[1:])]
+
 def render(row,plan,aligned,groups,fp,duration,out):
     assert row['opening'] and row['script'].endswith('?') and row['direction']
     scene=scene_provider(row['day'],plan)
@@ -45,6 +53,8 @@ def render(row,plan,aligned,groups,fp,duration,out):
     if len(starts)>1:starts[1]=max(3.25,starts[1])
     assert starts==sorted(set(starts)) and shots[0][0]==0
     assert all(0<=t<duration for t in starts)
+    if 'caption_starts' in plan:
+        groups=edition_groups(aligned,plan['caption_starts'])
     ts=[ws[0]['start'] for _,ws in groups]
     hook=wrap(row['opening'],66,838)
     assert len(hook)<=3 and ' '.join(hook)==' '.join(row['opening'].split())
@@ -75,9 +85,14 @@ def render(row,plan,aligned,groups,fp,duration,out):
             g=bisect_right(ts,t)-1
             if g<0:return im
             # Reveal only spoken words, including the closing question.
-            lines=wrap(spoken_at(groups[g][1],t),53,836)
+            current=spoken_at(groups[g][1],t)
+            lines=wrap(current,53,836)
+            if 'caption_starts' in plan and g and len(current.split())==1 and ts[g-1]>=3.25:
+                # Keep preceding context visible until the second word arrives.
+                previous=wrap(spoken_at(groups[g-1][1],t),53,836)
+                lines=previous[-2:]+[current]
             assert len(lines)<=3
-            y=258 if kind in ('buyer','goods') and not banner else 1375-(len(lines)-1)*65
+            y=258 if (kind in ('buyer','goods') or 'caption_starts' in plan) and not banner else 1375-(len(lines)-1)*65
             panel(im,lines,53,y)
         return im
     dur=min(duration+.72,120)
