@@ -1,0 +1,34 @@
+{
+  "action": "corrected_and_returned",
+  "changes": [
+    "abertura da narracao: 'Voce trabalhou seis dias seguidos nesta semana? Entao olha a sua escala de novo' -> 'Sua escala ainda mostra seis dias de trabalho? Entao olha de novo' (gancho preservado, inferencia temporal removida)",
+    "fala dos 8h24 ganhou a ressalva: 'isso onde nao houver acordo ou convencao coletiva dispondo de outro jeito'",
+    "passagem 'Em 21/12, Lula criticou essas acoes...' retirada da legenda e do gancho por falta de sustentacao da data; nenhuma data nova afirmada",
+    "demais pecas da edicao intactas; pacote do dia nao regenerado"
+  ],
+  "classification": {
+    "editorial": [
+      "introducao 'seis dias seguidos nesta semana' com inferencia temporal que confunde na terca-feira",
+      "ressalva de acordo/convencao coletiva ausente da fala sobre 8h24 (so existia na legenda)",
+      "data das declaracoes de Lula citada como 21/12 sem sustentacao no pacote/notas"
+    ],
+    "technical_returned": [
+      "agrupamento de legenda na tela: palavras isoladas 'segunda' (23,75s) e 'tivesse' (51s) sem grupo de sentido -> producao/renderizacao",
+      "'por semana, no maximo 42' sem unidade no mesmo grupo (15,2s) -> producao/renderizacao",
+      "calendario visual so com sabado e domingo, sem evidenciar dias de folga separados -> producao/plano visual",
+      "audio/voz/sincronia nao homologados -> producao"
+    ]
+  },
+  "commit": null,
+  "decision": "rejected",
+  "delivery": "pending_approval_card",
+  "edition": "2026-12-22",
+  "manifest_sha256": "c3b3b11d75e51d314f3eae8adddfed557248198ebdab174534172f49c1871264",
+  "new_version": "correcao local em ~/workspace/fato.via/correcao_escala_2026-12-22.md, sha256 87f429d8d240648790f9db103c9f0e5559ced9bc8db6009f89c026007d89ef04; narracao 174 palavras, ~70s; legenda 1942 caracteres",
+  "note": "Registro preparado localmente para data/muse_feedback/2026-12-22/Escala.json. Entrega ao repositorio depende do cartao de aprovacao de escrita da Thayanne (fresh_consent_only). Correcao nao e parecer aprovado; nova versao exige novo parecer com manifesto novo.",
+  "piece": "Escala",
+  "previous_version": "manifesto c3b3b11d75e51d314f3eae8adddfed557248198ebdab174534172f49c1871264 (versao julgada, Reel da escala edicao 2026-12-22)",
+  "received_at": "2026-12-22T11:19:00-03:00",
+  "state": "corrigido-local, aguardando entrega",
+  "new_version_sha256": "4202bbc6ce55864270d997b2f5ef7788f0837698278ee869244636b772b1c552"
+}
