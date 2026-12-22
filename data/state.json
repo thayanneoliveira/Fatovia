@@ -1461,32 +1461,6 @@
     }
   ],
   "metrics": [],
-  "muse_pending": [
-    {
-      "caption": "Contar a própria história de saúde do zero a cada consulta não é só cansativo: é risco. Alergia esquecida, remédio repetido, exame refeito sem necessidade. É esse recomeço que a proposta tenta acabar.\n\nO caminho: o PL 6.285/2026 institui em lei a Rede Nacional de Dados em Saúde (RNDS), que hoje funciona apoiada em normas infralegais, e dá suporte às plataformas SUS Digital; Meu SUS Digital, para pacientes; SUS Digital Profissional; e SUS Digital Gestor. Aprovado na Câmara e depois no Senado, o texto foi enviado à sanção presidencial em 21/12/2026, com prazo até 12 de janeiro de 2027 para sancionar ou vetar. Ainda não é lei: sem sanção e publicação, nada muda por força deste projeto.\n\nOs detalhes: os dados continuam sob custódia dos sistemas de origem, sem um arquivo central único, e cópias permanentes de dados pessoais de saúde ficam proibidas, salvo quando tecnicamente indispensáveis ao cuidado, à segurança ou a política pública. O acesso exige autenticação e autorização, com registro auditável de instituição, data, hora, finalidade e base legal. O titular teria direito gratuito a cópia integral e atualizada dos próprios dados em formato eletrônico, a transmiti-los a outro prestador ou aplicativo e a saber, em linguagem clara, como são tratados. Vender ou monetizar dados pessoais compartilhados pela rede fica proibido; cobrar por serviço técnico de integração é outra coisa. A implantação é progressiva, com prazos diferenciados para pequenos municípios, microempresas, profissionais autônomos e pequenos estabelecimentos.\n\nO que cobrar, e de quem: da Presidência, decisão dentro do prazo; do Ministério da Saúde, cronograma público de implantação e histórico de acessos acessível no Meu SUS Digital. Prontuário que viaja só é avanço se você souber quem entrou nele.\n\nFontes para o dossiê conferir: Senado Federal e Câmara dos Deputados, texto e tramitação do PL 6.285/2026 e envio à sanção em 21/12/2026; Ministério da Saúde, RNDS e plataformas SUS Digital; Lei 13.709/2018 (LGPD).\n\n#FatoVia #SUS #ProntuarioEletronico #DadosDeSaude #Privacidade #PoliticaNoCotidiano\n\nID editorial: politizei-2026-12-22-prontuario/56fba1e25cbdfb",
-      "cards": [
-        "docs/media/politizei/2026-12-22/Prontuario/56fba1e25cbdfb/01.jpg",
-        "docs/media/politizei/2026-12-22/Prontuario/56fba1e25cbdfb/02.jpg",
-        "docs/media/politizei/2026-12-22/Prontuario/56fba1e25cbdfb/03.jpg",
-        "docs/media/politizei/2026-12-22/Prontuario/56fba1e25cbdfb/04.jpg",
-        "docs/media/politizei/2026-12-22/Prontuario/56fba1e25cbdfb/05.jpg",
-        "docs/media/politizei/2026-12-22/Prontuario/56fba1e25cbdfb/06.jpg",
-        "docs/media/politizei/2026-12-22/Prontuario/56fba1e25cbdfb/07.jpg"
-      ],
-      "editorial_score": 4,
-      "evidence": {
-        "content_sha256": "d6363cbb5ed2ddc9d51522e0ef06e3a44880f177b8bd6c4392baad4fa47494e4"
-      },
-      "format": "carousel",
-      "id": "politizei-2026-12-22-prontuario",
-      "muse_slug": "Prontuario",
-      "source": "https://www12.senado.leg.br/noticias/materias/2026/12/17/senado-aprova-regulamentacao-da-rede-nacional-de-dados-em-saude",
-      "status": "ready",
-      "summary_hash": "a8588af25c198bfc48a9a6112a13b8130022b5a37a2f291112b2e7ae19a23bd6",
-      "title": "Carrossel — prontuário que viaja com o paciente",
-      "version": "56fba1e25cbdfb"
-    }
-  ],
   "pending": [
     {
       "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
@@ -2627,19 +2601,22 @@
       "title": "Carrossel — anúncios de bets",
       "topics": [],
       "version": "13958d658aef95"
+    },
+    {
+      "evidence_sha256": "d6363cbb5ed2ddc9d51522e0ef06e3a44880f177b8bd6c4392baad4fa47494e4",
+      "format": "carousel",
+      "id": "politizei-2026-12-22-prontuario",
+      "media_id": "18113565671189718",
+      "permalink": "https://www.instagram.com/p/DhP9j03nHiL/",
+      "published_at": "2026-12-22T08:37:43.713531-03:00",
+      "summary": "",
+      "summary_hash": "a8588af25c198bfc48a9a6112a13b8130022b5a37a2f291112b2e7ae19a23bd6",
+      "title": "Carrossel — prontuário que viaja com o paciente",
+      "topics": [],
+      "version": "56fba1e25cbdfb"
     }
   ],
-  "publishing": {
-    "container_id": "18119639822156683",
-    "format": "carousel",
-    "id": "politizei-2026-12-22-prontuario",
-    "protocol": 2,
-    "resumed_at": "2026-12-22T08:36:19.004349-03:00",
-    "staged_at": "2026-12-22T08:36:21.311741-03:00",
-    "started_at": "2026-12-22T08:21:27.073464-03:00",
-    "status": "publish_pending",
-    "version": "56fba1e25cbdfb"
-  },
+  "publishing": null,
   "reel_pending": [],
   "rejected_candidates": [
     {
