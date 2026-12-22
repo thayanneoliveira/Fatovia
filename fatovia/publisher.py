@@ -285,17 +285,23 @@ def prepare(state, now, cfg, *, editorial=None):
                 return {"action":"idle","reason":"Nenhum Reel avulso exato e elegivel"}
         # Prefer fully reviewed guided content without changing slot or format quotas.
         from .carousel_guided import REVISION as GUIDED
-        # A flexible edition has no Reel hour. Reserve its single daily Reel
-        # opportunity before carousel volume; exact and one-off filters still win.
-        candidates.sort(key=lambda p:(0 if p.get("muse_slug") and mf.kind(p)=="reel" else 1,
+        # Only already-eligible Muse formats are re-ranked. Neither samples
+        # nor default priority hold a valid candidate for an artificial slot.
+        from .muse_distribution import strategy
+        distribution=strategy(state,now,{mf.kind(p) for p in candidates if p.get("muse_slug")})
+        preferred=distribution.get("preferred_format","reel")
+        candidates.sort(key=lambda p:(0 if p.get("muse_slug") and mf.kind(p)==preferred else 1,
                                       0 if p.get("template_revision")==GUIDED else 1,
                                       -p.get("editorial_score",0),p["id"]))
         if not candidates:return {"action":"idle","reason":"Nenhuma midia multiformato com marca, evidencia, revisao e cota validadas","isolated":isolated}
         item=candidates[0]
-        if item.get('muse_slug'):state['muse_pending']=[item]
-        state["publishing"]={"id":item["id"],"version":item["version"],"format":mf.kind(item),"started_at":now.isoformat(),"status":"checkpointed","protocol":2}
+        evidence={}
+        if item.get("muse_slug"):
+            state["muse_pending"]=[item]
+            evidence={"distribution":{**distribution,"selected_format":mf.kind(item)}}
+        state["publishing"]={"id":item["id"],"version":item["version"],"format":mf.kind(item),"started_at":now.isoformat(),"status":"checkpointed","protocol":2,**evidence}
         save(STATE_PATH,state)
-        return {"action":"prepared","id":item["id"],"version":item["version"],"format":mf.kind(item)}
+        return {"action":"prepared","id":item["id"],"version":item["version"],"format":mf.kind(item),**evidence}
     request=state.get("replacement_request") or {}
     replacement_key=(request.get("id"),request.get("version"))
     # Explicit owner-authorized one-time replacement; only after full Meta history confirms old media absent.
@@ -486,6 +492,7 @@ def finalize(state, item, mid, permalink, now):
             "topics": item.get("topics", []),
             "summary_hash": item.get("summary_hash", ""),
             "summary": item.get("summary", ""), "evidence_sha256": item.get("evidence", {}).get("content_sha256", ""),
+            **({"distribution":tx["distribution"]} if item.get("muse_slug") and "distribution" in tx else {}),
         })
     state["pending"] = [x for x in state.get("pending", [])
                         if not (x.get("id") == item["id"] and x.get("version") == item["version"])]

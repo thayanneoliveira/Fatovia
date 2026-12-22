@@ -218,11 +218,13 @@ class PublicationFailureReplay(unittest.TestCase):
             stack.enter_context(patch.object(pub.muse,"current_head",return_value=True))
             stack.enter_context(patch("requests.sessions.Session.request",side_effect=api.request))
             current=lambda:pub.load(checkpoint)
+            # Isolate this reviewed item; other eligible Muse pieces are independent.
+            editorial=lambda item,when: item.get("muse_slug")=="Bets" and accepts(item,when)
             # Same BRT day, deliberately outside any legacy window.
             now=now.replace(hour=19,minute=58)
-            self.assertEqual(pub.prepare(current(),now,cfg,editorial=accepts)["action"],"prepared")
+            self.assertEqual(pub.prepare(current(),now,cfg,editorial=editorial)["action"],"prepared")
             now=now.replace(hour=20,minute=1)
-            self.assertTrue(pub.prepare(current(),now,cfg,editorial=accepts)["resumed"])
+            self.assertTrue(pub.prepare(current(),now,cfg,editorial=editorial)["resumed"])
             candidate=pub.media_item(current())
             self.assertEqual(candidate["muse_slug"],"Bets")
             urls=pub.public_urls(candidate)
@@ -239,5 +241,5 @@ class PublicationFailureReplay(unittest.TestCase):
             self.assertEqual(http.get.call_count,7)
             http.head.assert_not_called()
             self.assertEqual(pub.publish_staged(current(),now,cfg,clock=lambda:now)["action"],"published")
-            self.assertEqual(pub.prepare(current(),now,cfg,editorial=accepts)["action"],"idle")
+            self.assertEqual(pub.prepare(current(),now,cfg,editorial=editorial)["action"],"idle")
             self.assertEqual(api.sends,1)
