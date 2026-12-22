@@ -6,7 +6,7 @@ on:
     branches: [main]
   push:
     branches: [main]
-    paths: ['production/politizei/delivery/*.json', 'docs/media/reels/politizei-*.mp4']
+    paths: ['production/politizei/delivery/*.json', 'docs/media/reels/politizei-*.mp4', 'production/politizei/rework/*.json']
   workflow_dispatch:
     inputs:
       proof:
@@ -60,10 +60,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 2
       - name: Locate original render
         id: revision
         run: |
           day=$(TZ=America/Sao_Paulo date +%F)
+          if git diff --name-only HEAD^ HEAD -- production/politizei/rework | grep -q .; then exit 0; fi
           path="production/politizei/delivery/$day.json"
           test -f "$path" || exit 0
           echo "proof=$(jq -er '.run|numbers' "$path")" >> "$GITHUB_OUTPUT"
@@ -105,6 +107,50 @@ jobs:
           PY
       - uses: actions/upload-artifact@v4
         if: steps.revision.outputs.proof
+        with:
+          name: exact-reel
+          path: video/
+          if-no-files-found: error
+          retention-days: 7
+
+
+  visual-rework:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 28
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Confirmar pedido exato
+        id: rework
+        run: |
+          day=$(TZ=America/Sao_Paulo date +%F)
+          [ "$day" = "2026-12-22" ] || exit 0
+          marker="production/politizei/rework/$day.json"
+          git diff --name-only HEAD^ HEAD -- "$marker" | grep -Fxq "$marker" || exit 0
+          proof=$(jq -er 'select(.day=="2026-12-22" and .slug=="Escala" and .publish_allowed==false and .proof==51144372965) | .proof' "$marker")
+          echo "proof=$proof" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v5
+        if: steps.rework.outputs.proof
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        if: steps.rework.outputs.proof
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.rework.outputs.proof }}
+          name: exact-reel
+          path: rework_input
+      - if: steps.rework.outputs.proof
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core libegl1 libgl1-mesa-dri
+          pip install -q -r requirements.txt moderngl trimesh
+          PYTHONPATH=. FATOVIA_REWORK_INPUT=rework_input python production/politizei/render_escala_reworked.py
+      - uses: actions/upload-artifact@v4
+        if: steps.rework.outputs.proof
         with:
           name: exact-reel
           path: video/

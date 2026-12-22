@@ -28,7 +28,7 @@ def review_criteria(row):
     keys='facts stage caption media neutrality brand'.split()
     if row['format']=='reel':
         keys+=['audio','sync']
-        if row['day']>='2026-12-23':
+        if row['day']>='2026-12-23' or Path('production/politizei/rework',row['day']+'.json').is_file():
             keys+=['visual_story','visual_variety','edge_quality']
     return keys
 
@@ -173,3 +173,4 @@ if __name__=='__main__':
             print('Verified',candidate(file.stem,now)['id'])
         except Exception as exc:
             print('::warning::',file.stem,type(exc).__name__,str(exc)[:150])
+

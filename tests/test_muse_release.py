@@ -79,5 +79,8 @@ class TestMuseDelivery(unittest.TestCase):
                 decision['criteria'][criterion]=False
                 with self.assertRaisesRegex(ValueError,'independent review'):check()
                 decision['criteria'][criterion]=True
-        self.assertNotIn('edge_quality',release.review_criteria(dict(row,day='2026-12-22')))
+        self.assertNotIn('edge_quality',release.review_criteria(dict(row,day='2026-12-21')))
+        with patch.object(release.Path,'is_file',return_value=True):
+            self.assertIn('edge_quality',release.review_criteria(dict(row,day='2026-12-22')))
         self.assertNotIn('edge_quality',release.review_criteria(dict(row,format='carousel')))
+
