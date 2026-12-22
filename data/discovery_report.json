@@ -1,34 +1,46 @@
 {
-  "generated_at": "2026-12-21T16:32:08.664426-03:00",
+  "generated_at": "2026-12-22T07:51:20.014498-03:00",
   "note": "Topic co-occurrence is not corroboration of an individual claim or proof of virality.",
   "publication_authorized": false,
   "signals": [
     {
-      "id": "f78112748946e4aef869",
-      "published_at": "2026-12-21T14:46:00-03:00",
+      "id": "470971a0c4c25dec5b08",
+      "published_at": "2026-12-22T06:54:00-03:00",
       "source": "agencia_brasil",
       "status": "discovery_only",
-      "title": "Toffoli homologa acordo que adia reforma tributária em dois meses",
+      "title": "Receita abre consulta a lote da malha fina do Imposto de renda",
+      "topics": [
+        "saude",
+        "economia"
+      ],
+      "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/receita-abre-consulta-lote-da-malha-fina-do-imposto-de-renda"
+    },
+    {
+      "id": "a6563ebc72b3ce6b37df",
+      "published_at": "2026-12-21T21:41:00-03:00",
+      "source": "agencia_brasil",
+      "status": "discovery_only",
+      "title": "Dino pede destaque, e STF levará reforma tributária ao plenário físico",
       "topics": [
         "economia"
       ],
-      "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/toffoli-homologa-acordo-que-adia-reforma-tributaria-em-dois-meses"
+      "url": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/dino-pede-destaque-e-stf-levara-reforma-tributaria-ao-plenario-fisico"
     },
     {
-      "id": "cca351bbcb9850ce8389",
-      "published_at": "2026-12-21T14:35:00-03:00",
+      "id": "b5cceba2b642be56da42",
+      "published_at": "2026-12-21T20:02:00-03:00",
       "source": "agencia_brasil",
       "status": "discovery_only",
-      "title": "Regulamentação da Inteligência Artificial fica para fevereiro",
+      "title": "Fux acompanha Toffoli, e STF tem 2 votos para adiar reforma tributária",
       "topics": [
-        "tecnologia"
+        "economia"
       ],
-      "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/regulamentacao-da-inteligencia-artificial-fica-para-fevereiro"
+      "url": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/fux-acompanha-toffoli-e-stf-tem-2-votos-para-adiar-reforma-tributaria"
     }
   ],
   "sources": {
     "agencia_brasil": {
-      "eligible_signals": 2,
+      "eligible_signals": 3,
       "status": "ok"
     },
     "ibge": {
@@ -36,13 +48,13 @@
       "status": "unavailable"
     },
     "senado": {
-      "eligible_signals": 0,
-      "status": "ok"
+      "error_type": "ConnectTimeout",
+      "status": "unavailable"
     }
   },
   "topic_groups": [
     {
-      "document_count": 1,
+      "document_count": 3,
       "explore_links": 0,
       "source_count": 1,
       "sources": [
@@ -59,7 +71,7 @@
         "agencia_brasil"
       ],
       "status": "research_required",
-      "topic": "tecnologia"
+      "topic": "saude"
     }
   ]
 }
