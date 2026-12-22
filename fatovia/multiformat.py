@@ -81,7 +81,9 @@ def reserved_history(state):
 
 def quota(state,now,fmt,item=None):
     local=now.astimezone(TZ)
-    if (slot(now)!=fmt and not (fmt=="reel" and one_off_match(item or {},now))) or local.date().isoformat() in state.get("blackout_dates",[]):return False
+    if local.date().isoformat() in state.get("blackout_dates",[]):return False
+    flexible=bool((item or {}).get("muse_slug"))
+    if not flexible and slot(now)!=fmt and not (fmt=="reel" and one_off_match(item or {},now)):return False
     history=[]
     for p in state.get("published",[])+reserved_history(state):
         stamp=datetime.fromisoformat(p["published_at"].replace("Z","+00:00")).astimezone(TZ)
@@ -90,8 +92,8 @@ def quota(state,now,fmt,item=None):
             history.append((stamp,kind(p)))
     return (sum(f==fmt for _,f in history)<CAPS[fmt] and
             len(history)<5 and
-            not any(t.hour==now.astimezone(TZ).hour for t,_ in history) and
-            not any(now-t<timedelta(hours=3) for t,_ in history))
+            (flexible or (not any(t.hour==local.hour for t,_ in history) and
+            not any(now-t<timedelta(hours=3) for t,_ in history))))
 def video_path(item):
     path=item["video_path"]
     if not isinstance(path,str) or not re.fullmatch(r"docs/media/reels/[A-Za-z0-9_-]+\.mp4",path):

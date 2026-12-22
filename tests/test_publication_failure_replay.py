@@ -181,7 +181,7 @@ class PublicationFailureReplay(unittest.TestCase):
                 stack.enter_context(patch.object(pub.muse,"current_head",return_value=True))
                 stack.enter_context(patch.object(pub.mf,"verify_reel_hosted",return_value=True))
                 stack.enter_context(patch("requests.sessions.Session.request",side_effect=api.request))
-                stack.enter_context(patch.dict(os.environ,{},clear=True))
+                stack.enter_context(patch.dict(os.environ,{"FATOVIA_EXACT_REEL_TARGET":"reel:politizei-2026-12-21-imposto"},clear=True))
                 def current():return pub.load(checkpoint)
                 result=pub.prepare(current(),now,cfg,editorial=accepts)
                 self.assertEqual((result["action"],result["id"],result["version"]),
@@ -202,7 +202,7 @@ class PublicationFailureReplay(unittest.TestCase):
                 self.assertEqual(api.sends,1)
                 self.assertEqual(len(json.loads(api.path.read_text())),1)
 
-    def test_muse_carousel_real_slot_and_single_download_per_card(self):
+    def test_muse_carousel_flexible_time_and_single_download_per_card(self):
         from fatovia.politizei import accepts
         from unittest.mock import Mock
         now=datetime.fromisoformat("2026-12-21T20:25:00-03:00")
@@ -218,8 +218,13 @@ class PublicationFailureReplay(unittest.TestCase):
             stack.enter_context(patch.object(pub.muse,"current_head",return_value=True))
             stack.enter_context(patch("requests.sessions.Session.request",side_effect=api.request))
             current=lambda:pub.load(checkpoint)
-            self.assertEqual(pub.prepare(current(),now.replace(hour=17),cfg,editorial=accepts)["action"],"idle")
-            self.assertEqual(pub.prepare(current(),now,cfg,editorial=accepts)["action"],"prepared")
+            # Isolate this reviewed item; other eligible Muse pieces are independent.
+            editorial=lambda item,when: item.get("muse_slug")=="Bets" and accepts(item,when)
+            # Same BRT day, deliberately outside any legacy window.
+            now=now.replace(hour=19,minute=58)
+            self.assertEqual(pub.prepare(current(),now,cfg,editorial=editorial)["action"],"prepared")
+            now=now.replace(hour=20,minute=1)
+            self.assertTrue(pub.prepare(current(),now,cfg,editorial=editorial)["resumed"])
             candidate=pub.media_item(current())
             self.assertEqual(candidate["muse_slug"],"Bets")
             urls=pub.public_urls(candidate)
@@ -236,5 +241,5 @@ class PublicationFailureReplay(unittest.TestCase):
             self.assertEqual(http.get.call_count,7)
             http.head.assert_not_called()
             self.assertEqual(pub.publish_staged(current(),now,cfg,clock=lambda:now)["action"],"published")
-            self.assertEqual(pub.prepare(current(),now,cfg,editorial=accepts)["action"],"idle")
+            self.assertEqual(pub.prepare(current(),now,cfg,editorial=editorial)["action"],"idle")
             self.assertEqual(api.sends,1)

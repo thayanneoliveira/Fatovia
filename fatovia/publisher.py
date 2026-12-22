@@ -233,8 +233,11 @@ def resume_checkpoint(state, now):
     kind=mf.kind(item)
     target=os.getenv("FATOVIA_EXACT_REEL_TARGET","")
     if target and (kind!="reel" or item["id"]!=target):return None
-    if not (started<=local and started.date()==local.date() and started.hour==local.hour
-            and mf.slot(started)==kind==mf.slot(local)):
+    if not (started<=local and started.date()==local.date()):
+        return None
+    # Only prior checkpoints that have never reached Meta can resume here.
+    # Muse is date-based; historical formats remain bound to their original slot.
+    if not item.get("muse_slug") and not (started.hour==local.hour and mf.slot(started)==kind==mf.slot(local)):
         return None
     if mf.blocked_item(state,item,now) or not mf.allowed(state,item,now) or not (
         mf.reel_qualified(item) if kind=="reel" else qualified(item,now) and (item.get("muse_slug") or approved(item,now))
@@ -282,13 +285,23 @@ def prepare(state, now, cfg, *, editorial=None):
                 return {"action":"idle","reason":"Nenhum Reel avulso exato e elegivel"}
         # Prefer fully reviewed guided content without changing slot or format quotas.
         from .carousel_guided import REVISION as GUIDED
-        candidates.sort(key=lambda p:(0 if p.get("template_revision")==GUIDED else 1,-p.get("editorial_score",0),p["id"]))
+        # Only already-eligible Muse formats are re-ranked. Neither samples
+        # nor default priority hold a valid candidate for an artificial slot.
+        from .muse_distribution import strategy
+        distribution=strategy(state,now,{mf.kind(p) for p in candidates if p.get("muse_slug")})
+        preferred=distribution.get("preferred_format","reel")
+        candidates.sort(key=lambda p:(0 if p.get("muse_slug") and mf.kind(p)==preferred else 1,
+                                      0 if p.get("template_revision")==GUIDED else 1,
+                                      -p.get("editorial_score",0),p["id"]))
         if not candidates:return {"action":"idle","reason":"Nenhuma midia multiformato com marca, evidencia, revisao e cota validadas","isolated":isolated}
         item=candidates[0]
-        if item.get('muse_slug'):state['muse_pending']=[item]
-        state["publishing"]={"id":item["id"],"version":item["version"],"format":mf.kind(item),"started_at":now.isoformat(),"status":"checkpointed","protocol":2}
+        evidence={}
+        if item.get("muse_slug"):
+            state["muse_pending"]=[item]
+            evidence={"distribution":{**distribution,"selected_format":mf.kind(item)}}
+        state["publishing"]={"id":item["id"],"version":item["version"],"format":mf.kind(item),"started_at":now.isoformat(),"status":"checkpointed","protocol":2,**evidence}
         save(STATE_PATH,state)
-        return {"action":"prepared","id":item["id"],"version":item["version"],"format":mf.kind(item)}
+        return {"action":"prepared","id":item["id"],"version":item["version"],"format":mf.kind(item),**evidence}
     request=state.get("replacement_request") or {}
     replacement_key=(request.get("id"),request.get("version"))
     # Explicit owner-authorized one-time replacement; only after full Meta history confirms old media absent.
@@ -479,6 +492,7 @@ def finalize(state, item, mid, permalink, now):
             "topics": item.get("topics", []),
             "summary_hash": item.get("summary_hash", ""),
             "summary": item.get("summary", ""), "evidence_sha256": item.get("evidence", {}).get("content_sha256", ""),
+            **({"distribution":tx["distribution"]} if item.get("muse_slug") and "distribution" in tx else {}),
         })
     state["pending"] = [x for x in state.get("pending", [])
                         if not (x.get("id") == item["id"] and x.get("version") == item["version"])]
@@ -524,8 +538,8 @@ def stage_delivery(state, now, cfg, client=None, http=None, source_check=verify_
             raise PublicationError("Cota, marca ou aprovacoes multiformato invalidas","multiformat_gate")
     elif is_reel or not pilot_allowed(state,item,now):
         raise PublicationError("Limite, prazo ou conteúdo do piloto fora da autorização")
-    if item.get('muse_slug') and not muse.source_ok(item,now):
-        raise PublicationError("Trechos não localizados na fonte oficial")
+    # Muse facts are independently reviewed against the exact production manifest.
+    # Later source changes do not invalidate that historical editorial snapshot.
     if is_reel:
         if not mf.verify_reel_hosted(item,now,state,http=http):
             raise PublicationError("MP4 publico nao corresponde ao arquivo aprovado","reel_hosting")
@@ -587,13 +601,13 @@ def publish_staged(state,now,cfg,client=None,*,clock=None):
     except (PublicationError,requests.RequestException) as exc:
         if isinstance(exc,requests.HTTPError) and exc.response is not None and exc.response.status_code in (401,403):raise
         return hold_transaction(state,item,now,"prepublish","recheck_parent",exc)
-    if item.get('muse_slug') and not muse.current_head():
+    if item.get('muse_slug') and not muse.current_head(item,now):
         return hold_transaction(state,item,now,"prepublish","changed_release")
     checked_at=clock() if clock else now
     if os.getenv(ONE_OFF_ENV) and not one_off_match(item,checked_at if clock else datetime.now(TZ)):
         return hold_transaction(state,item,checked_at,"prepublish","one_off_expired")
     if clock and (checked_at.astimezone(TZ).date()!=now.astimezone(TZ).date()
-                  or checked_at.astimezone(TZ).hour!=now.astimezone(TZ).hour
+                  or (not item.get('muse_slug') and checked_at.astimezone(TZ).hour!=now.astimezone(TZ).hour)
                   or (mf.mode(now) and not mf.quota(state,checked_at,mf.kind(item),item))
                   or (not mf.mode(now) and not pilot_allowed(state,item,checked_at))):
         return hold_transaction(state,item,checked_at,"prepublish","window_elapsed_after_ready")

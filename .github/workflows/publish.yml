@@ -17,10 +17,9 @@ on:
       - "data/reel_publish_permits/*.json"
       - "fatovia/reel_publish_permit.py"
       - "tests/test_reel_publish_permit.py"
-  # Tentativas redundantes dentro das janelas BRT; o publicador mantém cotas e intervalo.
-  # Minutos finais permitem recuperar atrasos sem ampliar a janela editorial.
+  # Polling is independent of editorial slots; publisher retains quotas and checkpoints.
   schedule:
-    - cron: "7,17,27,37 11,14,17,20,23 * * *"
+    - cron: "7,27,47 * * * *"
 
 permissions:
   contents: write

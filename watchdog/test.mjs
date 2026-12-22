@@ -658,7 +658,7 @@ test("only the matching BRT edition is eligible for recovery",()=>{
 });
 
 import {reviewedMuse} from './src/index.mjs';
-test('Politizei: resolve receipt, protect holds, gap, expiry, mismatched review and published versions',()=>{
+test('Politizei: flexible Muse recovery only for a valid unpublished receipt and remaining quota',()=>{
  const day="2026-12-21", now=new Date(day+"T14:25:00-03:00");
  const policy=JSON.parse(readFileSync(new URL("../data/multiformat_experiment.json",import.meta.url)));
  const row={slug:"Test",publish_allowed:false,day,format:"reel",problems:[]};
@@ -670,8 +670,9 @@ test('Politizei: resolve receipt, protect holds, gap, expiry, mismatched review 
  assert.equal(decideProduction(snapshot,policy,[],now,"true").reason,"no_eligible_candidate");
  assert.equal(decide().action,"dispatch");
  assert.equal(decide({published:[{...candidate,version:"old",published_at:"2026-12-20T14:20:00-03:00"}]}).action,"observe");
- assert.equal(decide({published:[{format:"carousel",published_at:day+"T11:35:00-03:00"}]}).reason,"minimum_gap");
- assert.equal(decide({},new Date(day+"T14:50:00-03:00")).reason,"outside_window");
+ assert.equal(decide({published:[{format:"carousel",published_at:day+"T14:20:00-03:00"}]}).action,"dispatch");
+ assert.equal(decide({published:[{id:"other-reel",format:"reel",published_at:day+"T14:20:00-03:00"}]}).action,"observe");
+ assert.equal(decide({},new Date(day+"T15:50:00-03:00")).action,"dispatch");
  assert.equal(decide({publication_holds:[{kind:"uncertain",held_at:now.toISOString(),transaction:{...candidate,started_at:"2026-12-20T14:25:00-03:00"}}]}).action,"observe");
  for(const change of [{decision:"rejected"},{criteria:{...review.criteria,sync:false}},{manifest_sha256:"c".repeat(64)},{checked_at:"2026-12-20T12:00:00Z"}]){
   assert.equal(reviewedMuse(row,receipt,{...review,...change},day,"reel",now),null);
@@ -712,7 +713,7 @@ test("14h replay with real Muse receipt: absent primary, two supervisors, one re
   assert.equal((await supervise(env,now)).action,"dispatch_requested");
   assert.equal((await supervise(env,now,{repositoryGate:"true"})).reason,"workflow_active");
   assert.equal(dispatches,1);
-  assert.equal((await supervise(env,new Date(date+"T09:25:00-03:00"))).reason,"outside_candidate_hours");
+  assert.equal((await supervise(env,new Date(date+"T15:25:00-03:00"))).reason,"workflow_active");
   assert.equal(requests.some(([p])=>p.includes("reel-factory")||p.includes("carousel-author")),false);
 });
 
@@ -723,4 +724,12 @@ test("both supervisors may dispatch under stale shared history; workflow seriali
   assert.ok(workflow.indexOf("Persistir checkpoint definitivo")<workflow.indexOf("python -m fatovia.publisher publish_staged"));
   assert.equal(workflow.match(/python -m fatovia.publisher publish_staged/g)?.length,1);
   assert.match(workflow,/Conciliar transacao anterior sem novo POST/);
+});
+
+test("Muse watchdog polls ten minutes after each publisher poll without fixed hours",()=>{
+ const worker=JSON.parse(readFileSync(new URL("../wrangler.jsonc",import.meta.url),"utf8"));
+ const workflow=readFileSync(new URL("../.github/workflows/publish.yml",import.meta.url),"utf8");
+ assert.deepEqual(worker.triggers.crons,["17,37,57 * * * *"]);
+ assert.match(workflow,/cron: "7,27,47 \* \* \* \*"/);
+ assert.equal(worker.previews.vars.WATCHDOG_MODE,"observe");
 });
