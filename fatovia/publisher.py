@@ -593,7 +593,7 @@ def publish_staged(state,now,cfg,client=None,*,clock=None):
     if os.getenv(ONE_OFF_ENV) and not one_off_match(item,checked_at if clock else datetime.now(TZ)):
         return hold_transaction(state,item,checked_at,"prepublish","one_off_expired")
     if clock and (checked_at.astimezone(TZ).date()!=now.astimezone(TZ).date()
-                  or checked_at.astimezone(TZ).hour!=now.astimezone(TZ).hour
+                  or (not item.get('muse_slug') and checked_at.astimezone(TZ).hour!=now.astimezone(TZ).hour)
                   or (mf.mode(now) and not mf.quota(state,checked_at,mf.kind(item),item))
                   or (not mf.mode(now) and not pilot_allowed(state,item,checked_at))):
         return hold_transaction(state,item,checked_at,"prepublish","window_elapsed_after_ready")
