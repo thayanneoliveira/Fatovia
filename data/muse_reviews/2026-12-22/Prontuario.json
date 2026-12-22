@@ -1,0 +1,58 @@
+{
+  "decision": "approved",
+  "criteria": {
+    "facts": true,
+    "stage": true,
+    "caption": true,
+    "media": true,
+    "neutrality": true,
+    "brand": true
+  },
+  "evidence": "Etapa e Legenda: A legenda informa corretamente que o PL 6.285/2026 foi aprovado na Câmara e no Senado, sendo enviado à sanção presidencial em 21/12/2026, com prazo até 12 de janeiro de 2027 para sanção ou veto (Documento 02: 'Veto ou Sanção de Projeto de Lei - De 21/12/2026 a 12/01/2027' e 'Remetido à sanção'). Custódia dos dados: A legenda e o card 03 detalham que os dados continuam guardados nos sistemas de origem sem um arquivo central único (Documento 01: 'O PL o prevê a manutenção da arquitetura nacional da RNDS, definida em regulamentação, e a custódia dos dados de saúde nos sistemas de origem'). Registro de acessos: O card 04 aponta que o acesso exige identificação e autorização com registro auditável (Documento 01: 'O projeto também exige mecanismos auditáveis, com registro dos acessos e de suas finalidades'). Monetização: O card 05 indica a proibição de vender ou monetizar dados (Documento 01: 'O projeto proíbe a mercantilização e a monetização, direta ou indireta, de dados pessoais compartilhados por meio da rede'). Prazos: O card 06 pontua a implantação progressiva com prazos diferenciados (Documento 01: 'O texto admite prazos diferenciados e tratamento simplificado para pequenos municípios, microempresas, empresas de pequeno porte, profissionais autônomos e pequenos estabelecimentos de saúde'). Cópia gratuita: O card 07 destaca o direito à cópia integral e gratuita (Documento 01: 'O projeto assegura ao titular dos dados, gratuitamente, o direito de: obter, em formato eletrônico interoperável, cópia integral e atualizada de seus dados').",
+  "media_notes": "Cards 01 a 07 inspecionados via JPEGs. Todos seguem rigorosamente a identidade visual verde e creme, utilizam a marca FatoVia no canto superior esquerdo com formatação correta sem travessões, possuem margens limpas e legíveis, rostos sem riscos e ilustrações tipográficas coerentes. O card 07 encerra adequadamente com os ícones corretos de salvamento e compartilhamento ao lado de 'Salve para cobrar o histórico de acessos.' e 'Compartilhe com quem vive carregando exame em pasta.'.",
+  "citations": [
+    {
+      "claim": "custódia dos dados de saúde nos sistemas de origem",
+      "document": 0,
+      "quote": "O PL o prevê a manutenção da arquitetura nacional da RNDS, definida em regulamentação, e a custódia dos dados de saúde nos sistemas de origem."
+    },
+    {
+      "claim": "registro dos acessos",
+      "document": 0,
+      "quote": "O projeto também exige mecanismos auditáveis, com registro dos acessos e de suas finalidades"
+    },
+    {
+      "claim": "monetização",
+      "document": 0,
+      "quote": "O projeto proíbe a mercantilização e a monetização, direta ou indireta, de dados pessoais compartilhados por meio da rede"
+    },
+    {
+      "claim": "prazos diferenciados",
+      "document": 0,
+      "quote": "O texto admite prazos diferenciados e tratamento simplificado para pequenos municípios, microempresas, empresas de pequeno porte, profissionais autônomos e pequenos estabelecimentos de saúde."
+    },
+    {
+      "claim": "cópia integral e atualizada",
+      "document": 0,
+      "quote": "O projeto assegura ao titular dos dados, gratuitamente, o direito de: obter, em formato eletrônico interoperável, cópia integral e atualizada de seus dados pessoais e dados pessoais sensíveis referentes à saúde constantes da RNDS"
+    }
+  ],
+  "reviewer": "independent_media_auditor",
+  "model": "gemini-3.5-flash-lite",
+  "manifest_sha256": "d6363cbb5ed2ddc9d51522e0ef06e3a44880f177b8bd6c4392baad4fa47494e4",
+  "run_id": 51042078026,
+  "checked_at": "2026-12-22T08:10:35.478704-03:00",
+  "audit_run": 51042296634,
+  "documents": [
+    {
+      "url": "https://www12.senado.leg.br/noticias/materias/2026/12/17/senado-aprova-regulamentacao-da-rede-nacional-de-dados-em-saude",
+      "retrieved_from": "https://www12.senado.leg.br/noticias/materias/2026/12/17/senado-aprova-regulamentacao-da-rede-nacional-de-dados-em-saude",
+      "version": "292fc4a125eddb8ca9868ec904447b12d857504ce55515d00a40370d60230b46"
+    },
+    {
+      "url": "https://www25.senado.leg.br/pt_BR/web/atividade/materias/-/materia/176994",
+      "retrieved_from": "https://www25.senado.leg.br/pt_BR/web/atividade/materias/-/materia/176994",
+      "version": "673d71f0d774741e0ca8dc27c92362e1f0c660e731ed515bf3b7c45b488d8dff"
+    }
+  ]
+}
