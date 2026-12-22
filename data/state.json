@@ -1461,32 +1461,6 @@
     }
   ],
   "metrics": [],
-  "muse_pending": [
-    {
-      "caption": "Emenda parlamentar costuma aparecer como placa e foto. A pergunta útil é outra: o dinheiro chega ao serviço que atende a família; e dá para seguir o rastro dele?\n\nO caminho: o PLP 226/2025, da deputada Flávia Morais (MDB-GO), relatado pelo deputado Daniel Agrobom (PSD-GO), altera a Lei Complementar 210/2024, que regulamenta a execução das emendas. A Câmara aprovou o substitutivo em 21/12/2026, por 385 votos a 6 e uma abstenção. Como é projeto de lei complementar, precisa de pelo menos 41 votos no Senado e, depois, de sanção presidencial. Ainda não é regra vigente.\n\nOs detalhes: hoje, a lei proíbe, como regra, emenda de bancada cuja execução resulte em transferências para mais de um ente federativo ou entidade privada, com exceção para fundos municipais de saúde. O projeto estende a exceção aos fundos municipais de assistência social e permite, para ações e serviços de assistência executados por esses fundos, divisões em parcelas menores que o mínimo de 10% do valor da emenda. O texto não aumenta o total reservado às emendas no Orçamento de 2027; muda a forma de repartir. E vale o lembrete de sempre: dotação no orçamento não prova liberação, pagamento nem serviço entregue; entre a emenda indicada e o CRAS atendendo há execução, repasse e prestação de contas.\n\nO que cobrar, e de quem: do Senado, votação sem apagar transparência; dos conselhos municipais de assistência social e dos órgãos de controle, acompanhamento público de cada parcela; valor, origem e entrega. Dividir para alcançar mais cidades só é avanço se cada fatia sustentar atendimento de verdade.\n\nFontes para o dossiê conferir: Câmara dos Deputados, texto aprovado e tramitação do PLP 226/2025 (21/12/2026); Lei Complementar 210/2024; Senado Federal, tramitação do projeto; Orçamento de 2027 (PLN aprovado em 17/12/2026).\n\n#FatoVia #EmendasParlamentares #AssistenciaSocial #CRAS #Orcamento #PoliticaNoCotidiano\n\nID editorial: politizei-2026-12-22-cras/edc62a129407f2",
-      "cards": [
-        "docs/media/politizei/2026-12-22/CRAS/edc62a129407f2/01.jpg",
-        "docs/media/politizei/2026-12-22/CRAS/edc62a129407f2/02.jpg",
-        "docs/media/politizei/2026-12-22/CRAS/edc62a129407f2/03.jpg",
-        "docs/media/politizei/2026-12-22/CRAS/edc62a129407f2/04.jpg",
-        "docs/media/politizei/2026-12-22/CRAS/edc62a129407f2/05.jpg",
-        "docs/media/politizei/2026-12-22/CRAS/edc62a129407f2/06.jpg",
-        "docs/media/politizei/2026-12-22/CRAS/edc62a129407f2/07.jpg"
-      ],
-      "editorial_score": 2,
-      "evidence": {
-        "content_sha256": "aad7b36146d48152faa9d23cda2df9a24a9280df73e4b9347edf9db087db05b3"
-      },
-      "format": "carousel",
-      "id": "politizei-2026-12-22-cras",
-      "muse_slug": "CRAS",
-      "source": "https://www.camara.leg.br/noticias/1331933-camara-aprova-destinacao-de-emendas-de-bancada-estadual-a-multiplos-fundos-municipais-de-assistencia-social-acompanhe",
-      "status": "ready",
-      "summary_hash": "a8588af25c198bfc48a9a6112a13b8130022b5a37a2f291112b2e7ae19a23bd6",
-      "title": "Carrossel — emenda dividida para assistência social",
-      "version": "edc62a129407f2"
-    }
-  ],
   "pending": [
     {
       "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
@@ -2640,29 +2614,33 @@
       "title": "Carrossel — prontuário que viaja com o paciente",
       "topics": [],
       "version": "56fba1e25cbdfb"
+    },
+    {
+      "distribution": {
+        "basis": "deterministic_default",
+        "cohort_hours": 24,
+        "estimated_lifts": {},
+        "local_hour_bucket": 8,
+        "max_history_days": 60,
+        "quota_changed": false,
+        "reason": "no_competing_formats",
+        "revision": "muse-distribution-v1",
+        "selected_format": "carousel"
+      },
+      "evidence_sha256": "aad7b36146d48152faa9d23cda2df9a24a9280df73e4b9347edf9db087db05b3",
+      "format": "carousel",
+      "id": "politizei-2026-12-22-cras",
+      "media_id": "18018152414760711",
+      "permalink": "https://www.instagram.com/p/DhQQUcXlnxP/",
+      "published_at": "2026-12-22T11:21:39.744269-03:00",
+      "summary": "",
+      "summary_hash": "a8588af25c198bfc48a9a6112a13b8130022b5a37a2f291112b2e7ae19a23bd6",
+      "title": "Carrossel — emenda dividida para assistência social",
+      "topics": [],
+      "version": "edc62a129407f2"
     }
   ],
-  "publishing": {
-    "container_id": "18119661521156683",
-    "distribution": {
-      "basis": "deterministic_default",
-      "cohort_hours": 24,
-      "estimated_lifts": {},
-      "local_hour_bucket": 8,
-      "max_history_days": 60,
-      "quota_changed": false,
-      "reason": "no_competing_formats",
-      "revision": "muse-distribution-v1",
-      "selected_format": "carousel"
-    },
-    "format": "carousel",
-    "id": "politizei-2026-12-22-cras",
-    "protocol": 2,
-    "staged_at": "2026-12-22T11:20:38.819766-03:00",
-    "started_at": "2026-12-22T11:20:35.470760-03:00",
-    "status": "publish_pending",
-    "version": "edc62a129407f2"
-  },
+  "publishing": null,
   "reel_pending": [],
   "rejected_candidates": [
     {
