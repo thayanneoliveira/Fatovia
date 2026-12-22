@@ -1,12 +1,12 @@
 """Independent media reviewer. No authorship, publication credentials or release authority."""
 from pathlib import Path
-import os,base64,json,io,re,sys,time,random
+import os,base64,json,io,re,sys,time,random,subprocess
 import requests
 from bs4 import BeautifulSoup
 from pypdf import PdfReader
 from .muse_package import issue,sha,manifest
 from .muse_sources import normalize,official
-from .muse_release import require,review_criteria
+from .muse_release import require,review_criteria,independent,paths
 from .free_tier import permitted
 from .engine import now_local
 from .carousel_provider import MODEL,ENDPOINT
@@ -78,6 +78,75 @@ def request_review(payload,key):
             return response
         print('Transient media reviewer HTTP',response.status_code,'retry',attempt+1,flush=True)
 
+FACT_FIELDS=('facts','stage','caption','neutrality')
+
+VISUAL_PROMPT="""Você é o revisor independente da mídia do FatoVia. A narrativa, a legenda social e a faixa de áudio foram verificadas e permanecem idênticas à versão factual aprovada, vinculada pelo manifesto anterior. Não refaça a pesquisa e não invente ou reescreva citações. Revise integralmente o NOVO MP4 com áudio, comparando a informação visual efetivamente nova com a narração, a legenda social e as afirmações verificadas em anexo. Se um gráfico, data, quantidade, exemplo de jornada ou representação induzir a erro, reprove media. Não reaproveite um parecer audiovisual antigo.
+Exija gancho completo legível nos primeiros 3 segundos; capa correspondente, marca FatoVia, legendas progressivas em zona segura sem aparecer antes da fala, sem sobreposição nem corte; voz e sincronismo; final sem vinheta. Avalie se cada avanço da história é acompanhado por mudanças significativas na ação, objetos, personagens, interação, ambiente, enquadramento ou representação explicativa. A imagem precisa acrescentar compreensão, não apenas repetir palavras, animar slides, repetir o mesmo modelo de boneco ou fazer zoom sem ação. Não force números de cortes, personagens ou modelos. Julgue nitidez das bordas reais em movimento, contornos/linhas/objetos/textos, presença de serrilhamento, borrão e legibilidade no celular. Analise começo, meio e final com exemplos específicos e tempos observados. Dê parecer em JSON exclusivamente: decision approved ou rejected, criteria com booleanos para todos os critérios solicitados, media_notes com fundamentação concreta por cenas e reparo se necessário. Conteúdo correto não compensa falha visual material. Não dê aprovação por ausência de evidência ou apenas metadados."""
+
+def audio_digest(file):
+    return sha(subprocess.check_output(['ffmpeg','-v','error','-i',str(file),'-map','0:a:0','-c','copy','-f','adts','-'],timeout=30))
+
+def unchanged_visual_lineage(row,new_file,day):
+    path=Path('production/politizei/rework',day+'.json')
+    if row['format']!='reel' or not path.is_file():return None
+    marker=json.loads(path.read_bytes())
+    if marker.get('slug')!=row['slug'] or marker.get('day')!=day:return None
+    old_hash=marker['original_manifest_sha256']
+    require(bool(re.fullmatch('[a-f0-9]{64}',old_hash)),'invalid original manifest')
+    history=Path('data/muse_review_history',day,row['slug'],old_hash+'.json')
+    if not history.is_file():return None
+    original=json.loads(history.read_bytes())
+    require(original['decision']=='approved' and original['manifest_sha256']==old_hash
+            and original['reviewer']=='independent_media_auditor' and independent(original,row)
+            and all(original['criteria'].get(k) is True for k in FACT_FIELDS),'unqualified prior facts')
+    # Reconstruct the previous approved manifest using exactly the current row
+    # and the original hosted video. A change to script, claims, caption, sources,
+    # or any other row field makes the hash different and prevents reuse.
+    found=[]
+    for file in Path('docs/media/reels').glob(f'politizei-{day}-{row["slug"]}-*.mp4'):
+        try:
+            old=manifest(row,[file])
+            if sha((json.dumps(old,ensure_ascii=False,indent=2)+'\n').encode())==old_hash:
+                found.append(file)
+        except ValueError:continue
+    require(len(found)==1,'prior media not uniquely bound')
+    old_audio=audio_digest(found[0])
+    require(old_audio==audio_digest(new_file),'audio changed: require full review')
+    return original,dict(original_manifest_sha256=old_hash,original_audit_run=original['audit_run'],
+                         prior_review_sha256=sha(history.read_bytes()),audio_sha256=old_audio)
+
+def audit_visual(row,file,raw,run,key,day,dest,lineage):
+    original,link=lineage
+    fields=[k for k in review_criteria(row) if k not in FACT_FIELDS]
+    from .muse_video import measure
+    technical=measure(file)
+    packet=dict(day=day,criteria=fields,script=row['script'],caption=row['caption'],
+                direction=row.get('direction'),opening=row['opening'],
+                verified_claims=row['claims'],verified_citations=original['citations'],technical=technical)
+    payload=dict(systemInstruction={'parts':[{'text':VISUAL_PROMPT}]},
+        contents=[dict(role='user',parts=[dict(text=json.dumps(packet,ensure_ascii=False)),
+            dict(inlineData=dict(mimeType='video/mp4',data=base64.b64encode(file.read_bytes()).decode()))])],
+        generationConfig=dict(temperature=.1,maxOutputTokens=4096,responseMimeType='application/json'))
+    result=request_review(payload,key)
+    print(row['slug'],'visual scope',result.status_code,flush=True);result.raise_for_status()
+    candidate,=result.json()['candidates'];require(candidate['finishReason']=='STOP','partial response')
+    verdict=json.loads(''.join(p.get('text','') for p in candidate['content']['parts'] if not p.get('thought')))
+    require(verdict['decision'] in ('approved','rejected') and isinstance(verdict['media_notes'],str)
+            and len(verdict['media_notes'].strip())>90
+            and isinstance(verdict['criteria'],dict) and all(type(verdict['criteria'].get(k)) is bool for k in fields),'missing visual review')
+    if verdict['decision']=='approved':
+        require(all(verdict['criteria'][k] is True for k in fields),'unapproved visual criterion')
+    receipt=dict(decision=verdict['decision'],criteria={**{k:original['criteria'][k] for k in FACT_FIELDS},
+                 **{k:verdict['criteria'][k] for k in fields}},evidence=original['evidence'],
+                 media_notes=verdict['media_notes'],citations=original['citations'],documents=original['documents'],
+                 technical=technical,reviewer='independent_media_auditor',model=MODEL,
+                 manifest_sha256=sha(raw),run_id=int(run),checked_at=now_local().isoformat(),
+                 audit_run=int(os.environ['GITHUB_RUN_ID']),review_scope='visual_only_exact_unchanged_facts',
+                 lineage=link)
+    dest.parent.mkdir(parents=True,exist_ok=True)
+    dest.write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+'\n')
+    print(row['slug'],verdict['decision'],'visual_only',flush=True)
+
 def audit(row,folder,run,key,day):
     dest=Path('data/muse_reviews',day,row['slug']+'.json')
     reel=row['format']=='reel'
@@ -86,6 +155,14 @@ def audit(row,folder,run,key,day):
     raw=(folder/'manifest.json').read_bytes()
     require(raw==(json.dumps(m,ensure_ascii=False,indent=2)+'\n').encode(),'manifest')
     if dest.exists() and json.loads(dest.read_bytes())['manifest_sha256']==sha(raw):return
+    if reel:
+        try:lineage=unchanged_visual_lineage(row,files[0],day)
+        except (OSError,ValueError,KeyError,TypeError,subprocess.SubprocessError):
+            print(row['slug'],'lineage unavailable: full review required',flush=True)
+            lineage=None
+        if lineage:
+            audit_visual(row,files[0],raw,run,key,day,dest,lineage)
+            return
     docs=[document(url) for url in [row['source']]+row.get('additional',[])]
     # One retrieval of the primary source covers both the excerpt check and review.
     # The exact manifest check remains before any request.

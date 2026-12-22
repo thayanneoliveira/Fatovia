@@ -1,0 +1,65 @@
+{
+  "decision": "approved",
+  "criteria": {
+    "facts": true,
+    "stage": true,
+    "caption": true,
+    "media": true,
+    "neutrality": true,
+    "brand": true,
+    "audio": true,
+    "sync": true
+  },
+  "evidence": "A legenda e o roteiro detalham corretamente a Emenda Constitucional 141/2026, promulgada em 16 de outubro de 2026, que estabelece o fim da escala 6x1 em etapas. A primeira etapa iniciou em 16 de dezembro de 2026, garantindo dois repousos semanais remunerados de 24 horas, jornada máxima de 42 horas semanais e irredutibilidade salarial. Conforme a fonte oficial do MTE e as notícias do STF (documentos 0 e 1), na ausência de acordo ou convenção coletiva, as 42 horas podem ser distribuídas em 5 dias de até 8h24. A legenda e o roteiro descrevem com precisão esses parâmetros e orientam o trabalhador sobre os direitos vigentes.",
+  "media_notes": "O Reel possui duração exata de 62.125 segundos. O primeiro quadro exibe o gancho completo 'Sua segunda folga já vale. Cadê ela na sua escala?', totalmente legível, sem som por 3 segundos, fora da zona da interface e sem duplicação com a legenda. A direção visual atende aos padrões de identidade verde e creme, com a marca FatoVia visível no canto superior esquerdo e sem travessões. A locução é clara, sem ruídos, com pausas adequadas e sincronizada com as legendas. O vídeo encerra diretamente com a pergunta final, sem vinheta posterior.",
+  "citations": [
+    {
+      "claim": "duas folgas remuneradas por semana",
+      "document": 0,
+      "quote": "A partir de 16 de dezembro de 2026, os empregados terão direito a duas folgas remuneradas por semana, e a jornada semanal máxima passará a ser de 42 horas semanais."
+    },
+    {
+      "claim": "42 horas semanais",
+      "document": 0,
+      "quote": "A partir de 16 de dezembro de 2026, os empregados terão direito a duas folgas remuneradas por semana, e a jornada semanal máxima passará a ser de 42 horas semanais."
+    },
+    {
+      "claim": "cinco dias de 8h24",
+      "document": 0,
+      "quote": "De 16/12/2026 a 15/12/2027, a empresa pode distribuir as 42 horas semanais em cinco dias de 8h24, sem pagar horas extras pelos 24 minutos adicionais, caso não haja acordo ou convenção coletiva de trabalho prevendo outra distribuição."
+    },
+    {
+      "claim": "O salário não pode diminuir",
+      "document": 0,
+      "quote": "O salário não pode diminuir por causa dessa mudança."
+    },
+    {
+      "claim": "caso não haja acordo ou convenção coletiva de trabalho prevendo outra distribuição",
+      "document": 0,
+      "quote": "De 16/12/2026 a 15/12/2027, a empresa pode distribuir as 42 horas semanais em cinco dias de 8h24, sem pagar horas extras pelos 24 minutos adicionais, caso não haja acordo ou convenção coletiva de trabalho prevendo outra distribuição."
+    }
+  ],
+  "technical": {
+    "duration_seconds": 62.125,
+    "video_seconds": 62.125,
+    "audio_seconds": 62.14233333333333
+  },
+  "reviewer": "independent_media_auditor",
+  "model": "gemini-3.5-flash-lite",
+  "manifest_sha256": "0e860f5e2c64edd7e6f8413a8ab0aab7c880999560f1a0698ada4da364a2ff19",
+  "run_id": 51144372965,
+  "checked_at": "2026-12-22T16:10:18.543164-03:00",
+  "audit_run": 51145129429,
+  "documents": [
+    {
+      "url": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/fim-da-escala-6-x-1/escala-5x2",
+      "retrieved_from": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/fim-da-escala-6-x-1/escala-5x2",
+      "version": "825cba6b7343ff2b7da611569d538b31ebe9499eebc6533261416ef9f8d6392a"
+    },
+    {
+      "url": "https://noticias.stf.jus.br/postsnoticias/stf-tem-maioria-para-manter-inicio-da-jornada-5x2-nesta-quarta-feira-16/",
+      "retrieved_from": "https://crt01.gov.br/crt-01-orienta-para-jornada-de-42-horas-que-comeca-nesta-quarta-feira-e-muda-escala-dos-trabalhadores-da-industria/",
+      "version": "c61bee29c8ebb2439c978e61852c803130ec40db0d3ea0dde4180186571b6a6d"
+    }
+  ]
+}
