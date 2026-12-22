@@ -1,0 +1,22 @@
+{
+  "reviewer": "fatovia_supervisor",
+  "manifest_sha256": "c3b3b11d75e51d314f3eae8adddfed557248198ebdab174534172f49c1871264",
+  "checked_at": "2026-12-22T10:15:42-03:00",
+  "run_id": 51042296667,
+  "decision": "rejected",
+  "evidence": "Revisão independente isolada do MP4 e legenda exatos. MP4 1080×1920 H264 24fps, AAC presente e não muda, medição 58,573 segundos. SHA confere com manifesto e a legenda social com caption.txt. Gancho integral e marca legíveis, sem sobreposição nas amostras. Não aprovado: aos 23,75s e 51s o texto aparece isolado em 'segunda' e 'tivesse' sem grupo de sentido; aos 15,2s há 'por semana, no máximo 42' sem unidade no mesmo grupo. Manter progressão conforme áudio, sem antecipar palavras; melhorar agrupamento estável. Calendário amostrado na explicação/reprise mostra apenas sábado e domingo, não evidencia a possibilidade de dias separados: alinhar cena de escala alternada ao trecho correspondente. A introdução 'seis dias seguidos nesta semana' pode confundir na terça-feira; preservar o gancho sem essa inferência temporal. MTE confirma a regra geral, transição e condições, mas a ressalva de acordo/convenção da legenda precisa aparecer de forma clara na fala sobre 8h24. A data das declarações de Lula citada como 21/12 precisa ser conferida com a gravação original de 20/12 ou a passagem retirada pela Muse; não afirmar data de publicação de notícia como data do evento. Sem escuta integral independente, inteligibilidade/voz/sincronia não estão homologadas. Retornar redação pontual à Muse e ajustar agrupamento e plano visual; exigir parecer da versão nova.",
+  "criteria": {
+    "facts": false,
+    "stage": true,
+    "caption": false,
+    "media": false,
+    "neutrality": true,
+    "brand": true,
+    "audio": false,
+    "sync": false
+  },
+  "artifact_id": 17540975047,
+  "version": "53e10cfda738e5",
+  "artifact_sha256": "3f58e49991e572a2429067c6978366e8b5a53af7280237b4d44481c16533290a",
+  "media_sha256": "44146bff7b741c9f49a31c40de8722a42d381fa7bffc4c36a35dbecaaa6aa647"
+}
