@@ -86,6 +86,12 @@ export function decideProduction(state,policy,runs,now,gate,muse=[]){
   if(!Array.isArray(state.published)||!Array.isArray(state.pending)||!Array.isArray(state.reel_pending)||!Array.isArray(runs))return out("invalid_snapshot","attention");
   if((state.blackout_dates||[]).includes(day))return out("blackout");
   if(runs.some(r=>r.status!=="completed"))return out("workflow_active");
+  if(policy.editorial_desk==="Muse/Politizei"){
+    const recent=runs.filter(r=>r.event!=="push"&&Number.isFinite(Date.parse(r.updated_at||r.created_at))&&t-Date.parse(r.updated_at||r.created_at)<20*60000);
+    if(recent.length)return out("recent_attempt_cooldown");
+    // The serialized publisher owns eligibility, quota and exact manifest checks.
+    return out(state.publishing?"transaction_requires_reconciliation":"publisher_poll_overdue","dispatch");
+  }
   const fmt=({8:"carousel",11:"carousel",14:"reel",17:"carousel",20:"carousel"})[h];
   if(!fmt||m>40)return out("outside_window");
   if(m<20)return out("primary_schedule_grace");
@@ -131,7 +137,7 @@ export function decideProduction(state,policy,runs,now,gate,muse=[]){
 
 const BASE="https://api.github.com/repos/thayanneoliveira/Fatovia";
 const WORKFLOW="/actions/workflows/publish.yml";
-export const REVISION="watchdog-production-v11";
+export const REVISION="watchdog-production-v12";
 
 class CheckError extends Error {
   constructor(stage,reason){super(reason);this.stage=stage;this.reason=reason;}
@@ -212,8 +218,6 @@ export function carouselAuthorDecision(policy,jobs,runs,now,freeTier){
 export async function supervise(env,now=new Date(),{repositoryGate}={}){
   try {
     const h=new Date(now.getTime()-10800000).getUTCHours();
-    const candidate=[8,11,14,17,20].includes(h);
-    if(!candidate&&env.WATCHDOG_MODE==="active")return {revision:REVISION,action:"observe",reason:"outside_candidate_hours"};
     const mode=env.WATCHDOG_MODE==="active"?"active":"observe";
     // Cloudflare reads the repository variable via its existing scoped token.
     // The GitHub runner uses the same variable from the trusted Actions context.
