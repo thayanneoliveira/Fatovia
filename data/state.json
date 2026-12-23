@@ -1487,6 +1487,32 @@
     }
   ],
   "metrics": [],
+  "muse_pending": [
+    {
+      "caption": "Trabalhar com carteira assinada não deveria ser uma armadilha para quem vive de safra em safra. É esse desencontro que a mudança tenta corrigir.\n\nO caminho: o PL 715/2023, do deputado Zé Vitor, foi aprovado pelo Congresso, vetado integralmente pela Presidência em junho de 2026 e teve o veto derrubado em sessão conjunta em 17/12/2026 (Veto 29/2026). Com a rejeição do veto, o texto segue para promulgação: só depois de promulgado e publicado é que vira lei em vigor e muda o cálculo na prática. O texto altera a Lei 5.889/1973, do trabalho rural, e a Lei 14.601/2023, do Bolsa Família.\n\nO que ele faz: a remuneração do contrato de safra, aquele cuja duração depende das variações da atividade agrícola, como plantio e colheita, deixa de entrar no cálculo da renda familiar por pessoa usado para manter benefícios sociais, para quem já é beneficiário. As informações do contrato devem ser registradas em campo específico do eSocial, para a gestão do programa enxergar que aquela renda é de safra. Outros contratos temporários não ganham a mesma exclusão.\n\nOs dois lados documentados: o veto presidencial alegou despesa continuada sem estimativa de impacto nem compensação fiscal. Autor e relator defenderam que a regra combate a informalidade: hoje, o medo de perder o benefício empurra o trabalhador para fora da carteira assinada justamente no período em que há renda.\n\nO que cobrar, e de quem: a promulgação e a publicação da lei; do Ministério do Desenvolvimento Social e da gestão do Bolsa Família, a adaptação do cadastro e do eSocial antes da próxima safra, com orientação clara no CRAS para quem assinar o contrato não ser desligado por engano.\n\nFontes para o dossiê conferir: Congresso Nacional, rejeição do Veto 29/2026 ao PL 715/2023 em 17/12/2026 (Agência Senado); texto do PL 715/2023 e mensagem de veto de junho/2026; Leis 5.889/1973 e 14.601/2023; MDS, regras de renda do Bolsa Família.\n\n#FatoVia #BolsaFamilia #TrabalhoRural #Safra #DireitosSociais #PoliticaNoCotidiano\n\nID editorial: politizei-2026-12-23-safra/a5b9113c60fe9f",
+      "cards": [
+        "docs/media/politizei/2026-12-23/Safra/a5b9113c60fe9f/01.jpg",
+        "docs/media/politizei/2026-12-23/Safra/a5b9113c60fe9f/02.jpg",
+        "docs/media/politizei/2026-12-23/Safra/a5b9113c60fe9f/03.jpg",
+        "docs/media/politizei/2026-12-23/Safra/a5b9113c60fe9f/04.jpg",
+        "docs/media/politizei/2026-12-23/Safra/a5b9113c60fe9f/05.jpg",
+        "docs/media/politizei/2026-12-23/Safra/a5b9113c60fe9f/06.jpg",
+        "docs/media/politizei/2026-12-23/Safra/a5b9113c60fe9f/07.jpg"
+      ],
+      "editorial_score": 4,
+      "evidence": {
+        "content_sha256": "03a0a4af15430934a493d905f7e8eadc210aa01a4ea084c707b99f39573c097d"
+      },
+      "format": "carousel",
+      "id": "politizei-2026-12-23-safra",
+      "muse_slug": "Safra",
+      "source": "https://www12.senado.leg.br/noticias/materias/2026/12/17/trabalhador-safrista-podera-receber-beneficio-social-mesmo-com-renda-extra",
+      "status": "ready",
+      "summary_hash": "1deee4405ac33dd00acbaf525cfb050754bdef6fd6246ea1b296b4b8fd9ca1ab",
+      "title": "Carrossel — safrista e Bolsa Família",
+      "version": "a5b9113c60fe9f"
+    }
+  ],
   "pending": [
     {
       "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
@@ -2714,7 +2740,25 @@
       "version": "851657c356da87"
     }
   ],
-  "publishing": null,
+  "publishing": {
+    "distribution": {
+      "basis": "deterministic_default",
+      "cohort_hours": 24,
+      "estimated_lifts": {},
+      "local_hour_bucket": 16,
+      "max_history_days": 60,
+      "quota_changed": false,
+      "reason": "no_competing_formats",
+      "revision": "muse-distribution-v1",
+      "selected_format": "carousel"
+    },
+    "format": "carousel",
+    "id": "politizei-2026-12-23-safra",
+    "protocol": 2,
+    "started_at": "2026-12-23T16:19:03.170737-03:00",
+    "status": "checkpointed",
+    "version": "a5b9113c60fe9f"
+  },
   "reel_pending": [],
   "rejected_candidates": [
     {
