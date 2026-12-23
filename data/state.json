@@ -1487,32 +1487,6 @@
     }
   ],
   "metrics": [],
-  "muse_pending": [
-    {
-      "caption": "Bandeira verde é boa notícia com letra miúda: ela tira um extra, não barateia a tarifa. Entender a diferença é o que separa alívio de ilusão.\n\nO caminho: o sistema de bandeiras da Aneel sinaliza, mês a mês, o custo de gerar energia. Verde: sem acréscimo. Amarela: R$ 1,885 a cada 100 kWh. Vermelha patamar 1: R$ 4,463 a cada 100 kWh. Vermelha patamar 2: R$ 7,877 a cada 100 kWh, valores sem tributos, divulgados pela agência. Dezembro de 2026 é verde, como vem sendo desde outubro, anunciado em 27/11. Pelo calendário oficial, a bandeira de janeiro de 2027 é anunciada em 23/12/2026: na escrita desta peça, a cor ainda não havia saído, e a previsão de consultoria de manutenção do verde não substitui a decisão da Aneel. A distribuidora aplica a bandeira de forma proporcional aos dias de vigência dentro do período faturado e deve mostrar a cobrança separada na fatura.\n\nO limite que importa para o bolso: mesmo com bandeira verde, tarifa da distribuidora, tributos e contribuição de iluminação pública continuam e as tarifas de energia subiram em média 9,3% em 2026, segundo estimativa da Aneel no boletim InfoTarifa. Para quem tem Tarifa Social, o desenho é outro e merece conferência própria no dossiê.\n\nO que cobrar, e de quem: da Aneel, anúncio claro da cor de janeiro com o valor por 100 kWh; da sua distribuidora, fatura com consumo, período de leitura e linha da bandeira batendo com a cor oficial. A conta é simples: kWh do mês vezes o acréscimo da cor.\n\nFontes para o dossiê conferir: Aneel, página de Bandeiras Tarifárias e valores vigentes; Aneel, anúncio da bandeira de dezembro/2026 (27/11) e calendário de divulgação de janeiro/2027 (23/12); Aneel InfoTarifa, alta média de 9,3% das tarifas em 2026; Resolução Normativa Aneel 1.000/2021, aplicação proporcional e fatura.\n\n#FatoVia #ContaDeLuz #BandeiraTarifaria #Aneel #Energia #PoliticaNoCotidiano\n\nID editorial: politizei-2026-12-23-bandeira/851657c356da87",
-      "cards": [
-        "docs/media/politizei/2026-12-23/Bandeira/851657c356da87/01.jpg",
-        "docs/media/politizei/2026-12-23/Bandeira/851657c356da87/02.jpg",
-        "docs/media/politizei/2026-12-23/Bandeira/851657c356da87/03.jpg",
-        "docs/media/politizei/2026-12-23/Bandeira/851657c356da87/04.jpg",
-        "docs/media/politizei/2026-12-23/Bandeira/851657c356da87/05.jpg",
-        "docs/media/politizei/2026-12-23/Bandeira/851657c356da87/06.jpg",
-        "docs/media/politizei/2026-12-23/Bandeira/851657c356da87/07.jpg"
-      ],
-      "editorial_score": 1,
-      "evidence": {
-        "content_sha256": "06d05c93de85bbfd2038bb7b8f60969a60e250217b748f5d8b4a6da0c68c22e0"
-      },
-      "format": "carousel",
-      "id": "politizei-2026-12-23-bandeira",
-      "muse_slug": "Bandeira",
-      "source": "https://www.gov.br/aneel/pt-br/assuntos/noticias/2026/dezembro-tera-bandeira-tarifaria-verde",
-      "status": "ready",
-      "summary_hash": "1deee4405ac33dd00acbaf525cfb050754bdef6fd6246ea1b296b4b8fd9ca1ab",
-      "title": "Carrossel — bandeira da luz de janeiro",
-      "version": "851657c356da87"
-    }
-  ],
   "pending": [
     {
       "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
@@ -2714,29 +2688,33 @@
       "title": "Reel — escala 5x2 na primeira semana",
       "topics": [],
       "version": "1aae22eb6b6cbd"
+    },
+    {
+      "distribution": {
+        "basis": "deterministic_default",
+        "cohort_hours": 24,
+        "estimated_lifts": {},
+        "local_hour_bucket": 12,
+        "max_history_days": 60,
+        "quota_changed": false,
+        "reason": "no_competing_formats",
+        "revision": "muse-distribution-v1",
+        "selected_format": "carousel"
+      },
+      "evidence_sha256": "06d05c93de85bbfd2038bb7b8f60969a60e250217b748f5d8b4a6da0c68c22e0",
+      "format": "carousel",
+      "id": "politizei-2026-12-23-bandeira",
+      "media_id": "18657799735021711",
+      "permalink": "https://www.instagram.com/p/DhTJtgKlePw/",
+      "published_at": "2026-12-23T14:21:38.896166-03:00",
+      "summary": "",
+      "summary_hash": "1deee4405ac33dd00acbaf525cfb050754bdef6fd6246ea1b296b4b8fd9ca1ab",
+      "title": "Carrossel — bandeira da luz de janeiro",
+      "topics": [],
+      "version": "851657c356da87"
     }
   ],
-  "publishing": {
-    "container_id": "18119864768156683",
-    "distribution": {
-      "basis": "deterministic_default",
-      "cohort_hours": 24,
-      "estimated_lifts": {},
-      "local_hour_bucket": 12,
-      "max_history_days": 60,
-      "quota_changed": false,
-      "reason": "no_competing_formats",
-      "revision": "muse-distribution-v1",
-      "selected_format": "carousel"
-    },
-    "format": "carousel",
-    "id": "politizei-2026-12-23-bandeira",
-    "protocol": 2,
-    "staged_at": "2026-12-23T14:20:38.293731-03:00",
-    "started_at": "2026-12-23T14:20:35.561516-03:00",
-    "status": "publish_pending",
-    "version": "851657c356da87"
-  },
+  "publishing": null,
   "reel_pending": [],
   "rejected_candidates": [
     {
