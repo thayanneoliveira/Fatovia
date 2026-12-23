@@ -8,7 +8,7 @@ on:
     - cron: '46 * * * *'
   push:
     branches: [main]
-    paths: ['.github/workflows/muse-audit.yml', 'fatovia/muse_auditor.py']
+    paths: ['.github/workflows/muse-audit.yml', 'fatovia/muse_auditor.py', 'fatovia/muse_sources.py']
 permissions:
   contents: write
   actions: read

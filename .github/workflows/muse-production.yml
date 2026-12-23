@@ -2,8 +2,17 @@ name: FatoVia | Provas do Politizei
 on:
   push:
     branches: [main]
-    paths: ['production/politizei/issues/*.json', '.github/workflows/muse-production.yml']
+    paths: ['production/politizei/issues/*.json']
   workflow_dispatch:
+    inputs:
+      source_sha256:
+        description: SHA-256 da edição recebida (opcional em recuperação manual)
+        required: false
+        type: string
+      issue_day:
+        description: Dia de São Paulo da edição recebida
+        required: false
+        type: string
 permissions:
   contents: read
 concurrency:
@@ -21,11 +30,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: |
+      - env:
+          EXPECTED_SOURCE: ${{ inputs.source_sha256 }}
+          EXPECTED_DAY: ${{ inputs.issue_day }}
+        run: |
           pip install -q -r requirements.txt reportlab pymupdf
           day=$(TZ=America/Sao_Paulo date +%F)
           echo "DAY=$day" >> "$GITHUB_ENV"
           python -m fatovia.muse_package "$day" > edition.json
+          if [ -n "$EXPECTED_SOURCE" ] || [ -n "$EXPECTED_DAY" ]; then
+            test "$day" = "$EXPECTED_DAY"
+            test "$(jq -r .source_sha256 edition.json)" = "$EXPECTED_SOURCE"
+          fi
           # A correction to one format must not regenerate untouched carousels.
           # On first edition, manual recovery, or unreadable prior commits, keep
           # full production. Compare the actual stored rows, not the edition hash.

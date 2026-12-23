@@ -22,6 +22,10 @@ jobs:
     if: github.ref == 'refs/heads/main' && github.run_attempt == 1
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    outputs:
+      prepared: ${{ steps.prepare.outputs.prepared }}
+      source_sha256: ${{ steps.prepare.outputs.source_sha256 }}
+      day: ${{ steps.prepare.outputs.day }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -40,10 +44,23 @@ jobs:
             pull) printf '%s' "$MUSE_MAIL" | python -m fatovia.muse_pull ;;
             *) exit 2 ;;
           esac
-      - name: Registrar somente entrada e recibo, sem publicar
+      - name: Preparar edição estruturada sem aguardar Work
+        id: prepare
+        run: |
+          set -euo pipefail
+          day=$(TZ=America/Sao_Paulo date +%F)
+          python -m fatovia.muse_prepare "$day" > prepared.json
+          cat prepared.json
+          if jq -e '.status=="prepared" and (.ready|length)>0' prepared.json >/dev/null; then
+            echo "prepared=true" >> "$GITHUB_OUTPUT"
+            echo "source_sha256=$(jq -r .source_sha256 prepared.json)" >> "$GITHUB_OUTPUT"
+            echo "day=$day" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Registrar somente entrada, recibo e preparação privada, sem publicar
         run: |
           set -euo pipefail
           git add -- intake/politizei data/muse_feedback
+          if [ -d production/politizei/issues ]; then git add -- production/politizei/issues; fi
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -53,3 +70,24 @@ jobs:
           git rebase origin/main
           git push origin HEAD:main
 
+  dispatch:
+    needs: intake
+    if: needs.intake.outputs.prepared == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SOURCE_SHA: ${{ needs.intake.outputs.source_sha256 }}
+      ISSUE_DAY: ${{ needs.intake.outputs.day }}
+    steps:
+      - name: Acionar somente produção privada desta edição
+        run: |
+          set -euo pipefail
+          [[ "$SOURCE_SHA" =~ ^[a-f0-9]{64}$ ]]
+          [[ "$ISSUE_DAY" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]
+          test "$ISSUE_DAY" = "$(TZ=America/Sao_Paulo date +%F)"
+          # Pushes by GITHUB_TOKEN do not trigger other workflows; explicit
+          # workflow_dispatch is the supported event-driven handoff.
+          gh workflow run muse-production.yml --repo "$GITHUB_REPOSITORY" --ref main -f source_sha256="$SOURCE_SHA" -f issue_day="$ISSUE_DAY"
