@@ -1,0 +1,45 @@
+name: FatoVia | Probe fonte oficial (isolado)
+on:
+  push:
+    branches: [lab/indulto-source-fetch-20261223]
+    paths: ['.github/workflows/indulto-source-probe.yml']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python -m pip install -q beautifulsoup4 requests
+      - name: Consulta somente leitura, sem IA
+        run: |
+          python - <<'PY'
+          import concurrent.futures, hashlib, json, requests, unicodedata
+          from urllib.parse import urlparse
+          from bs4 import BeautifulSoup
+          row=next(x for x in json.load(open('production/politizei/issues/2026-12-23.json'))['pieces'] if x['slug']=='Indulto')
+          def norm(s):
+              return ' '.join(unicodedata.normalize('NFC',s).casefold().split())
+          urls=[
+              ('decreto-original',row['source']),
+              ('resenha',row['additional'][0]),
+              ('dou-original','https://www.in.gov.br/web/dou/-/decreto-n-13.218-de-23-de-dezembro-de-2026-752381818'),
+              ('planalto-sem-www','https://planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13218.htm')
+          ]
+          def probe(entry):
+              label,url=entry
+              result={'variant':label,'url':url}
+              try:
+                  r=requests.get(url,timeout=(8,20))
+                  soup=BeautifulSoup(r.content,'html.parser')
+                  t=norm(max((tag.get_text(' ',strip=True) for tag in soup.select('article,main,#parent-fieldname-text,#conteudo,body')),key=len,default=''))
+                  result.update(status=r.status_code,actual_url=r.url,bytes=len(r.content),sha256=hashlib.sha256(r.content).hexdigest(),declared_type=r.headers.get('Content-Type'),parsed_charset=soup.original_encoding,matched_claims=[i for i,(_,e) in enumerate(row['claims']) if norm(e) in t],total_claims=len(row['claims']),title_13218='13.218' in t,official_https=urlparse(r.url).scheme=='https' and urlparse(r.url).hostname in ['www.in.gov.br','in.gov.br','www.planalto.gov.br','planalto.gov.br'])
+              except requests.RequestException as e:
+                  result.update(error=type(e).__name__,detail=str(e)[:200])
+              return result
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+              for result in pool.map(probe,urls): print(json.dumps(result,ensure_ascii=False),flush=True)
+          PY
