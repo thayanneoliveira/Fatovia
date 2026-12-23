@@ -2741,6 +2741,7 @@
     }
   ],
   "publishing": {
+    "container_id": "18119880575156683",
     "distribution": {
       "basis": "deterministic_default",
       "cohort_hours": 24,
@@ -2755,8 +2756,9 @@
     "format": "carousel",
     "id": "politizei-2026-12-23-safra",
     "protocol": 2,
+    "staged_at": "2026-12-23T16:19:06.785343-03:00",
     "started_at": "2026-12-23T16:19:03.170737-03:00",
-    "status": "checkpointed",
+    "status": "publish_pending",
     "version": "a5b9113c60fe9f"
   },
   "reel_pending": [],
