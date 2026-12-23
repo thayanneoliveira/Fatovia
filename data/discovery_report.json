@@ -1,23 +1,34 @@
 {
-  "generated_at": "2026-12-23T13:53:58.266866-03:00",
+  "generated_at": "2026-12-23T19:17:08.328413-03:00",
   "note": "Topic co-occurrence is not corroboration of an individual claim or proof of virality.",
   "publication_authorized": false,
   "signals": [
     {
-      "id": "976d4d11ebd532569578",
-      "published_at": "2026-12-23T10:42:00-03:00",
+      "id": "351e022a480be2f1ab81",
+      "published_at": "2026-12-23T17:55:00-03:00",
       "source": "agencia_brasil",
       "status": "discovery_only",
-      "title": "Polícia Rodoviária Federal inicia Operação Natal nesta quinta-feira",
+      "title": "Grupo suspeito de planejar ataques no DF mantinha 'banco de talentos'",
       "topics": [
-        "seguranca"
+        "saude"
       ],
-      "url": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/policia-rodoviaria-federal-inicia-operacao-natal-nesta-quinta-feira"
+      "url": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/grupo-suspeito-de-planejar-ataques-no-df-mantinha-banco-de-talentos"
+    },
+    {
+      "id": "3f5ede685a5655aba983",
+      "published_at": "2026-12-23T16:55:00-03:00",
+      "source": "agencia_brasil",
+      "status": "discovery_only",
+      "title": "Remédio de alto custo contra 5 tipos de câncer pode chegar ao SUS",
+      "topics": [
+        "saude"
+      ],
+      "url": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-12/remedio-de-alto-custo-contra-5-tipos-de-cancer-pode-chegar-ao-sus"
     }
   ],
   "sources": {
     "agencia_brasil": {
-      "eligible_signals": 1,
+      "eligible_signals": 2,
       "status": "ok"
     },
     "ibge": {
@@ -31,14 +42,14 @@
   },
   "topic_groups": [
     {
-      "document_count": 1,
+      "document_count": 2,
       "explore_links": 0,
       "source_count": 1,
       "sources": [
         "agencia_brasil"
       ],
       "status": "research_required",
-      "topic": "seguranca"
+      "topic": "saude"
     }
   ]
 }
