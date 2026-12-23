@@ -1,0 +1,63 @@
+{
+  "decision": "approved",
+  "criteria": {
+    "facts": true,
+    "stage": true,
+    "caption": true,
+    "media": true,
+    "neutrality": true,
+    "brand": true
+  },
+  "evidence": "O texto e os cards informam corretamente a derrubada do veto ao PL 715/2023 pelo Congresso em 17/12/2026, com base nas fontes oficiais recuperadas, conforme a etapa legislativa vigente.",
+  "media_notes": "Os 7 cards seguem rigorosamente a identidade visual FatoVia em verde e creme, sem travessões nos textos, com boa legibilidade, rostos ou ilustrações coerentes e fechamento adequado com os ícones corretos ao lado de 'Salve para' e 'Compartilhe' no último card.",
+  "citations": [
+    {
+      "claim": "exclui a remuneração do contrato de safra",
+      "document": 0,
+      "quote": "exclui a remuneração do contrato de safra do cálculo da renda familiar usado para conceder e manter benefícios sociais"
+    },
+    {
+      "claim": "já estar recebendo o benefício",
+      "document": 0,
+      "quote": "Para isso, o trabalhador precisa já estar recebendo o benefício."
+    },
+    {
+      "claim": "estimulará a formalização",
+      "document": 0,
+      "quote": "a medida estimulará a formalização do trabalho temporário no campo"
+    },
+    {
+      "claim": "outros tipos de trabalho temporário",
+      "document": 0,
+      "quote": "No entanto, outros tipos de trabalho temporário continuarão a entrar no cálculo."
+    },
+    {
+      "claim": "texto vai à promulgação",
+      "document": 0,
+      "quote": "Com a derrubada do Veto 29/2026 , o texto vai à promulgação."
+    }
+  ],
+  "reviewer": "independent_media_auditor",
+  "model": "gemini-3.5-flash-lite",
+  "manifest_sha256": "03a0a4af15430934a493d905f7e8eadc210aa01a4ea084c707b99f39573c097d",
+  "run_id": 51383540628,
+  "checked_at": "2026-12-23T14:46:39.232927-03:00",
+  "audit_run": 51398222933,
+  "documents": [
+    {
+      "url": "https://www12.senado.leg.br/noticias/materias/2026/12/17/trabalhador-safrista-podera-receber-beneficio-social-mesmo-com-renda-extra",
+      "retrieved_from": "https://www12.senado.leg.br/noticias/materias/2026/12/17/trabalhador-safrista-podera-receber-beneficio-social-mesmo-com-renda-extra",
+      "version": "33f96ad0f03e652bfb31772ecc9b5d411983f0c23433bf255349b7b180a9f303"
+    },
+    {
+      "url": "https://www.congressonacional.leg.br/pt_BR/propostas-legislativas/vetos/-/veto/detalhe/18349",
+      "retrieved_from": "https://www.congressonacional.leg.br/pt_BR/propostas-legislativas/vetos/-/veto/detalhe/18349",
+      "version": "c6d7a015242ff1097c6438cb67cb6de7f39a637fe9bee2c57ef9ed7734e8d3df"
+    },
+    {
+      "url": "https://www12.senado.leg.br/noticias/materias/2026/05/22/vai-a-sancao-projeto-que-facilita-contratar-trabalhador-rural-em-plantio-e-colheita",
+      "retrieved_from": "https://www12.senado.leg.br/noticias/materias/2026/05/22/vai-a-sancao-projeto-que-facilita-contratar-trabalhador-rural-em-plantio-e-colheita",
+      "version": "811f1c43e927a1568e3129fe7136ae60f3010a275d0e3a527431ae593903b523"
+    }
+  ]
+}
