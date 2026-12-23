@@ -12,7 +12,7 @@ def official(url):
     u=urlparse(url)
     return (u.scheme=='https' and u.netloc in ('www.camara.leg.br','www12.senado.leg.br',
         'www25.senado.leg.br','www.gov.br','noticias.stf.jus.br','www.planalto.gov.br',
-        'www.agenciabrasilia.df.gov.br') and u.path.startswith('/') and not u.fragment)
+        'www.agenciabrasilia.df.gov.br','www.congressonacional.leg.br') and u.path.startswith('/') and not u.fragment)
 
 def live(row):
     url=row['source']

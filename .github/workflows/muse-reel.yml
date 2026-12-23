@@ -16,8 +16,35 @@ permissions:
   contents: read
   actions: read
 jobs:
-  render:
+  proof_available:
     if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.event != 'pull_request')
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      ready: ${{ steps.check.outputs.ready }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PROOF: ${{ github.event.workflow_run.id || inputs.proof }}
+    steps:
+      - name: Conferir se há áudio e alinhamento desta prova
+        id: check
+        run: |
+          set -euo pipefail
+          [[ "$PROOF" =~ ^[0-9]+$ ]]
+          artifacts=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$PROOF/artifacts" --jq '[.artifacts[] | select(.expired==false) | .name]')
+          audio=$(jq '[.[]|select(.=="private-audio")]|length' <<<"$artifacts")
+          timing=$(jq '[.[]|select(.=="private-timing")]|length' <<<"$artifacts")
+          if [ "$audio" = 1 ] && [ "$timing" = 1 ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          elif [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            echo "::error::Prova fornecida não contém áudio e alinhamento exatos"
+            exit 1
+          else
+            echo "Sem Reel elegível nesta prova; carrosséis seguem normalmente."
+          fi
+  render:
+    needs: proof_available
+    if: needs.proof_available.outputs.ready == 'true' && (github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.event != 'pull_request'))
     runs-on: ubuntu-latest
     timeout-minutes: 28
     env:
