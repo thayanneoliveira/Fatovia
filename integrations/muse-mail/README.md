@@ -1,0 +1,8 @@
+# Receptor Muse Mail (custo zero)
+A Muse não escreve no GitHub. A caixa dedicada recebe JSON simples, gzip/base64 ou partes numeradas. Um único script do Google, com acesso somente leitura ao Gmail, agrupa as partes, autentica o remetente e aciona um workflow restrito. O workflow verifica novamente os cabeçalhos originais, o hash sobre os bytes descomprimidos, o dia, a identidade da peça e a revisão exata. Só escreve em intake/politizei e data/muse_feedback. Não publica, não aprova, não altera os arquivos das outras peças. O produtor existente lê a entrada normalmente. Uma resposta HTTP 204 só representa despacho, não aplicação; o próximo ciclo consulta o recibo pelo identificador idempotente.
+
+Configuração única, na conta fatovia29@gmail.com (não na conta pessoal):
+1. Criar token fine-grained do GitHub para apenas thayanneoliveira/Fatovia, Actions: Read and write e Contents: Read-only. Não autorizar Contents write. Nunca compartilhar o token em e-mail ou chat.
+2. Criar projeto isolado no Google Apps Script dessa caixa. Copiar Code.gs e appsscript.json. Definir GITHUB_TOKEN em Script Properties, autenticar somente os escopos do manifesto (Gmail readonly, UrlFetch e gatilho). Executar installOnce. Não publicar o projeto como web app.
+3. Verificar o recibo real no GitHub e o hash da edição gerada. O temporizador consulta apenas mensagens Muse/FatoVia recentes, a cada cinco minutos. O token é revogável. Se vencido, restaurar o acesso e retomar a caixa, sem pedir que a Muse publique no Git.
+4. O receptor não deve ser considerado homologado somente por um teste sintético. A primeira edição real precisa produzir o recibo com o hash integral.

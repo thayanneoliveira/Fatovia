@@ -1,0 +1,43 @@
+name: FatoVia | Entrada autenticada Muse Mail
+on:
+  workflow_dispatch:
+    inputs:
+      message:
+        description: "Envelope validado pelo receptor Gmail dedicado"
+        required: true
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: muse-mail-intake
+  cancel-in-progress: false
+jobs:
+  intake:
+    if: github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validar autenticacao, integridade e dependencias
+        env:
+          MUSE_MAIL: ${{ inputs.message }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$MUSE_MAIL" | python -m fatovia.muse_mail
+      - name: Registrar somente entrada e recibo, sem publicar
+        run: |
+          set -euo pipefail
+          git add -- intake/politizei data/muse_feedback
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "FatoVia: aplicar entrega autenticada Muse Mail"
+          git fetch origin main
+          git diff --quiet HEAD^ origin/main -- intake/politizei data/muse_feedback data/muse_reviews production/politizei/issues || exit 1
+          git rebase origin/main
+          git push origin HEAD:main
