@@ -1,34 +1,11 @@
 {
-  "generated_at": "2026-12-22T15:20:12.238824-03:00",
+  "generated_at": "2026-12-23T04:54:58.340046-03:00",
   "note": "Topic co-occurrence is not corroboration of an individual claim or proof of virality.",
   "publication_authorized": false,
-  "signals": [
-    {
-      "id": "c38e9e2de3102dc5a55f",
-      "published_at": "2026-12-22T14:33:00-03:00",
-      "source": "agencia_brasil",
-      "status": "discovery_only",
-      "title": "Com 3.379 casos de Mpox em 2026, Brasil reforça vacinação",
-      "topics": [
-        "saude"
-      ],
-      "url": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-12/brasil-com-3379-casos-de--Mpox-em-2026-brasil-reforca-vacinacao"
-    },
-    {
-      "id": "1bfb61b9793b3009d2a5",
-      "published_at": "2026-12-22T10:17:00-03:00",
-      "source": "agencia_brasil",
-      "status": "discovery_only",
-      "title": "André Mendonça suspende julgamento de decisões monocráticas",
-      "topics": [
-        "saude"
-      ],
-      "url": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/andre-mendonca-suspende-julgamento-de-decisoes-monocraticas"
-    }
-  ],
+  "signals": [],
   "sources": {
     "agencia_brasil": {
-      "eligible_signals": 2,
+      "eligible_signals": 0,
       "status": "ok"
     },
     "ibge": {
@@ -40,16 +17,5 @@
       "status": "ok"
     }
   },
-  "topic_groups": [
-    {
-      "document_count": 2,
-      "explore_links": 0,
-      "source_count": 1,
-      "sources": [
-        "agencia_brasil"
-      ],
-      "status": "research_required",
-      "topic": "saude"
-    }
-  ]
+  "topic_groups": []
 }
