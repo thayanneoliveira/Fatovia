@@ -1,9 +1,15 @@
-name: FatoVia | Entrada autenticada Muse Mail
+name: FatoVia | Entrada autenticada Muse
 on:
   workflow_dispatch:
     inputs:
+      transport:
+        description: "Canal autenticado do receptor"
+        type: choice
+        options: [mail, pull]
+        default: mail
+        required: false
       message:
-        description: "Envelope validado pelo receptor Gmail dedicado"
+        description: "Envelope validado pelo receptor autorizado"
         required: true
         type: string
 permissions:
@@ -26,9 +32,14 @@ jobs:
       - name: Validar autenticacao, integridade e dependencias
         env:
           MUSE_MAIL: ${{ inputs.message }}
+          MUSE_TRANSPORT: ${{ inputs.transport }}
         run: |
           set -euo pipefail
-          printf '%s' "$MUSE_MAIL" | python -m fatovia.muse_mail
+          case "${MUSE_TRANSPORT:-mail}" in
+            mail) printf '%s' "$MUSE_MAIL" | python -m fatovia.muse_mail ;;
+            pull) printf '%s' "$MUSE_MAIL" | python -m fatovia.muse_pull ;;
+            *) exit 2 ;;
+          esac
       - name: Registrar somente entrada e recibo, sem publicar
         run: |
           set -euo pipefail
@@ -36,8 +47,9 @@ jobs:
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "FatoVia: aplicar entrega autenticada Muse Mail"
+          git commit -m "FatoVia: aplicar entrega autenticada Muse"
           git fetch origin main
           git diff --quiet HEAD^ origin/main -- intake/politizei data/muse_feedback data/muse_reviews production/politizei/issues || exit 1
           git rebase origin/main
           git push origin HEAD:main
+

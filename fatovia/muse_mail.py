@@ -71,6 +71,14 @@ def decode(message, today):
     else:
         require(len(messages)==1,"unexpected parts")
     message=messages[0]
+    row,raw=decode_payload(row,today)
+    day,kind,slug=row['edicao'],row['tipo'],row['slug']
+    expected_subject=f"[FATOVIA-MUSE] ENTREGA {day}" if kind=="entrega" else f"[FATOVIA-MUSE] CORRECAO {day} {slug}"
+    require(message['subject']==expected_subject,"subject")
+    return row,raw
+
+def decode_payload(row,today):
+    require(isinstance(row,dict),"schema")
     require(set(row) in (FIELDS,FIELDS|{"codificacao"}) and type(row["schema_version"]) is int and row["schema_version"]==1,"schema")
     day=row["edicao"]; kind=row["tipo"]; slug=row["slug"]
     require(isinstance(day,str) and day==today.isoformat(),"edition date")
@@ -80,10 +88,8 @@ def decode(message, today):
     require(isinstance(expected,str) and HASH.fullmatch(expected),"content hash")
     if kind=="entrega":
         require(slug is None and row["origem_sha256"] is None and row["manifesto_reprovado_sha256"] is None,"delivery identity")
-        require(message["subject"]==f"[FATOVIA-MUSE] ENTREGA {day}","subject")
     else:
         require(isinstance(slug,str) and SLUG.fullmatch(slug),"slug")
-        require(message["subject"]==f"[FATOVIA-MUSE] CORRECAO {day} {slug}","subject")
         for field in ("origem_sha256","manifesto_reprovado_sha256"):
             require(isinstance(row[field],str) and HASH.fullmatch(row[field]),field)
     content=row["conteudo"]; require(isinstance(content,str),"content")
@@ -112,7 +118,11 @@ def validate_edition(raw, today):
     return doc
 
 def plan(message, today, root):
-    row,raw=decode(message,today); day=row["edicao"]; slug=row["slug"]
+    row,raw=decode(message,today)
+    return plan_payload(row,raw,today,root,{"transport":"mail","gmail_ids":[m["gmail_id"] for m in message] if isinstance(message,list) else [message["gmail_id"]]})
+
+def plan_payload(row,raw,today,root,transport_meta):
+    day=row["edicao"]; slug=row["slug"]
     root=Path(root); path=Path("intake/politizei",day+".md")
     receipt=Path("data/muse_feedback",day,"mail-"+sha(row["idempotency_key"].encode())+".json")
     prev=root/path; rec=root/receipt
@@ -152,7 +162,7 @@ def plan(message, today, root):
             result=raw
         require(result!=current,"no correction")
         validate_edition(result,today)
-    record.update(gmail_ids=[m["gmail_id"] for m in message] if isinstance(message,list) else [message["gmail_id"]],result_sha256=sha(result),state="applied")
+    record.update(transport_meta,result_sha256=sha(result),state="applied")
     writes={receipt:(json.dumps(record,indent=2,ensure_ascii=False)+"\n").encode()}
     if not prev.is_file() or prev.read_bytes()!=result: writes[path]=result
     return writes
@@ -171,3 +181,4 @@ def main():
         raise SystemExit(2)
 
 if __name__=="__main__":main()
+
