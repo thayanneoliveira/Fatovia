@@ -2717,6 +2717,7 @@
     }
   ],
   "publishing": {
+    "container_id": "18119864768156683",
     "distribution": {
       "basis": "deterministic_default",
       "cohort_hours": 24,
@@ -2731,8 +2732,9 @@
     "format": "carousel",
     "id": "politizei-2026-12-23-bandeira",
     "protocol": 2,
+    "staged_at": "2026-12-23T14:20:38.293731-03:00",
     "started_at": "2026-12-23T14:20:35.561516-03:00",
-    "status": "checkpointed",
+    "status": "publish_pending",
     "version": "851657c356da87"
   },
   "reel_pending": [],
