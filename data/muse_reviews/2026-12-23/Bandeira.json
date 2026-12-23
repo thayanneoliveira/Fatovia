@@ -1,0 +1,58 @@
+{
+  "decision": "approved",
+  "criteria": {
+    "facts": true,
+    "stage": true,
+    "caption": true,
+    "media": true,
+    "neutrality": true,
+    "brand": true
+  },
+  "evidence": "A afirmação de que a bandeira tarifária de dezembro de 2026 será verde está respaldada pelo documento oficial da Aneel, que aponta: 'A Agência Nacional de Energia Elétrica (ANEEL) anunciou nesta sexta-feira (27) que a bandeira tarifária para dezembro de 2026 será verde.' (documento 0, citação 1). A informação de que os consumidores não terão custo adicional está fundamentada em: 'Isso significa que os consumidores de energia elétrica não terão custo adicional nas contas de energia.' (documento 0, citação 2). A melhoria nos níveis dos reservatórios é comprovada pelo trecho: 'Com o período chuvoso, os níveis dos reservatórios melhoraram, assim como as condições de geração das usinas hidrelétricas.' (documento 0, citação 5).",
+  "media_notes": "Os 7 cards apresentam identidade visual correta dentro dos padrões verde e creme da marca FatoVia, tipografia legível, margens preservadas e ausência de travessões nos textos. O card 07 traz corretamente os ícones de salvamento e compartilhamento ao lado dos respectivos textos de instrução.",
+  "citations": [
+    {
+      "claim": "bandeira tarifária para dezembro de 2026 será verde",
+      "document": 0,
+      "quote": "A Agência Nacional de Energia Elétrica (ANEEL) anunciou nesta sexta-feira (27) que a bandeira tarifária para dezembro de 2026 será verde."
+    },
+    {
+      "claim": "não terão custo adicional",
+      "document": 0,
+      "quote": "Isso significa que os consumidores de energia elétrica não terão custo adicional nas contas de energia."
+    },
+    {
+      "claim": "níveis dos reservatórios melhoraram",
+      "document": 0,
+      "quote": "Com o período chuvoso, os níveis dos reservatórios melhoraram, assim como as condições de geração das usinas hidrelétricas."
+    }
+  ],
+  "reviewer": "independent_media_auditor",
+  "model": "gemini-3.5-flash-lite",
+  "manifest_sha256": "06d05c93de85bbfd2038bb7b8f60969a60e250217b748f5d8b4a6da0c68c22e0",
+  "run_id": 51383540628,
+  "checked_at": "2026-12-23T13:38:27.103609-03:00",
+  "audit_run": 51383761662,
+  "documents": [
+    {
+      "url": "https://www.gov.br/aneel/pt-br/assuntos/noticias/2026/dezembro-tera-bandeira-tarifaria-verde",
+      "retrieved_from": "https://www.gov.br/aneel/pt-br/assuntos/noticias/2026/dezembro-tera-bandeira-tarifaria-verde",
+      "version": "6193af7e0163405ea3aef4cd8974d5b3b1250c2931670ec8aab38d81e804ca6c"
+    },
+    {
+      "url": "https://www.gov.br/aneel/pt-br/assuntos/noticias/2026/aneel-mantem-bandeira-tarifaria-amarela-em-setembro",
+      "retrieved_from": "https://www.gov.br/aneel/pt-br/assuntos/noticias/2026/aneel-mantem-bandeira-tarifaria-amarela-em-setembro",
+      "version": "211636512958fffb5ad87819b37cf4f868245e653dfda4c61be9f3c086b07988"
+    },
+    {
+      "url": "https://www.gov.br/aneel/pt-br/assuntos/noticias/2026/aneel-lanca-quarta-edicao-do-boletim-infotarifa",
+      "retrieved_from": "https://www.gov.br/aneel/pt-br/assuntos/noticias/2026/aneel-lanca-quarta-edicao-do-boletim-infotarifa",
+      "version": "f2babcc4e5ff56b382e9e8fc3f142273c3ce964de7bfdc02e3738a858ba07b7c"
+    },
+    {
+      "url": "https://www.gov.br/aneel/pt-br/assuntos/noticias/2026/bandeira-tarifaria-aneel-divulga-calendario-de-acionamento-para-2026",
+      "retrieved_from": "https://www.gov.br/aneel/pt-br/assuntos/noticias/2026/bandeira-tarifaria-aneel-divulga-calendario-de-acionamento-para-2026",
+      "version": "8eb539398204a00477af716c6fc0c5dd2dc0a46f7ea27ba622edec217bd36abe"
+    }
+  ]
+}
