@@ -1,43 +1,43 @@
 {
-  "decision": "rejected",
+  "decision": "approved",
   "criteria": {
     "facts": true,
     "stage": true,
     "caption": true,
-    "media": false,
+    "media": true,
     "neutrality": true,
     "brand": true
   },
-  "evidence": "As alegações sobre a Portaria Interministerial MME/MF nº 7/2026, os valores de referência, a gratuidade e a abrangência estão corretas e fundamentadas nos documentos oficiais.",
-  "media_notes": "Os cards apresentam falhas visuais graves de renderização e sobreposição de texto no rodapé. Nos cards 1 a 6, o texto inferior direito 'Portaria Interministerial MME/MF nº 7/2026' está borrado, com sobreposição de caracteres, falha de espaçamento e efeito de risseira/duplicação sobre o texto de fundo, comprometendo a legibilidade e a identidade visual.",
+  "evidence": "A legenda e o carrossel informam corretamente sobre a atualização dos preços de referência do Gás do Povo estabelecida pela Portaria Interministerial MME/MF nº 7, de 19/12/2026, com vigência para janeiro, fevereiro e março de 2027. Os dados sobre a gratuidade para famílias do CadÚnico com renda de até meio salário mínimo estão apoiados nos documentos oficiais do MME e do MDS.",
+  "media_notes": "O carrossel de 7 cards apresenta identidade visual correta (verde e creme), tipografia legível, margens preservadas, marca FatoVia visível, ausência de travessões nos textos, indicação correta da Portaria e fechamento adequado no último card com os ícones ao lado de 'Salve para consultar no mês da troca.' e 'Compartilhe com quem recebe o benefício e viu a manchete dos R$ 139.'.",
   "citations": [
     {
-      "claim": "novos valores para vales de janeiro a março de 2027",
+      "claim": "Os novos valores serão aplicados aos vales emitidos a partir de janeiro, fevereiro e março de 2027.",
       "document": 0,
       "quote": "Os novos valores serão aplicados aos vales emitidos a partir de janeiro, fevereiro e março de 2027."
     },
     {
-      "claim": "sete estados em janeiro",
+      "claim": "Em janeiro de 2027, sete estados terão os preços de referência reajustados",
       "document": 0,
-      "quote": "Em janeiro de 2027, sete estados terão os preços de referência reajustados"
+      "quote": "Em janeiro de 2027, sete estados terão os preços de referência reajustados após o acionamento dos gatilhos previstos na metodologia de cálculo do programa: Amazonas, Bahia, Ceará, Maranhão, Paraná, Rio de Janeiro e Rio Grande do Norte."
     },
     {
-      "claim": "gratuidade mantida",
+      "claim": "sem qualquer alteração na gratuidade do benefício para as famílias atendidas",
       "document": 0,
-      "quote": "sem qualquer alteração na gratuidade do benefício para as famílias atendidas"
+      "quote": "sem qualquer alteração na gratuidade do benefício para as famílias atendidas pela política pública."
     },
     {
-      "claim": "recarga gratuita CadÚnico até meio salário-mínimo",
+      "claim": "garante a recarga gratuita do botijão de gás de cozinha de 13 kg a famílias inscritas no Cadastro Único (CadÚnico), com renda mensal de até meio salário-mínimo por pessoa",
       "document": 0,
-      "quote": "garante a recarga gratuita do botijão de gás de cozinha de 13 kg a famílias inscritas no Cadastro Único (CadÚnico), com renda mensal de até meio salário-mínimo por pessoa"
+      "quote": "garante a recarga gratuita do botijão de gás de cozinha de 13 kg a famílias inscritas no Cadastro Único (CadÚnico), com renda mensal de até meio salário-mínimo por pessoa."
     }
   ],
   "reviewer": "independent_media_auditor",
   "model": "gemini-3.5-flash-lite",
-  "manifest_sha256": "14cb55ad7856488a1191e38768490905f4781ebcee88c6c82dd1dc3aad52cd59",
-  "run_id": 51557097879,
-  "checked_at": "2026-12-24T06:55:16.815487-03:00",
-  "audit_run": 51559826491,
+  "manifest_sha256": "efdb5ff0d0da2d6fd7a7baab1caef28ff3cdc78943f9bc50b9db53dd207cf32d",
+  "run_id": 51560835593,
+  "checked_at": "2026-12-24T07:02:26.025824-03:00",
+  "audit_run": 51560949021,
   "documents": [
     {
       "url": "https://www.gov.br/mme/pt-br/assuntos/noticias/dezembro-26/gas-do-povo-governo-federal-atualiza-precos-de-referencia-para-2027",
