@@ -2791,6 +2791,7 @@
     }
   ],
   "publishing": {
+    "container_id": "18119975513156683",
     "distribution": {
       "basis": "deterministic_default",
       "cohort_hours": 24,
@@ -2805,8 +2806,9 @@
     "format": "carousel",
     "id": "politizei-2026-12-24-gas-do-povo-preco-referencia",
     "protocol": 2,
+    "staged_at": "2026-12-24T07:24:53.242016-03:00",
     "started_at": "2026-12-24T07:24:50.797753-03:00",
-    "status": "checkpointed",
+    "status": "publish_pending",
     "version": "0b112465338105"
   },
   "reel_pending": [],
