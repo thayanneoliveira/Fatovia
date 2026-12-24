@@ -39,7 +39,7 @@ def reviewed(root,row,record):
             d.get("reviewer") in ("fatovia_supervisor","independent_media_auditor"))
     except (OSError,ValueError,TypeError,KeyError):return False
 
-def remember(root,row,folder,run):
+def remember(root,row,folder,run,*,rebind=False):
     """Validate exact artifact before persisting a render-only receipt.
     Return the reconstructed manifest, raw bytes and whether it may be reviewed.
     """
@@ -52,7 +52,12 @@ def remember(root,row,folder,run):
     p=paths(root,row)
     old=checked_record(root,row)
     if old and old["manifest_sha256"]==file_hash(raw):
+        if not rebind:return m,raw,True
+        # Only move a locator after the identical bytes have been reconstructed.
+        old={**old,"run_id":run}
+        tmp=p.with_suffix(".tmp");tmp.write_text(json.dumps(old,ensure_ascii=False,indent=2)+"\n");tmp.replace(p)
         return m,raw,True
+    if rebind:raise ValueError("cannot rebind a different proof")
     # An earlier run arriving after a later exact row may not replace its proof.
     if old and old["run_id"]>=run:return m,raw,False
     record=dict(schema=1,day=row["day"],slug=row["slug"],format=row["format"],

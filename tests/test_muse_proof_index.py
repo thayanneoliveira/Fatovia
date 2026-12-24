@@ -79,3 +79,17 @@ class ProofIndexTest(unittest.TestCase):
         unknown=SimpleNamespace(status_code=429,headers={},json=lambda:{"error":{"message":"sensitive raw error token"}})
         self.assertEqual(classify(unknown)["limit"],"unknown")
         self.assertNotIn("sensitive",json.dumps(classify(unknown)))
+
+    def test_missing_index_locator_can_rebind_only_identical_mp4_or_cards(self):
+        self.register(self.a,60,"same")
+        f=proof(self.root/"alternate",self.a,"same")
+        h=checked_record(self.root,self.a)["manifest_sha256"]
+        remember(self.root,self.a,f,58,rebind=True)
+        self.assertEqual(checked_record(self.root,self.a)["run_id"],58)
+        self.assertEqual(checked_record(self.root,self.a)["manifest_sha256"],h)
+        bad=proof(self.root/"different",self.a,"other")
+        with self.assertRaises(ValueError):remember(self.root,self.a,bad,61,rebind=True)
+        self.assertEqual(checked_record(self.root,self.a)["run_id"],58)
+        (f/"01.jpg").write_bytes(b"corrupt")
+        with self.assertRaises(ValueError):remember(self.root,self.a,f,62,rebind=True)
+        self.assertEqual(checked_record(self.root,self.a)["run_id"],58)

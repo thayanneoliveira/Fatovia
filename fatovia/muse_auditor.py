@@ -240,31 +240,47 @@ def recover(packet,artifact,key,day):
     rows={r['slug']:r for r in packet['pieces'] if not r['problems'] and
           ('exact-reel' if r['format']=='reel' else 'exact-carousels')==artifact}
     plan=retry_plan(packet,artifact,now=now_local())
-    attempted=set()
+    attempted=set();unavailable={}
     for g in plan['runs']:
         run=g['run'];attempted.add(run)
         with TemporaryDirectory() as directory:
             try:subprocess.run(['gh','run','download',str(run),'-n',artifact,'-D',directory],check=True,timeout=90,capture_output=True)
             except (subprocess.SubprocessError,OSError):
-                print('Indexed proof unavailable for run',run,flush=True);continue
+                print('Indexed proof unavailable for run',run,flush=True)
+                unavailable.update({p['slug']:p['manifest_sha256'] for p in g['pieces']})
+                continue
             for p in g['pieces']:
-                safe_audit(rows[p['slug']],Path(directory,p['slug']),run,key,day,p['manifest_sha256'])
+                folder=Path(directory,p['slug'])
+                if not (folder/'manifest.json').is_file() or sha((folder/'manifest.json').read_bytes())!=p['manifest_sha256']:
+                    unavailable[p['slug']]=p['manifest_sha256'];continue
+                try:remember_proof('.',rows[p['slug']],folder,run)
+                except (ValueError,OSError,KeyError,TypeError):
+                    unavailable[p['slug']]=p['manifest_sha256'];continue
+                safe_audit(rows[p['slug']],folder,run,key,day,p['manifest_sha256'])
     missing=set(plan['missing'])
-    if not missing:return
+    if not missing and not unavailable:return
     flow='muse-reel.yml' if artifact=='exact-reel' else 'muse-production.yml'
     listed=json.loads(subprocess.check_output(['gh','api',
        'repos/{owner}/{repo}/actions/workflows/'+flow+'/runs?branch=main&status=success&per_page=15'],timeout=25))
     for run in listed['workflow_runs']:
-        if not missing:break
+        if not missing and not unavailable:break
         id=run['id']
-        if id in attempted or run.get('head_branch')!='main' or run.get('head_repository',{}).get('full_name','').lower()!='thayanneoliveira/fatovia' or run.get('event') not in ('push','workflow_dispatch','workflow_run'):continue
+        if id in attempted or run.get('head_branch')!='main' or (run.get('head_repository') or {}).get('full_name','').lower()!='thayanneoliveira/fatovia' or run.get('event') not in ('push','workflow_dispatch','workflow_run'):continue
         if datetime.fromisoformat(run['created_at'].replace('Z','+00:00')).astimezone(now_local().tzinfo).date().isoformat()!=day:continue
         with TemporaryDirectory() as directory:
             proc=subprocess.run(['gh','run','download',str(id),'-n',artifact,'-D',directory],timeout=90,capture_output=True)
             if proc.returncode:continue
+            for slug,expected in sorted(list(unavailable.items())):
+                folder=Path(directory,slug)
+                if not (folder/'manifest.json').is_file() or sha((folder/'manifest.json').read_bytes())!=expected:continue
+                try:remember_proof('.',rows[slug],folder,id,rebind=True)
+                except (ValueError,OSError,KeyError,TypeError):continue
+                safe_audit(rows[slug],folder,id,key,day,expected)
+                unavailable.pop(slug)
             for slug in sorted(list(missing)):
                 if safe_audit(rows[slug],Path(directory,slug),id,key,day):missing.remove(slug)
     if missing:print('No exact render for',','.join(sorted(missing)),flush=True)
+    if unavailable:print('Exact proof unavailable; original receipt preserved:',','.join(sorted(unavailable)),flush=True)
 
 if __name__=='__main__':
     key=review_key()
