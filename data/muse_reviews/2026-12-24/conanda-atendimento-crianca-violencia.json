@@ -1,0 +1,63 @@
+{
+  "decision": "approved",
+  "criteria": {
+    "facts": true,
+    "stage": true,
+    "caption": true,
+    "media": true,
+    "neutrality": true,
+    "brand": true,
+    "audio": true,
+    "sync": true,
+    "visual_story": true,
+    "visual_variety": true,
+    "edge_quality": true
+  },
+  "evidence": "A alegação de que a orientação nacional do Conanda caiu sustenta-se no Decreto Legislativo nº 105/2026, conforme atesta a Agência Senado em 23/12/2026 ao informar que 'O atendimento de crianças e adolescentes vítimas de violência sexual deixa de seguir as regras estabelecidas em resolução do Conselho Nacional dos Direitos da Criança e do Adolescente (Conanda)'. A conformidade com a etapa e a legenda verifica-se na abordagem equilibrada entre a sustação normativa pelo Congresso e a preservação intocada da legislação penal e constitucional de regência.",
+  "media_notes": "O MP4 apresenta duração total de 63.917s. O primeiro quadro exibe o gancho completo 'Uma criança vítima de violência sexual chega ao hospital. Quem decide como ela é atendida?' de forma clara, estática por 3 segundos, legível sem som e livre de duplicações na legenda. A direção visual emprega cenário hospitalar sóbrio, com transições em 00:03 (corredor para mesa administrativa), 00:13 (estratégia documental), 00:24 (exibição de pastas de arquivos), 00:30 (plenário simulado), 00:34 (transição dinâmica de pastas), 00:52 (retorno ao corredor) e 00:55 (foco em pastas de fluxo), assegurando progressão narrativa visual coerente e sem redundâncias artificiais. A identidade visual verde e creme é respeitada, a marca @fato.via permanece posicionada fora da zona de interface, e a legenda exibe palavras sincronizadas ao ritmo da locução, sem sobreposições excessivas ou cortes abruptos.",
+  "citations": [
+    {
+      "claim": "a orientação nacional caiu",
+      "document": 0,
+      "quote": "O atendimento de crianças e adolescentes vítimas de violência sexual deixa de seguir as regras estabelecidas em resolução do Conselho Nacional dos Direitos da Criança e do Adolescente (Conanda)."
+    },
+    {
+      "claim": "sustou integralmente a resolução",
+      "document": 0,
+      "quote": "A suspensão integral da norma foi determinada pelo Decreto Legislativo 105, de 2026"
+    }
+  ],
+  "technical": {
+    "duration_seconds": 63.917,
+    "video_seconds": 63.916666666666664,
+    "audio_seconds": 63.92933333333333
+  },
+  "reviewer": "independent_media_auditor",
+  "model": "gemini-3.5-flash-lite",
+  "manifest_sha256": "76bd99e40f5469d2a3441ae72959b29e10a5e930d90a3ffab0f68ff392e25fdb",
+  "run_id": 51564959287,
+  "checked_at": "2026-12-24T07:45:49.204971-03:00",
+  "audit_run": 51568368445,
+  "documents": [
+    {
+      "url": "https://www12.senado.leg.br/noticias/materias/2026/12/23/decreto-suspende-resolucao-sobre-aborto-de-crianca-vitima-de-violencia-sexual",
+      "retrieved_from": "https://www12.senado.leg.br/noticias/materias/2026/12/23/decreto-suspende-resolucao-sobre-aborto-de-crianca-vitima-de-violencia-sexual",
+      "version": "edfbdf656ae1df2af22974fc0c10a008e72244da6adc081ae8252bfb9a21995c"
+    },
+    {
+      "url": "https://www.gov.br/mdh/pt-br/assuntos/noticias/2025/novembro/nota-sobre-projeto-legislativo-que-suspende-diretrizes-do-conanda",
+      "retrieved_from": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3042019&filename=Tramitacao-DVT+4+%3D%3E+PDL+3%2F2025",
+      "version": "d8efee68927ca13c429df15472fe23452283ec9701c5e278798e891205dc83ae"
+    },
+    {
+      "url": "https://www.gov.br/participamaisbrasil/blob/baixar/62190",
+      "retrieved_from": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3106337&filename=Tramitacao-RIC+7623%2F2025",
+      "version": "e1740e76af1d1496deb09451ed2b3fe00ef0affef65be26ea0e83ab69c29e17e"
+    },
+    {
+      "url": "https://noticias.stf.jus.br/postsnoticias/gestantes-de-anencefalos-tem-direito-de-interromper-gravidez/",
+      "retrieved_from": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-da-mulher/saude-sexual-e-reprodutiva/interrupcao-gestacional-prevista-em-lei",
+      "version": "f5b15eb6e19c8260c128dfb40ee230247291d2f2737994ac0e885394fa2acfc6"
+    }
+  ]
+}
