@@ -1,0 +1,49 @@
+name: FatoVia | Conanda isolated source diagnosis
+on:
+  push:
+    branches: ['lab/conanda-source-probe-20261224']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install -q requests beautifulsoup4 pypdf
+          python - <<'PY'
+          import concurrent.futures,hashlib,io,json,re,requests,unicodedata
+          from bs4 import BeautifulSoup
+          from pypdf import PdfReader
+          from urllib.parse import urlparse
+          specs=[
+           ("Senado","https://www12.senado.leg.br/noticias/materias/2026/12/23/decreto-suspende-resolucao-sobre-aborto-de-crianca-vitima-de-violencia-sexual",["decreto legislativo 105","resolução"]),
+           ("MDHC","https://www.gov.br/mdh/pt-br/assuntos/noticias/2025/novembro/nota-sobre-projeto-legislativo-que-suspende-diretrizes-do-conanda",["resolução nº 258/2024","cria barreiras ao acesso"]),
+           ("Resolução","https://www.gov.br/participamaisbrasil/blob/baixar/62190",["258","violência sexual"]),
+           ("STF notícia","https://noticias.stf.jus.br/postsnoticias/gestantes-de-anencefalos-tem-direito-de-interromper-gravidez/",["anencéfalos","interromper"]),
+           ("STF processo","https://portal.stf.jus.br/processos/listarProcessos.asp?classe=ADPF&numeroProcesso=54",["interrupção da gravidez de feto anencéfalo","inconstitucionalidade"]),
+           ("Código Penal","https://legis.senado.leg.br/norma/527942/publicacao/39870011",["não há outro meio de salvar a vida da gestante","a gravidez resulta de estupro"])]
+          def probe(spec):
+              name,url,markers=spec
+              result=dict(name=name,url=url)
+              try:
+                  r=requests.get(url,timeout=(8,20))
+                  result.update(status=r.status_code,final=r.url,bytes=len(r.content))
+                  if r.status_code==200 and r.url.startswith("https://") and urlparse(r.url).netloc==urlparse(url).netloc:
+                      if r.content.startswith(b"%PDF"):
+                          content=" ".join(p.extract_text() or "" for p in PdfReader(io.BytesIO(r.content)).pages)
+                      else:
+                          soup=BeautifulSoup(r.content,"html.parser");content=soup.get_text(" ",strip=True)
+                      norm=" ".join(unicodedata.normalize("NFKC",content).lower().split())
+                      result.update(sha256=hashlib.sha256(r.content).hexdigest(),markers=[m in norm for m in markers])
+              except Exception as e:result.update(error=type(e).__name__)
+              return result
+          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
+              results=list(ex.map(probe,specs))
+          for r in results:print(json.dumps(r,ensure_ascii=False))
+          print("Each exact official URL was retrieved once; no AI, no publication, no source changes.")
+          PY
