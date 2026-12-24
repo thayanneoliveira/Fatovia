@@ -1,0 +1,42 @@
+name: FatoVia | Lab fonte oficial exata
+on:
+  push:
+    branches: [lab/peca2-camara-exact-20261224]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q -r requirements.txt beautifulsoup4
+      - run: |
+          python - <<'PY'
+          import json
+          from fatovia.muse_sources import OFFICIAL_ROUTES,normalize
+          from fatovia.muse_auditor import document
+          from fatovia.muse_evidence_context import prepare_context
+          row=next(r for r in json.load(open('production/politizei/issues/2026-12-24.json'))['pieces'] if r['slug']=='Peca2')
+          canonical="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13213.htm"
+          mirror="https://www2.camara.leg.br/legin/fed/decret/2026/decreto-13213-23-dezembro-2026-800576-publicacaooriginal-182655-pe.html"
+          anchors=["13.213, de 23 de dezembro de 2026","Art. 103-A.","Art. 103-B.","Art. 103-F.","Art. 103-H.","Art. 103-I.","Art. 103-J.","Art. 103-K.","Art. 103-M.","1º de janeiro de 2027","duração prevista no inciso III","empregado do MEI e ao empregado doméstico","empregado intermitente será pago diretamente","empregado com jornada parcial"]
+          # First fetch with canonical route but without anchor check, to distinguish
+          # origin/network errors from marker formatting and print only diagnostics.
+          OFFICIAL_ROUTES[canonical]=(mirror,())
+          docs=[document(url) for url in [row['source'],*row['additional']]]
+          assert docs[1]['retrieved_from']==mirror
+          missing=[x for x in anchors if normalize(x) not in normalize(docs[1]['text'])]
+          print('DECREE IDENTITY MARKERS',len(anchors)-len(missing),'of',len(anchors),'missing',missing,flush=True)
+          for d in docs:
+              print('DOCUMENT',d['url'],d['retrieved_from'],d['version'],len(d['text']),flush=True)
+          assert not missing
+          docs[1]['context_anchors']=anchors
+          for _,quote in row['claims']:assert normalize(quote) in normalize(docs[0]['text'])
+          selected=prepare_context(docs,row)
+          print('CONTEXT',[(len(d['text']),d['context_scope']) for d in selected],flush=True)
+          for a in anchors:
+              print('CONTEXT ANCHOR',a,normalize(a) in normalize(selected[1]['text']),flush=True)
+          assert all(normalize(a) in normalize(selected[1]['text']) for a in anchors if len(a)>=20)
+          print('OFFICIAL ROUTE VERIFIED',flush=True)
+          PY
