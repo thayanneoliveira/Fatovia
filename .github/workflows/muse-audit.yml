@@ -8,7 +8,7 @@ on:
     - cron: '46 * * * *'
   push:
     branches: [main]
-    paths: ['.github/workflows/muse-audit.yml', 'fatovia/muse_auditor.py', 'fatovia/muse_sources.py']
+    paths: ['.github/workflows/muse-audit.yml', 'fatovia/muse_auditor.py', 'fatovia/muse_sources.py', 'fatovia/muse_proof_index.py', 'fatovia/muse_audit_backoff.py']
 permissions:
   contents: write
   actions: read
@@ -49,14 +49,16 @@ jobs:
           day=$(TZ=America/Sao_Paulo date +%F)
           test -f "production/politizei/issues/$day.json" || exit 0
           if [ -z "$PROOF" ]; then
-            PROOF=$(gh api "repos/{owner}/{repo}/actions/workflows/$FLOW/runs?branch=main&status=success&per_page=15" --jq ".workflow_runs | map(select(.created_at >= \"${day}T03:00:00Z\")) | .[0].id // empty")
+            echo 'enabled=true' >> "$GITHUB_OUTPUT"
+            echo 'recover=true' >> "$GITHUB_OUTPUT"
+            exit 0
           fi
           test -n "$PROOF" || exit 0
           test "$(gh api "repos/{owner}/{repo}/actions/runs/$PROOF/artifacts" --jq ".artifacts | map(select(.name == \"$ART\" and .expired == false)) | length")" = 1 || exit 0
           echo "PROOF=$PROOF" >> "$GITHUB_ENV"
           echo "enabled=true" >> "$GITHUB_OUTPUT"
       - uses: actions/download-artifact@v4
-        if: steps.day.outputs.enabled
+        if: steps.day.outputs.enabled && steps.day.outputs.recover != 'true'
         with:
           name: ${{ matrix.name }}
           github-token: ${{ github.token }}
@@ -68,11 +70,20 @@ jobs:
         env:
           FATOVIA_GEMINI_API_KEY: ${{ secrets.FATOVIA_GEMINI_API_KEY }}
           FREE_OVERRIDE: ${{ vars.FATOVIA_GEMINI_FREE_TIER_VERIFIED }}
-        run: python -m fatovia.muse_auditor "$PROOF"
+          GH_TOKEN: ${{ github.token }}
+          ART: ${{ matrix.name }}
+          RECOVER: ${{ steps.day.outputs.recover }}
+        run: |
+          if [ "$RECOVER" = true ]; then
+            python -m fatovia.muse_auditor --recover "$ART"
+          else
+            python -m fatovia.muse_auditor "$PROOF"
+          fi
       - if: steps.day.outputs.enabled
         run: |
-          test -d data/muse_reviews || exit 0
-          git add data/muse_reviews
+          for dir in data/muse_reviews data/muse_proofs data/muse_audit_retries; do
+            if [ -d "$dir" ]; then git add "$dir"; fi
+          done
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

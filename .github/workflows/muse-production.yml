@@ -47,9 +47,8 @@ jobs:
             test "$day" = "$EXPECTED_DAY"
             test "$(jq -r .source_sha256 edition.json)" = "$EXPECTED_SOURCE"
           fi
-          # A correction to one format must not regenerate untouched carousels.
-          # On first edition, manual recovery, or unreadable prior commits, keep
-          # full production. Compare the actual stored rows, not the edition hash.
+          # An exact private render receipt is distinct from review/hosting.
+          # A correction to one piece must not recreate another's proof.
           mkdir -p package
           if [ -n "$ONLY_SLUG" ]; then
             # Single-piece recovery must be tied to the exact current edition.
@@ -57,11 +56,14 @@ jobs:
             jq -e --arg slug "$ONLY_SLUG" '(.pieces | map(select(.format == "carousel" and .slug == $slug and (.problems | length == 0)))) as $selected | if ($selected | length) == 1 then .pieces = $selected else error("not exactly one eligible carousel") end' edition.json > selected.json
             python production/politizei/cards.py selected.json package
             python -m fatovia.muse_package "$day" package
-          elif [ "$GITHUB_EVENT_NAME" = push ] && python -m fatovia.muse_changed_carousels "$day"; then
-            printf '%s\n' '{"status":"unchanged_carousels_preserved"}' > package/report.json
           else
-            python production/politizei/cards.py edition.json package
-            python -m fatovia.muse_package "$day" package
+            python -m fatovia.muse_proof_index select edition.json > selected.json
+            if jq -e '.pieces | length > 0' selected.json >/dev/null; then
+              python production/politizei/cards.py selected.json package
+              python -m fatovia.muse_package "$day" package
+            else
+              printf '%s\n' '{"status":"exact_private_proofs_preserved"}' > package/report.json
+            fi
           fi
           cat package/report.json
       - uses: actions/upload-artifact@v4
@@ -75,7 +77,8 @@ jobs:
         run: |
           python - <<'PY'
           import json,hashlib,os
-          scripts=[r["script"] for r in json.load(open("edition.json"))["pieces"] if r["format"]=="reel" and not r["problems"]]
+          from fatovia.muse_proof_index import checked_record
+          scripts=[r["script"] for r in json.load(open("edition.json"))["pieces"] if r["format"]=="reel" and not r["problems"] and not checked_record('.',r)]
           if len(scripts)==1:
               open("script.txt","w").write(scripts[0])
               print("key="+hashlib.sha256(scripts[0].encode()).hexdigest(),file=open(os.environ["GITHUB_OUTPUT"],"a"))

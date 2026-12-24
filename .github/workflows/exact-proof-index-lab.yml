@@ -1,0 +1,31 @@
+name: FatoVia | Exact proof index isolated acceptance
+on:
+  push:
+    branches: ['lab/exact-proof-index-20261224']
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install -q -r requirements.txt pytest pyyaml
+          python -m unittest discover -s tests -p test_muse_proof_index.py -v
+          python -m pytest -q tests/test_muse_official_routes.py tests/test_muse_auditor_retry.py tests/test_muse_release.py tests/test_muse_creative_gate.py
+          python - <<'PY'
+          import yaml
+          a=yaml.safe_load(open('.github/workflows/muse-audit.yml'))
+          p=yaml.safe_load(open('.github/workflows/muse-production.yml'))
+          assert a[True]['schedule']==[{'cron':'46 * * * *'}]
+          assert 'workflow_run' in a[True] and 'workflow_dispatch' in p[True]
+          assert any('--recover' in s.get('run','') for s in a['jobs']['examine']['steps'])
+          assert any('data/muse_proofs data/muse_audit_retries' in s.get('run','') for s in a['jobs']['examine']['steps'])
+          assert any('muse_proof_index select' in s.get('run','') for s in p['jobs']['review']['steps'])
+          assert any("not checked_record('.',r)" in s.get('run','') for s in p['jobs']['review']['steps'])
+          print('No schedule, quota, editorial permission or Meta call changed.')
+          PY

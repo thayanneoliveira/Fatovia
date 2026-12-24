@@ -9,6 +9,8 @@ from .muse_sources import normalize,official,official_retrieval_url,route_eviden
 from .muse_release import require,review_criteria,independent,paths
 from .free_tier import permitted
 from .engine import now_local
+from .muse_proof_index import remember as remember_proof, retry_plan
+from .muse_audit_backoff import remember as remember_provider, deferred as provider_deferred
 from .carousel_provider import MODEL,ENDPOINT
 
 PROMPT="""Você é um revisor editorial e audiovisual independente do FatoVia. Não escreve nem edita.
@@ -131,7 +133,9 @@ def audit_visual(row,file,raw,run,key,day,dest,lineage):
             dict(inlineData=dict(mimeType='video/mp4',data=base64.b64encode(file.read_bytes()).decode()))])],
         generationConfig=dict(temperature=.1,maxOutputTokens=4096,responseMimeType='application/json'))
     result=request_review(payload,key)
-    print(row['slug'],'visual scope',result.status_code,flush=True);result.raise_for_status()
+    print(row['slug'],'visual scope',result.status_code,flush=True)
+    remember_provider('.',row,sha(raw),result,now_local())
+    result.raise_for_status()
     candidate,=result.json()['candidates'];require(candidate['finishReason']=='STOP','partial response')
     verdict=json.loads(''.join(p.get('text','') for p in candidate['content']['parts'] if not p.get('thought')))
     require(verdict['decision'] in ('approved','rejected') and isinstance(verdict['media_notes'],str)
@@ -154,10 +158,14 @@ def audit(row,folder,run,key,day):
     dest=Path('data/muse_reviews',day,row['slug']+'.json')
     reel=row['format']=='reel'
     files=[folder/'reel.mp4'] if reel else sorted(folder.glob('*.jpg'))
-    m=manifest(row,files)
-    raw=(folder/'manifest.json').read_bytes()
-    require(raw==(json.dumps(m,ensure_ascii=False,indent=2)+'\n').encode(),'manifest')
+    m,raw,current=remember_proof('.',row,folder,int(run))
+    if not current:
+        print(row['slug'],'older proof preserved without review',flush=True);return
     if dest.exists() and json.loads(dest.read_bytes())['manifest_sha256']==sha(raw):return
+    if not key:
+        print(row['slug'],'proof registered; free tier not verified',flush=True);return
+    if provider_deferred('.',row,sha(raw),now_local()):
+        print(row['slug'],'provider retry not due',flush=True);return
     if reel:
         try:lineage=unchanged_visual_lineage(row,files[0],day)
         except (OSError,ValueError,KeyError,TypeError,subprocess.SubprocessError):
@@ -184,6 +192,7 @@ def audit(row,folder,run,key,day):
                  generationConfig=dict(temperature=0.1,maxOutputTokens=8192,responseMimeType='application/json'))
     result=request_review(payload,key)
     print(row['slug'],result.status_code,flush=True)
+    remember_provider('.',row,sha(raw),result,now_local())
     result.raise_for_status()
     candidate,=result.json()['candidates']
     require(candidate['finishReason']=='STOP','partial response')
@@ -204,13 +213,65 @@ def audit(row,folder,run,key,day):
     dest.write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+'\n')
     print(row['slug'],verdict['decision'],flush=True)
 
+def review_key():
+    key=os.environ.get('FATOVIA_GEMINI_API_KEY','').strip()
+    try:return key if key and permitted(json.loads(Path('data/gemini_free_tier.json').read_text()),key,os.getenv('FREE_OVERRIDE','')) else None
+    except (OSError,ValueError,TypeError,KeyError):return None
+
+def safe_audit(row,folder,run,key,day,expected=None):
+    if not (folder/'manifest.json').is_file():return False
+    try:
+        if expected and sha((folder/'manifest.json').read_bytes())!=expected:
+            raise ValueError('indexed manifest mismatch')
+        audit(row,folder,run,key,day)
+        return True
+    except Exception as exc:
+        print('::warning::',row['slug'],type(exc).__name__,str(exc)[:70] if type(exc)==ValueError else 'no verdict',flush=True)
+        # A provider/source failure may already have produced a valid proof receipt.
+        from .muse_proof_index import checked_record
+        return bool(checked_record('.',row))
+
+def recover(packet,artifact,key,day):
+    """Existing audit wake: recover only missing opinions by exact indexed run.
+    Find a proof for a previously unknown row without recreating any bytes.
+    """
+    from tempfile import TemporaryDirectory
+    from datetime import datetime
+    rows={r['slug']:r for r in packet['pieces'] if not r['problems'] and
+          ('exact-reel' if r['format']=='reel' else 'exact-carousels')==artifact}
+    plan=retry_plan(packet,artifact,now=now_local())
+    attempted=set()
+    for g in plan['runs']:
+        run=g['run'];attempted.add(run)
+        with TemporaryDirectory() as directory:
+            try:subprocess.run(['gh','run','download',str(run),'-n',artifact,'-D',directory],check=True,timeout=90,capture_output=True)
+            except (subprocess.SubprocessError,OSError):
+                print('Indexed proof unavailable for run',run,flush=True);continue
+            for p in g['pieces']:
+                safe_audit(rows[p['slug']],Path(directory,p['slug']),run,key,day,p['manifest_sha256'])
+    missing=set(plan['missing'])
+    if not missing:return
+    flow='muse-reel.yml' if artifact=='exact-reel' else 'muse-production.yml'
+    listed=json.loads(subprocess.check_output(['gh','api',
+       'repos/{owner}/{repo}/actions/workflows/'+flow+'/runs?branch=main&status=success&per_page=15'],timeout=25))
+    for run in listed['workflow_runs']:
+        if not missing:break
+        id=run['id']
+        if id in attempted or run.get('head_branch')!='main' or run.get('head_repository',{}).get('full_name','').lower()!='thayanneoliveira/fatovia' or run.get('event') not in ('push','workflow_dispatch','workflow_run'):continue
+        if datetime.fromisoformat(run['created_at'].replace('Z','+00:00')).astimezone(now_local().tzinfo).date().isoformat()!=day:continue
+        with TemporaryDirectory() as directory:
+            proc=subprocess.run(['gh','run','download',str(id),'-n',artifact,'-D',directory],timeout=90,capture_output=True)
+            if proc.returncode:continue
+            for slug in sorted(list(missing)):
+                if safe_audit(rows[slug],Path(directory,slug),id,key,day):missing.remove(slug)
+    if missing:print('No exact render for',','.join(sorted(missing)),flush=True)
+
 if __name__=='__main__':
-    key=os.environ['FATOVIA_GEMINI_API_KEY'].strip()
-    require(permitted(json.loads(Path('data/gemini_free_tier.json').read_text()),key,os.getenv('FREE_OVERRIDE','')),'cost')
-    day=now_local().date().isoformat()
-    for row in issue(day)['pieces']:
-        folder=Path('proof',row['slug'])
-        if not (folder/'manifest.json').is_file():continue
-        try:audit(row,folder,sys.argv[1],key,day)
-        except Exception as exc:
-            print('::warning::',row['slug'],type(exc).__name__,str(exc)[:70] if type(exc)==ValueError else 'no verdict')
+    key=review_key()
+    day=now_local().date().isoformat();packet=issue(day)
+    if sys.argv[1]=='--recover':
+        recover(packet,sys.argv[2],key,day)
+    else:
+        for row in packet['pieces']:
+            if row['problems']:continue
+            safe_audit(row,Path('proof',row['slug']),int(sys.argv[1]),key,day)
