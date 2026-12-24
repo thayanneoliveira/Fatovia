@@ -1513,32 +1513,6 @@
     }
   ],
   "metrics": [],
-  "muse_pending": [
-    {
-      "caption": "Recesso não é o Congresso desligado. É o Congresso em plantão e plantão também se cobra.\n\nO caminho: a Constituição prevê a Comissão Representativa do Congresso Nacional, eleita pelas duas Casas na última sessão ordinária do período legislativo, com composição proporcional às bancadas tanto quanto possível. O Regimento Comum fixa o tamanho: 16 deputados e 7 senadores titulares, e igual número de suplentes. Neste fim de ano, o colegiado atua de 23/12/2026 a 1º/2/2027, quando começam as sessões preparatórias da nova legislatura.\n\nO que ela faz: exerce atribuições urgentes que não podem aguardar o período legislativo, zelar pelas prerrogativas do Congresso, fiscalizar e controlar atos do Executivo, convocar ministros quando as Mesas estiverem impedidas, autorizar ausências do presidente e do vice nos casos previstos e receber petições, reclamações e queixas de qualquer pessoa contra autoridades.\n\nO limite: ela não substitui Câmara e Senado. Não vota medida provisória, veto nem PEC. MP publicada no recesso vale desde a publicação, mas o prazo de votação fica suspenso até a volta. Urgência maior pede convocação extraordinária, aprovada pela maioria absoluta de cada Casa e limitada ao tema convocado e às MPs em vigor.\n\nO que cobrar, e de quem: da Comissão Representativa, pauta e decisões públicas durante janeiro; dos presidentes das Casas, convocação extraordinária se surgir matéria que o plantão não pode resolver; do seu deputado e senador, saber se estão no colegiado ou quem os representa nele.\n\nFontes para o dossiê conferir: Constituição, arts. 57 e 58, § 4º; Regimento Comum do Congresso, Resolução nº 3/1990; Agência Brasil, 22/12/2026, início do recesso e composição.\n\n#FatoVia #Congresso #Recesso #Democracia #PoliticaNoCotidiano\n\nID editorial: politizei-2026-12-24-congresso-recesso-comissao-representativa/46d5ca575606b4",
-      "cards": [
-        "docs/media/politizei/2026-12-24/congresso-recesso-comissao-representativa/46d5ca575606b4/01.jpg",
-        "docs/media/politizei/2026-12-24/congresso-recesso-comissao-representativa/46d5ca575606b4/02.jpg",
-        "docs/media/politizei/2026-12-24/congresso-recesso-comissao-representativa/46d5ca575606b4/03.jpg",
-        "docs/media/politizei/2026-12-24/congresso-recesso-comissao-representativa/46d5ca575606b4/04.jpg",
-        "docs/media/politizei/2026-12-24/congresso-recesso-comissao-representativa/46d5ca575606b4/05.jpg",
-        "docs/media/politizei/2026-12-24/congresso-recesso-comissao-representativa/46d5ca575606b4/06.jpg",
-        "docs/media/politizei/2026-12-24/congresso-recesso-comissao-representativa/46d5ca575606b4/07.jpg"
-      ],
-      "editorial_score": 2,
-      "evidence": {
-        "content_sha256": "10f7ff07e641deccabc19694a1231bb35461e0203e1da24003ed8f62b0e415bf"
-      },
-      "format": "carousel",
-      "id": "politizei-2026-12-24-congresso-recesso-comissao-representativa",
-      "muse_slug": "congresso-recesso-comissao-representativa",
-      "source": "https://www.congressonacional.leg.br/entenda-as-comissoes-mistas",
-      "status": "ready",
-      "summary_hash": "7e3d5c2e133e6536b20c07b6cb4ba0ea557a999e722545fd9e904120cf8e20d0",
-      "title": "Carrossel — Congresso em recesso e o plantão",
-      "version": "46d5ca575606b4"
-    }
-  ],
   "pending": [
     {
       "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
@@ -2836,29 +2810,33 @@
       "title": "Reel — criança vítima de violência e a regra que caiu",
       "topics": [],
       "version": "8bd7aaaa21a01a"
+    },
+    {
+      "distribution": {
+        "basis": "deterministic_default",
+        "cohort_hours": 24,
+        "estimated_lifts": {},
+        "local_hour_bucket": 8,
+        "max_history_days": 60,
+        "quota_changed": false,
+        "reason": "no_competing_formats",
+        "revision": "muse-distribution-v1",
+        "selected_format": "carousel"
+      },
+      "evidence_sha256": "10f7ff07e641deccabc19694a1231bb35461e0203e1da24003ed8f62b0e415bf",
+      "format": "carousel",
+      "id": "politizei-2026-12-24-congresso-recesso-comissao-representativa",
+      "media_id": "18121855778044217",
+      "permalink": "https://www.instagram.com/p/DhVcZ9eoGlO/",
+      "published_at": "2026-12-24T11:43:29.121581-03:00",
+      "summary": "",
+      "summary_hash": "7e3d5c2e133e6536b20c07b6cb4ba0ea557a999e722545fd9e904120cf8e20d0",
+      "title": "Carrossel — Congresso em recesso e o plantão",
+      "topics": [],
+      "version": "46d5ca575606b4"
     }
   ],
-  "publishing": {
-    "container_id": "18120012779156683",
-    "distribution": {
-      "basis": "deterministic_default",
-      "cohort_hours": 24,
-      "estimated_lifts": {},
-      "local_hour_bucket": 8,
-      "max_history_days": 60,
-      "quota_changed": false,
-      "reason": "no_competing_formats",
-      "revision": "muse-distribution-v1",
-      "selected_format": "carousel"
-    },
-    "format": "carousel",
-    "id": "politizei-2026-12-24-congresso-recesso-comissao-representativa",
-    "protocol": 2,
-    "staged_at": "2026-12-24T11:42:24.597490-03:00",
-    "started_at": "2026-12-24T11:42:21.881162-03:00",
-    "status": "publish_pending",
-    "version": "46d5ca575606b4"
-  },
+  "publishing": null,
   "reel_pending": [],
   "rejected_candidates": [
     {
