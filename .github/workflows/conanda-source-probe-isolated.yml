@@ -21,9 +21,8 @@ jobs:
           from pypdf import PdfReader
           from urllib.parse import urlparse
           specs=[
-           ("Câmara DVT oposição","https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3042019&filename=Tramitacao-DVT+4+%3D%3E+PDL+3%2F2025",["retrocesso na proteção","dificulta o acesso ao atendimento previsto na legislação vigente"]),
-           ("Câmara RIC cópia Resolução 258","https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3106337&filename=Tramitacao-RIC+7623%2F2025",["resolução nº 258, de 23 de dezembro de 2024","sem a imposição de barreiras sem previsão legal","escuta especializada","sigilo"]),
-           ("STF caderno jurisprudência","https://www.stf.jus.br/arquivo/cms/publicacaoPublicacaoTematica/anexo/2_Cadernos_STF_Genero_Direito_das_Mulheres.pdf",["adpf nº 54","interrupção da gravidez de feto anencéfalo","inconstitucional"])]
+           ("Ministério da Saúde orientação vigente","https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-da-mulher/saude-sexual-e-reprodutiva/interrupcao-gestacional-prevista-em-lei",["adpf 54","anencefalia fetal","código penal"]),
+           ("Ministério da Saúde norma técnica","https://bvsms.saude.gov.br/bvs/publicacoes/atencao_mulheres_gestacao_anencefalos.pdf",["adpf-54","supremo tribunal","não tipifica o crime de aborto"])]
           def probe(spec):
               name,url,markers=spec
               result=dict(name=name,url=url)
