@@ -10,6 +10,7 @@ from .muse_release import require,review_criteria,independent,paths
 from .free_tier import permitted
 from .engine import now_local
 from .muse_proof_index import remember as remember_proof, retry_plan
+from .muse_evidence_context import prepare_context
 from .muse_audit_backoff import remember as remember_provider, deferred as provider_deferred
 from .carousel_provider import MODEL,ENDPOINT
 
@@ -180,7 +181,9 @@ def audit(row,folder,run,key,day):
     primary=normalize(docs[0]['text'])
     require(bool(row['claims']) and all(excerpt.strip() and normalize(excerpt) in primary for _,excerpt in row['claims']),'source check')
     fields=review_criteria(row)
-    packet=dict(day=day,criteria=fields,caption=m['caption'],documents=docs,claims=row['claims'],
+    review_docs=prepare_context(docs,row)
+    print(row['slug'],'source context chars',sum(len(d['text']) for d in docs),'->',sum(len(d['text']) for d in review_docs),flush=True)
+    packet=dict(day=day,criteria=fields,caption=m['caption'],documents=review_docs,claims=row['claims'],
                 script=row.get('script'),direction=row.get('direction'),opening=row.get('opening'),reference_card_text=row.get('cards'))
     if reel:
         from .muse_video import measure
@@ -188,7 +191,7 @@ def audit(row,folder,run,key,day):
     parts=[dict(text=json.dumps(packet,ensure_ascii=False))]
     for f in files:
         parts.append(dict(inlineData=dict(mimeType='video/mp4' if reel else 'image/jpeg',data=base64.b64encode(f.read_bytes()).decode())))
-    payload=dict(systemInstruction={'parts':[{'text':PROMPT}]},contents=[dict(role='user',parts=parts)],
+    payload=dict(systemInstruction={'parts':[{'text':PROMPT+'\nDocumentos com context_scope selecionado contêm seções oficiais relevantes, não texto integral. Não presuma que trecho omitido não exista. Se faltar contexto para qualquer afirmação, não aprove; descreva a insuficiência precisamente.'}]},contents=[dict(role='user',parts=parts)],
                  generationConfig=dict(temperature=0.1,maxOutputTokens=8192,responseMimeType='application/json'))
     result=request_review(payload,key)
     print(row['slug'],result.status_code,flush=True)
@@ -203,12 +206,13 @@ def audit(row,folder,run,key,day):
         require(len(verdict['citations'])>=len(row['claims']),'missing citations')
         for c in verdict['citations']:
             require(type(c['document']) is int and 0<=c['document']<len(docs) and c['claim'] and len(c['quote'])>=12
-                    and normalize(c['quote']) in normalize(docs[c['document']]['text']),'unverified citation')
+                    and normalize(c['quote']) in normalize(docs[c['document']]['text'])
+                    and normalize(c['quote']) in normalize(review_docs[c['document']]['text']),'unverified or unseen citation')
     receipt={k:verdict.get(k) for k in ['decision','criteria','evidence','media_notes','citations']}
     if reel:receipt['technical']=packet['technical']
     receipt.update(reviewer='independent_media_auditor',model=MODEL,manifest_sha256=sha(raw),run_id=int(run),
                    checked_at=now_local().isoformat(),audit_run=int(os.environ['GITHUB_RUN_ID']),
-                   documents=[dict(url=d['url'],retrieved_from=d['retrieved_from'],version=d['version']) for d in docs])
+                   documents=[dict(url=d['url'],retrieved_from=d['retrieved_from'],version=d['version'],context_sha256=d['context_sha256'],context_scope=d['context_scope']) for d in review_docs])
     dest.parent.mkdir(parents=True,exist_ok=True)
     dest.write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+'\n')
     print(row['slug'],verdict['decision'],flush=True)
