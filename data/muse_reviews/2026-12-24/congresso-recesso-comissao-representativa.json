@@ -1,0 +1,66 @@
+{
+  "decision": "approved",
+  "criteria": {
+    "facts": true,
+    "stage": true,
+    "caption": true,
+    "media": true,
+    "neutrality": true,
+    "brand": true
+  },
+  "evidence": "A alegação de que a Comissão Representativa é composta por 16 deputados e 7 senadores e igual número de suplentes está respaldada na legenda e no Documento 0, que traz o texto literal: 'é composta por 16 Deputados Federais, 7 Senadores e igual número de suplentes'. A alegação sobre o período de atuação do recesso (23 de dezembro a 1º de fevereiro) está respaldada no Documento 0 ('de 23 de dezembro de um ano a 1º de fevereiro do ano seguinte'). As atribuições de caráter urgente e de fiscalização estão confirmadas no Documento 0 e no Documento 2 (Regimento Comum). A etapa editorial (pós-encerramento da sessão legislativa e período de recesso parlamentar) foi rigorosamente respeitada e explicada de forma clara.",
+  "media_notes": "Todos os 7 cards do carrossel foram inspecionados. Apresentam identidade visual correta em verde e creme, marca FatoVia legível no canto superior esquerdo, ausência de travessões nos textos, margens e legibilidade perfeitas, além do fechamento com os ícones adequados ao lado de 'Salve para' e 'Compartilhe' no último card.",
+  "citations": [
+    {
+      "claim": "16 deputados e 7 senadores titulares, com o mesmo número de suplentes",
+      "document": 0,
+      "quote": "é composta por 16 Deputados Federais, 7 Senadores e igual número de suplentes"
+    },
+    {
+      "claim": "atua de 23 de dezembro a 1º de fevereiro",
+      "document": 0,
+      "quote": "funcionar durante o período do recesso parlamentar, ou seja, de 18 a 31 de julho e de 23 de dezembro de um ano a 1º de fevereiro do ano seguinte"
+    },
+    {
+      "claim": "Deliberar sobre urgências que não podem esperar fevereiro, fiscalizar atos do governo",
+      "document": 2,
+      "quote": "I – zelar pelas prerrogativas do Congresso Nacional, de suas Casas e de seus membros; II – zelar pela preservação da competência legislativa do Congresso Na- cional em face da atribuição normativa dos outros Poderes"
+    }
+  ],
+  "reviewer": "independent_media_auditor",
+  "model": "gemini-3.5-flash-lite",
+  "manifest_sha256": "10f7ff07e641deccabc19694a1231bb35461e0203e1da24003ed8f62b0e415bf",
+  "run_id": 51564747459,
+  "checked_at": "2026-12-24T11:39:36.328624-03:00",
+  "audit_run": 51606505519,
+  "documents": [
+    {
+      "url": "https://www.congressonacional.leg.br/entenda-as-comissoes-mistas",
+      "retrieved_from": "https://www.congressonacional.leg.br/entenda-as-comissoes-mistas",
+      "version": "0e07865d53047beb2768952b155fa9e65206b2179860050a0f1707a65e3d4ec5",
+      "context_sha256": "2bf6eba0f5ebef8d54763dc8357d41def7af93c109d675cce9116d4115328457",
+      "context_scope": "selected_complete_articles_and_windows"
+    },
+    {
+      "url": "https://www.congressonacional.leg.br/comissoes-mistas/comissao-representativa",
+      "retrieved_from": "https://www.congressonacional.leg.br/comissoes-mistas/comissao-representativa",
+      "version": "56b39c5fc05641a2bb1cd7a18774e5d5e8a3a536de7e0bd3b68f7d1936a7de11",
+      "context_sha256": "8b2b064ad4ba6c92b139e9fc3ed4365a536ea5e7f8c256213865924df857f5f1",
+      "context_scope": "selected_complete_articles_and_windows"
+    },
+    {
+      "url": "https://www.congressonacional.leg.br/documents/59501/95383161/Regimento.pdf/933b504d-a653-4df5-9329-d4f38c42f64f",
+      "retrieved_from": "https://www.congressonacional.leg.br/documents/59501/95383161/Regimento.pdf/933b504d-a653-4df5-9329-d4f38c42f64f",
+      "version": "723077332d3f1f068093eee842ad4142c20ad5efcb5a57e9b9e50341f37cf856",
+      "context_sha256": "b041c20896db161345db82aacf16b83b6014017cbd96383035ec08d97d985ba3",
+      "context_scope": "selected_complete_articles_and_windows"
+    },
+    {
+      "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+      "retrieved_from": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+      "version": "9ea4791f0a58e50ad20cd6934f5a25f8aafa7227c6049460b1ec7cf09d6df9d4",
+      "context_sha256": "4b42256900b7bbbb27304b6f91781777ad10deb78d2732a9bd3961b8ef25bed9",
+      "context_scope": "selected_complete_articles_and_windows"
+    }
+  ]
+}
