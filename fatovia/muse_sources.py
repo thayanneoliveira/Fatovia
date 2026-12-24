@@ -19,6 +19,19 @@ def official(url):
 # covers only the specified purpose, never an unrelated act or a private mirror.
 # Do not expand the accepted input-origin list merely for these exact routes.
 OFFICIAL_ROUTES = {
+    # Exact alternatives for Conanda. The Câmara DVT is a documented
+    # opposing position, not the MDHC statement; the RIC contains the
+    # authenticated copy of Resolution 258. Health Ministry guidance
+    # corroborates the ADPF 54 legal outcome, not the judgment itself.
+    'https://www.gov.br/mdh/pt-br/assuntos/noticias/2025/novembro/nota-sobre-projeto-legislativo-que-suspende-diretrizes-do-conanda': (
+        'https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3042019&filename=Tramitacao-DVT+4+%3D%3E+PDL+3%2F2025',
+        ('retrocesso na proteção','dificulta o acesso ao atendimento previsto na legislação vigente')),
+    'https://www.gov.br/participamaisbrasil/blob/baixar/62190': (
+        'https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3106337&filename=Tramitacao-RIC+7623%2F2025',
+        ('sem a imposição de barreiras sem previsão legal','escuta especializada','sigilo')),
+    'https://noticias.stf.jus.br/postsnoticias/gestantes-de-anencefalos-tem-direito-de-interromper-gravidez/': (
+        'https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-da-mulher/saude-sexual-e-reprodutiva/interrupcao-gestacional-prevista-em-lei',
+        ('ADPF 54','anencefalia fetal','Código Penal')),
     'https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15371.htm': (
         'https://legis.senado.gov.br/norma/42975603/publicacao/42998279',
         ('10 (dez) dias, a partir de 1º de janeiro de 2027',

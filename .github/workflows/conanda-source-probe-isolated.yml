@@ -1,45 +1,29 @@
-name: FatoVia | Conanda isolated source diagnosis
+name: FatoVia | Verify Conanda exact alternative documents
 on:
   push:
     branches: ['lab/conanda-source-probe-20261224']
 permissions:
   contents: read
 jobs:
-  probe:
+  verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: |
-          pip install -q requests beautifulsoup4 pypdf
+          pip install -q -r requirements.txt pytest pypdf beautifulsoup4
+          python -m pytest -q tests/test_muse_official_routes.py tests/test_muse_creative_gate.py
           python - <<'PY'
-          import concurrent.futures,hashlib,io,json,re,requests,unicodedata
-          from bs4 import BeautifulSoup
-          from pypdf import PdfReader
-          from urllib.parse import urlparse
-          specs=[
-           ("Ministério da Saúde orientação vigente","https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-da-mulher/saude-sexual-e-reprodutiva/interrupcao-gestacional-prevista-em-lei",["adpf 54","anencefalia fetal","código penal"]),
-           ("Ministério da Saúde norma técnica","https://bvsms.saude.gov.br/bvs/publicacoes/atencao_mulheres_gestacao_anencefalos.pdf",["adpf-54","supremo tribunal","não tipifica o crime de aborto"])]
-          def probe(spec):
-              name,url,markers=spec
-              result=dict(name=name,url=url)
-              try:
-                  r=requests.get(url,timeout=(8,20))
-                  result.update(status=r.status_code,final=r.url,bytes=len(r.content))
-                  if r.status_code==200 and r.url.startswith("https://") and urlparse(r.url).netloc==urlparse(url).netloc:
-                      if r.content.startswith(b"%PDF"):
-                          content=" ".join(p.extract_text() or "" for p in PdfReader(io.BytesIO(r.content)).pages)
-                      else:
-                          soup=BeautifulSoup(r.content,"html.parser");content=soup.get_text(" ",strip=True)
-                      norm=" ".join(unicodedata.normalize("NFKC",content).lower().split())
-                      result.update(sha256=hashlib.sha256(r.content).hexdigest(),markers=[m in norm for m in markers])
-              except Exception as e:result.update(error=type(e).__name__)
-              return result
-          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
-              results=list(ex.map(probe,specs))
-          for r in results:print(json.dumps(r,ensure_ascii=False))
-          print("Each exact official URL was retrieved once; no AI, no publication, no source changes.")
+          from fatovia.muse_auditor import document
+          from fatovia.muse_sources import route_evidence_valid
+          import json
+          row=json.load(open('production/politizei/issues/2026-12-24.json'))['pieces'][0]
+          for u in row['additional']:
+              d=document(u)
+              assert d['url']==u and route_evidence_valid(u,d['text'])
+              print('exact-route',d['retrieved_from'],d['version'])
+          print('All three alternatives validated in actual reviewer document parser. No AI call or publication.')
           PY
