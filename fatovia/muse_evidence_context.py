@@ -4,7 +4,7 @@ context windows. The reviewer must refuse when contextual evidence is insufficie
 """
 import re,hashlib
 MAX_TOTAL=22000
-MAX_DOC=6000
+MAX_DOC=10000
 ARTICLE=re.compile(r"(?<!\w)(?:Art\.|ART\.|Artigo)\s*(\d+[A-Za-z-]*)(?:[º°o.]?)\s")
 REF=re.compile(r"\barts?\.?\s*(\d+(?:\s*(?:,|e|a)\s*\d+)*)",re.I)
 WORD=re.compile(r"[\wÀ-ÿ]+",re.UNICODE)
@@ -91,7 +91,19 @@ def compact_document(doc,row,budget,primary=False):
     return {**doc,"text":value,"context_sha256":digest(value),"context_scope":"selected_complete_articles_and_windows"}
 def prepare_context(docs,row):
     if not docs:raise ValueError("missing documents")
-    budget=min(MAX_DOC,MAX_TOTAL//len(docs))
-    selected=[compact_document(d,row,budget,i==0) for i,d in enumerate(docs)]
+    # Short documents consume only their real length. Distribute the remaining
+    # budget among long documents so one short source cannot starve another.
+    lengths=[len(normalize(d['text'])) for d in docs]
+    remaining=MAX_TOTAL;pending=set(range(len(docs)));budgets={}
+    while pending:
+        share=min(MAX_DOC,remaining//len(pending))
+        if share<500:raise ValueError('context budget too small')
+        short=[i for i in pending if lengths[i]<=share]
+        if not short:
+            for i in pending:budgets[i]=share
+            break
+        for i in short:
+            budgets[i]=lengths[i];remaining-=lengths[i];pending.remove(i)
+    selected=[compact_document(d,row,budgets[i],i==0) for i,d in enumerate(docs)]
     if sum(len(d["text"]) for d in selected)>MAX_TOTAL:raise ValueError("context budget")
     return selected

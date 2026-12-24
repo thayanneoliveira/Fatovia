@@ -28,3 +28,12 @@ class ContextBudgetTest(unittest.TestCase):
         out=prepare_context([{"text":text}],self.row)
         self.assertEqual(out[0]["text"],text)
         self.assertEqual(out[0]["context_scope"],"full")
+
+    def test_short_sources_do_not_starve_large_relevant_article(self):
+        filler="Conteúdo irrelevante fora da seção. "*2000
+        long="Art. 1º "+filler+" Art. 58º "+self.quote+". "+("Condições adicionais para a comissão representativa. "*135)+" Art. 59º "+filler
+        docs=[{"text":long},{"text":"Documento curto: "+self.quote},{"text":"Terceira referência curta."},{"text":"Quarta referência curta."}]
+        out=prepare_context(docs,self.row)
+        self.assertIn(self.quote,out[0]["text"])
+        self.assertGreater(len(out[0]["text"]),5500)
+        self.assertLessEqual(sum(len(x["text"]) for x in out),MAX_TOTAL)
