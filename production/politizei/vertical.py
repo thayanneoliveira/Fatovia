@@ -35,6 +35,17 @@ def wrap(text,z,width):
         if font(z).getlength(b+' '+lines[-1])<=width:lines[-2],lines[-1]=a,b+' '+lines[-1]
     return lines
 
+def fit_hook(text):
+    # Preserve the exact approved hook while making long hooks fit the safe area.
+    # Keep familiar short hooks at the previous size; longer ones get up to four lines.
+    for z in range(66,47,-2):
+        lines=wrap(text,z,838)
+        if (1<=len(lines)<=4 and ' '.join(lines)==' '.join(text.split())
+            and max(font(z).getlength(line) for line in lines)<=838
+            and 263+50+len(lines)*(z+12)<=660):
+            return lines,z
+    raise ValueError('hook exceeds the safe readable cover area; return to editorial')
+
 def edition_groups(aligned, starts):
     # Break only at script boundaries, including collapsed number spans.
     positions={w['reference_start']:i for i,w in enumerate(aligned)}
@@ -56,9 +67,8 @@ def render(row,plan,aligned,groups,fp,duration,out):
     if 'caption_starts' in plan:
         groups=edition_groups(aligned,plan['caption_starts'])
     ts=[ws[0]['start'] for _,ws in groups]
-    hook=wrap(row['opening'],66,838)
-    assert len(hook)<=3 and ' '.join(hook)==' '.join(row['opening'].split())
-    def panel(im,lines,z,y,fade=1,center=True):
+    hook,hook_size=fit_hook(row['opening'])
+    def panel(im,lines,z,y,fade=1,center=True,accent=False):
         layer=Image.new('RGBA',im.size)
         d=ImageDraw.Draw(layer)
         width=max(font(z).getlength(l) for l in lines)
@@ -68,7 +78,7 @@ def render(row,plan,aligned,groups,fp,duration,out):
         assert left>=48 and left+width+54<=970
         d.rounded_rectangle((left,y,left+width+54,y+42+len(lines)*(z+12)),radius=31,fill=(5,35,32,int(234*fade)))
         for j,line in enumerate(lines):
-            color=(213,245,152) if z==66 and j==len(lines)-1 else (255,251,235)
+            color=(213,245,152) if accent and j==len(lines)-1 else (255,251,235)
             d.text((x,y+20+j*(z+12)+(z+12)//2),line,font=font(z),anchor='mm' if center else 'lm',fill=(*color,int(255*fade)))
         im.paste(layer,mask=layer.getchannel('A'))
     def frame(t):
@@ -79,7 +89,7 @@ def render(row,plan,aligned,groups,fp,duration,out):
         d=ImageDraw.Draw(im)
         d.rounded_rectangle((64,170,308,234),radius=30,fill='#082f2a')
         d.text((186,201),'@fato.via',font=font(38),anchor='mm',fill='#d2f593')
-        if t<3.25:panel(im,hook,66,263,min(1,(3.25-t)*4),False)
+        if t<3.25:panel(im,hook,hook_size,263,min(1,(3.25-t)*4),False,True)
         else:
             if banner:panel(im,[banner],40,290)
             g=bisect_right(ts,t)-1
