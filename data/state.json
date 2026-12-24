@@ -2876,6 +2876,7 @@
     }
   ],
   "publishing": {
+    "container_id": "18120082379156683",
     "distribution": {
       "basis": "deterministic_default",
       "cohort_hours": 24,
@@ -2890,8 +2891,9 @@
     "format": "carousel",
     "id": "politizei-2026-12-24-peca2",
     "protocol": 2,
+    "staged_at": "2026-12-24T20:00:20.124489-03:00",
     "started_at": "2026-12-24T20:00:17.443538-03:00",
-    "status": "checkpointed",
+    "status": "publish_pending",
     "version": "86fed97108959c"
   },
   "reel_pending": [],
