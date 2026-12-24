@@ -5,7 +5,7 @@ import requests
 from bs4 import BeautifulSoup
 from pypdf import PdfReader
 from .muse_package import issue,sha,manifest
-from .muse_sources import normalize,official
+from .muse_sources import normalize,official,official_retrieval_url,route_evidence_valid
 from .muse_release import require,review_criteria,independent,paths
 from .free_tier import permitted
 from .engine import now_local
@@ -31,7 +31,7 @@ sem reticências) para cada afirmação factual. Não aprove sem inspecionar a m
 def document(url):
     require(official(url) or url.startswith('https://agenciabrasil.ebc.com.br/economia/noticia/'),'origin')
     print('Reading',url,flush=True)
-    source=url
+    source=official_retrieval_url(url)
     if url=='https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l12965.htm':
         source='https://www2.camara.leg.br/legin/fed/lei/2014/lei-12965-23-abril-2014-778630-normaatualizada-pl.pdf'
     # Known official mirror of the same law; preserve the requested URL in the receipt.
@@ -65,6 +65,9 @@ def document(url):
         if url.endswith('l12965.htm'):
             text=' '.join(p.get_text(' ',strip=True) for p in soup.find_all('p') if not p.find(['strike','del']))
     require(len(text)>300,'source unavailable')
+    require(route_evidence_valid(url,text),'official alternative identity')
+    if source!=url:
+        print('Retrieved from',resp.url,flush=True)
     return dict(url=url,retrieved_from=resp.url,version=sha(resp.content),text=' '.join(text.split()))
 
 def request_review(payload,key):
