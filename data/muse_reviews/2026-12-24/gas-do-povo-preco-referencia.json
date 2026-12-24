@@ -1,0 +1,58 @@
+{
+  "decision": "rejected",
+  "criteria": {
+    "facts": true,
+    "stage": true,
+    "caption": true,
+    "media": false,
+    "neutrality": true,
+    "brand": true
+  },
+  "evidence": "As alegações sobre a Portaria Interministerial MME/MF nº 7/2026, os valores de referência, a gratuidade e a abrangência estão corretas e fundamentadas nos documentos oficiais.",
+  "media_notes": "Os cards apresentam falhas visuais graves de renderização e sobreposição de texto no rodapé. Nos cards 1 a 6, o texto inferior direito 'Portaria Interministerial MME/MF nº 7/2026' está borrado, com sobreposição de caracteres, falha de espaçamento e efeito de risseira/duplicação sobre o texto de fundo, comprometendo a legibilidade e a identidade visual.",
+  "citations": [
+    {
+      "claim": "novos valores para vales de janeiro a março de 2027",
+      "document": 0,
+      "quote": "Os novos valores serão aplicados aos vales emitidos a partir de janeiro, fevereiro e março de 2027."
+    },
+    {
+      "claim": "sete estados em janeiro",
+      "document": 0,
+      "quote": "Em janeiro de 2027, sete estados terão os preços de referência reajustados"
+    },
+    {
+      "claim": "gratuidade mantida",
+      "document": 0,
+      "quote": "sem qualquer alteração na gratuidade do benefício para as famílias atendidas"
+    },
+    {
+      "claim": "recarga gratuita CadÚnico até meio salário-mínimo",
+      "document": 0,
+      "quote": "garante a recarga gratuita do botijão de gás de cozinha de 13 kg a famílias inscritas no Cadastro Único (CadÚnico), com renda mensal de até meio salário-mínimo por pessoa"
+    }
+  ],
+  "reviewer": "independent_media_auditor",
+  "model": "gemini-3.5-flash-lite",
+  "manifest_sha256": "14cb55ad7856488a1191e38768490905f4781ebcee88c6c82dd1dc3aad52cd59",
+  "run_id": 51557097879,
+  "checked_at": "2026-12-24T06:55:16.815487-03:00",
+  "audit_run": 51559826491,
+  "documents": [
+    {
+      "url": "https://www.gov.br/mme/pt-br/assuntos/noticias/dezembro-26/gas-do-povo-governo-federal-atualiza-precos-de-referencia-para-2027",
+      "retrieved_from": "https://www.gov.br/mme/pt-br/assuntos/noticias/dezembro-26/gas-do-povo-governo-federal-atualiza-precos-de-referencia-para-2027",
+      "version": "fb0755d08e926f207bea21e9a776e5730dc536c91e73adbf6fa015df3daa8cdd"
+    },
+    {
+      "url": "https://www.gov.br/mme/pt-br/gas-do-povo/preco-de-referencia",
+      "retrieved_from": "https://www.gov.br/mme/pt-br/gas-do-povo/preco-de-referencia",
+      "version": "844359268ca306d965ba3ad224e7b87d0547351db590b227ee40a44dafb2255c"
+    },
+    {
+      "url": "https://www.gov.br/secom/pt-br/acompanhe-a-secom/noticias/2026/01/perguntas-e-respostas-sobre-o-programa-gas-do-povo?faixa=12",
+      "retrieved_from": "https://www.gov.br/mds/pt-br/noticias-e-conteudos/Noticias/2026/gas-do-povo-familias-podem-consultar-a-situacao-do-vale-a-partir-desta-quinta-feira-10-09",
+      "version": "3377e845b2c73235935abf1c299cb34b8a31163ae15db7ce87ae772725916c88"
+    }
+  ]
+}
