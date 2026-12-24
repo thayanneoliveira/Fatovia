@@ -11,29 +11,42 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q -r requirements.txt beautifulsoup4
+      - run: python -m unittest discover -s tests -p test_muse_evidence_context.py -v
       - run: |
           python - <<'PY'
-          import json,re
+          import json
           from fatovia.muse_auditor import document
           from fatovia.muse_evidence_context import *
-          rows=json.load(open('production/politizei/issues/2026-12-24.json'))['pieces']
-          row=next(r for r in rows if r['slug']=='congresso-recesso-comissao-representativa')
-          docs=[]
-          for url in [row['source'],*row['additional']]:
-              d=document(url)
-              docs.append(d)
-              t=normalize(d['text']); arts=[(m.start(),m.group(1)) for m in ARTICLE.finditer(t)]
-              wanted={n for g in REF.findall(row['reference']+' '+row['caption']) for n in re.findall(r'\d+',g)}
-              req=[]
-              for _,quote in row['claims']:
-                  loc=matches(t,quote)
-                  if loc:req.append(interval(t,loc[0],len(normalize(quote)),arts))
-              refs=[]
-              for j,(start,num) in enumerate(arts):
-                  if num in wanted:
-                      end=arts[j+1][0] if j+1<len(arts) else len(t)
-                      refs.append((num,start,end))
-              print('DOC',url,'length',len(t),'claims',[(a,b,b-a) for a,b in req],'references',[(n,b-a) for n,a,b in refs], 'required_union',len(render(t,req+[(a,b) for n,a,b in refs])),flush=True)
-          try: print('CONTEXT',[(d['url'],len(d['text'])) for d in prepare_context(docs,row)])
-          except ValueError as e: print('CONTEXT ERROR',e)
+          row=next(r for r in json.load(open('production/politizei/issues/2026-12-24.json'))['pieces'] if r['slug']=='congresso-recesso-comissao-representativa')
+          docs=[document(url) for url in [row['source'],*row['additional']]]
+          out=prepare_context(docs,row)
+          assert sum(len(d['text']) for d in out)<=MAX_TOTAL
+          for i,(d,o) in enumerate(zip(docs,out)):
+              whole=normalize(d['text']); _,spans=required_spans(whole,row,i==0)
+              assert all(whole[a:b] in o['text'] for a,b in spans)
+              print('RETAINED',i,len(whole),len(o['text']),len(render(whole,spans)),flush=True)
+          for needle in ['A convocação extraordinária do Congresso Nacional far-se-á','suspendendo-se durante os períodos de recesso do Congresso Nacional','Havendo medidas provisórias em vigor na data de convocação extraordinária']:
+              print('CF anchor',needle[:38],bool(matches(out[-1]['text'],needle)),flush=True)
+          print('TOTAL',sum(len(d['text']) for d in out),flush=True)
+          PY
+  source-probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests beautifulsoup4
+      - run: |
+          python - <<'PY'
+          import requests,hashlib
+          from bs4 import BeautifulSoup
+          from concurrent.futures import ThreadPoolExecutor
+          urls=['https://planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13213.htm','https://www.in.gov.br/web/dou/-/decreto-n-13.213-de-23-de-dezembro-de-2026-752381433']
+          def probe(u):
+              try:
+                  r=requests.get(u,timeout=(12,25));r.raise_for_status()
+                  s=' '.join(BeautifulSoup(r.content,'html.parser').get_text(' ',strip=True).casefold().split())
+                  markers=['13.213','salário-paternidade','103-m','103-i','182-j','1º de janeiro de 2027']
+                  print('SOURCE',u,r.status_code,r.url,len(r.content),hashlib.sha256(r.content).hexdigest(),[m in s for m in markers],flush=True)
+              except requests.RequestException as e:print('SOURCE',u,type(e).__name__,flush=True)
+          with ThreadPoolExecutor(2) as ex:list(ex.map(probe,urls))
           PY
