@@ -37,3 +37,39 @@ class ContextBudgetTest(unittest.TestCase):
         self.assertIn(self.quote,out[0]["text"])
         self.assertGreater(len(out[0]["text"]),5500)
         self.assertLessEqual(sum(len(x["text"]) for x in out),MAX_TOTAL)
+
+    def test_unequal_mandatory_articles_share_total_without_cutting(self):
+        filler=" Conteúdo de outra matéria. "*1500
+        a="Art. 1º "+filler+" Art. 58º "+self.quote+". Condição indispensável. Art. 59º "+filler
+        b="Art. 1º "+filler+" Art. 58º Comissão representativa. Art. 59º "+filler
+        c="Art. 57º Sessão ordinária. "+("Disposições adicionais necessárias. "*165)+" Art. 58º Limites. Art. 59º "+filler
+        d="Art. 57º Recesso. "+("Ressalvas e regras aplicáveis. "*190)+" Art. 58º Competência. Art. 59º "+filler
+        out=prepare_context([{"text":t} for t in (a,b,c,d)],self.row)
+        self.assertLessEqual(sum(len(x["text"]) for x in out),MAX_TOTAL)
+        self.assertIn(self.quote,out[0]["text"])
+        self.assertIn("Condição indispensável.",out[0]["text"])
+        self.assertEqual(out[2]["text"].count("Disposições adicionais necessárias."),165)
+        self.assertEqual(out[3]["text"].count("Ressalvas e regras aplicáveis."),190)
+
+    def test_overall_mandatory_overflow_still_blocks(self):
+        content="Art. 58º "+self.quote+". "+("Limites e regras relevantes. "*295)
+        with self.assertRaisesRegex(ValueError,"required official context"):
+            prepare_context([{"text":content} for _ in range(3)],self.row)
+
+    def test_route_anchor_keeps_unmentioned_article_and_global_cap(self):
+        anchor="O prazo da medida provisória fica suspenso no recesso parlamentar"
+        filler=" Matéria de outra seção. "*1200
+        text="Art. 1º "+filler+" Art. 58º "+self.quote+". Art. 62º "+anchor+". "+("Condições complementares indispensáveis. "*280)+" Art. 63º "+filler
+        out=prepare_context([{"text":text,"context_anchors":[anchor]},{"text":"Fonte curta corroborante."}],self.row)
+        self.assertIn(anchor,out[0]["text"])
+        self.assertEqual(out[0]["text"].count("Condições complementares indispensáveis."),280)
+        self.assertLessEqual(sum(len(d["text"]) for d in out),MAX_TOTAL)
+
+    def test_short_identity_markers_do_not_force_unrelated_spans(self):
+        text=self.quote+". "+("Contexto adicional genérico. "*250)
+        out=prepare_context([{"text":text,"context_anchors":["INSS","vale"]}],self.row)
+        self.assertIn(self.quote,out[0]["text"])
+    def test_short_explicit_claim_remains_valid(self):
+        row={**self.row,"claims":[["prazo","10 dias"]]}
+        out=prepare_context([{"text":"O prazo é de 10 dias."}],row)
+        self.assertIn("10 dias",out[0]["text"])

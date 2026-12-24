@@ -5,7 +5,7 @@ import requests
 from bs4 import BeautifulSoup
 from pypdf import PdfReader
 from .muse_package import issue,sha,manifest
-from .muse_sources import normalize,official,official_retrieval_url,route_evidence_valid
+from .muse_sources import normalize,official,official_retrieval_url,route_evidence_valid,OFFICIAL_ROUTES
 from .muse_release import require,review_criteria,independent,paths
 from .free_tier import permitted
 from .engine import now_local
@@ -72,7 +72,8 @@ def document(url):
     require(route_evidence_valid(url,text),'official alternative identity')
     if source!=url:
         print('Retrieved from',resp.url,flush=True)
-    return dict(url=url,retrieved_from=resp.url,version=sha(resp.content),text=' '.join(text.split()))
+    return dict(url=url,retrieved_from=resp.url,version=sha(resp.content),text=' '.join(text.split()),
+                context_anchors=list(OFFICIAL_ROUTES.get(url,('',()))[1]))
 
 def request_review(payload,key):
     # Retry provider capacity errors locally with the same verified dossier
