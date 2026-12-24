@@ -76,6 +76,27 @@ def wrap(t,f,z,w=908):
   head,tail=lines[-2].rsplit(' ',1)
   if pm.stringWidth(tail+' '+lines[-1],f,z)<=w:lines[-2],lines[-1]=head,tail+' '+lines[-1]
  return lines
+def footer_reference(reference):
+ # Allocate independent horizontal regions for brand, reference and paging.
+ # Preserve the complete reference; wrap into at most three measured lines.
+ # Content failing the bounds remains private instead of overlapping the dots.
+ left,right=290,760
+ for z in range(26,21,-1):
+  lines=wrap(reference,'b',z,right-left)
+  if lines and len(lines)<=3 and all(pm.stringWidth(t,'b',z)<=right-left for t in lines):
+   return z,lines
+ raise ValueError('source footer overflow')
+
+def draw_footer(reference,i,fg,ac):
+ line(86,1209,994,1209,ac)
+ txt(86,1275,'@fato.via','b',30,fg)
+ z,lines=footer_reference(reference)
+ step=z+3
+ y=1275-(len(lines)-1)*step/2
+ for t in lines:
+  txt(290,y,t,'b',z,ac);y+=step
+ for j in range(7):circle(800+j*31,1266,9 if i==j else 5,ac if i==j else '#8BA491')
+
 def spot(n):
  # Graphic vignettes on the covers
  line(86,1117,994,1117,B,3)
@@ -181,9 +202,7 @@ def render(n,row):
     for l in block:
      y+=az*1.22;txt(154,y,l,'b',az,ac)
    if y>=1180:raise ValueError('footer overlap')
-  line(86,1209,994,1209,ac)
-  txt(86,1275,'@fato.via','b',30,fg);txt(391,1275,source[n],'b',26,ac)
-  for j in range(7):circle(800+j*31,1266,9 if i==j else 5,ac if i==j else '#8BA491')
+  draw_footer(source[n],i,fg,ac)
   c.showPage()
  c.save()
  doc=fitz.open(pdf)
