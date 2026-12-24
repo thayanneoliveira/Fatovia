@@ -21,12 +21,9 @@ jobs:
           from pypdf import PdfReader
           from urllib.parse import urlparse
           specs=[
-           ("Senado","https://www12.senado.leg.br/noticias/materias/2026/12/23/decreto-suspende-resolucao-sobre-aborto-de-crianca-vitima-de-violencia-sexual",["decreto legislativo 105","resolução"]),
-           ("MDHC","https://www.gov.br/mdh/pt-br/assuntos/noticias/2025/novembro/nota-sobre-projeto-legislativo-que-suspende-diretrizes-do-conanda",["resolução nº 258/2024","cria barreiras ao acesso"]),
-           ("Resolução","https://www.gov.br/participamaisbrasil/blob/baixar/62190",["258","violência sexual"]),
-           ("STF notícia","https://noticias.stf.jus.br/postsnoticias/gestantes-de-anencefalos-tem-direito-de-interromper-gravidez/",["anencéfalos","interromper"]),
-           ("STF processo","https://portal.stf.jus.br/processos/listarProcessos.asp?classe=ADPF&numeroProcesso=54",["interrupção da gravidez de feto anencéfalo","inconstitucionalidade"]),
-           ("Código Penal","https://legis.senado.leg.br/norma/527942/publicacao/39870011",["não há outro meio de salvar a vida da gestante","a gravidez resulta de estupro"])]
+           ("Câmara DVT oposição","https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3042019&filename=Tramitacao-DVT+4+%3D%3E+PDL+3%2F2025",["retrocesso na proteção","dificulta o acesso ao atendimento previsto na legislação vigente"]),
+           ("Câmara RIC cópia Resolução 258","https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3106337&filename=Tramitacao-RIC+7623%2F2025",["resolução nº 258, de 23 de dezembro de 2024","sem a imposição de barreiras sem previsão legal","escuta especializada","sigilo"]),
+           ("STF caderno jurisprudência","https://www.stf.jus.br/arquivo/cms/publicacaoPublicacaoTematica/anexo/2_Cadernos_STF_Genero_Direito_das_Mulheres.pdf",["adpf nº 54","interrupção da gravidez de feto anencéfalo","inconstitucional"])]
           def probe(spec):
               name,url,markers=spec
               result=dict(name=name,url=url)
