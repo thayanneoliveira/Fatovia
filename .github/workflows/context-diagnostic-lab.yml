@@ -22,31 +22,11 @@ jobs:
           out=prepare_context(docs,row)
           assert sum(len(d['text']) for d in out)<=MAX_TOTAL
           for i,(d,o) in enumerate(zip(docs,out)):
-              whole=normalize(d['text']); _,spans=required_spans(whole,row,i==0)
+              whole=normalize(d['text']); _,spans=required_spans(whole,row,i==0,d.get('context_anchors',()))
               assert all(whole[a:b] in o['text'] for a,b in spans)
               print('RETAINED',i,len(whole),len(o['text']),len(render(whole,spans)),flush=True)
           for needle in ['A convocação extraordinária do Congresso Nacional far-se-á','suspendendo-se durante os períodos de recesso do Congresso Nacional','Havendo medidas provisórias em vigor na data de convocação extraordinária']:
-              print('CF anchor',needle[:38],bool(matches(out[-1]['text'],needle)),flush=True)
+              assert matches(out[-1]['text'],needle), 'missing constitutional anchor'
+              print('CF anchor',needle[:38],True,flush=True)
           print('TOTAL',sum(len(d['text']) for d in out),flush=True)
-          PY
-  source-probe:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v4
-      - run: pip install -q requests beautifulsoup4
-      - run: |
-          python - <<'PY'
-          import requests,hashlib
-          from bs4 import BeautifulSoup
-          from concurrent.futures import ThreadPoolExecutor
-          urls=['https://planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13213.htm','https://www.in.gov.br/web/dou/-/decreto-n-13.213-de-23-de-dezembro-de-2026-752381433']
-          def probe(u):
-              try:
-                  r=requests.get(u,timeout=(12,25));r.raise_for_status()
-                  s=' '.join(BeautifulSoup(r.content,'html.parser').get_text(' ',strip=True).casefold().split())
-                  markers=['13.213','salário-paternidade','103-m','103-i','182-j','1º de janeiro de 2027']
-                  print('SOURCE',u,r.status_code,r.url,len(r.content),hashlib.sha256(r.content).hexdigest(),[m in s for m in markers],flush=True)
-              except requests.RequestException as e:print('SOURCE',u,type(e).__name__,flush=True)
-          with ThreadPoolExecutor(2) as ex:list(ex.map(probe,urls))
           PY

@@ -47,7 +47,7 @@ def interval(text,pos,extent,articles):
     lo=text.rfind(". ",max(0,a-160),a)
     hi=text.find(". ",b,min(len(text),b+160))
     return (lo+2 if lo>=0 else a,hi+1 if hi>=0 else b)
-def required_spans(text,row,primary=False):
+def required_spans(text,row,primary=False,anchors=()):
     arts=[(m.start(),m.group(1)) for m in ARTICLE.finditer(text)]
     wanted={n for g in REF.findall(row.get("reference","")+" "+row.get("caption","")) for n in re.findall(r"\d+",g)}
     spans=[];required=[]
@@ -58,6 +58,10 @@ def required_spans(text,row,primary=False):
             # The first exact occurrence carries its complete surrounding article.
             s=interval(text,places[0],len(normalize(quote)),arts)
             required.append(s)
+    for anchor in anchors:
+        places=matches(text,anchor)
+        if not places:raise ValueError('required source anchor missing')
+        required.append(interval(text,places[0],len(normalize(anchor)),arts))
     spans=merge(required)
     # Referenced articles are mandatory where the actual article heading exists.
     for j,(start,num) in enumerate(arts):
@@ -71,7 +75,7 @@ def compact_document(doc,row,budget,primary=False):
         if primary and any(not matches(text,quote) for _,quote in row['claims']):
             raise ValueError('primary claim missing in source context')
         return {**doc,'text':text,'context_sha256':digest(text),'context_scope':'full'}
-    arts,spans=required_spans(text,row,primary)
+    arts,spans=required_spans(text,row,primary,doc.get('context_anchors',()))
     if len(render(text,spans))>budget:
         raise ValueError("required official context exceeds review budget")
     # Supplement with relevant rare multi-word anchors in the supplied story.
@@ -104,10 +108,11 @@ def prepare_context(docs,row):
     minimum=[]
     for i,d in enumerate(docs):
         t=normalize(d['text'])
-        _,spans=required_spans(t,row,i==0)
+        _,spans=required_spans(t,row,i==0,d.get('context_anchors',()))
         required=len(render(t,spans))
-        if required>ceilings[i]:
-            raise ValueError('required official context exceeds review budget')
+        # The per-document cap is a soft cap for optional context only.
+        # A complete required article may exceed it, never the global cap.
+        ceilings[i]=max(ceilings[i],required)
         minimum.append(max(min(500,lengths[i]),required))
     remaining=MAX_TOTAL-sum(minimum)
     if remaining<0:

@@ -55,3 +55,12 @@ class ContextBudgetTest(unittest.TestCase):
         content="Art. 58º "+self.quote+". "+("Limites e regras relevantes. "*295)
         with self.assertRaisesRegex(ValueError,"required official context"):
             prepare_context([{"text":content} for _ in range(3)],self.row)
+
+    def test_route_anchor_keeps_unmentioned_article_and_global_cap(self):
+        anchor="O prazo da medida provisória fica suspenso no recesso parlamentar"
+        filler=" Matéria de outra seção. "*1200
+        text="Art. 1º "+filler+" Art. 58º "+self.quote+". Art. 62º "+anchor+". "+("Condições complementares indispensáveis. "*280)+" Art. 63º "+filler
+        out=prepare_context([{"text":text,"context_anchors":[anchor]},{"text":"Fonte curta corroborante."}],self.row)
+        self.assertIn(anchor,out[0]["text"])
+        self.assertEqual(out[0]["text"].count("Condições complementares indispensáveis."),280)
+        self.assertLessEqual(sum(len(d["text"]) for d in out),MAX_TOTAL)
