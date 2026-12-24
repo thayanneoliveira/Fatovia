@@ -14,6 +14,35 @@ def official(url):
         'www25.senado.leg.br','www.gov.br','noticias.stf.jus.br','www.planalto.gov.br',
         'www.agenciabrasilia.df.gov.br','www.congressonacional.leg.br') and u.path.startswith('/') and not u.fragment)
 
+# Exact official alternatives independently checked in the 24/12 runner probe.
+# A documentary copy preserves the source identity; an operational explanation
+# covers only the specified purpose, never an unrelated act or a private mirror.
+# Do not expand the accepted input-origin list merely for these exact routes.
+OFFICIAL_ROUTES = {
+    'https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15371.htm': (
+        'https://legis.senado.gov.br/norma/42975603/publicacao/42998279',
+        ('10 (dez) dias, a partir de 1º de janeiro de 2027',
+         '15 (quinze) dias, a partir de 1º de janeiro de 2028',
+         'só será efetivada caso a meta apurada',
+         'Cabe à empresa pagar o salário-paternidade',
+         'inclusive o empregado doméstico')),
+    'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm': (
+        'https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html',
+        ('A convocação extraordinária do Congresso Nacional far-se-á',
+         'Havendo medidas provisórias em vigor na data de convocação extraordinária',
+         'suspendendo-se durante os períodos de recesso do Congresso Nacional')),
+    'https://www.gov.br/secom/pt-br/acompanhe-a-secom/noticias/2026/01/perguntas-e-respostas-sobre-o-programa-gas-do-povo?faixa=12': (
+        'https://www.gov.br/mds/pt-br/noticias-e-conteudos/Noticias/2026/gas-do-povo-familias-podem-consultar-a-situacao-do-vale-a-partir-desta-quinta-feira-10-09',
+        ('Meu Social', 'vale', 'revendas credenciadas')),
+}
+
+def official_retrieval_url(url):
+    return OFFICIAL_ROUTES.get(url, (url, ()))[0]
+
+def route_evidence_valid(url, text):
+    return all(normalize(marker) in normalize(text)
+               for marker in OFFICIAL_ROUTES.get(url, (url, ()))[1])
+
 def live(row):
     url=row['source']
     if not official(url):
@@ -22,12 +51,17 @@ def live(row):
     from urllib3.util.retry import Retry
     session.mount('https://',requests.adapters.HTTPAdapter(max_retries=Retry(
         total=2,connect=2,read=1,backoff_factor=1,status_forcelist=(502,503,504))))
-    response=session.get(url,timeout=(8,20))
+    source=official_retrieval_url(url)
+    response=session.get(source,timeout=(8,20))
     response.raise_for_status()
-    if urlparse(response.url).netloc!=urlparse(url).netloc or not response.url.startswith('https://'):
+    if urlparse(response.url).netloc!=urlparse(source).netloc or not response.url.startswith('https://'):
         return False
     body=response.content.decode('utf-8',errors='replace')
-    text=normalize(unescape(re.sub('<[^>]*>', '',body)))
+    text=normalize(unescape(re.sub('<[^>]*>', ' ' if source!=url else '',body)))
+    if source!=url:
+        print(row['slug'],'retrieved_from',source, file=sys.stderr)
+    if not route_evidence_valid(url,text):
+        return False
     misses=[i for i,(_,excerpt) in enumerate(row['claims']) if not excerpt.strip() or normalize(excerpt) not in text]
     print(row['slug'],'missing excerpts',misses,file=sys.stderr)
     return bool(row['claims']) and not misses
