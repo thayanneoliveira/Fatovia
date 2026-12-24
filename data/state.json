@@ -1513,32 +1513,6 @@
     }
   ],
   "metrics": [],
-  "muse_pending": [
-    {
-      "caption": "O número que assusta na manchete não sai do seu bolso. Mas ele ajuda a viabilizar a entrega do botijão na sua rua.\n\nO caminho: o Gás do Povo garante recarga gratuita do botijão de 13 kg às famílias beneficiárias do CadÚnico com renda mensal de até meio salário mínimo por pessoa. Quem entrega é a revenda credenciada, remunerada pelo governo pelo preço de referência do estado. A Portaria Interministerial MME/MF nº 7, de 19/12/2026, publicada no DOU em 22/12, atualizou esses valores para os vales emitidos em janeiro, fevereiro e março de 2027, com base em dados da ANP.\n\nComo a tabela anda: em janeiro de 2027, sete estados têm reajuste, Amazonas, Bahia, Ceará, Maranhão, Paraná, Rio de Janeiro e Rio Grande do Norte. Em fevereiro e março, a atualização alcança todas as unidades da Federação, por alterações nos tributos federais e estaduais sobre o GLP. Em março, a referência vai de R$ 96,66 no Rio de Janeiro a R$ 139 em Roraima.\n\nO limite: preço de referência não fixa o preço do botijão no comércio em geral, não é dinheiro pago à família e não inclui, por si, garantir revenda ativa no seu bairro. Gratuidade no papel precisa de loja credenciada, estoque e vale válido.\n\nO que cobrar, e de quem: do Ministério de Minas e Energia, a tabela completa por estado fácil de consultar; da Caixa e da gestão do programa, a lista de revendas credenciadas atualizada e o canal de reclamação quando o vale não é aceito.\n\nFontes para o dossiê conferir: MME, notícia de 22/12/2026 e Portaria Interministerial MME/MF nº 7/2026; página do preço de referência do Gás do Povo; MDS/Caixa, regras do benefício.\n\n#FatoVia #GasDoPovo #Botijao #Bolso #CadUnico #PoliticaNoCotidiano\n\nID editorial: politizei-2026-12-24-gas-do-povo-preco-referencia/0b112465338105",
-      "cards": [
-        "docs/media/politizei/2026-12-24/gas-do-povo-preco-referencia/0b112465338105/01.jpg",
-        "docs/media/politizei/2026-12-24/gas-do-povo-preco-referencia/0b112465338105/02.jpg",
-        "docs/media/politizei/2026-12-24/gas-do-povo-preco-referencia/0b112465338105/03.jpg",
-        "docs/media/politizei/2026-12-24/gas-do-povo-preco-referencia/0b112465338105/04.jpg",
-        "docs/media/politizei/2026-12-24/gas-do-povo-preco-referencia/0b112465338105/05.jpg",
-        "docs/media/politizei/2026-12-24/gas-do-povo-preco-referencia/0b112465338105/06.jpg",
-        "docs/media/politizei/2026-12-24/gas-do-povo-preco-referencia/0b112465338105/07.jpg"
-      ],
-      "editorial_score": 3,
-      "evidence": {
-        "content_sha256": "efdb5ff0d0da2d6fd7a7baab1caef28ff3cdc78943f9bc50b9db53dd207cf32d"
-      },
-      "format": "carousel",
-      "id": "politizei-2026-12-24-gas-do-povo-preco-referencia",
-      "muse_slug": "gas-do-povo-preco-referencia",
-      "source": "https://www.gov.br/mme/pt-br/assuntos/noticias/dezembro-26/gas-do-povo-governo-federal-atualiza-precos-de-referencia-para-2027",
-      "status": "ready",
-      "summary_hash": "7e3d5c2e133e6536b20c07b6cb4ba0ea557a999e722545fd9e904120cf8e20d0",
-      "title": "Carrossel — Gás do Povo e o preço que não é seu",
-      "version": "0b112465338105"
-    }
-  ],
   "pending": [
     {
       "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
@@ -2788,29 +2762,33 @@
       "title": "Carrossel — safrista e Bolsa Família",
       "topics": [],
       "version": "a5b9113c60fe9f"
+    },
+    {
+      "distribution": {
+        "basis": "deterministic_default",
+        "cohort_hours": 24,
+        "estimated_lifts": {},
+        "local_hour_bucket": 4,
+        "max_history_days": 60,
+        "quota_changed": false,
+        "reason": "no_competing_formats",
+        "revision": "muse-distribution-v1",
+        "selected_format": "carousel"
+      },
+      "evidence_sha256": "efdb5ff0d0da2d6fd7a7baab1caef28ff3cdc78943f9bc50b9db53dd207cf32d",
+      "format": "carousel",
+      "id": "politizei-2026-12-24-gas-do-povo-preco-referencia",
+      "media_id": "18129519338470325",
+      "permalink": "https://www.instagram.com/p/DhU-6uNlSPV/",
+      "published_at": "2026-12-24T07:25:48.230736-03:00",
+      "summary": "",
+      "summary_hash": "7e3d5c2e133e6536b20c07b6cb4ba0ea557a999e722545fd9e904120cf8e20d0",
+      "title": "Carrossel — Gás do Povo e o preço que não é seu",
+      "topics": [],
+      "version": "0b112465338105"
     }
   ],
-  "publishing": {
-    "container_id": "18119975513156683",
-    "distribution": {
-      "basis": "deterministic_default",
-      "cohort_hours": 24,
-      "estimated_lifts": {},
-      "local_hour_bucket": 4,
-      "max_history_days": 60,
-      "quota_changed": false,
-      "reason": "no_competing_formats",
-      "revision": "muse-distribution-v1",
-      "selected_format": "carousel"
-    },
-    "format": "carousel",
-    "id": "politizei-2026-12-24-gas-do-povo-preco-referencia",
-    "protocol": 2,
-    "staged_at": "2026-12-24T07:24:53.242016-03:00",
-    "started_at": "2026-12-24T07:24:50.797753-03:00",
-    "status": "publish_pending",
-    "version": "0b112465338105"
-  },
+  "publishing": null,
   "reel_pending": [],
   "rejected_candidates": [
     {
