@@ -1,0 +1,69 @@
+{
+  "decision": "approved",
+  "criteria": {
+    "facts": true,
+    "stage": true,
+    "caption": true,
+    "media": true,
+    "neutrality": true,
+    "brand": true
+  },
+  "evidence": "A alegação sobre a duração da licença de dez dias a partir de 1º de janeiro de 2027 está rigorosamente sustentada pelo art. 11, inciso I, da Lei nº 15.371/2026 e pelo art. 103-M do Decreto nº 13.213/2026. A expansão para quinze dias em 2028 e vinte dias em 2029 com condicionante fiscal consta nos incisos II e III e no § 1º do art. 11 da referida lei. O mecanismo de reembolso pela Previdência ao empregador está fundamentado no art. 73-D da lei e no art. 103-E do decreto. O pagamento direto para segurados específicos, como o empregado doméstico, está respaldado no art. 73-E da lei e nos arts. 103-H e 103-I do decreto.",
+  "media_notes": "Carrossel de 7 cards inspecionado. Todos os cards mantêm estritamente a identidade visual padrão verde e creme do FatoVia, utilizam tipografia limpa sem travessões e trazem a marca e as fontes normativas corretas. Os cards 01 e 07 utilizam fundo verde escuro com texto creme, enquanto os cards 02 a 06 utilizam fundo creme com texto verde escuro, garantindo excelente contraste e legibilidade. O card 07 encerra corretamente com os ícones de salvamento e compartilhamento posicionados ao lado das chamadas correspondentes, cumprindo todas as diretrizes editoriais e visuais exigidas.",
+  "citations": [
+    {
+      "claim": "dez dias a partir de 1º de janeiro de 2027",
+      "document": 0,
+      "quote": "10 (dez) dias, a partir de 1º de janeiro de 2027"
+    },
+    {
+      "claim": "quinze dias em 2028",
+      "document": 0,
+      "quote": "15 (quinze) dias, a partir de 1º de janeiro de 2028"
+    },
+    {
+      "claim": "vinte dias em 2029, condicionado à meta fiscal",
+      "document": 0,
+      "quote": "só será efetivada caso a meta apurada de acordo com o Anexo de Metas Fiscais da lei de diretrizes orçamentárias referente ao segundo ano tenha sido cumprida"
+    },
+    {
+      "claim": "empresa paga e é reembolsada",
+      "document": 0,
+      "quote": "Cabe à empresa pagar o salário-paternidade devido ao respectivo empregado, efetivando-se o reembolso"
+    },
+    {
+      "claim": "doméstico recebe direto da Previdência",
+      "document": 0,
+      "quote": "O salário-paternidade para os demais segurados, inclusive o empregado doméstico, será pago diretamente pela Previdência Social"
+    }
+  ],
+  "reviewer": "independent_media_auditor",
+  "model": "gemini-3.5-flash-lite",
+  "manifest_sha256": "8001b43289ac6536dd1cb38281bcebfe828bb5ed9bf089cf1ff6662bcf04e275",
+  "run_id": 51564747459,
+  "checked_at": "2026-12-24T19:57:46.406464-03:00",
+  "audit_run": 51682225272,
+  "documents": [
+    {
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15371.htm",
+      "retrieved_from": "https://legis.senado.gov.br/norma/42975603/publicacao/42998279",
+      "version": "aaa0ec80b7e6c3a4e7ad1267ec64dd9cd3d64869551a46359ab12179e86eac93",
+      "context_sha256": "d1bf405ba8408844094e77d3597bfbf358b1695a5bf94ceef57651b4aa7dd691",
+      "context_scope": "selected_complete_articles_and_windows"
+    },
+    {
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13213.htm",
+      "retrieved_from": "https://www2.camara.leg.br/legin/fed/decret/2026/decreto-13213-23-dezembro-2026-800576-publicacaooriginal-182655-pe.html",
+      "version": "b78bd9894cda1a312ab996133b2dde7bbd972b4d38f2f5df06ee55990ab2b96b",
+      "context_sha256": "18bc0fb5e8f7caa8a14b6e9eee8e9c922c84292978b17686167580a71ae87d52",
+      "context_scope": "selected_complete_articles_and_windows"
+    },
+    {
+      "url": "https://www12.senado.leg.br/noticias/materias/2026/11/13/nova-licenca-paternidade-amplia-tempo-para-cuidados-com-recem-nascido",
+      "retrieved_from": "https://www12.senado.leg.br/noticias/materias/2026/11/13/nova-licenca-paternidade-amplia-tempo-para-cuidados-com-recem-nascido",
+      "version": "1235ba0621118ab5e007867417b726759438d29e277d64f60831ebdc5f6c74f5",
+      "context_sha256": "e1df51529c2e3dd2438ad8a08150e335b1185440c0657d442a4774bc9287f1eb",
+      "context_scope": "selected_complete_articles_and_windows"
+    }
+  ]
+}
