@@ -729,7 +729,10 @@ test("both supervisors may dispatch under stale shared history; workflow seriali
 test("Muse watchdog polls ten minutes after each publisher poll without fixed hours",()=>{
  const worker=JSON.parse(readFileSync(new URL("../wrangler.jsonc",import.meta.url),"utf8"));
  const workflow=readFileSync(new URL("../.github/workflows/publish.yml",import.meta.url),"utf8");
+ const deployed=JSON.parse(readFileSync(new URL("./wrangler.jsonc",import.meta.url),"utf8"));
+ assert.deepEqual({...deployed,main:"watchdog/"+deployed.main},worker);
  assert.deepEqual(worker.triggers.crons,["17,37,57 * * * *"]);
  assert.match(workflow,/cron: "7,27,47 \* \* \* \*"/);
  assert.equal(worker.previews.vars.WATCHDOG_MODE,"observe");
+ assert.equal(worker.previews.vars.AUDIT_RECOVERY_MODE,"observe");
 });
