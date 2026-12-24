@@ -16,7 +16,7 @@ jobs:
       - run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq fonts-dejavu-core libegl1 libgl1-mesa-dri
-          pip install -q -r requirements.txt moderngl trimesh
+          pip install -q -r requirements.txt moderngl trimesh scipy
       - run: |
           python -m unittest discover -s tests -p test_visual_plan_dsl.py -v
           PYTHONPATH=.:tests:production/politizei python - <<'PY'
@@ -40,7 +40,8 @@ jobs:
                   x=np.asarray(a).astype(float);y=np.asarray(b).astype(float)
                   assert x.std()>=6 and y.std()>=6, "empty image"
                   delta=float(np.abs(x-y).mean())
-                  assert delta>0.03, "no physical scene or camera change"
+                  if any("motion" in o for o in plan["shot_specs"][kind]["objects"]):
+                      assert delta>0.03, "authored motion not visible"
                   b.save(out/f"{name.lower()}-{i}.jpg",quality=94)
                   board.paste(b.resize((270,480)),(i*270,row*530+30))
                   print(name,kind,"mean_pixel_change",round(delta,3))

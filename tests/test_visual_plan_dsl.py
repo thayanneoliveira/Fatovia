@@ -35,7 +35,7 @@ TRANSIT=dict(schema=SCHEMA,shots=[
  box("pillar_r",[1.30,-.14,-.55],[.07,1.36,.07],"526f70"),
  box("roof",[0,1.27,-.55],[1.45,.09,.75],"567978"),
  box("bench",[0,-.82,-.62],[1.0,.09,.30],"b9ad88"),
- box("sign2",[0,1.02,-.40],[.50,.18,.04],"d8e5d4",label="EMBARQUE")]),
+ box("sign2",[0,1.02,-.40],[.50,.18,.04],"d8e5d4",label="EMBARQUE")],camera=dict(start=[-.8,.1,7],end=[.5,.1,6.8],focal=2.1)),
  shot("ramp",11,"A rampa se desloca em direção à calçada",street()+bus("arrived",.25)+[
  box("ramp_plate",[.25,-1.03,.88],[.65,.06,.32],"c8c8b4",motion=motion([0,-.22,.60],1.8,rotation=[-.30,0,0]))])])
 ENERGY=dict(schema=SCHEMA,shots=[
