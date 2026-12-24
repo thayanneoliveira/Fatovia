@@ -2839,6 +2839,7 @@
     }
   ],
   "publishing": {
+    "container_id": "18120012779156683",
     "distribution": {
       "basis": "deterministic_default",
       "cohort_hours": 24,
@@ -2853,8 +2854,9 @@
     "format": "carousel",
     "id": "politizei-2026-12-24-congresso-recesso-comissao-representativa",
     "protocol": 2,
+    "staged_at": "2026-12-24T11:42:24.597490-03:00",
     "started_at": "2026-12-24T11:42:21.881162-03:00",
-    "status": "checkpointed",
+    "status": "publish_pending",
     "version": "46d5ca575606b4"
   },
   "reel_pending": [],
