@@ -83,3 +83,23 @@ class TestVisualPlan(unittest.TestCase):
         for bad in [["missing"],["bus_body","bus_body"],"bus_body"]:
             d["shots"][0]["focus"]=bad
             with self.assertRaises(ValueError):compile_plan(d,TRANSIT_SCRIPT)
+
+    def test_component_variants_and_props_are_strict(self):
+        data=copy.deepcopy(TRANSIT)
+        p=obj("passenger","person",[0,0,0],[1.2,1.8,1.1],"57818a",
+              style=dict(skin="c38e66",hair="494139",age="older_adult",body="regular",
+                         haircut="short",gesture="check_phone",expression="concerned"))
+        data["shots"][0]["objects"].append(p)
+        compiled=compile_plan(data,TRANSIT_SCRIPT)
+        self.assertEqual(compiled["shot_specs"]["approach"]["objects"][-1]["style"]["prop"],"phone")
+        for k,v in [("age","unknown"),("prop","https://example.com/img"),("gesture","exec"),("unexpected","yes")]:
+            bad=copy.deepcopy(data)
+            bad["shots"][0]["objects"][-1]["style"][k]=v
+            with self.assertRaises(ValueError):compile_plan(bad,TRANSIT_SCRIPT)
+
+    def test_component_cost_cannot_be_hidden(self):
+        data=copy.deepcopy(TRANSIT)
+        data["shots"][0]["objects"]=[obj("person"+str(i),"person",[0,0,0],[1,1,1],"57818a",
+            style=dict(skin="c38e66",hair="494139",age="adult",body="regular",
+            haircut="short",gesture="wait",expression="calm")) for i in range(11)]
+        with self.assertRaises(ValueError):compile_plan(data,TRANSIT_SCRIPT)

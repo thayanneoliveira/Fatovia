@@ -7,6 +7,7 @@ from PIL import Image,ImageDraw,ImageFont
 import trimesh
 import market
 from market import ctx,fb,program,transform,W,H
+from visual_components import component
 
 # Contract coordinates use full width/height/depth and Y-up cylinders.
 _cyl=trimesh.creation.cylinder(radius=1,height=2,sections=40)
@@ -49,7 +50,7 @@ def shot_points(spec):
                 pos=[a+b*q for a,b in zip(pos,m["offset"])]
                 rot=[a+b*q for a,b in zip(rot,m["rotation"])]
             p=transform(*pos,rot[2],rot[1],rot[0])
-            hx,hy,hz=[k*.5 for k in o["scale"]]
+            hx,hy,hz=[k*(.60 if o["shape"] not in _shapes else .5) for k in o["scale"]]
             for sx in (-1,1):
                 for sy in (-1,1):
                     for sz in (-1,1):
@@ -98,6 +99,10 @@ def provider(plan):
                 rot=[a+b*q for a,b in zip(rot,m["rotation"])]
             p=transform(*pos,rot[2],rot[1],rot[0])
             label="DSL:"+o["label"] if "label" in o else None
-            market.draw(_shapes[o["shape"]],0,0,0,*[s*.5 for s in o["scale"]],o["color"],p,0,label)
+            if o["shape"] in _shapes:
+                market.draw(_shapes[o["shape"]],0,0,0,*[s*.5 for s in o["scale"]],o["color"],p,0,label)
+            else:
+                p[:3,:3]*=o["scale"]
+                component(_cylinder,p,o,dt)
         return Image.frombytes("RGB",(W,H),fb.read(components=3,alignment=1)).transpose(Image.Transpose.FLIP_TOP_BOTTOM)
     return frame

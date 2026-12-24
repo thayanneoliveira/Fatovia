@@ -50,6 +50,7 @@ jobs:
           (out/"report.json").write_text(json.dumps(metadata,indent=2))
           print("Private geometry only; no voice, no research, no posting")
           PY
+          PYTHONPATH=.:production/politizei python tests/visual_component_preview.py dsl-proof/components
       - uses: actions/upload-artifact@v4
         with:
           name: declarative-visual-proof
