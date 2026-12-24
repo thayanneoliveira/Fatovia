@@ -13,6 +13,10 @@ on:
         description: Dia de São Paulo da edição recebida
         required: false
         type: string
+      only_slug:
+        description: Recuperar exclusivamente um carrossel elegível pelo slug
+        required: false
+        type: string
 permissions:
   contents: read
 concurrency:
@@ -33,6 +37,7 @@ jobs:
       - env:
           EXPECTED_SOURCE: ${{ inputs.source_sha256 }}
           EXPECTED_DAY: ${{ inputs.issue_day }}
+          ONLY_SLUG: ${{ inputs.only_slug }}
         run: |
           pip install -q -r requirements.txt reportlab pymupdf
           day=$(TZ=America/Sao_Paulo date +%F)
@@ -46,7 +51,13 @@ jobs:
           # On first edition, manual recovery, or unreadable prior commits, keep
           # full production. Compare the actual stored rows, not the edition hash.
           mkdir -p package
-          if [ "$GITHUB_EVENT_NAME" = push ] && python -m fatovia.muse_changed_carousels "$day"; then
+          if [ -n "$ONLY_SLUG" ]; then
+            # Single-piece recovery must be tied to the exact current edition.
+            test -n "$EXPECTED_DAY" && test -n "$EXPECTED_SOURCE"
+            jq -e --arg slug "$ONLY_SLUG" '(.pieces | map(select(.format == "carousel" and .slug == $slug and (.problems | length == 0)))) as $selected | if ($selected | length) == 1 then .pieces = $selected else error("not exactly one eligible carousel") end' edition.json > selected.json
+            python production/politizei/cards.py selected.json package
+            python -m fatovia.muse_package "$day" package
+          elif [ "$GITHUB_EVENT_NAME" = push ] && python -m fatovia.muse_changed_carousels "$day"; then
             printf '%s\n' '{"status":"unchanged_carousels_preserved"}' > package/report.json
           else
             python production/politizei/cards.py edition.json package
@@ -59,6 +70,7 @@ jobs:
           path: package/
           retention-days: 7
       - name: Check daily voice input
+        if: inputs.only_slug == ''
         id: voice
         run: |
           python - <<'PY'

@@ -78,12 +78,15 @@ def wrap(t,f,z,w=908):
  return lines
 def footer_reference(reference):
  # Allocate independent horizontal regions for brand, reference and paging.
- # Preserve the complete reference; wrap into at most three measured lines.
+ # Preserve the complete reference; wrap into at most four measured lines.
  # Content failing the bounds remains private instead of overlapping the dots.
  left,right=290,760
  for z in range(26,21,-1):
   lines=wrap(reference,'b',z,right-left)
-  if lines and len(lines)<=3 and all(pm.stringWidth(t,'b',z)<=right-left for t in lines):
+  step=z+3
+  first=1275-(len(lines)-1)*step/2
+  last=1275+(len(lines)-1)*step/2
+  if lines and len(lines)<=4 and first-z>=1212 and last+z*.3<=1330 and all(pm.stringWidth(t,'b',z)<=right-left for t in lines):
    return z,lines
  raise ValueError('source footer overflow')
 
