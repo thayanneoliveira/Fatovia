@@ -2,6 +2,10 @@ name: "FatoVia | Publicacao Instagram controlada"
 
 on:
   workflow_dispatch:
+  workflow_run:
+    workflows: ['FatoVia | Entrega revisada do Politizei']
+    types: [completed]
+    branches: [main]
   push:
     branches: [main, fix/publish-transaction-recovery-20261129]
     paths:
@@ -23,12 +27,31 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: fatovia-state
   cancel-in-progress: false
 
 jobs:
+  release_verified:
+    if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.head_branch == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      actions: read
+    outputs:
+      ready: ${{ steps.verify.outputs.ready }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RELEASE_RUN: ${{ github.event.workflow_run.id }}
+    steps:
+      - name: Exact reviewed media hosting verified
+        id: verify
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE_RUN" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RELEASE_RUN/jobs?per_page=100" --jq 'any(.jobs[]; .name=="verify" and .conclusion=="success")' | grep -Fxq true && echo 'ready=true' >> "$GITHUB_OUTPUT" || true
   validate:
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
@@ -44,7 +67,8 @@ jobs:
         run: python -m fatovia.publisher status
 
   publish:
-    if: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.actor == 'thayanneoliveira' && github.run_attempt == 1)) && github.ref == 'refs/heads/main' && vars.IG_PUBLISH_ENABLED == 'true' }}
+    needs: release_verified
+    if: ${{ always() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'workflow_run' && needs.release_verified.outputs.ready == 'true') || (github.event_name == 'push' && github.actor == 'thayanneoliveira' && github.run_attempt == 1)) && github.ref == 'refs/heads/main' && vars.IG_PUBLISH_ENABLED == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 12
     env:

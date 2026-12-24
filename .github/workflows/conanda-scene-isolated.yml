@@ -1,58 +1,33 @@
-name: FatoVia | Conanda scene and hook isolated smoke
+name: FatoVia | Muse critique and event trigger isolated test
 on:
   push:
     branches: ['lab/conanda-scenes-20261224']
 permissions:
   contents: read
 jobs:
-  preview:
+  test:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 6
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq fonts-dejavu-core libegl1 libgl1-mesa-dri
-          pip install -q -r requirements.txt moderngl trimesh
-      - name: Compose real 3D frames; geometry only; no audio provider or Meta
-        run: |
-          PYTHONPATH=.:production/politizei python - <<'PY'
-          import hashlib,json,sys
-          from pathlib import Path
-          from fatovia.reel_captions import phrase_groups
-          from vertical import fit_hook,render,scene_provider
-          from PIL import ImageChops
-          day='2026-12-24'
-          packet=json.loads(Path('production/politizei/issues',day+'.json').read_text())
-          row,=[r for r in packet['pieces'] if r['format']=='reel']
-          plan=json.loads(Path('production/politizei/scenes',day+'.json').read_text())
-          assert plan['script_sha256']==hashlib.sha256(row['script'].encode()).hexdigest()
-          words=row['script'].split()
-          assert len(plan['scenes'])==len(set(s[1] for s in plan['scenes']))>=12
-          assert plan['scenes'][0][0]==0 and all(s[0]<len(words) for s in plan['scenes'])
-          hook,z=fit_hook(row['opening'])
-          print('EXACT HOOK',z,hook)
-          assert ' '.join(hook)==' '.join(row['opening'].split()) and z>=48
-          assert fit_hook('Seu filho pode estar desabafando com um robô')[1]==66
-          aligned=[dict(start=i*.38,end=i*.38+.30,text=w,reference_start=i,reference_end=i) for i,w in enumerate(words)]
-          provider=scene_provider(day,plan)
-          for idx,kind,_ in plan['scenes']:
-              a=provider(idx*.38,kind,0.15)
-              b=provider(idx*.38+.8,kind,.95)
-              assert a.mode==b.mode=='RGB' and a.size==b.size==(1080,1920)
-              print('scene',kind,'changed',ImageChops.difference(a,b).getbbox() is not None)
-          out=Path('visual-smoke')
-          out.mkdir(exist_ok=True)
-          sys.argv.append('--test')
-          render(row,plan,aligned,phrase_groups(aligned),Path('unused-synthetic-timing.wav'),len(words)*.38,out)
-          assert (out/'storyboard.jpg').is_file() and (out/'cover.jpg').is_file()
-          print('GEOMETRY SMOKE PASSED; SYNTHETIC TIMING ONLY, NO AUDIO OR PUBLICATION')
+          pip install -q -r requirements.txt pyyaml
+          python -m unittest discover -s tests -p 'test_muse_release*.py' -v
+          python -m unittest discover -s tests -p 'test_muse_creative_gate.py' -v
+          python - <<'PY'
+          import yaml
+          p=yaml.safe_load(open('.github/workflows/publish.yml'))
+          triggers=p[True]
+          assert triggers['workflow_run']['workflows']==['FatoVia | Entrega revisada do Politizei']
+          assert triggers['schedule']==[{'cron':'7,27,47 * * * *'}]
+          v=p['jobs']['release_verified']
+          assert "head_repository.full_name == github.repository" in v['if']
+          assert '.name=="verify" and .conclusion=="success"' in v['steps'][0]['run']
+          assert "needs.release_verified.outputs.ready == 'true'" in p['jobs']['publish']['if']
+          assert p['jobs']['publish']['needs']=='release_verified'
+          assert p['concurrency']['group']=='fatovia-state'
+          print('Release event gates verified; no Meta calls or schedule changes')
           PY
-      - uses: actions/upload-artifact@v4
-        with:
-          name: conanda-geometry-proof
-          path: visual-smoke/
-          retention-days: 3

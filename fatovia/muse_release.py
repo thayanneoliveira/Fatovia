@@ -70,6 +70,24 @@ def reconstruct(row,decision,files):
         measure(files[0])
     return m,raw
 
+def creative_review(row,decision,m,now):
+    """Muse's critique is independent of factual review; bind it to exact MP4.
+    Only the new production flow requires it; historical receipts stay intact.
+    """
+    if row['format']!='reel' or row['day']<'2026-12-24':return
+    path=Path('data/muse_creative_reviews',row['day'],row['slug']+'.json')
+    try:receipt=json.loads(path.read_bytes())
+    except OSError:raise ValueError('awaiting Muse full-video critique')
+    checked=datetime.fromisoformat(receipt['checked_at'])
+    require(receipt.get('schema')==1 and receipt.get('reviewer')=='Muse'
+        and receipt.get('scope')=='complete_mp4' and receipt.get('decision')=='ready'
+        and receipt.get('manifest_sha256')==decision['manifest_sha256']
+        and receipt.get('video_sha256')==m['media'][0]
+        and len(str(receipt.get('observations','')).strip())>=40
+        and receipt.get('material_blockers')==[]
+        and checked.tzinfo and checked.astimezone(TZ).date().isoformat()==row['day'] and checked<=now,
+        'Muse critique missing, materially blocked or not bound to exact MP4')
+
 def candidate(slug,now):
     day=now.astimezone(TZ).date().isoformat()
     row,d=review(day,slug,now)
@@ -78,6 +96,7 @@ def candidate(slug,now):
     files=paths(row,receipt['version'])
     m,_=reconstruct(row,d,files)
     require(m['version']==receipt['version'],'version mismatch')
+    creative_review(row,d,m,now)
     item=dict(id=m['id'],version=m['version'],caption=m['caption'],format=row['format'],
               muse_slug=slug,status='ready',title=row['name'],summary_hash=row['origin'],
               evidence={'content_sha256':d['manifest_sha256']},source=row['source'])
@@ -116,7 +135,7 @@ def current_head(item,now):
     try:
         subprocess.run(['git','fetch','--quiet','origin','main'],check=True,timeout=25)
         other=subprocess.run(['git','diff','--quiet','HEAD','FETCH_HEAD','--','intake/politizei',
-            'production/politizei','data/muse_reviews','data/muse_ready','data/muse_reel_requirements','data/multiformat_experiment.json',
+            'production/politizei','data/muse_reviews','data/muse_creative_reviews','data/muse_ready','data/muse_reel_requirements','data/multiformat_experiment.json',
             'fatovia','data/state.json','docs/media/politizei','docs/media/reels','assets',
             ':(exclude,glob)production/politizei/problems/**'],timeout=10)
         if other.returncode!=0:return False
@@ -135,6 +154,7 @@ def promote(row,d,folder):
     files=[folder/'reel.mp4'] if row['format']=='reel' else sorted(folder.glob('*.jpg'))
     m,raw=reconstruct(row,d,files)
     require(raw==(folder/'manifest.json').read_bytes() and m['caption']==(folder/'caption.txt').read_text(),'artifact')
+    creative_review(row,d,m,now_local())
     require(live(row),'source unavailable')
     receipt=Path('data/muse_ready',row['day'],row['slug']+'.json')
     for src,dst in zip(files,paths(row,m['version']),strict=True):
