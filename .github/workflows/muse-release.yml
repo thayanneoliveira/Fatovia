@@ -7,7 +7,7 @@ on:
     branches: [main]
   push:
     branches: [main]
-    paths: ['data/muse_reviews/*/*.json', '.github/workflows/muse-release.yml', 'fatovia/muse_release.py']
+    paths: ['data/muse_reviews/*/*.json', 'data/muse_creative_reviews/*/*.json', '.github/workflows/muse-release.yml', 'fatovia/muse_release.py']
   schedule:
     - cron: '4,24,44,54 10,13,16,19,22 * * *'
     - cron: '3,14,25 11,14,17,20,23 * * *'
@@ -97,7 +97,7 @@ jobs:
           # Auto-commits from the radar may advance main while media downloads.
           # Rebase only when the exact inputs, reviews, code and media did not change.
           git fetch origin main
-          git diff --quiet HEAD^ FETCH_HEAD -- fatovia intake/politizei production/politizei data/muse_reviews data/muse_ready data/muse_reel_requirements assets data/multiformat_experiment.json docs/media/politizei docs/media/reels || exit 1
+          git diff --quiet HEAD^ FETCH_HEAD -- fatovia intake/politizei production/politizei data/muse_reviews data/muse_creative_reviews data/muse_ready data/muse_reel_requirements assets data/multiformat_experiment.json docs/media/politizei docs/media/reels || exit 1
           git rebase FETCH_HEAD
           git push origin HEAD:main
           echo "deploy=true" >> "$GITHUB_OUTPUT"
