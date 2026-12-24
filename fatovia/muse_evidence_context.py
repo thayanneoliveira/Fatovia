@@ -12,9 +12,9 @@ STOP=set("a o e de da do das dos em por que com na no as os para ao à se um uma
 
 def normalize(s):return " ".join(s.split())
 def digest(s):return hashlib.sha256(s.encode()).hexdigest()
-def matches(text,phrase):
+def matches(text,phrase,min_length=12):
     phrase=normalize(phrase)
-    if len(phrase)<12:return []
+    if len(phrase)<min_length:return []
     return [m.start() for m in re.finditer(re.escape(phrase),text,re.I)]
 def merge(spans):
     out=[]
@@ -52,13 +52,16 @@ def required_spans(text,row,primary=False,anchors=()):
     wanted={n for g in REF.findall(row.get("reference","")+" "+row.get("caption","")) for n in re.findall(r"\d+",g)}
     spans=[];required=[]
     for _,quote in row["claims"]:
-        places=matches(text,quote)
+        places=matches(text,quote,1)
         if primary and not places:raise ValueError("primary claim missing in source context")
         if places:
             # The first exact occurrence carries its complete surrounding article.
             s=interval(text,places[0],len(normalize(quote)),arts)
             required.append(s)
     for anchor in anchors:
+        # Short identity markers (e.g. a program name) have already been
+        # validated against the full retrieval; they are not evidence anchors.
+        if len(normalize(anchor))<20:continue
         places=matches(text,anchor)
         if not places:raise ValueError('required source anchor missing')
         required.append(interval(text,places[0],len(normalize(anchor)),arts))
@@ -72,7 +75,7 @@ def required_spans(text,row,primary=False,anchors=()):
 def compact_document(doc,row,budget,primary=False):
     text=normalize(doc['text'])
     if len(text)<=budget:
-        if primary and any(not matches(text,quote) for _,quote in row['claims']):
+        if primary and any(not matches(text,quote,1) for _,quote in row['claims']):
             raise ValueError('primary claim missing in source context')
         return {**doc,'text':text,'context_sha256':digest(text),'context_scope':'full'}
     arts,spans=required_spans(text,row,primary,doc.get('context_anchors',()))
@@ -95,7 +98,7 @@ def compact_document(doc,row,budget,primary=False):
         if len(render(text,trial))<=budget:spans=trial
     if not spans:raise ValueError("no relevant official section identified")
     value=render(text,spans)
-    if primary and any(not matches(value,quote) for _,quote in row["claims"]):
+    if primary and any(not matches(value,quote,1) for _,quote in row["claims"]):
         raise ValueError("primary claim fell outside review context")
     return {**doc,"text":value,"context_sha256":digest(value),"context_scope":"selected_complete_articles_and_windows"}
 def prepare_context(docs,row):

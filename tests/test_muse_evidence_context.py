@@ -64,3 +64,12 @@ class ContextBudgetTest(unittest.TestCase):
         self.assertIn(anchor,out[0]["text"])
         self.assertEqual(out[0]["text"].count("Condições complementares indispensáveis."),280)
         self.assertLessEqual(sum(len(d["text"]) for d in out),MAX_TOTAL)
+
+    def test_short_identity_markers_do_not_force_unrelated_spans(self):
+        text=self.quote+". "+("Contexto adicional genérico. "*250)
+        out=prepare_context([{"text":text,"context_anchors":["INSS","vale"]}],self.row)
+        self.assertIn(self.quote,out[0]["text"])
+    def test_short_explicit_claim_remains_valid(self):
+        row={**self.row,"claims":[["prazo","10 dias"]]}
+        out=prepare_context([{"text":"O prazo é de 10 dias."}],row)
+        self.assertIn("10 dias",out[0]["text"])
