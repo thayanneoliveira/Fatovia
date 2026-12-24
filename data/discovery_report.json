@@ -1,34 +1,23 @@
 {
-  "generated_at": "2026-12-24T14:57:43.890649-03:00",
+  "generated_at": "2026-12-24T20:48:26.721637-03:00",
   "note": "Topic co-occurrence is not corroboration of an individual claim or proof of virality.",
   "publication_authorized": false,
   "signals": [
     {
-      "id": "03b87375ed705d1de5d6",
-      "published_at": "2026-12-24T12:43:00-03:00",
+      "id": "4f0d5783330dbc22b50e",
+      "published_at": "2026-12-24T14:51:00-03:00",
       "source": "agencia_brasil",
       "status": "discovery_only",
-      "title": "Governo publica decreto que regulamenta salário-paternidade",
+      "title": "Cerca de 95% dos idosos e gestantes estão com vacina da covid atrasada",
       "topics": [
-        "economia"
+        "saude"
       ],
-      "url": "https://agenciabrasil.ebc.com.br/direitos-humanos/noticia/2026-12/governo-publica-decreto-que-regulamenta-salario-paternidade"
-    },
-    {
-      "id": "f8db8b2253d284efc097",
-      "published_at": "2026-12-24T12:06:00-03:00",
-      "source": "agencia_brasil",
-      "status": "discovery_only",
-      "title": "Decreto que fixa salário mínimo em R$ 1.743 é publicado",
-      "topics": [
-        "economia"
-      ],
-      "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/decreto-que-fixa-salario-minimo-em-r-1743-e-publicado"
+      "url": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-12/cerca-de-95-dos-idosos-e-gestantes-estao-com-vacina-da-covid-atrasada"
     }
   ],
   "sources": {
     "agencia_brasil": {
-      "eligible_signals": 2,
+      "eligible_signals": 1,
       "status": "ok"
     },
     "ibge": {
@@ -42,14 +31,14 @@
   },
   "topic_groups": [
     {
-      "document_count": 2,
+      "document_count": 1,
       "explore_links": 0,
       "source_count": 1,
       "sources": [
         "agencia_brasil"
       ],
       "status": "research_required",
-      "topic": "economia"
+      "topic": "saude"
     }
   ]
 }
