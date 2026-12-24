@@ -1,0 +1,45 @@
+name: FatoVia | Fonte alternativa (isolado)
+on:
+  push:
+    branches: [lab/fatovia-official-sources-20261224]
+    paths: ['.github/workflows/official-source-probe-20261224.yml']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q requests beautifulsoup4
+      - run: |
+          python - <<'PY'
+          import requests, hashlib, json, unicodedata
+          from urllib.parse import urlparse
+          from bs4 import BeautifulSoup
+          from concurrent.futures import ThreadPoolExecutor
+          cases={
+            "gas_mds":("https://www.gov.br/mds/pt-br/acoes-e-programas/gas-do-povo",["Aplicativo Meu Social","revenda credenciada","meio salário mínimo"]),
+            "gas_mds_vale":("https://www.gov.br/mds/pt-br/noticias-e-conteudos/Noticias/2026/gas-do-povo-familias-podem-consultar-a-situacao-do-vale-a-partir-desta-quinta-feira-10-09",["Meu Social","vale","revendas credenciadas"]),
+            "lei_senado":("https://legis.senado.gov.br/norma/42975603/publicacao/42998279",["10 (dez) dias, a partir de 1º de janeiro de 2027","15 (quinze) dias, a partir de 1º de janeiro de 2028","só será efetivada caso a meta apurada","Cabe à empresa pagar o salário-paternidade","inclusive o empregado doméstico"]),
+            "lei_camara":("https://www2.camara.leg.br/legin/fed/lei/2026/lei-15371-31-marco-2026-798908-publicacaooriginal-178711-pl.html",["10 (dez) dias, a partir de 1º de janeiro de 2027","15 (quinze) dias, a partir de 1º de janeiro de 2028","só será efetivada caso a meta apurada","Cabe à empresa pagar o salário-paternidade","inclusive o empregado doméstico"]),
+            "decreto_dou":("https://www.in.gov.br/web/dou/-/decreto-n-13.213-de-23-de-dezembro-de-2026-752381433",["103-H","intermitente","103-F","jornada parcial"]),
+            "inss":("https://www.gov.br/inss/pt-br/noticias/salario-paternidade-pode-ser-pedido-a-partir-de-1o-de-janeiro-de-2027",["Decreto nº 13.213","10 dias em 2027","O pagamento será feito pela empresa"]),
+            "cf_camara":("https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",["A convocação extraordinária do Congresso Nacional far-se-á","Havendo medidas provisórias em vigor na data de convocação extraordinária","suspendendo-se, entretanto, a contagem do prazo durante os períodos de recesso"]),
+            "casa_ebc":("https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/camilo-santana-assume-casa-civil-lula-anuncia-mais-nove-ministros",["Camilo Santana","Benedita da Silva","janeiro de 2027"])
+          }
+          def norm(x):return ' '.join(unicodedata.normalize('NFC',x).casefold().split())
+          def probe(item):
+            name,(url,markers)=item
+            try:
+              r=requests.get(url,timeout=(8,20))
+              out=dict(name=name,status=r.status_code,same_origin=urlparse(r.url).netloc==urlparse(url).netloc,sha256=hashlib.sha256(r.content).hexdigest(),bytes=len(r.content))
+              s=norm(BeautifulSoup(r.content,'html.parser').get_text(' ',strip=True))
+              out['markers']=[norm(m) in s for m in markers]
+            except requests.RequestException as e:out=dict(name=name,error=type(e).__name__)
+            return out
+          with ThreadPoolExecutor(max_workers=4) as pool:
+            for out in pool.map(probe,cases.items()):print(json.dumps(out,ensure_ascii=False))
+          PY
