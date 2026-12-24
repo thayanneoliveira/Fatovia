@@ -75,3 +75,11 @@ class TestVisualPlan(unittest.TestCase):
         for x in [True,float("nan"),"1"]:
             d=copy.deepcopy(TRANSIT);d["shots"][0]["camera"]["focal"]=x
             with self.assertRaises(ValueError):compile_plan(d,TRANSIT_SCRIPT)
+
+    def test_focus_is_optional_and_must_refer_to_existing_object(self):
+        d=copy.deepcopy(TRANSIT);d["shots"][0]["focus"]=["bus_body","bus_windows"]
+        p=compile_plan(d,TRANSIT_SCRIPT)
+        self.assertEqual(p["shot_specs"]["approach"]["focus"],["bus_body","bus_windows"])
+        for bad in [["missing"],["bus_body","bus_body"],"bus_body"]:
+            d["shots"][0]["focus"]=bad
+            with self.assertRaises(ValueError):compile_plan(d,TRANSIT_SCRIPT)

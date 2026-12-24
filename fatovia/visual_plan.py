@@ -65,15 +65,18 @@ def compile_plan(draft,script):
     req(isinstance(shots,list) and 2<=len(shots)<=MAX_SHOTS,"invalid shot count")
     result=[];seen=set();starts=[];total=0
     for x in shots:
-        keys(x,("id","start_word","intent","background","camera","objects"))
+        keys(x,("id","start_word","intent","background","camera","objects"),("focus",))
         id=identifier(x["id"]);req(id not in seen,"duplicate shot");seen.add(id)
         i=x["start_word"];req(type(i) is int and 0<=i<len(script.split()),"invalid word index");starts.append(i)
         objects=x["objects"];req(isinstance(objects,list) and 1<=len(objects)<=MAX_OBJECTS,"invalid object count")
         total+=len(objects);req(total<=MAX_TOTAL_OBJECTS,"object budget exhausted")
         objects=[object3d(o) for o in objects]
         req(len({o["id"] for o in objects})==len(objects),"duplicate object")
+        focus=x.get("focus",[])
+        req(isinstance(focus,list) and len(focus)<=len(objects) and all(isinstance(k,str) for k in focus),"invalid focus")
+        req(len(set(focus))==len(focus) and set(focus)<={o["id"] for o in objects},"unknown or duplicate focus object")
         result.append(dict(id=id,start_word=i,intent=txt(x["intent"],300),background=color(x["background"]),
-                           camera=camera(x["camera"]),objects=objects))
+                           camera=camera(x["camera"]),objects=objects,focus=focus))
     req(starts[0]==0 and starts==sorted(set(starts)),"shot word order")
     return dict(renderer="declarative-3d-v1",script_sha256=hashlib.sha256(script.encode()).hexdigest(),
                 scenes=[[x["start_word"],x["id"],""] for x in result],

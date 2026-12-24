@@ -8,7 +8,10 @@ import trimesh
 import market
 from market import ctx,fb,program,transform,W,H
 
-_cylinder=market.mesh(trimesh.creation.cylinder(radius=1,height=2,sections=40))
+# Contract coordinates use full width/height/depth and Y-up cylinders.
+_cyl=trimesh.creation.cylinder(radius=1,height=2,sections=40)
+_cyl.apply_transform(trimesh.transformations.rotation_matrix(-np.pi/2,[1,0,0]))
+_cylinder=market.mesh(_cyl)
 _shapes={"box":market.box,"sphere":market.orb,"cylinder":_cylinder}
 def smooth(v):
     v=max(0.,min(1.,v))
@@ -30,9 +33,53 @@ def _label(text):
     return tex
 _old_paper=market.paper
 market.paper=lambda label:_label(label[4:]) if label.startswith("DSL:") else _old_paper(label)
+def shot_points(spec):
+    # Large slabs/walls define the environment, not the subject framing.
+    # Do not discard other objects: moving and labelled subjects use their
+    # complete swept bounding envelope.
+    focus=set(spec.get("focus",[]))
+    objects=[o for o in spec["objects"] if o["id"] in focus] if focus else [o for o in spec["objects"] if max(o["scale"])<8 or "label" in o or "motion" in o]
+    if not objects:objects=spec["objects"]
+    points=[]
+    for o in objects:
+        for q in (0.,1.):
+            pos=o["position"];rot=o["rotation"]
+            if "motion" in o:
+                m=o["motion"]
+                pos=[a+b*q for a,b in zip(pos,m["offset"])]
+                rot=[a+b*q for a,b in zip(rot,m["rotation"])]
+            p=transform(*pos,rot[2],rot[1],rot[0])
+            hx,hy,hz=[k*.5 for k in o["scale"]]
+            for sx in (-1,1):
+                for sy in (-1,1):
+                    for sz in (-1,1):
+                        points.append((p@np.array([sx*hx,sy*hy,sz*hz,1]))[:3])
+    return np.array(points)
+def view_matrix(eye,target,points,f,closeup=False):
+    eye=np.asarray(eye,dtype=float);target=np.asarray(target,dtype=float)
+    forward=target-eye
+    length=np.linalg.norm(forward)
+    if length<.1:raise ValueError("camera target coincides with eye")
+    forward/=length
+    world_up=[0,0,1] if abs(np.dot(forward,[0,1,0]))>.98 else [0,1,0]
+    right=np.cross(forward,world_up);right/=np.linalg.norm(right)
+    up=np.cross(right,forward)
+    # Ensure foreground action, labels and contrast all remain inside frame.
+    # Hold the framing constant for the shot's full motion envelope.
+    rel=points-eye
+    depth=rel@forward;xx=rel@right;yy=rel@up
+    required=np.max(np.maximum(abs(xx)*f*16/9/.90,abs(yy)*f/.74)-depth)
+    move=max(-.55*length if closeup else 0.,float(required),.35-float(np.min(depth)))
+    if move>25:raise ValueError("scene cannot be framed within depth budget")
+    eye-=forward*move
+    return np.array([[*right,-np.dot(right,eye)],[*up,-np.dot(up,eye)],[-forward[0],-forward[1],-forward[2],np.dot(forward,eye)],[0,0,0,1]],dtype="f4")
 def provider(plan):
     if plan.get("renderer")!="declarative-3d-v1":raise ValueError("unsupported plan")
     shots=plan["shot_specs"]
+    framing={}
+    for kind,s in shots.items():
+        points=shot_points(s)
+        framing[kind]=(points,(points.min(axis=0)+points.max(axis=0))/2)
     def frame(t,kind,dt):
         spec=shots[kind]
         bg=[int(spec["background"][i:i+2],16)/255.0 for i in (0,2,4)]
@@ -41,7 +88,8 @@ def provider(plan):
         x,y,z=mix(cam["start"],cam["end"],smooth(dt/3))
         f=cam["focal"]
         vp=np.array([[f*16/9,0,0,0],[0,f,0,0],[0,0,-1.002,-.2002],[0,0,-1,0]],dtype="f4")
-        program["vp"].write((vp@transform(-x,-y,-z)).T.tobytes())
+        points,target=framing[kind]
+        program["vp"].write((vp@view_matrix([x,y,z],target,points,f,bool(spec.get("focus")))).T.tobytes())
         for o in spec["objects"]:
             pos=o["position"];rot=o["rotation"]
             if "motion" in o:
@@ -50,6 +98,6 @@ def provider(plan):
                 rot=[a+b*q for a,b in zip(rot,m["rotation"])]
             p=transform(*pos,rot[2],rot[1],rot[0])
             label="DSL:"+o["label"] if "label" in o else None
-            market.draw(_shapes[o["shape"]],0,0,0,*o["scale"],o["color"],p,0,label)
+            market.draw(_shapes[o["shape"]],0,0,0,*[s*.5 for s in o["scale"]],o["color"],p,0,label)
         return Image.frombytes("RGB",(W,H),fb.read(components=3,alignment=1)).transpose(Image.Transpose.FLIP_TOP_BOTTOM)
     return frame
