@@ -1,0 +1,16 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {decideAuditRecovery as decide} from './src/audit-recovery.mjs';
+const day='2026-12-24', hash='a'.repeat(64),proof={day,slug:'test',schema:1,publish_allowed:false,manifest_sha256:hash,row_sha256:'b'.repeat(64),run_id:123};
+const retry={day,slug:'test',schema:1,publish_allowed:false,manifest_sha256:hash,recorded_at:day+'T10:00:00Z',next_retry_at:day+'T11:00:00Z'};
+const input={day,now:day+'T11:01:00Z',policy:{status:'approved',max_spend_brl:0,editorial_desk:'Muse/Politizei'},issue:{date:day,author:'Muse',publish_allowed:false,pieces:[{slug:'test'}]},proofs:[proof],retries:[retry],reviews:[],runs:[]};
+test('due proof uses existing watchdog signal',()=>assert.equal(decide(input).action,'dispatch'));
+test('future retry isolated',()=>assert.equal(decide({...input,now:day+'T10:59:59Z'}).action,'observe'));
+test('version mismatch blocks stale retry',()=>assert.equal(decide({...input,retries:[{...retry,manifest_sha256:'c'.repeat(64)}]}).action,'observe'));
+test('any active review prevents duplicate trigger',()=>assert.equal(decide({...input,runs:[{status:'queued'}]}).reason,'audit_active'));
+test('terminal exact opinion prevents redundant call',()=>assert.equal(decide({...input,reviews:[{manifest_sha256:hash,decision:'approved',reviewer:'independent_media_auditor'}]}).action,'observe'));
+test('another version opinion not borrowed',()=>assert.equal(decide({...input,reviews:[{manifest_sha256:'c'.repeat(64),decision:'approved',reviewer:'independent_media_auditor'}]}).action,'dispatch'));
+test('completed with no new receipt exposes missing state',()=>assert.equal(decide({...input,runs:[{status:'completed',event:'schedule',conclusion:'success',created_at:day+'T11:00:00Z'}]}).action,'attention'));
+test('paid mode disabled',()=>assert.equal(decide({...input,policy:{...input.policy,max_spend_brl:10}}).reason,'policy'));
+test('missing proof does not authorize regeneration or dispatch',()=>assert.equal(decide({...input,proofs:[]}).action,'observe'));
+test('unrelated piece remains independent',()=>{let other={...proof,slug:'other',manifest_sha256:'d'.repeat(64)};let early={...retry,slug:'other',manifest_sha256:other.manifest_sha256,next_retry_at:day+'T12:00:00Z'};const r=decide({...input,issue:{...input.issue,pieces:[{slug:'test'},{slug:'other'}]},proofs:[proof,other],retries:[retry,early]});assert.equal(r.pieces.length,1);assert.equal(r.pieces[0].slug,'test')});
+test('completed dispatch for other piece does not hide eligible retry',()=>assert.equal(decide({...input,runs:[{status:'completed',event:'workflow_dispatch',display_title:'Recuperar '+day+' Other '+hash,conclusion:'success',created_at:day+'T11:00:00Z'}]}).action,'dispatch'));
+test('completed exact dispatch without receipt reports missing state',()=>assert.equal(decide({...input,runs:[{status:'completed',event:'workflow_dispatch',display_title:'Recuperar '+day+' test '+hash,conclusion:'success',created_at:day+'T11:00:00Z'}]}).action,'attention'));

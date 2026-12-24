@@ -1,0 +1,22 @@
+name: FatoVia | Audit recovery isolated acceptance
+on:
+  push:
+    branches: [lab/audit-recovery-20261224]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --test watchdog/test.mjs watchdog/audit-recovery.test.mjs watchdog/audit-integration.test.mjs
+      - run: pip install requests
+      - run: python -m unittest discover -s tests -p test_muse_retry_target.py
+      - run: python -m py_compile fatovia/muse_auditor.py fatovia/muse_retry_target.py fatovia/muse_audit_backoff.py

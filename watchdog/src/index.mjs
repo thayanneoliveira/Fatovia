@@ -1,3 +1,4 @@
+import {decideAuditRecovery} from "./audit-recovery.mjs";
 // FatoVia independent watchdog: no Instagram credential or publishing code.
 export function decide(state,policy,runs,now,gate){
   const t=now.getTime(), local=new Date(t-10800000), day=local.toISOString().slice(0,10), h=local.getUTCHours(), m=local.getUTCMinutes();
@@ -290,11 +291,58 @@ export async function supervise(env,now=new Date(),{repositoryGate}={}){
     return {revision:REVISION,...decision,...checks,action:"dispatch_requested"};
   } catch(error){return result(error);}
 }
+// Lab integration: review recovery is distinct from Meta eligibility.
+// No new cron, no publication or approval authority, one exact piece per pulse.
+const AUDIT_FLOW="/actions/workflows/muse-audit.yml";
+export async function superviseAudit(env,now=new Date()){
+  const mode=env.AUDIT_RECOVERY_MODE==="active"?"active":"observe";
+  if(!["active","observe"].includes(env.AUDIT_RECOVERY_MODE))return {action:"observe",reason:"audit_recovery_disabled"};
+  try {
+    const day=new Date(now.getTime()-10800000).toISOString().slice(0,10);
+    const branch=await request(env,"audit_branch","/branches/main");
+    const ref=branch?.commit?.sha;
+    if(!/^[a-f0-9]{40}$/.test(ref||""))fail("audit_branch","invalid_branch");
+    const history=async()=>{const x=await request(env,"audit_runs",AUDIT_FLOW+"/runs?branch=main&per_page=100");
+      if(!Array.isArray(x?.workflow_runs))fail("audit_runs","invalid_history");
+      if(x.workflow_runs.length===100&&Date.parse(x.workflow_runs[99].created_at)>now.getTime()-86400000)fail("audit_runs","incomplete_history");
+      return x.workflow_runs;};
+    const [policy,issue,runs]=await Promise.all([file(env,"audit_policy","data/multiformat_experiment.json",ref),
+      optionalFile(env,"production/politizei/issues/"+day+".json",ref),history()]);
+    const proofs=[],retries=[],reviews=[];
+    if(issue?.pieces?.length>5)fail("audit_issue","unexpected_piece_count");
+    for(const row of (issue?.pieces||[])){
+      if(!/^[A-Za-z0-9_-]{1,64}$/.test(row.slug||"")||row.problems?.length||row.publish_allowed!==false)continue;
+      const p=day+"/"+row.slug+".json";
+      const retry=await optionalFile(env,"data/muse_audit_retries/"+p,ref);
+      if(!retry)continue;
+      const proof=await optionalFile(env,"data/muse_proofs/"+p,ref);
+      if(!proof)continue;
+      const review=await optionalFile(env,"data/muse_reviews/"+p,ref);
+      retries.push(retry);proofs.push(proof);if(review)reviews.push(review);
+    }
+    const snapshot={day,now,policy,issue,runs,proofs,retries,reviews};
+    let decision=decideAuditRecovery(snapshot);
+    if(decision.action!=="dispatch")return {...decision,target:"audit",mode};
+    if(mode!=="active")return {...decision,action:"observe",would_dispatch:true,target:"audit",mode};
+    const tip=await request(env,"audit_recheck","/branches/main");
+    if(tip?.commit?.sha!==ref)return {action:"observe",reason:"audit_state_changed"};
+    decision=decideAuditRecovery({...snapshot,runs:await history()});
+    if(decision.action!=="dispatch")return {...decision,target:"audit",mode};
+    const piece=decision.pieces[0];
+    // Inputs identify the exact retry; the runner verifies the current
+    // proof and due receipt again after checkout and serialization.
+    await request(env,"audit_dispatch",AUDIT_FLOW+"/dispatches","POST",{ref:"main",inputs:{day,slug:piece.slug,manifest_sha256:piece.manifest_sha256}});
+    return {action:"dispatch_requested",target:"audit",slug:piece.slug,mode};
+  } catch(e){return {...result(e),target:"audit",mode};}
+}
 export default {
   async scheduled(event,env){
-    console.log(JSON.stringify(await supervise(env,new Date())));
+    const now=new Date();
+    console.log(JSON.stringify(await supervise(env,now)));
+    console.log(JSON.stringify(await superviseAudit(env,now)));
   },
   async fetch(){
     return new Response("FatoVia watchdog",{status:404,headers:{"Cache-Control":"no-store"}});
   }
 };
+

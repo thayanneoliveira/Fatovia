@@ -46,7 +46,7 @@ def remember(root,row,manifest,response,now):
     if response.status_code not in (429,502,503,504):return
     r=classify(response)
     prev=load(root,row,manifest)
-    attempt=(prev.get("attempt",0) if prev else 0)+1
+    attempt=(prev.get("attempt",0) if prev and prev.get("failure_kind")!="source" else 0)+1
     # Unknown 429 may be rate or capacity, never assume daily. No busy retry.
     delay=max(r["retry_after_seconds"],min(1800*2**min(attempt-1,2),7200))
     when=now+timedelta(seconds=delay)
@@ -59,3 +59,21 @@ def remember(root,row,manifest,response,now):
     path=retry_path(root,row);path.parent.mkdir(parents=True,exist_ok=True)
     path.write_text(json.dumps(record,ensure_ascii=False,indent=2)+"\n")
     print(row["slug"],"provider retry",r["http_status"],r["limit"],"next",record["next_retry_at"],flush=True)
+
+
+def remember_source(root,row,manifest,error,now):
+    """Record only explicit temporary retrieval failures, not factual rejection."""
+    from requests import ConnectionError, Timeout, HTTPError
+    status=getattr(getattr(error,"response",None),"status_code",None)
+    if not isinstance(error,(ConnectionError,Timeout)) and not (isinstance(error,HTTPError) and status in (408,429,500,502,503,504)):
+        return False
+    prev=load(root,row,manifest)
+    attempt=(prev.get("attempt",0) if prev and prev.get("failure_kind")=="source" else 0)+1
+    delay=min(1800*2**min(attempt-1,2),7200)
+    record=dict(schema=1,day=row["day"],slug=row["slug"],manifest_sha256=manifest,
+        failure_kind="source",limit="source_unavailable",http_status=status,
+        retry_after_seconds=0,quota_ids=[],attempt=attempt,recorded_at=now.isoformat(),
+        next_retry_at=(now+timedelta(seconds=delay)).isoformat(),publish_allowed=False)
+    path=retry_path(root,row);path.parent.mkdir(parents=True,exist_ok=True)
+    tmp=path.with_suffix(".tmp");tmp.write_text(json.dumps(record,ensure_ascii=False,indent=2)+"\n");tmp.replace(path)
+    return True
