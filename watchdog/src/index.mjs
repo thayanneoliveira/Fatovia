@@ -295,7 +295,7 @@ export async function supervise(env,now=new Date(),{repositoryGate}={}){
 // No new cron, no publication or approval authority, one exact piece per pulse.
 const AUDIT_FLOW="/actions/workflows/muse-audit.yml";
 export async function superviseAudit(env,now=new Date()){
-  const mode=env.AUDIT_RECOVERY_MODE==="active"?"active":"observe";
+  const mode=env.AUDIT_RECOVERY_MODE==="active"&&env.WATCHDOG_MODE==="active"?"active":"observe";
   if(!["active","observe"].includes(env.AUDIT_RECOVERY_MODE))return {action:"observe",reason:"audit_recovery_disabled"};
   try {
     const day=new Date(now.getTime()-10800000).toISOString().slice(0,10);

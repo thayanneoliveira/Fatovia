@@ -15,7 +15,8 @@
   },
   "previews": {
     "vars": {
-      "WATCHDOG_MODE": "observe"
+      "WATCHDOG_MODE": "observe",
+      "AUDIT_RECOVERY_MODE": "observe"
     }
   }
 }
