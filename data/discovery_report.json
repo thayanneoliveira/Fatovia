@@ -1,29 +1,29 @@
 {
-  "generated_at": "2026-12-24T07:58:16.945177-03:00",
+  "generated_at": "2026-12-24T14:57:43.890649-03:00",
   "note": "Topic co-occurrence is not corroboration of an individual claim or proof of virality.",
   "publication_authorized": false,
   "signals": [
     {
-      "id": "5c93d6609c5137e81e27",
-      "published_at": "2026-12-23T21:56:00-03:00",
+      "id": "03b87375ed705d1de5d6",
+      "published_at": "2026-12-24T12:43:00-03:00",
       "source": "agencia_brasil",
       "status": "discovery_only",
-      "title": "Com bandeira tarifária verde, energia não terá custo extra em janeiro",
+      "title": "Governo publica decreto que regulamenta salário-paternidade",
       "topics": [
-        "infraestrutura"
+        "economia"
       ],
-      "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/com-bandeira-tarifaria-verde-energia-nao-tera-custo-extra-em-janeiro"
+      "url": "https://agenciabrasil.ebc.com.br/direitos-humanos/noticia/2026-12/governo-publica-decreto-que-regulamenta-salario-paternidade"
     },
     {
-      "id": "937f184d3cebadd60f97",
-      "published_at": "2026-12-23T21:38:00-03:00",
+      "id": "f8db8b2253d284efc097",
+      "published_at": "2026-12-24T12:06:00-03:00",
       "source": "agencia_brasil",
       "status": "discovery_only",
-      "title": "Congresso suspende resolução que orienta abortos a vítimas de estupro",
+      "title": "Decreto que fixa salário mínimo em R$ 1.743 é publicado",
       "topics": [
-        "saude"
+        "economia"
       ],
-      "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/congresso-suspende-resolucao-que-orienta-abortos-vitimas-de-estupro"
+      "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/decreto-que-fixa-salario-minimo-em-r-1743-e-publicado"
     }
   ],
   "sources": {
@@ -42,24 +42,14 @@
   },
   "topic_groups": [
     {
-      "document_count": 1,
+      "document_count": 2,
       "explore_links": 0,
       "source_count": 1,
       "sources": [
         "agencia_brasil"
       ],
       "status": "research_required",
-      "topic": "infraestrutura"
-    },
-    {
-      "document_count": 1,
-      "explore_links": 0,
-      "source_count": 1,
-      "sources": [
-        "agencia_brasil"
-      ],
-      "status": "research_required",
-      "topic": "saude"
+      "topic": "economia"
     }
   ]
 }
