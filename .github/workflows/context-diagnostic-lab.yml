@@ -1,0 +1,39 @@
+name: FatoVia | Lab documental sem inferência
+on:
+  push:
+    branches: [lab/context-diagnostic-20261224]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q -r requirements.txt beautifulsoup4
+      - run: |
+          python - <<'PY'
+          import json,re
+          from fatovia.muse_auditor import document
+          from fatovia.muse_evidence_context import *
+          rows=json.load(open('production/politizei/issues/2026-12-24.json'))['pieces']
+          row=next(r for r in rows if r['slug']=='congresso-recesso-comissao-representativa')
+          docs=[]
+          for url in [row['source'],*row['additional']]:
+              d=document(url)
+              docs.append(d)
+              t=normalize(d['text']); arts=[(m.start(),m.group(1)) for m in ARTICLE.finditer(t)]
+              wanted={n for g in REF.findall(row['reference']+' '+row['caption']) for n in re.findall(r'\d+',g)}
+              req=[]
+              for _,quote in row['claims']:
+                  loc=matches(t,quote)
+                  if loc:req.append(interval(t,loc[0],len(normalize(quote)),arts))
+              refs=[]
+              for j,(start,num) in enumerate(arts):
+                  if num in wanted:
+                      end=arts[j+1][0] if j+1<len(arts) else len(t)
+                      refs.append((num,start,end))
+              print('DOC',url,'length',len(t),'claims',[(a,b,b-a) for a,b in req],'references',[(n,b-a) for n,a,b in refs], 'required_union',len(render(t,req+[(a,b) for n,a,b in refs])),flush=True)
+          try: print('CONTEXT',[(d['url'],len(d['text'])) for d in prepare_context(docs,row)])
+          except ValueError as e: print('CONTEXT ERROR',e)
+          PY
