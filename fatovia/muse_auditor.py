@@ -11,7 +11,8 @@ from .free_tier import permitted
 from .engine import now_local
 from .muse_proof_index import remember as remember_proof, retry_plan
 from .muse_evidence_context import prepare_context
-from .muse_audit_backoff import remember as remember_provider, deferred as provider_deferred
+from .muse_retry_target import exact_recovery_packet
+from .muse_audit_backoff import remember as remember_provider, deferred as provider_deferred, remember_source
 from .carousel_provider import MODEL,ENDPOINT
 
 PROMPT="""Você é um revisor editorial e audiovisual independente do FatoVia. Não escreve nem edita.
@@ -175,7 +176,12 @@ def audit(row,folder,run,key,day):
         if lineage:
             audit_visual(row,files[0],raw,run,key,day,dest,lineage)
             return
-    docs=[document(url) for url in [row['source']]+row.get('additional',[])]
+    try:
+        docs=[document(url) for url in [row['source']]+row.get('additional',[])]
+    except requests.RequestException as exc:
+        if remember_source('.',row,sha(raw),exc,now_local()):
+            print(row['slug'],'temporary source retrieval; retry receipt updated',flush=True)
+        raise
     # One retrieval of the primary source covers both the excerpt check and review.
     # The exact manifest check remains before any request.
     primary=normalize(docs[0]['text'])
@@ -289,9 +295,14 @@ def recover(packet,artifact,key,day):
 if __name__=='__main__':
     key=review_key()
     day=now_local().date().isoformat();packet=issue(day)
-    if sys.argv[1]=='--recover':
+    if sys.argv[1]=='--recover-exact':
+        selected=exact_recovery_packet(packet,sys.argv[2],sys.argv[3],sys.argv[4],sys.argv[5])
+        if selected:recover(selected,sys.argv[2],key,day)
+        else:print('No current exact eligible retry',flush=True)
+    elif sys.argv[1]=='--recover':
         recover(packet,sys.argv[2],key,day)
     else:
         for row in packet['pieces']:
             if row['problems']:continue
             safe_audit(row,Path('proof',row['slug']),int(sys.argv[1]),key,day)
+

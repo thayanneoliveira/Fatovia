@@ -2,7 +2,7 @@ name: FatoVia | Watchdog tests
 on:
   push:
     branches: [main, fix/adaptive-muse-distribution-20261221, fix/carousel-author-autonomy-20261203, fix/publish-transaction-recovery-20261129, fix/watchdog-premium-carousel-20261129, fix/autonomy-chain-20261127, fix/reel-factory-recovery-20261127, fix/gemini-free-tier-attestation-20261127]
-    paths: ["watchdog/**", ".github/workflows/watchdog-tests.yml", "fatovia/premium_carousel.py", "fatovia/multiformat.py"]
+    paths: ["watchdog/**", ".github/workflows/watchdog-tests.yml", "fatovia/premium_carousel.py", "fatovia/multiformat.py", "fatovia/muse_retry_target.py", "fatovia/muse_audit_backoff.py", "tests/test_muse_retry_target.py"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -14,4 +14,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - run: node --test watchdog/test.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: node --test watchdog/test.mjs watchdog/audit-recovery.test.mjs watchdog/audit-integration.test.mjs
+      - run: pip install requests
+      - run: python -m unittest discover -s tests -p test_muse_retry_target.py

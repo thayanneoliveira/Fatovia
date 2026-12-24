@@ -1,9 +1,15 @@
 name: FatoVia | Revisão independente da mídia
+run-name: ${{ github.event_name == 'workflow_dispatch' && format('Recuperar {0} {1} {2}', inputs.day, inputs.slug, inputs.manifest_sha256) || 'Revisão independente da mídia' }}
 on:
   workflow_run:
     workflows: ['FatoVia | Provas do Politizei','FatoVia | Reel do Politizei']
     branches: [main]
     types: [completed]
+  workflow_dispatch:
+    inputs:
+      day: {required: true, type: string}
+      slug: {required: true, type: string}
+      manifest_sha256: {required: true, type: string}
   schedule:
     - cron: '46 * * * *'
   push:
@@ -14,7 +20,7 @@ permissions:
   actions: read
 jobs:
   examine:
-    if: github.run_attempt == 1 && (github.event_name == 'schedule' || (github.event_name == 'push' && github.actor == 'thayanneoliveira') || (github.event_name == 'workflow_run' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.event != 'pull_request'))
+    if: github.run_attempt == 1 && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.actor == 'thayanneoliveira') || (github.event_name == 'push' && github.actor == 'thayanneoliveira') || (github.event_name == 'workflow_run' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.event != 'pull_request'))
     strategy:
       fail-fast: false
       matrix:
@@ -73,8 +79,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           ART: ${{ matrix.name }}
           RECOVER: ${{ steps.day.outputs.recover }}
+          TARGET_DAY: ${{ inputs.day }}
+          TARGET_SLUG: ${{ inputs.slug }}
+          TARGET_HASH: ${{ inputs.manifest_sha256 }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
-          if [ "$RECOVER" = true ]; then
+          if [ "$EVENT_NAME" = workflow_dispatch ]; then
+            python -m fatovia.muse_auditor --recover-exact "$ART" "$TARGET_DAY" "$TARGET_SLUG" "$TARGET_HASH"
+          elif [ "$RECOVER" = true ]; then
             python -m fatovia.muse_auditor --recover "$ART"
           else
             python -m fatovia.muse_auditor "$PROOF"
@@ -91,3 +103,4 @@ jobs:
           git fetch origin main
           git rebase origin/main
           git push origin HEAD:main
+
