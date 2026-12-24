@@ -1,0 +1,36 @@
+import json
+from unittest.mock import patch, MagicMock
+from fatovia.muse_sources import (OFFICIAL_ROUTES, official, official_retrieval_url,
+                                  route_evidence_valid, live)
+
+def test_exact_alternatives_not_broad_allowlist():
+    for origin, (target, markers) in OFFICIAL_ROUTES.items():
+        assert official(origin)
+        assert official_retrieval_url(origin) == target
+        assert not route_evidence_valid(origin, "A page without its document")
+        assert route_evidence_valid(origin, " ".join(markers))
+        assert official_retrieval_url(origin + "#changed") == origin + "#changed"
+    assert not official("https://legis.senado.gov.br/norma/arbitrary")
+    assert not official("https://www2.camara.leg.br/arbitrary")
+    assert official_retrieval_url("https://example.com") == "https://example.com"
+
+def test_live_uses_equivalent_document_and_preserves_claim_gate():
+    origin="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15371.htm"
+    target, markers=OFFICIAL_ROUTES[origin]
+    row={"slug":"Peca2","source":origin,"claims":[["prazo",markers[0]]]}
+    resp=MagicMock()
+    resp.url=target
+    resp.content=("<p>"+"</p><p>".join(markers)+"</p>").encode()
+    session=MagicMock()
+    session.get.return_value=resp
+    with patch("fatovia.muse_sources.requests.Session",return_value=session):
+        assert live(row)
+        session.get.assert_called_with(target,timeout=(8,20))
+        row["claims"]=[["invented","não consta"]]
+        assert not live(row)
+        row["claims"]=[["prazo",markers[0]]]
+        resp.url="https://example.com/redirect"
+        assert not live(row)
+        resp.url=target
+        resp.content=("<p>"+markers[0]+"</p>").encode()
+        assert not live(row)
