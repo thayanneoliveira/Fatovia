@@ -1,8 +1,19 @@
 {
-  "generated_at": "2026-12-23T19:17:08.328413-03:00",
+  "generated_at": "2026-12-24T00:44:30.027877-03:00",
   "note": "Topic co-occurrence is not corroboration of an individual claim or proof of virality.",
   "publication_authorized": false,
   "signals": [
+    {
+      "id": "937f184d3cebadd60f97",
+      "published_at": "2026-12-23T21:38:00-03:00",
+      "source": "agencia_brasil",
+      "status": "discovery_only",
+      "title": "Congresso suspende resolução que orienta abortos a vítimas de estupro",
+      "topics": [
+        "saude"
+      ],
+      "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/congresso-suspende-resolucao-que-orienta-abortos-vitimas-de-estupro"
+    },
     {
       "id": "351e022a480be2f1ab81",
       "published_at": "2026-12-23T17:55:00-03:00",
@@ -13,17 +24,6 @@
         "saude"
       ],
       "url": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/grupo-suspeito-de-planejar-ataques-no-df-mantinha-banco-de-talentos"
-    },
-    {
-      "id": "3f5ede685a5655aba983",
-      "published_at": "2026-12-23T16:55:00-03:00",
-      "source": "agencia_brasil",
-      "status": "discovery_only",
-      "title": "Remédio de alto custo contra 5 tipos de câncer pode chegar ao SUS",
-      "topics": [
-        "saude"
-      ],
-      "url": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-12/remedio-de-alto-custo-contra-5-tipos-de-cancer-pode-chegar-ao-sus"
     }
   ],
   "sources": {
