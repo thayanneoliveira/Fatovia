@@ -1513,6 +1513,27 @@
     }
   ],
   "metrics": [],
+  "muse_pending": [
+    {
+      "caption": "A orientação nacional caiu. A lei, não. Entender essa diferença é o que permite cobrar certo.\n\nO caminho: a Resolução nº 258/2024 do Conanda, Conselho Nacional dos Direitos da Criança e do Adolescente, fixava diretrizes para o atendimento de crianças e adolescentes vítimas de violência sexual, incluindo os procedimentos nos casos de interrupção da gravidez admitidos pelo ordenamento jurídico. O PDL 3/2025, da deputada Chris Tonietto, propôs sustar essa resolução; passou pela Câmara e pelo Senado e virou o Decreto Legislativo nº 105/2026, promulgado pelo presidente do Senado e publicado no Diário Oficial da União em 23/12/2026. Decreto legislativo não passa por sanção do presidente: vale desde a publicação.\n\nO limite que não pode sumir: sustar a resolução não altera o Código Penal. A interrupção da gravidez segue admitida em caso de estupro, quando não há outro meio de salvar a vida da gestante, e na anencefalia fetal, esta por decisão do STF. O que deixa de valer é a diretriz nacional de como a rede de proteção e os serviços de saúde organizam acolhimento, escuta, sigilo e encaminhamento.\n\nOs dois lados, com humanidade: para quem sustou, como a relatora Damares Alves, o conselho ultrapassou sua competência e tema assim exige lei. Para quem defendia, a resolução não criava direito novo; impedia barreiras sem amparo legal sobre uma vítima que já sofreu violência. As duas preocupações apontam para o mesmo documento que falta agora: um fluxo claro, público e igual para todos.\n\nO que cobrar, e de quem: do Ministério da Saúde e das secretarias estaduais e municipais, o fluxo vigente publicado, onde a criança é atendida, com que sigilo e em quanto tempo; do Congresso, o que ele coloca no lugar da orientação que sustou.\n\nFontes para o dossiê conferir: Agência Senado, 23/12/2026; Decreto Legislativo nº 105/2026 no DOU; Resolução Conanda nº 258/2024; Código Penal, art. 128; ADPF 54 do STF.\n\n#FatoVia #DireitosDaCrianca #Saude #Protecao #PoliticaNoCotidiano\n\nID editorial: reel:politizei-2026-12-24-conanda-atendimento-crianca-violencia/8bd7aaaa21a01a",
+      "evidence": {
+        "content_sha256": "76bd99e40f5469d2a3441ae72959b29e10a5e930d90a3ffab0f68ff392e25fdb"
+      },
+      "format": "reel",
+      "id": "reel:politizei-2026-12-24-conanda-atendimento-crianca-violencia",
+      "muse_slug": "conanda-atendimento-crianca-violencia",
+      "script_sha256": "f7b3643b8afc1c01d2a9aeafcd75a16a9d8a9105877a043efc3d62dde4b05f7a",
+      "source": "https://www12.senado.leg.br/noticias/materias/2026/12/23/decreto-suspende-resolucao-sobre-aborto-de-crianca-vitima-de-violencia-sexual",
+      "status": "ready",
+      "summary_hash": "7e3d5c2e133e6536b20c07b6cb4ba0ea557a999e722545fd9e904120cf8e20d0",
+      "title": "Reel — criança vítima de violência e a regra que caiu",
+      "version": "8bd7aaaa21a01a",
+      "video_path": "docs/media/reels/politizei-2026-12-24-conanda-atendimento-crianca-violencia-8bd7aaaa21a01a.mp4",
+      "video_sha256": "cde3b32fd687e01856886b90b3cfb738d0beae22967221d059f149eb9dabe126",
+      "visual_revision": "V6",
+      "voice": "Algenib"
+    }
+  ],
   "pending": [
     {
       "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
@@ -2788,7 +2809,25 @@
       "version": "0b112465338105"
     }
   ],
-  "publishing": null,
+  "publishing": {
+    "distribution": {
+      "basis": "deterministic_default",
+      "cohort_hours": 24,
+      "estimated_lifts": {},
+      "local_hour_bucket": 8,
+      "max_history_days": 60,
+      "quota_changed": false,
+      "reason": "no_competing_formats",
+      "revision": "muse-distribution-v1",
+      "selected_format": "reel"
+    },
+    "format": "reel",
+    "id": "reel:politizei-2026-12-24-conanda-atendimento-crianca-violencia",
+    "protocol": 2,
+    "started_at": "2026-12-24T08:34:03.568270-03:00",
+    "status": "checkpointed",
+    "version": "8bd7aaaa21a01a"
+  },
   "reel_pending": [],
   "rejected_candidates": [
     {
