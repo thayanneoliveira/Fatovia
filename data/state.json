@@ -3033,6 +3033,7 @@
     }
   ],
   "publishing": {
+    "container_id": "18120218909156683",
     "distribution": {
       "basis": "deterministic_default",
       "cohort_hours": 24,
@@ -3047,8 +3048,9 @@
     "format": "carousel",
     "id": "politizei-2026-12-25-pronon-pronas-captacao-projetos",
     "protocol": 2,
+    "staged_at": "2026-12-25T12:42:00.014742-03:00",
     "started_at": "2026-12-25T12:41:57.527375-03:00",
-    "status": "checkpointed",
+    "status": "publish_pending",
     "version": "c99b77515c633e"
   },
   "reel_pending": [],
