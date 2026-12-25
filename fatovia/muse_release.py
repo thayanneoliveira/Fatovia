@@ -6,6 +6,7 @@ import json,re,shutil,subprocess
 from .engine import TZ,now_local
 from .muse_package import issue,manifest,sha
 from .muse_sources import live
+from .muse_prepare import unchanged_origin
 from . import multiformat as mf
 
 def require(condition,reason):
@@ -37,7 +38,7 @@ def review(day,slug,now):
     packet=issue(day)
     row,=[r for r in packet['pieces'] if r['slug']==slug]
     require(day==now.astimezone(TZ).date().isoformat()==row['day'] and
-            row['origin']==packet['source_sha256'],'edition')
+            unchanged_origin('.',day,slug,row['origin'],packet['source_sha256']),'edition')
     decision=json.loads(Path('data/muse_reviews',day,slug+'.json').read_bytes())
     when=datetime.fromisoformat(decision['checked_at'])
     keys=review_criteria(row)

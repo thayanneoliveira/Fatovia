@@ -26,6 +26,7 @@ jobs:
       prepared: ${{ steps.prepare.outputs.prepared }}
       source_sha256: ${{ steps.prepare.outputs.source_sha256 }}
       day: ${{ steps.prepare.outputs.day }}
+      only_slug: ${{ steps.prepare.outputs.only_slug }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -55,6 +56,7 @@ jobs:
             echo "prepared=true" >> "$GITHUB_OUTPUT"
             echo "source_sha256=$(jq -r .source_sha256 prepared.json)" >> "$GITHUB_OUTPUT"
             echo "day=$day" >> "$GITHUB_OUTPUT"
+            echo "only_slug=$(jq -r '.only_slug // ""' prepared.json)" >> "$GITHUB_OUTPUT"
           fi
       - name: Registrar somente entrada, recibo e preparação privada, sem publicar
         run: |
@@ -82,6 +84,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       SOURCE_SHA: ${{ needs.intake.outputs.source_sha256 }}
       ISSUE_DAY: ${{ needs.intake.outputs.day }}
+      ONLY_SLUG: ${{ needs.intake.outputs.only_slug }}
     steps:
       - name: Acionar somente produção privada desta edição
         run: |
@@ -91,4 +94,5 @@ jobs:
           test "$ISSUE_DAY" = "$(TZ=America/Sao_Paulo date +%F)"
           # Pushes by GITHUB_TOKEN do not trigger other workflows; explicit
           # workflow_dispatch is the supported event-driven handoff.
-          gh workflow run muse-production.yml --repo "$GITHUB_REPOSITORY" --ref main -f source_sha256="$SOURCE_SHA" -f issue_day="$ISSUE_DAY"
+          [[ -z "$ONLY_SLUG" || "$ONLY_SLUG" =~ ^[A-Za-z0-9_-]{1,64}$ ]]
+          gh workflow run muse-production.yml --repo "$GITHUB_REPOSITORY" --ref main -f source_sha256="$SOURCE_SHA" -f issue_day="$ISSUE_DAY" -f only_slug="$ONLY_SLUG"

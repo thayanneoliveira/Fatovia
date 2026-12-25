@@ -63,3 +63,53 @@ class TestPrepare(unittest.TestCase):
             self.assertTrue(official_url(url))
         for url in ("https://agenciagov.ebc.com.br@evil.example/noticias/202612/a","https://www.ipea.gov.br/redirect?id=a","https://agenciagov.ebc.com.br/admin","http://www.ipea.gov.br/portal/publicacao-item"):
             self.assertFalse(official_url(url))
+
+    def test_authenticated_correction_updates_only_target_and_keeps_prior_origin(self):
+        from hashlib import sha256
+        from fatovia.muse_prepare import unchanged_origin
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td);src=root/"intake/politizei"/(str(D)+".md")
+            src.parent.mkdir(parents=True)
+            src.write_bytes(edition(piece(1,meta("a")),piece(2,meta("b"))))
+            prepare(root,D)
+            out=root/"production/politizei/issues"/(str(D)+".json")
+            old=json.loads(out.read_bytes())
+            # A producer-specific repair on unrelated row is also preserved.
+            old["pieces"][1]["caption"]="Already produced, unrelated caption."
+            out.write_text(json.dumps(old))
+            origin=old["source_sha256"]
+            raw=edition(piece(1,meta("a"),caption="Uma legenda revista com uma fonte oficial e pergunta concreta."),piece(2,meta("b")))
+            target=sha256(raw).hexdigest()
+            src.write_bytes(raw)
+            self.assertEqual(prepare(root,D)["status"],"stale_issue_without_authenticated_correction")
+            self.assertEqual(json.loads(out.read_bytes()),old)
+            badhash="a"*64
+            key="correcao-test"
+            receipt=root/"data/muse_feedback"/str(D)/("mail-"+sha256(key.encode()).hexdigest()+".json")
+            receipt.parent.mkdir(parents=True)
+            record=dict(schema_version=1,tipo="correcao",edicao=str(D),slug="a",state="applied",
+                         transport="pull",idempotency_key=key,origem_sha256=origin,
+                         result_sha256=target,conteudo_sha256=target,manifesto_reprovado_sha256=badhash)
+            receipt.write_text(json.dumps(record))
+            self.assertEqual(prepare(root,D)["status"],"correction_review_mismatch")
+            review=root/"data/muse_reviews"/str(D)/"a.json"
+            review.parent.mkdir(parents=True)
+            review.write_text(json.dumps(dict(decision="approved",manifest_sha256=badhash)))
+            self.assertEqual(prepare(root,D)["status"],"correction_review_mismatch")
+            review.write_text(json.dumps(dict(decision="rejected",manifest_sha256=badhash)))
+            result=prepare(root,D)
+            new=json.loads(out.read_bytes())
+            self.assertEqual(result["ready"],["a"])
+            self.assertEqual(result["only_slug"],"a")
+            self.assertEqual(new["source_sha256"],target)
+            self.assertEqual(new["pieces"][0]["origin"],target)
+            self.assertEqual(new["pieces"][1],old["pieces"][1])
+            self.assertTrue(unchanged_origin(root,D,"b",origin,target))
+            self.assertFalse(unchanged_origin(root,D,"a",origin,target))
+            self.assertFalse(unchanged_origin(root,D,"b","b"*64,target))
+            self.assertEqual(prepare(root,D)["status"],"preserved_existing_issue")
+            self.assertEqual(json.loads(out.read_bytes()),new)
+            # Ambiguous transport chains must not grandfather an old origin.
+            other=dict(record,idempotency_key="alternate")
+            (receipt.parent/("mail-"+sha256(b"alternate").hexdigest()+".json")).write_text(json.dumps(other))
+            self.assertFalse(unchanged_origin(root,D,"b",origin,target))

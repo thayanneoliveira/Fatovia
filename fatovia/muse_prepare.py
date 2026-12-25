@@ -1,9 +1,12 @@
 """Deterministic private preparation of a structured Muse edition.
 
-Never authors facts, grants approval, or replaces an already prepared edition.
-Only the exact initial input is converted; the independent reviewer owns facts.
+Never authors facts or grants approval. Initial preparation and authenticated
+corrections preserve every unrelated row; the independent reviewer owns facts.
 """
 import argparse
+import hashlib
+import os
+import tempfile
 from datetime import date
 import json
 from pathlib import Path
@@ -135,13 +138,89 @@ def issue_for(raw, day, root):
                 problems.append("plano_visual_pendente_produtor")
     return p if found else None
 
+def authenticated_corrections(root, day):
+    """Only durable, exact receipts written by the trusted intake adapter."""
+    for path in Path(root, "data/muse_feedback", str(day)).glob("mail-*.json"):
+        try:
+            r=json.loads(path.read_bytes())
+            key=r["idempotency_key"]
+            if (r["schema_version"]!=1 or r["tipo"]!="correcao" or r["state"]!="applied"
+                or r["edicao"]!=str(day) or r["transport"] not in ("pull","mail")
+                or not isinstance(key,str) or path.stem!="mail-"+hashlib.sha256(key.encode()).hexdigest()
+                or not SLUG.fullmatch(r["slug"])
+                or not all(re.fullmatch(r"[0-9a-f]{64}",r[k]) for k in
+                    ("origem_sha256","result_sha256","conteudo_sha256","manifesto_reprovado_sha256"))
+                or r["origem_sha256"]==r["result_sha256"]):
+                continue
+            yield r
+        except (OSError,ValueError,KeyError,TypeError,AttributeError):
+            continue
+
+def unchanged_origin(root, day, slug, origin, current):
+    """A different edition hash is valid only across other pieces' corrections."""
+    if origin==current: return True
+    receipts=list(authenticated_corrections(root,day))
+    seen=set()
+    while current!=origin:
+        if current in seen: return False
+        seen.add(current)
+        matches=[r for r in receipts if r["result_sha256"]==current]
+        if len(matches)!=1 or matches[0]["slug"]==slug: return False
+        current=matches[0]["origem_sha256"]
+    return True
+
+def prepare_correction(root,day,src,out,raw):
+    prior_bytes=out.read_bytes()
+    old=json.loads(prior_bytes)
+    current=hashlib.sha256(raw).hexdigest()
+    if old["source_sha256"]==current:
+        return {"status":"preserved_existing_issue"}
+    matches=[r for r in authenticated_corrections(root,day)
+             if r["origem_sha256"]==old["source_sha256"] and r["result_sha256"]==current]
+    if len(matches)!=1:
+        return {"status":"stale_issue_without_authenticated_correction"}
+    receipt=matches[0]; slug=receipt["slug"]
+    review_path=Path(root,"data/muse_reviews",str(day),slug+".json")
+    try:
+        review=json.loads(review_path.read_bytes())
+        if review["decision"] not in ("rejected","needs_fixes") or review["manifest_sha256"]!=receipt["manifesto_reprovado_sha256"]:
+            return {"status":"correction_review_mismatch","slug":slug}
+    except (OSError,ValueError,KeyError,TypeError):
+        return {"status":"correction_review_mismatch","slug":slug}
+    fresh=issue_for(raw,day,root)
+    if fresh is None: return {"status":"missing_structured_dossier"}
+    def identities(doc): return [(r["slug"],r["name"],r["format"]) for r in doc["pieces"]]
+    if (old.get("date")!=str(day) or old.get("author")!="Muse" or old.get("publish_allowed") is not False
+        or fresh["context"]!=old["context"] or identities(fresh)!=identities(old)
+        or sum(r["slug"]==slug for r in old["pieces"])!=1):
+        return {"status":"correction_issue_identity_mismatch","slug":slug}
+    row=next(r for r in fresh["pieces"] if r["slug"]==slug)
+    # Keep all unrelated row origins, proof hashes, editorial repairs and media.
+    # A changed scenario is never promoted from a stale plan.
+    old["pieces"]=[row if r["slug"]==slug else r for r in old["pieces"]]
+    old["source_sha256"]=current
+    data=(json.dumps(old,ensure_ascii=False,indent=2)+"\n").encode()
+    with tempfile.NamedTemporaryFile(dir=out.parent,delete=False) as f:
+        f.write(data); temp=Path(f.name)
+    try:
+        if out.read_bytes()!=prior_bytes or src.read_bytes()!=raw:
+            return {"status":"concurrent_correction_preserved"}
+        os.replace(temp,out)
+    finally:
+        temp.unlink(missing_ok=True)
+    return {"status":"prepared","day":str(day),"source_sha256":current,
+            "ready":[] if row["problems"] else [slug],
+            "blocked":{slug:row["problems"]} if row["problems"] else {},
+            "only_slug":slug if row["format"]=="carousel" else ""}
+
 def prepare(root, day):
     root=Path(root)
     src=root/"intake/politizei"/(day.isoformat()+".md")
     out=root/"production/politizei/issues"/(day.isoformat()+".json")
     if not src.is_file(): return {"status":"missing_intake"}
-    if out.exists(): return {"status":"preserved_existing_issue"}
-    doc=issue_for(src.read_bytes(),day,root)
+    raw=src.read_bytes()
+    if out.exists(): return prepare_correction(root,day,src,out,raw)
+    doc=issue_for(raw,day,root)
     if doc is None: return {"status":"missing_structured_dossier"}
     generated=doc.pop("generated_scene_plan",None)
     if generated is not None:
