@@ -1,4 +1,4 @@
-name: FatoVia | Indulto manual v2
+name: FatoVia | Indulto fechamento v3
 on:
   push:
     branches: [lab/indulto-manual-20261225]
@@ -34,11 +34,11 @@ jobs:
           from fatovia.muse_package import issue
           row,=[r for r in issue('2026-12-23')['pieces'] if r['format']=='reel']
           assert row['slug']=='Indulto' and row['publish_allowed'] is False and not row['problems']
-          generate(row['script'],Path('voice'),STYLE+' Read verbatim at 158 words per minute in Brazilian Portuguese.')
+          generate('Você teria a mesma opinião sobre o indulto se estivesse do outro lado dessa história?',Path('voice'),STYLE+' Read verbatim at 158 words per minute in Brazilian Portuguese.')
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: indulto-manual-voice-exact
+          name: indulto-manual-question-voice
           path: voice/
           retention-days: 3
           if-no-files-found: error
@@ -58,7 +58,7 @@ jobs:
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: indulto-manual-timing-exact
+          name: indulto-manual-question-timing
           path: alignment.json
           retention-days: 3
           if-no-files-found: error
