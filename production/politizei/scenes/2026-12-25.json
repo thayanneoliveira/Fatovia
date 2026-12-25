@@ -1,0 +1,112 @@
+{
+  "renderer": "hybrid-2d",
+  "script_sha256": "e778f011f2acfe4662e17090bcdce2e28af63fa6e87038fb55b801278680897f",
+  "scenes": [
+    [
+      0,
+      "familia_ponto",
+      ""
+    ],
+    [
+      29,
+      "promessa",
+      ""
+    ],
+    [
+      48,
+      "pagamento",
+      ""
+    ],
+    [
+      66,
+      "etapa",
+      ""
+    ],
+    [
+      80,
+      "repasse",
+      ""
+    ],
+    [
+      103,
+      "familia_parque",
+      ""
+    ],
+    [
+      117,
+      "risco",
+      ""
+    ],
+    [
+      146,
+      "pergunta",
+      ""
+    ]
+  ],
+  "visuals": {
+    "familia_ponto": {
+      "layout": "illustration",
+      "purpose": "A passagem influencia o sábado da família",
+      "setting": "street",
+      "action": "wait",
+      "cast": "familia_tarifa"
+    },
+    "promessa": {
+      "layout": "calendar",
+      "purpose": "Delimitar anúncio aos fins de semana no próximo ano",
+      "labels": [
+        "PROMESSA PARA 2027",
+        "SÁBADO",
+        "DOMINGO"
+      ]
+    },
+    "pagamento": {
+      "layout": "illustration",
+      "purpose": "A família ainda usa o cartão da passagem",
+      "setting": "bus",
+      "action": "tap",
+      "cast": "familia_tarifa"
+    },
+    "etapa": {
+      "layout": "steps",
+      "purpose": "Separar proposta de decisão vigente",
+      "labels": [
+        "PROPOSTA",
+        "VOTAÇÃO PENDENTE",
+        "AINDA NÃO É DIREITO"
+      ]
+    },
+    "repasse": {
+      "layout": "flow",
+      "purpose": "Explicar caminho proposto do recurso",
+      "labels": [
+        "EMENDAS",
+        "PARTE DO RECURSO",
+        "TRANSPORTE"
+      ]
+    },
+    "familia_parque": {
+      "layout": "illustration",
+      "purpose": "Demonstrar o acesso possível a lazer e família",
+      "setting": "park",
+      "action": "walk",
+      "cast": "familia_tarifa"
+    },
+    "risco": {
+      "layout": "flow",
+      "purpose": "Dúvida sobre estabilidade da fonte de custeio, não resultado certo",
+      "labels": [
+        "SE A VERBA FALTAR",
+        "PREFEITURA",
+        "PRESSÃO NO SERVIÇO"
+      ]
+    },
+    "pergunta": {
+      "layout": "illustration",
+      "purpose": "Retomar a escolha e a pergunta sobre a cidade",
+      "setting": "street",
+      "action": "consider",
+      "cast": "familia_tarifa"
+    }
+  }
+}

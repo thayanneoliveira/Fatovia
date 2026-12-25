@@ -56,10 +56,11 @@ def issue_for(raw, day, root):
         md = dict(slug=fallback, section="Política no cotidiano", reference=day.isoformat(),
                   source="", claims=[], additional=[], problems=[])
         err = None
+        proposed_visual = None
         if len(matches) == 1:
             try:
                 candidate = json.loads(matches[0], object_pairs_hook=no_duplicates)
-                if not isinstance(candidate, dict) or set(candidate)!=FIELDS:
+                if not isinstance(candidate, dict) or not FIELDS<=set(candidate)<=FIELDS|{"notes","visual_plan"}:
                     raise ValueError("fields")
                 if not isinstance(candidate["slug"], str) or not SLUG.fullmatch(candidate["slug"]):
                     raise ValueError("slug")
@@ -77,7 +78,13 @@ def issue_for(raw, day, root):
                     raise ValueError("primary source not supported")
                 if (not candidate["source"] or not candidate["claims"]) and not candidate["problems"]:
                     raise ValueError("missing source/claims")
-                md = candidate
+                if "notes" in candidate and (not isinstance(candidate["notes"],list) or not all(safe_text(v,1200) for v in candidate["notes"])):
+                    raise ValueError("notes")
+                if "visual_plan" in candidate and row["format"]!="reel":
+                    raise ValueError("visual plan on non-Reel")
+                proposed_visual = candidate.get("visual_plan")
+                md = {k:v for k,v in candidate.items() if k not in ("notes","visual_plan")}
+                if "notes" in candidate:row["follow_up_notes"]=candidate["notes"]
             except (ValueError, TypeError, KeyError) as exc:
                 err = f"dossie_invalido: {exc}"
         else:
@@ -110,11 +117,21 @@ def issue_for(raw, day, root):
             planfile=Path(root,"production/politizei/scenes",day.isoformat()+".json")
             try:
                 import hashlib
-                plan=json.loads(planfile.read_bytes())
+                if planfile.exists():
+                    plan=json.loads(planfile.read_bytes())
+                elif proposed_visual is not None:
+                    from .muse_visual_plan import compile_author_plan
+                    plan=compile_author_plan(proposed_visual,row["script"])
+                    p["generated_scene_plan"]=plan
+                else:
+                    raise ValueError("visual plan missing")
                 scene=Path(root,"production/politizei","scene_"+day.isoformat().replace("-","_")+".py")
-                if plan["script_sha256"]!=hashlib.sha256(row["script"].encode()).hexdigest() or plan.get("renderer")!="edition-3d" or not scene.is_file():
+                if plan.get("renderer")=="hybrid-2d":
+                    from .muse_visual_plan import validate
+                    validate(plan,row["script"])
+                elif plan["script_sha256"]!=hashlib.sha256(row["script"].encode()).hexdigest() or plan.get("renderer")!="edition-3d" or not scene.is_file():
                     raise ValueError("plan mismatch")
-            except (OSError,ValueError,KeyError,TypeError):
+            except (OSError,ValueError,KeyError,TypeError,ImportError):
                 problems.append("plano_visual_pendente_produtor")
     return p if found else None
 
@@ -126,6 +143,16 @@ def prepare(root, day):
     if out.exists(): return {"status":"preserved_existing_issue"}
     doc=issue_for(src.read_bytes(),day,root)
     if doc is None: return {"status":"missing_structured_dossier"}
+    generated=doc.pop("generated_scene_plan",None)
+    if generated is not None:
+        scene_file=root/"production/politizei/scenes"/(day.isoformat()+".json")
+        scene_file.parent.mkdir(parents=True,exist_ok=True)
+        try:
+            with scene_file.open("x",encoding="utf-8") as f:
+                json.dump(generated,f,ensure_ascii=False,indent=2);f.write("\n")
+        except FileExistsError:
+            if json.loads(scene_file.read_text())!=generated:
+                raise ValueError("concurrent different visual plan; preserve existing")
     out.parent.mkdir(parents=True,exist_ok=True)
     # Never overwrite an issue prepared concurrently by the existing author.
     with out.open("x",encoding="utf-8") as f:

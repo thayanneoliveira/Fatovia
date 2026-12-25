@@ -46,3 +46,13 @@ class TestPrepare(unittest.TestCase):
             self.assertEqual(out.read_bytes(),prev)
     def test_numeric_range(self):
         self.assertEqual(clean_punctuation("20–25"),"20-25")
+
+    def test_follow_up_notes_do_not_block_and_real_problems_remain(self):
+        a=meta("a");a["notes"]=["Acompanhar publicação"]
+        b=meta("b");b.update(notes=["monitorar"],problems=["falta ato oficial"])
+        c=meta("c");c["notes"]="invalid"
+        res=issue_for(edition(piece(1,a),piece(2,b),piece(3,c)),D,".")["pieces"]
+        self.assertEqual(res[0]["problems"],[])
+        self.assertEqual(res[0]["follow_up_notes"],["Acompanhar publicação"])
+        self.assertEqual(res[1]["problems"],["falta ato oficial"])
+        self.assertIn("dossie_invalido",res[2]["problems"][0])

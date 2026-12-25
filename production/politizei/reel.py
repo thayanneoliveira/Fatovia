@@ -39,7 +39,7 @@ def badge(a,x,y,z):
  a.im.paste(logo.resize((z,z)),(x-z//2,y-z//2),mask)
 plan=json.loads(Path('production/politizei/scenes',day+'.json').read_text())
 assert plan['script_sha256']==sha(row['script'].encode())
-if day>='2026-12-21' or plan.get('renderer') in ('market-3d','edition-3d'):
+if day>='2026-12-21' or plan.get('renderer') in ('market-3d','edition-3d','hybrid-2d'):
  from vertical import render
  final=render(row,plan,aligned,groups,fp,duration,out)
  if final:write(row,[final])

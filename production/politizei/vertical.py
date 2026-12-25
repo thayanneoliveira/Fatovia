@@ -14,6 +14,8 @@ def font(n):
 
 def scene_provider(day,plan):
     stamp=date.fromisoformat(day).isoformat().replace('-','_')
+    if plan.get('renderer')=='hybrid-2d':
+        return import_module('production.politizei.hybrid2d').make_scene(plan)
     if plan.get('renderer')=='market-3d':
         name='market'
     elif plan.get('renderer')=='edition-3d':
@@ -56,6 +58,8 @@ def edition_groups(aligned, starts):
 
 def render(row,plan,aligned,groups,fp,duration,out):
     assert row['opening'] and row['script'].endswith('?') and row['direction']
+    if plan.get('renderer')=='hybrid-2d':
+        import_module('production.politizei.hybrid2d').validate(plan,row['script'])
     scene=scene_provider(row['day'],plan)
     shots=plan['scenes']
     starts=[next(a['start'] for a in aligned if a['reference_start']<=idx<=a['reference_end']) for idx,*_ in shots]
@@ -118,7 +122,7 @@ def render(row,plan,aligned,groups,fp,duration,out):
         for w in aligned:frame(w['start'])
         return
     target=out/'reel.mp4'
-    cmd=['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1080x1920','-r','24','-i','-','-i',str(fp),'-c:v','libx264','-threads','3','-preset','veryfast','-crf','17','-pix_fmt','yuv420p','-af','loudnorm=I=-16:TP=-1.5:LRA=11,apad','-t',str(dur),'-ar','48000','-c:a','aac','-b:a','160k','-movflags','+faststart',str(target)]
+    cmd=['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1080x1920','-r','24','-i','-','-i',str(fp),'-c:v','libx264','-profile:v','high','-level:v','4.0','-r','24','-fps_mode','cfr','-threads','3','-preset','veryfast','-crf','17','-pix_fmt','yuv420p','-af','loudnorm=I=-16:TP=-1.5:LRA=11,apad','-t',str(dur),'-ar','48000','-c:a','aac','-b:a','160k','-movflags','+faststart',str(target)]
     with subprocess.Popen(cmd,stdin=subprocess.PIPE) as proc:
         for n in range(math.ceil(dur*24)):proc.stdin.write(frame(n/24).tobytes())
     if proc.returncode:raise ValueError('encoder failed')

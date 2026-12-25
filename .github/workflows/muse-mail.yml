@@ -61,12 +61,13 @@ jobs:
           set -euo pipefail
           git add -- intake/politizei data/muse_feedback
           if [ -d production/politizei/issues ]; then git add -- production/politizei/issues; fi
+          if [ -d production/politizei/scenes ]; then git add -- production/politizei/scenes; fi
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "FatoVia: aplicar entrega autenticada Muse"
           git fetch origin main
-          git diff --quiet HEAD^ origin/main -- intake/politizei data/muse_feedback data/muse_reviews production/politizei/issues || exit 1
+          git diff --quiet HEAD^ origin/main -- intake/politizei data/muse_feedback data/muse_reviews production/politizei/issues production/politizei/scenes || exit 1
           git rebase origin/main
           git push origin HEAD:main
 
