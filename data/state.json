@@ -3139,6 +3139,7 @@
     }
   ],
   "publishing": {
+    "container_id": "18120272615156683",
     "distribution": {
       "basis": "deterministic_default",
       "cohort_hours": 24,
@@ -3153,8 +3154,9 @@
     "format": "carousel",
     "id": "politizei-2026-12-25-pe-de-meia-universitario-permanencia",
     "protocol": 2,
+    "staged_at": "2026-12-25T20:24:46.946902-03:00",
     "started_at": "2026-12-25T20:24:43.335560-03:00",
-    "status": "checkpointed",
+    "status": "publish_pending",
     "version": "9bf99b65ec5546"
   },
   "reel_pending": [],
