@@ -16,6 +16,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Preflight installed media runtime without updating apt mirrors
+        run: |
+          set -euo pipefail
+          command -v ffmpeg
+          command -v ffprobe
+          test -f /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf
+          timeout 180 pip install --disable-pip-version-check --retries 1 --timeout 20 -q -r requirements.txt moderngl trimesh scipy faster-whisper
+          LIBGL_ALWAYS_SOFTWARE=true python -c "import moderngl; c=moderngl.create_standalone_context(backend='egl'); assert c.max_samples>=4; print(c.info['GL_RENDERER'])"
       - name: Verify zero cost using existing guard
         id: cost
         env:
@@ -36,11 +44,14 @@ jobs:
           assert row['slug']=='Indulto' and row['publish_allowed'] is False and not row['problems']
           generate(row['script'],Path('voice'),STYLE+' Read verbatim at 158 words per minute in Brazilian Portuguese.')
           PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: indulto-manual-voice-exact
+          path: voice/
+          retention-days: 3
+          if-no-files-found: error
       - name: Decode and align audio
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core libegl1 libgl1-mesa-dri
-          pip install -q -r requirements.txt moderngl trimesh scipy faster-whisper
           python - <<'PY'
           from faster_whisper import WhisperModel
           from scipy.io.wavfile import read
@@ -52,6 +63,12 @@ jobs:
           segments,_=model.transcribe(resample_poly(data.astype('float32')/32768,2,3),language='pt',word_timestamps=True)
           json.dump([[w.start,w.end,w.word] for seg in segments for w in seg.words],open('alignment.json','w'))
           PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: indulto-manual-timing-exact
+          path: alignment.json
+          retention-days: 3
+          if-no-files-found: error
       - name: Render manual preview only
         run: |
           PYTHONPATH=. python production/politizei/reel.py 2026-12-23
