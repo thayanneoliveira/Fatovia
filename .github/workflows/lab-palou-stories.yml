@@ -1,0 +1,82 @@
+name: FatoVia | Laboratório narrativo privado
+on:
+  push:
+    branches: [lab/palou-stories-20261225]
+    paths: ['.github/workflows/lab-palou-stories.yml']
+permissions:
+  contents: read
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify zero cost
+        id: cost
+        env:
+          FATOVIA_GEMINI_API_KEY: ${{ secrets.FATOVIA_GEMINI_API_KEY }}
+          FREE_OVERRIDE: ${{ vars.FATOVIA_GEMINI_FREE_TIER_VERIFIED }}
+        run: python -m fatovia.free_tier
+      - name: S1 Algenib exact
+        env:
+          FATOVIA_GEMINI_FREE_TIER_VERIFIED: ${{ steps.cost.outputs.verified }}
+          FATOVIA_GEMINI_API_KEY: ${{ secrets.FATOVIA_GEMINI_API_KEY }}
+        run: |
+          python - <<'PY'
+          from fatovia.narration import generate,STYLE
+          from pathlib import Path
+          generate(Path('lab/palou-stories/S1.txt').read_text(),Path('voice/S1'),STYLE+' Read verbatim at 158 words per minute in Brazilian Portuguese.')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: private-S1-voice
+          path: voice/S1/
+          retention-days: 3
+          if-no-files-found: error
+      - name: S2 Algenib exact
+        env:
+          FATOVIA_GEMINI_FREE_TIER_VERIFIED: ${{ steps.cost.outputs.verified }}
+          FATOVIA_GEMINI_API_KEY: ${{ secrets.FATOVIA_GEMINI_API_KEY }}
+        run: |
+          python - <<'PY'
+          from fatovia.narration import generate,STYLE
+          from pathlib import Path
+          generate(Path('lab/palou-stories/S2.txt').read_text(),Path('voice/S2'),STYLE+' Read verbatim at 158 words per minute in Brazilian Portuguese.')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: private-S2-voice
+          path: voice/S2/
+          retention-days: 3
+          if-no-files-found: error
+      - name: Word timestamps from actual audio
+        run: |
+          timeout 180 pip install --disable-pip-version-check --retries 1 --timeout 20 -q faster-whisper scipy
+          python - <<'PY'
+          from faster_whisper import WhisperModel
+          from scipy.io.wavfile import read
+          from scipy.signal import resample_poly
+          from pathlib import Path
+          import json
+          model=WhisperModel('small',device='cpu',compute_type='int8',cpu_threads=4)
+          for name in ('S1','S2'):
+              fp,=Path('voice',name).glob('*.wav')
+              rate,data=read(fp)
+              assert rate==24000
+              segments,_=model.transcribe(resample_poly(data.astype('float32')/32768,2,3),language='pt',word_timestamps=True)
+              words=[[w.start,w.end,w.word] for seg in segments for w in seg.words]
+              Path(name+'.json').write_text(json.dumps(words))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: private-narrative-timing
+          path: |
+            S1.json
+            S2.json
+          retention-days: 3
+          if-no-files-found: error
