@@ -1578,27 +1578,6 @@
     }
   ],
   "metrics": [],
-  "muse_pending": [
-    {
-      "caption": "Ônibus de graça no sábado muda a vida. Mas promessa em rede nacional não abre catraca: quem abre é dinheiro aprovado, repassado e fiscalizado.\n\nO caminho até aqui: em 24/12/2026, no pronunciamento de Natal, Lula disse que vai implantar no próximo ano a tarifa zero nos finais de semana em todo o transporte público do país, incluindo o metrô. O instrumento apresentado pelo governo é a PEC 18/2026, enviada ao Congresso em 21/10/2026. Ela propõe destinar no mínimo 26,8% das emendas parlamentares individuais e de bancada de execução obrigatória ao custeio da gratuidade do transporte coletivo urbano, com transferência obrigatória a estados e municípios responsáveis pelo serviço e preservação da parcela da saúde.\n\nA proposta reservaria ao menos 26,8% das emendas parlamentares obrigatórias para custear a gratuidade. Potencial não é garantia: depende do Orçamento aprovado, do custo real de cada sistema e da lei que definir como o dinheiro chega a cada cidade.\n\nA etapa manda no que podemos afirmar: PEC precisa de três quintos dos votos, em dois turnos, na Câmara e no Senado, 308 deputados e 49 senadores em cada votação e não vai à sanção. Até 24/12, a proposta aguardava despacho da presidência da Câmara, e o Congresso está em recesso até o início de fevereiro. Sem promulgação e regra de repasse, essa proposta não altera por si só as tarifas locais.\n\nO que cobrar, e de quem: da Câmara, despacho e calendário; do governo, a conta por cidade e a fonte se as emendas encolherem; da sua prefeitura, quanto custa o fim de semana gratuito e o que acontece com frequência e qualidade dos ônibus.\n\nFontes para o dossiê conferir: Agência Gov, íntegra do pronunciamento de 24/12/2026; gov.br, envio da PEC da tarifa zero em 21/10/2026; Câmara dos Deputados, tramitação da PEC 18/2026; Senado, debate sobre custeio em 4 e 26/11.\n\n#FatoVia #TarifaZero #TransportePublico #Mobilidade #Bolso #PoliticaNoCotidiano\n\nID editorial: reel:politizei-2026-12-25-tarifa-zero-fim-de-semana-conta/f782f4879869e6",
-      "evidence": {
-        "content_sha256": "046b1ae86dfdc4a4cab6ecaaaffb41cccaa9e7555505b8cdf403a3e9f419b70b"
-      },
-      "format": "reel",
-      "id": "reel:politizei-2026-12-25-tarifa-zero-fim-de-semana-conta",
-      "muse_slug": "tarifa-zero-fim-de-semana-conta",
-      "script_sha256": "e778f011f2acfe4662e17090bcdce2e28af63fa6e87038fb55b801278680897f",
-      "source": "https://www.gov.br/memp/pt-br/assuntos/noticias/lula-sanciona-lei-que-amplia-beneficios-para-meis-e-envia-ao-congresso-pec-sobre-tarifa-zero-no-transporte-coletivo?activeAccordion=1a06f659-459a-4a81-88d6-e5e10ac00568%2C70123198-19e7-454e-a5c3-0d6038083918%2C8f3ac5ac-54cc-4719-8c50-ba4b5854fbea%2C001ce154-3d4c-41d0-93c9-8980c12b5d62%2C93d527a7-bb31-48cc-a119-98b23166cc01%2C569d6bc3-8548-4151-b776-61a6fc56d199",
-      "status": "ready",
-      "summary_hash": "76f1997a6b2405e530c02382d9babd00bdf1f64d7bb4de230885d2b065c5038d",
-      "title": "Reel — tarifa zero no fim de semana e a conta",
-      "version": "f782f4879869e6",
-      "video_path": "docs/media/reels/politizei-2026-12-25-tarifa-zero-fim-de-semana-conta-f782f4879869e6.mp4",
-      "video_sha256": "2b3743593a8555f5b5c48883bfd4850748ce16d918838365e0f445bbeae664e0",
-      "visual_revision": "V6",
-      "voice": "Algenib"
-    }
-  ],
   "pending": [
     {
       "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
@@ -2992,38 +2971,42 @@
       "title": "Carrossel — vale-alimentação e o cartão recusado",
       "topics": [],
       "version": "cc1fa4f6407f45"
+    },
+    {
+      "distribution": {
+        "basis": "deterministic_default",
+        "cohort_hours": 24,
+        "estimated_lifts": {
+          "carousel": {
+            "bucket_samples": 0,
+            "other_samples": 0
+          },
+          "reel": {
+            "bucket_samples": 0,
+            "other_samples": 2
+          }
+        },
+        "local_hour_bucket": 12,
+        "max_history_days": 60,
+        "quota_changed": false,
+        "reason": "insufficient_comparable_cohorts",
+        "revision": "muse-distribution-v1",
+        "selected_format": "reel"
+      },
+      "evidence_sha256": "046b1ae86dfdc4a4cab6ecaaaffb41cccaa9e7555505b8cdf403a3e9f419b70b",
+      "format": "reel",
+      "id": "reel:politizei-2026-12-25-tarifa-zero-fim-de-semana-conta",
+      "media_id": "18187346119433133",
+      "permalink": "https://www.instagram.com/reel/DhYGa2Vh1M3/",
+      "published_at": "2026-12-25T12:29:28.816876-03:00",
+      "summary": "",
+      "summary_hash": "76f1997a6b2405e530c02382d9babd00bdf1f64d7bb4de230885d2b065c5038d",
+      "title": "Reel — tarifa zero no fim de semana e a conta",
+      "topics": [],
+      "version": "f782f4879869e6"
     }
   ],
-  "publishing": {
-    "container_id": "18120216548156683",
-    "distribution": {
-      "basis": "deterministic_default",
-      "cohort_hours": 24,
-      "estimated_lifts": {
-        "carousel": {
-          "bucket_samples": 0,
-          "other_samples": 0
-        },
-        "reel": {
-          "bucket_samples": 0,
-          "other_samples": 2
-        }
-      },
-      "local_hour_bucket": 12,
-      "max_history_days": 60,
-      "quota_changed": false,
-      "reason": "insufficient_comparable_cohorts",
-      "revision": "muse-distribution-v1",
-      "selected_format": "reel"
-    },
-    "format": "reel",
-    "id": "reel:politizei-2026-12-25-tarifa-zero-fim-de-semana-conta",
-    "protocol": 2,
-    "staged_at": "2026-12-25T12:28:10.085327-03:00",
-    "started_at": "2026-12-25T12:28:07.370163-03:00",
-    "status": "publish_pending",
-    "version": "f782f4879869e6"
-  },
+  "publishing": null,
   "reel_pending": [],
   "rejected_candidates": [
     {
