@@ -2976,6 +2976,7 @@
     }
   ],
   "publishing": {
+    "container_id": "18120208676156683",
     "distribution": {
       "basis": "deterministic_default",
       "cohort_hours": 24,
@@ -2990,8 +2991,9 @@
     "format": "carousel",
     "id": "politizei-2026-12-25-pat-vale-alimentacao-interoperabilidade",
     "protocol": 2,
+    "staged_at": "2026-12-25T11:36:36.567274-03:00",
     "started_at": "2026-12-25T11:36:33.511089-03:00",
-    "status": "checkpointed",
+    "status": "publish_pending",
     "version": "cc1fa4f6407f45"
   },
   "reel_pending": [],
