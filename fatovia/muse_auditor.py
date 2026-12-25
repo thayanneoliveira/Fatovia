@@ -104,26 +104,51 @@ def unchanged_visual_lineage(row,new_file,day):
     old_hash=marker['original_manifest_sha256']
     require(bool(re.fullmatch('[a-f0-9]{64}',old_hash)),'invalid original manifest')
     history=Path('data/muse_review_history',day,row['slug'],old_hash+'.json')
-    if not history.is_file():return None
-    original=json.loads(history.read_bytes())
-    require(original['decision']=='approved' and original['manifest_sha256']==old_hash
+    current=Path('data/muse_reviews',day,row['slug']+'.json')
+    # A correction can precede publication: the approved original has not
+    # necessarily been hosted or archived yet. Its current verdict is valid
+    # only when it names the exact prior manifest.
+    source=history if history.is_file() else current
+    if not source.is_file():return None
+    raw_review=source.read_bytes()
+    original=json.loads(raw_review)
+    if original.get('manifest_sha256')!=old_hash:return None
+    require(original['decision']=='approved'
             and original['reviewer']=='independent_media_auditor' and independent(original,row)
             and all(original['criteria'].get(k) is True for k in FACT_FIELDS),'unqualified prior facts')
-    # Reconstruct the previous approved manifest using exactly the current row
-    # and the original hosted video. A change to script, claims, caption, sources,
-    # or any other row field makes the hash different and prevents reuse.
+    def original_audio(file,raw=None):
+        old=manifest(row,[file])
+        reconstructed=(json.dumps(old,ensure_ascii=False,indent=2)+'\n').encode()
+        require(sha(reconstructed)==old_hash,'prior media/row mismatch')
+        if raw is not None:
+            require(sha(raw)==old_hash and json.loads(raw)==old,'prior artifact manifest mismatch')
+        if marker.get('video_sha256'):
+            require(sha(file.read_bytes())==marker['video_sha256'],'prior video mismatch')
+        return audio_digest(file)
+    # Published history is retained as a fast path.
     found=[]
     for file in Path('docs/media/reels').glob(f'politizei-{day}-{row["slug"]}-*.mp4'):
-        try:
-            old=manifest(row,[file])
-            if sha((json.dumps(old,ensure_ascii=False,indent=2)+'\n').encode())==old_hash:
-                found.append(file)
+        try:found.append(original_audio(file))
         except ValueError:continue
-    require(len(found)==1,'prior media not uniquely bound')
-    old_audio=audio_digest(found[0])
+    require(len(found)<=1,'prior media not uniquely bound')
+    if not found:
+        from tempfile import TemporaryDirectory
+        proof=marker.get('proof')
+        require(type(proof) is int and proof>0 and original.get('run_id')==proof,'prior proof mismatch')
+        with TemporaryDirectory() as directory:
+            subprocess.run(['gh','run','download',str(proof),'-n','exact-reel','-D',directory],
+                           check=True,timeout=90,capture_output=True)
+            folder=Path(directory,row['slug'])
+            found.append(original_audio(folder/'reel.mp4',(folder/'manifest.json').read_bytes()))
+    old_audio=found[0]
     require(old_audio==audio_digest(new_file),'audio changed: require full review')
+    # Archive the authentic prior review before the new visual verdict replaces
+    # the current one, without changing its bytes or assertions.
+    if not history.is_file():
+        history.parent.mkdir(parents=True,exist_ok=True)
+        history.write_bytes(raw_review)
     return original,dict(original_manifest_sha256=old_hash,original_audit_run=original['audit_run'],
-                         prior_review_sha256=sha(history.read_bytes()),audio_sha256=old_audio)
+                         prior_review_sha256=sha(raw_review),audio_sha256=old_audio)
 
 def audit_visual(row,file,raw,run,key,day,dest,lineage):
     original,link=lineage

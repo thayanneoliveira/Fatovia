@@ -93,7 +93,7 @@ jobs:
           fi
       - if: steps.day.outputs.enabled
         run: |
-          for dir in data/muse_reviews data/muse_proofs data/muse_audit_retries; do
+          for dir in data/muse_reviews data/muse_review_history data/muse_proofs data/muse_audit_retries; do
             if [ -d "$dir" ]; then git add "$dir"; fi
           done
           git diff --cached --quiet && exit 0
