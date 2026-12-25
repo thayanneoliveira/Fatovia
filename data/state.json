@@ -2995,6 +2995,7 @@
     }
   ],
   "publishing": {
+    "container_id": "18120216548156683",
     "distribution": {
       "basis": "deterministic_default",
       "cohort_hours": 24,
@@ -3018,8 +3019,9 @@
     "format": "reel",
     "id": "reel:politizei-2026-12-25-tarifa-zero-fim-de-semana-conta",
     "protocol": 2,
+    "staged_at": "2026-12-25T12:28:10.085327-03:00",
     "started_at": "2026-12-25T12:28:07.370163-03:00",
-    "status": "checkpointed",
+    "status": "publish_pending",
     "version": "f782f4879869e6"
   },
   "reel_pending": [],
