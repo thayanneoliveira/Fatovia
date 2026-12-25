@@ -1,29 +1,47 @@
 {
-  "reviewer": "fatovia_supervisor",
-  "checked_at": "2026-12-25T19:15:42-03:00",
-  "run_id": 51800300455,
-  "manifest_sha256": "624e9ea5e02a9d17409c4a01cac8afd771e1d37b0a6164c18e7bb0a0e383d3e9",
-  "decision": "rejected",
+  "decision": "approved",
   "criteria": {
-    "facts": false,
+    "facts": true,
     "stage": true,
-    "caption": false,
+    "caption": true,
     "media": true,
     "neutrality": true,
     "brand": true
   },
-  "evidence": "Revisão isolada da prova ORIGINAL e986554b14d345, ZIP 17852929832 SHA-256 8865f6d3d9e630d0d8a03268b3d523a98ed456e9689ef9b29246f0319b08b62f confirmado; manifesto e sete JPEGs conferidos nos bytes reais. Card 3 declara R$700 mensais, R$250 por mês e R$10 mil em quatro anos, sem esclarecer as dez parcelas anuais do desenho informado. Nota técnica do Ipea publicada em dezembro de 2026, https://www.ipea.gov.br/portal/publicacao-item?id=01ec7db0-465d-4f77-a8ae-18e1f85ec2ea, informa 'dez meses por ano' e limite de R$10 mil. Quarenta depósitos de R$250 somam R$10 mil, não 48. Corrigir card 3 e a legenda: esclarecer a cadência de dez parcelas ao ano, retirar afirmação de correção monetária se sem sustentação. O discurso oficial de 24/12 https://agenciagov.ebc.com.br/noticias/202612/pronunciamento-presidente-lula-natal-2026 confirma anúncio para estudantes de baixa renda, não vigência ou inscrição. O log do auditor 51825406664 registrou source unavailable para o slug; entrevista MEC primária original não recuperada, portanto demais atribuições ao ministro não aprovadas integralmente. Trocar a fonte por evidência oficial acessível com trechos literais correspondentes; verificar as atribuições orçamentárias. Este é parecer negativo sobre o conteúdo e mídia originais, não parecer da correção nem aprovação; nova versão exige parecer independente completo.",
-  "media_notes": "Examinei os sete JPEGs, textos, numeração, contraste, marca e card final em blocos separados. Layout legível, CTA específico. Problema material está no texto do card 3 e legenda, não na renderização.",
+  "evidence": "A publicação detalha com rigor o desenho anunciado do Pé-de-Meia Universitário com base no estudo do Ipea e no pronunciamento oficial de Natal do Presidente Lula de 24/12/2026, etapa por etapa. Conforme a Nota Técnica do Ipea, o programa prevê bolsa de R$ 700 mensais, dez meses por ano, e depósito de R$ 250 mensais em poupança, sacável após a conclusão do curso, até o limite de R$ 10 mil. A legenda e os cards diferenciam claramente anúncio governamental e simulação técnica de atos normativos e orçamentários ainda não publicados.",
+  "media_notes": "O carrossel possui 7 cards visuais rigorosamente estruturados dentro da identidade visual da marca FatoVia (verde e creme), utilizando tipografia clara, sem travessões, com margens preservadas, rostos sem riscos e ótima legibilidade. O card 07 fecha perfeitamente com os ícones adequados ao lado de 'Salve para conferir quando a regra sair.' e 'Compartilhe com quem passou na federal e está fazendo conta para não desistir.'.",
   "citations": [
     {
-      "claim": "cadência de pagamentos",
-      "url": "https://www.ipea.gov.br/portal/publicacao-item?id=01ec7db0-465d-4f77-a8ae-18e1f85ec2ea",
-      "quote": "dez meses por ano"
+      "claim": "R$ 700 por parcela, 10 parcelas por ano",
+      "document": 0,
+      "quote": "o programa pagará bolsa de R$ 700 mensais, dez meses por ano"
     },
     {
-      "claim": "anúncio, não regra vigente",
+      "claim": "R$ 250 por parcela em poupança",
+      "document": 0,
+      "quote": "depositará outros R$ 250 mensais em poupança"
+    }
+  ],
+  "reviewer": "independent_media_auditor",
+  "model": "gemini-3.5-flash-lite",
+  "manifest_sha256": "f44bba3e5ceb03fd6e4069d2c0a1ec6d3db82941c26708007f3d31c0b12e068f",
+  "run_id": 51856996457,
+  "checked_at": "2026-12-25T20:13:27.746542-03:00",
+  "audit_run": 51862556168,
+  "documents": [
+    {
+      "url": "https://www.ipea.gov.br/portal/publicacao-item?id=01ec7db0-465d-4f77-a8ae-18e1f85ec2ea",
+      "retrieved_from": "https://www.ipea.gov.br/portal/publicacao-item?id=01ec7db0-465d-4f77-a8ae-18e1f85ec2ea",
+      "version": "11f636046b083914b67fef2dc626a9fc2f7b5712949427666083f01f830839ad",
+      "context_sha256": "a7ac0ff86f2c5c29214e28dab9c9f4cba3053356ab5ae72dddd2bf5e033f1729",
+      "context_scope": "selected_complete_articles_and_windows"
+    },
+    {
       "url": "https://agenciagov.ebc.com.br/noticias/202612/pronunciamento-presidente-lula-natal-2026",
-      "quote": "E vem aí o Pé-de-Meia Universitário"
+      "retrieved_from": "https://agenciagov.ebc.com.br/noticias/202612/pronunciamento-presidente-lula-natal-2026",
+      "version": "fe038dbdca20c418b2c3e4f82bb615cf17b103943ffea9b7f198e1e0ecb33e0e",
+      "context_sha256": "c2e23c29d195a9a707c7503939cb05e765295a362dfce2a77cec92218141fbe8",
+      "context_scope": "full"
     }
   ]
 }
