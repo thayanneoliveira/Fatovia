@@ -34,3 +34,13 @@ def test_live_uses_equivalent_document_and_preserves_claim_gate():
         resp.url=target
         resp.content=("<p>"+markers[0]+"</p>").encode()
         assert not live(row)
+
+def test_new_official_source_paths_match_intake():
+    from fatovia.muse_prepare import official_url
+    allowed=[
+        "https://agenciagov.ebc.com.br/noticias/202612/pronunciamento-presidente-lula-natal-2026",
+        "https://www.ipea.gov.br/portal/publicacao-item?id=01ec7db0-465d-4f77-a8ae-18e1f85ec2ea",
+    ]
+    denied=["https://agenciagov.ebc.com.br@evil.example/noticias/202612/a","https://www.ipea.gov.br/redirect?id=a","https://agenciagov.ebc.com.br/admin","http://www.ipea.gov.br/portal/publicacao-item"]
+    for x in allowed:assert official(x) and official_url(x)
+    for x in denied:assert not official(x) and not official_url(x)

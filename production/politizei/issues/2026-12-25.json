@@ -9,17 +9,16 @@
     {
       "name": "Reel — tarifa zero no fim de semana e a conta",
       "publish_allowed": false,
-      "problems": [
-        "Conferir na Câmara a tramitação atual da PEC 18/2026 (despacho) antes do parecer; sem isso, não afirmar etapa além de aguardando despacho em 24/12."
-      ],
-      "caption": "Ônibus de graça no sábado muda a vida. Mas promessa em rede nacional não abre catraca: quem abre é dinheiro aprovado, repassado e fiscalizado.\n\nO caminho até aqui: em 24/12/2026, no pronunciamento de Natal, Lula disse que vai implantar no próximo ano a tarifa zero nos finais de semana em todo o transporte público do país, incluindo o metrô. O instrumento apresentado pelo governo é a PEC 18/2026, enviada ao Congresso em 21/10/2026. Ela propõe destinar no mínimo 26,8% das emendas parlamentares individuais e de bancada de execução obrigatória ao custeio da gratuidade do transporte coletivo urbano, com transferência obrigatória a estados e municípios responsáveis pelo serviço e preservação da parcela da saúde.\n\nA conta de referência do governo: o projeto de Orçamento de 2027 previa R$ 44,8 bilhões em emendas obrigatórias; 26,8% disso são cerca de R$ 11,2 bilhões, valor que o governo apresentou como potencial para financiar fins de semana e feriados. Potencial não é garantia: depende do Orçamento aprovado, do custo real de cada sistema e da lei que definir como o dinheiro chega a cada cidade.\n\nA etapa manda no que podemos afirmar: PEC precisa de três quintos dos votos, em dois turnos, na Câmara e no Senado, 308 deputados e 49 senadores em cada votação e não vai à sanção. Até 24/12, a proposta aguardava despacho da presidência da Câmara, e o Congresso está em recesso até o início de fevereiro. Sem promulgação e sem regra de repasse, a tarifa da sua cidade continua a de hoje.\n\nO que cobrar, e de quem: da Câmara, despacho e calendário; do governo, a conta por cidade e a fonte se as emendas encolherem; da sua prefeitura, quanto custa o fim de semana gratuito e o que acontece com frequência e qualidade dos ônibus.\n\nFontes para o dossiê conferir: Agência Gov, íntegra do pronunciamento de 24/12/2026; gov.br, envio da PEC da tarifa zero em 21/10/2026; Câmara dos Deputados, tramitação da PEC 18/2026.\n\n#FatoVia #TarifaZero #TransportePublico #Mobilidade #Bolso #PoliticaNoCotidiano",
+      "problems": [],
+      "caption": "Ônibus de graça no sábado muda a vida. Mas promessa em rede nacional não abre catraca: quem abre é dinheiro aprovado, repassado e fiscalizado.\n\nO caminho até aqui: em 24/12/2026, no pronunciamento de Natal, Lula disse que vai implantar no próximo ano a tarifa zero nos finais de semana em todo o transporte público do país, incluindo o metrô. O instrumento apresentado pelo governo é a PEC 18/2026, enviada ao Congresso em 21/10/2026. Ela propõe destinar no mínimo 26,8% das emendas parlamentares individuais e de bancada de execução obrigatória ao custeio da gratuidade do transporte coletivo urbano, com transferência obrigatória a estados e municípios responsáveis pelo serviço e preservação da parcela da saúde.\n\nA proposta reservaria ao menos 26,8% das emendas parlamentares obrigatórias para custear a gratuidade. Potencial não é garantia: depende do Orçamento aprovado, do custo real de cada sistema e da lei que definir como o dinheiro chega a cada cidade.\n\nA etapa manda no que podemos afirmar: PEC precisa de três quintos dos votos, em dois turnos, na Câmara e no Senado, 308 deputados e 49 senadores em cada votação e não vai à sanção. Até 24/12, a proposta aguardava despacho da presidência da Câmara, e o Congresso está em recesso até o início de fevereiro. Sem promulgação e regra de repasse, essa proposta não altera por si só as tarifas locais.\n\nO que cobrar, e de quem: da Câmara, despacho e calendário; do governo, a conta por cidade e a fonte se as emendas encolherem; da sua prefeitura, quanto custa o fim de semana gratuito e o que acontece com frequência e qualidade dos ônibus.\n\nFontes para o dossiê conferir: Agência Gov, íntegra do pronunciamento de 24/12/2026; gov.br, envio da PEC da tarifa zero em 21/10/2026; Câmara dos Deputados, tramitação da PEC 18/2026; Senado, debate sobre custeio em 4 e 26/11.\n\n#FatoVia #TarifaZero #TransportePublico #Mobilidade #Bolso #PoliticaNoCotidiano",
       "notes": "de conferência e fontes\n\nFontes a conferir: Agência Gov, íntegra do pronunciamento de Natal de 24/12/2026 (tarifa zero nos finais de semana, incluindo metrô); gov.br/MEMP, 21/10/2026, envio da PEC e regra dos 26,8%; Câmara dos Deputados, tramitação atualizada da PEC 18/2026. Incertezas: despacho, calendário, valor final das emendas no Orçamento de 2027 e regra de repasse por cidade — não afirmar mês de início. Direção visual e checklist no corpo da peça.\n\n**Dossiê técnico JSON**\n```json\n{\n  \"slug\": \"tarifa-zero-fim-de-semana-conta\",\n  \"section\": \"Reel\",\n  \"reference\": \"Pronunciamento de Natal de 24/12/2026 e PEC 18/2026\",\n  \"source\": \"https://www.gov.br/memp/pt-br/assuntos/noticias/lula-sanciona-lei-que-amplia-beneficios-para-meis-e-envia-ao-congresso-pec-sobre-tarifa-zero-no-transporte-coletivo?activeAccordion=1a06f659-459a-4a81-88d6-e5e10ac00568%2C70123198-19e7-454e-a5c3-0d6038083918%2C8f3ac5ac-54cc-4719-8c50-ba4b5854fbea%2C001ce154-3d4c-41d0-93c9-8980c12b5d62%2C93d527a7-bb31-48cc-a119-98b23166cc01%2C569d6bc3-8548-4151-b776-61a6fc56d199\",\n  \"claims\": [\n    [\n      \"destina ao menos 26,8% das emendas\",\n      \"destina ao menos 26,8% das emendas parlamentares impositivas ao custeio da gratuidade\"\n    ],\n    [\n      \"potencial para fins de semana e feriados\",\n      \"com potencial para financiar a tarifa zero aos fins de semana e feriados\"\n    ]\n  ],\n  \"additional\": [],\n  \"problems\": [\n    \"Conferir na Câmara a tramitação atual da PEC 18/2026 (despacho) antes do parecer; sem isso, não afirmar etapa além de aguardando despacho em 24/12.\"\n  ],\n  \"notes\": [\n    \"Acompanhar despacho, calendário de votação e regra de repasse; anúncio de 24/12 sustentado como anúncio, sem afirmar vigência.\"\n  ]\n}\n```\n\n---",
       "direction": "Direção visual (nota breve + checklist): família comum esperando ônibus no sábado, catraca e cartão na mão, criança olhando pela janela — emoção de expectativa contida, sem sorriso para a câmera. Gancho em texto no primeiro quadro, inteiro, grande e legível sem som por 3 segundos, fora da zona da interface e sem duplicar com a legenda, saindo depois e não voltando; legenda falada na zona segura o vídeo todo, em progressão palavra por palavra sincronizada com a narração, nunca a frase inteira de uma vez; zero texto sobreposto, duplicado ou cortado; movimento a cada poucos segundos, sem placa institucional longa e parada; emoção e idade legíveis, marca discreta da @fato.via fora da zona da interface; teste do primeiro quadro sem som antes de entregar. Sem tela de logo longa depois da pergunta.",
       "format": "reel",
       "script": "Sábado livre, mas a passagem de ida e volta decide se você visita sua mãe, leva seu filho ao parque ou fica em casa. Quem nunca fez essa conta?\n\nNa noite de Natal, o presidente prometeu ônibus e metrô de graça nos fins de semana no próximo ano. É uma promessa grande e ainda não é um direito que você possa usar no sábado que vem.\n\nO limite vem cedo: a proposta que pagaria essa conta ainda não foi votada. Ela separaria parte do dinheiro que deputados e senadores indicam para obras e serviços nas cidades e mandaria esse valor para o transporte.\n\nQuem defende diz que lazer e família não podem depender do preço da passagem. Quem resiste pergunta se esse dinheiro é estável e se, faltando, a conta cai no colo da prefeitura e volta para você em outro imposto ou num ônibus pior.\n\nEntão, antes de comemorar a data, cobre a conta: na sua cidade, quanto custa o fim de semana de graça, quem paga e a partir de qual sábado?",
       "opening": "Sábado livre, passagem paga: quando o ônibus fica de graça?",
       "follow_up_notes": [
-        "Acompanhar despacho, calendário de votação e regra de repasse; anúncio de 24/12 sustentado como anúncio, sem afirmar vigência."
+        "Acompanhar despacho, calendário de votação e regra de repasse; anúncio de 24/12 sustentado como anúncio, sem afirmar vigência.",
+        "Câmara: ficha oficial da PEC 18/2026 conferida em 25/12/2026; aguardava despacho. Pronunciamento da véspera localizado na íntegra na Agência Gov. Legenda corrigida pela Muse: não confundir percentual com cifra estimada."
       ],
       "slug": "tarifa-zero-fim-de-semana-conta",
       "section": "Reel",
@@ -35,16 +34,21 @@
           "com potencial para financiar a tarifa zero aos fins de semana e feriados"
         ]
       ],
-      "additional": [],
+      "additional": [
+        "https://agenciagov.ebc.com.br/noticias/202612/pronunciamento-presidente-lula-natal-2026",
+        "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2648653",
+        "https://www12.senado.leg.br/noticias/materias/2026/11/04/paim-defende-tarifa-zero-no-transporte-publico-aos-fins-de-semana",
+        "https://www12.senado.leg.br/tv/programas/noticias-1/2026/11/prefeitos-entregam-a-davi-pauta-com-17-pontos-sobre-financiamento-dos-municipios",
+        "https://www12.senado.leg.br/radio/1/noticia/2026/10/22/congresso-recebe-proposta-do-passe-livre-em-fins-de-semana-e-feriados",
+        "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+      ],
       "origin": "76f1997a6b2405e530c02382d9babd00bdf1f64d7bb4de230885d2b065c5038d",
       "day": "2026-12-25"
     },
     {
       "name": "Carrossel — Pé-de-Meia Universitário e a permanência",
       "publish_allowed": false,
-      "problems": [
-        "dossie_invalido: additional sources"
-      ],
+      "problems": [],
       "caption": "A universidade pública mudou de cara. A pergunta agora é se quem entrou consegue ficar até o diploma.\n\nO caminho: em 4/11/2026, o ministro da Educação, Leonardo Barchini, detalhou no “Bom Dia, Ministro” o Pé-de-Meia Universitário como iniciativa em fase final de elaboração, com previsão de implementação em 2027. Em 24/12/2026, Lula reiterou no pronunciamento de Natal: “vem aí o Pé-de-Meia Universitário, para estudantes de baixa renda matriculados em universidades públicas”. Anúncio reiterado não substitui o ato que cria regras, critério e calendário.\n\nO desenho anunciado pelo MEC: apoiar a permanência de estudantes de baixa renda nas universidades federais, especialmente de famílias inscritas no CadÚnico. O modelo em discussão prevê R$ 700 por mês e depósito de R$ 250 mensais em poupança; em quatro anos, até R$ 10 mil corrigidos, com saque após a conclusão. O recebimento estaria condicionado à permanência na graduação e ao cumprimento do prazo de formação. O próprio ministro disse que o orçamento do MEC, com a expansão do Pé-de-Meia e da versão universitária, precisará ser reforçado ao longo de 2027.\n\nOs limites que protegem você de manchete apressada: não confundir com o Pé-de-Meia do ensino médio nem com o de Licenciaturas, que já têm regras próprias. Para o Universitário, faltam limite de renda por pessoa, tratamento de quem já recebe outro auxílio, instituições de cada etapa, frequência e desempenho exigidos e forma de inscrição. Sem isso, ninguém pode prometer que você está dentro.\n\nO que cobrar, e de quem: do MEC, o ato publicado com critério, data e fonte; das universidades federais, como vão identificar e acompanhar quem tem direito; do Congresso e do governo, o dinheiro no Orçamento de 2027.\n\nFontes para o dossiê conferir: MEC, entrevista de 4/11/2026; Agência Gov, íntegra do pronunciamento de 24/12/2026; Ipea, nota técnica sobre público e custo do Pé-de-Meia Universitário.\n\n#FatoVia #PeDeMeia #Universidade #Educacao #CadUnico #PoliticaNoCotidiano",
       "notes": "de conferência e fontes\n\nFontes a conferir: MEC (gov.br), 4/11/2026, desenho e valores anunciados; Agência Gov, pronunciamento de 24/12/2026; Ipea, nota técnica de dezembro de 2026 sobre custo e público. Incertezas: ato regulamentador, critério de renda, acúmulo com outros auxílios, data e inscrição — não afirmar garantia de pagamento.\n\n**Dossiê técnico JSON**\n```json\n{\n  \"slug\": \"pe-de-meia-universitario-permanencia\",\n  \"section\": \"Carrossel\",\n  \"reference\": \"Anúncio do MEC de 4/11/2026 e pronunciamento de 24/12/2026\",\n  \"source\": \"https://www.gov.br/mec/pt-br/assuntos/noticias/2026/novembro/ministro-da-educacao-alerta-para-riscos-das-bets-aos-estudantes\",\n  \"claims\": [\n    [\n      \"R$ 700 por mês e R$ 250 em poupança\",\n      \"O modelo em discussão prevê o pagamento mensal de R$ 700 e o depósito de outros R$ 250 em uma poupança.\"\n    ],\n    [\n      \"foco em baixa renda e CadÚnico\",\n      \"apoiar a permanência de estudantes de baixa renda nas universidades federais, especialmente aqueles pertencentes a famílias inscritas no CadÚnico\"\n    ]\n  ],\n  \"additional\": [\n    \"https://www.ipea.gov.br/portal/publicacao-item?id=01ec7db0-465d-4f77-a8ae-18e1f85ec2ea\"\n  ],\n  \"problems\": [],\n  \"notes\": [\n    \"Acompanhar ato do MEC com critério, data, inscrição e fonte; anúncio sustentado como anúncio, sem afirmar benefício vigente.\"\n  ]\n}\n```\n\n---",
       "format": "carousel",
@@ -57,12 +61,26 @@
         "Por que a data importa\n\nO MEC falou em implementação em 2027 e reconheceu que o orçamento da educação precisará de reforço ao longo do ano. Sem fonte e calendário, o estudante não consegue planejar o semestre.",
         "Guarde o que cobrar\n\nCobre do MEC o ato publicado: quem entra, quanto, quando e como se inscreve. Salve para conferir quando a regra sair. Compartilhe com quem passou na federal e está fazendo conta para não desistir."
       ],
-      "slug": "Peca2",
-      "section": "Política no cotidiano",
-      "reference": "2026-12-25",
-      "source": "",
-      "claims": [],
-      "additional": [],
+      "follow_up_notes": [
+        "Acompanhar ato do MEC com critério, data, inscrição e fonte; anúncio sustentado como anúncio, sem afirmar benefício vigente."
+      ],
+      "slug": "pe-de-meia-universitario-permanencia",
+      "section": "Carrossel",
+      "reference": "Anúncio do MEC de 4/11/2026 e pronunciamento de 24/12/2026",
+      "source": "https://www.gov.br/mec/pt-br/assuntos/noticias/2026/novembro/ministro-da-educacao-alerta-para-riscos-das-bets-aos-estudantes",
+      "claims": [
+        [
+          "R$ 700 por mês e R$ 250 em poupança",
+          "O modelo em discussão prevê o pagamento mensal de R$ 700 e o depósito de outros R$ 250 em uma poupança."
+        ],
+        [
+          "foco em baixa renda e CadÚnico",
+          "apoiar a permanência de estudantes de baixa renda nas universidades federais, especialmente aqueles pertencentes a famílias inscritas no CadÚnico"
+        ]
+      ],
+      "additional": [
+        "https://www.ipea.gov.br/portal/publicacao-item?id=01ec7db0-465d-4f77-a8ae-18e1f85ec2ea"
+      ],
       "origin": "76f1997a6b2405e530c02382d9babd00bdf1f64d7bb4de230885d2b065c5038d",
       "day": "2026-12-25"
     },

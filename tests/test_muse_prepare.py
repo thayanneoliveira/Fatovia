@@ -56,3 +56,10 @@ class TestPrepare(unittest.TestCase):
         self.assertEqual(res[0]["follow_up_notes"],["Acompanhar publicação"])
         self.assertEqual(res[1]["problems"],["falta ato oficial"])
         self.assertIn("dossie_invalido",res[2]["problems"][0])
+
+    def test_verified_official_additional_routes(self):
+        from fatovia.muse_prepare import official_url
+        for url in ("https://agenciagov.ebc.com.br/noticias/202612/pronunciamento-presidente-lula-natal-2026","https://www.ipea.gov.br/portal/publicacao-item?id=a"):
+            self.assertTrue(official_url(url))
+        for url in ("https://agenciagov.ebc.com.br@evil.example/noticias/202612/a","https://www.ipea.gov.br/redirect?id=a","https://agenciagov.ebc.com.br/admin","http://www.ipea.gov.br/portal/publicacao-item"):
+            self.assertFalse(official_url(url))
