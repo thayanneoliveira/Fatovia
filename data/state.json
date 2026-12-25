@@ -2952,6 +2952,7 @@
     }
   ],
   "publishing": {
+    "container_id": "18120208274156683",
     "distribution": {
       "basis": "deterministic_default",
       "cohort_hours": 24,
@@ -2966,8 +2967,9 @@
     "format": "carousel",
     "id": "politizei-2026-12-25-abono-salarial-prazo-30-dezembro",
     "protocol": 2,
+    "staged_at": "2026-12-25T11:33:52.804519-03:00",
     "started_at": "2026-12-25T11:33:50.100560-03:00",
-    "status": "checkpointed",
+    "status": "publish_pending",
     "version": "731afd16b1a354"
   },
   "reel_pending": [],
