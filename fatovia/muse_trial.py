@@ -1,5 +1,5 @@
 """Rehearse a reviewed Reel against live media and an isolated Meta double."""
-import json
+import json, os
 from datetime import timedelta
 from pathlib import Path
 from unittest.mock import patch,Mock
@@ -22,14 +22,14 @@ def test_delivery():
     if any(p['id']==item['id'] for p in state['published']):
         print('Already published')
         return
-    now=today.replace(hour=14,minute=37,second=0)
+    now=today
     client=Mock()
     client.existing.return_value=None
     client.create.return_value='LOCAL_CONTAINER'
     client.publish.return_value='LOCAL_ID'
     client.permalink.return_value=None
     cfg=dict(enabled=True,ig_id='1',token='ISOLATED_TEST_ONLY')
-    with patch.object(pub,'MetaClient',return_value=client),patch.object(pub,'save'),patch.object(pub.muse,'current_head',return_value=True):
+    with patch.object(pub,'MetaClient',return_value=client),patch.object(pub,'save'),patch.object(pub.muse,'current_head',return_value=True),patch.dict(os.environ,{'FATOVIA_EXACT_REEL_TARGET':item['id']}):
         assert pub.prepare(state,now,cfg,editorial=accepts)['action']=='prepared'
         assert pub.media_item(state)==item
         assert not pub.mf.allowed(state,dict(item,caption='mutated'),now)
@@ -38,6 +38,14 @@ def test_delivery():
         assert payload['thumb_offset']==0 and payload['caption']==item['caption']
         assert pub.publish_staged(state,now,cfg,client,clock=lambda:now)['action']=='published'
         client.publish.assert_called_once_with('LOCAL_CONTAINER')
+        assert sum(p['id']==item['id'] and p['version']==item['version'] for p in state['published'])==1
+        # Exact target must never be sent twice. Other eligible pieces are
+        # independent and must not make this Reel-specific trial fail.
         assert pub.prepare(state,now+timedelta(minutes=1),cfg,editorial=accepts)['action']=='idle'
+        with patch.dict(os.environ,{'FATOVIA_EXACT_REEL_TARGET':''}):
+            result=pub.prepare(state,now+timedelta(minutes=1),cfg,editorial=accepts)
+            if result['action']=='prepared':assert result['id']!=item['id']
+            else:assert result['action']=='idle'
+        client.publish.assert_called_once_with('LOCAL_CONTAINER')
         print('SIMULATION OK',item['id'],item['version'],'source and hosted MP4 live, Meta mocked, no external POST')
 if __name__=='__main__':test_delivery()

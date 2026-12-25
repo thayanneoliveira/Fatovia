@@ -30,6 +30,7 @@ jobs:
     outputs:
       deploy: ${{ steps.commit.outputs.deploy }}
       reel: ${{ steps.commit.outputs.reel }}
+      verify: ${{ steps.commit.outputs.verify }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -67,8 +68,12 @@ jobs:
           from fatovia.publisher import public_urls
           from fatovia.multiformat import reel_url
           published={p['id'] for p in json.loads(Path('data/state.json').read_text())['published']}
-          for item in ready(now_local()):
-              if item['id'] in published: continue
+          pending=[item for item in ready(now_local()) if item['id'] not in published]
+          if pending:
+              with open(os.environ['GITHUB_OUTPUT'],'a') as output:
+                  print('verify=true',file=output)
+                  if any(item['format']=='reel' for item in pending):print('reel=true',file=output)
+          for item in pending:
               pairs=[(item['video_path'],reel_url(item))] if item['format']=='reel' else list(zip(item['cards'],public_urls(item)))
               for path,url in pairs:
                   try:
@@ -101,6 +106,7 @@ jobs:
           git rebase FETCH_HEAD
           git push origin HEAD:main
           echo "deploy=true" >> "$GITHUB_OUTPUT"
+          echo "verify=true" >> "$GITHUB_OUTPUT"
   pages:
     needs: promote
     if: needs.promote.outputs.deploy == 'true'
@@ -114,7 +120,8 @@ jobs:
       from_muse_release: true
 
   verify:
-    needs: pages
+    needs: [promote, pages]
+    if: ${{ always() && needs.promote.result == 'success' && (needs.pages.result == 'success' || needs.pages.result == 'skipped') && (needs.promote.outputs.deploy == 'true' || needs.promote.outputs.verify == 'true') }}
     runs-on: ubuntu-latest
     timeout-minutes: 8
     permissions:
@@ -127,13 +134,15 @@ jobs:
       - run: |
           pip install -q -r requirements.txt
           python - <<'PY'
-          import requests,time
+          import requests,time,json
           from pathlib import Path
           from fatovia.muse_release import ready,now_local
           from fatovia.publisher import public_urls
           from fatovia.multiformat import reel_url
           failures=[]
+          published={p['id'] for p in json.loads(Path('data/state.json').read_text())['published']}
           for p in ready(now_local()):
+              if p['id'] in published:continue
               pairs=[(p['video_path'],reel_url(p))] if p['format']=='reel' else list(zip(p['cards'],public_urls(p)))
               for path,url in pairs:
                   for attempt in range(3):
@@ -151,7 +160,7 @@ jobs:
 
   trial:
     needs: [promote, verify]
-    if: needs.promote.outputs.reel == 'true'
+    if: needs.promote.outputs.reel == 'true' && needs.verify.result == 'success'
     permissions:
       contents: read
     uses: ./.github/workflows/muse-trial.yml
