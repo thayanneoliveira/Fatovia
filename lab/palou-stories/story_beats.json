@@ -1,0 +1,307 @@
+{
+  "schema": "fatovia-story-experiment-v1",
+  "publish_allowed": false,
+  "source_reference": "Lei 15.371/2026; Decreto 13.213/2026 (dossiê aprovado Peca2)",
+  "facts": {
+    "current_five": "regra geral cinco dias até 31/12/26",
+    "new_ten": "dez dias em 1/1/27",
+    "later": "quinze em 2028 e vinte em 2029 condicionados",
+    "events": "nascimento, adoção, guarda para adoção",
+    "pay": "em regra empresa paga com reembolso e demais hipóteses INSS"
+  },
+  "scripts": {
+    "S1": [
+      "Seu filho nasceu. Hoje, a regra geral dá cinco dias de licença. A partir de janeiro, para quem se enquadrar na regra, serão dez.",
+      "A nova lei amplia a licença-paternidade por etapas.",
+      "Dez dias a partir de primeiro de janeiro de 2027, quinze em 2028 e vinte em 2029, mas os vinte só valem se a condição fiscal prevista for cumprida.",
+      "A nova regra vale no nascimento, na adoção ou na guarda para adoção.",
+      "Durante o afastamento, o salário-paternidade será pago, em regra, pela empresa, com reembolso posterior; em outros casos previstos, pelo INSS.",
+      "Na prática, a diferença aparece nas decisões da primeira semana: quem fica em casa, quem volta ao trabalho e como a família se organiza.",
+      "Dez dias resolvem a primeira semana da sua família, ou a conta deveria ser dividida de outro jeito?"
+    ],
+    "S2": [
+      "Seu filho nasceu. Hoje, a regra geral dá cinco dias de licença. A partir de janeiro, para quem se enquadrar na regra, serão dez.",
+      "Imagine que a primeira consulta seja no sétimo dia.",
+      "Com cinco dias, a licença geral já terminou e você pode precisar negociar uma saída, faltar ou deixar outra pessoa ir.",
+      "Com dez, a licença ainda pode cobrir essa consulta.",
+      "É essa decisão que a nova lei muda: dez dias a partir de primeiro de janeiro de 2027, quinze em 2028 e vinte em 2029, apenas se a condição fiscal prevista for cumprida.",
+      "A nova regra vale para nascimento, adoção ou guarda para adoção.",
+      "Durante o afastamento, o salário-paternidade será pago, em regra, pela empresa, com reembolso posterior; em outros casos previstos, pelo INSS.",
+      "Dez dias resolvem a primeira semana da sua família, ou a conta deveria ser dividida de outro jeito?"
+    ]
+  },
+  "variants": {
+    "A": {
+      "script": "S1",
+      "visual_style": "explain",
+      "beats": [
+        {
+          "line": 0,
+          "line_text": "Seu filho nasceu. Hoje, a regra geral dá cinco dias de licença. A partir de janeiro, para quem se enquadrar na regra, serão dez.",
+          "facts": [
+            "current_five",
+            "new_ten"
+          ],
+          "kind": "fact",
+          "earlier_hypothesis": false,
+          "intent": "Contexto reconhecível",
+          "action": "pai e bebê; calendário",
+          "after": "público reconhece situação"
+        },
+        {
+          "line": 1,
+          "line_text": "A nova lei amplia a licença-paternidade por etapas.",
+          "facts": [
+            "new_ten"
+          ],
+          "kind": "fact",
+          "earlier_hypothesis": false,
+          "intent": "Mudança legal",
+          "action": "marco de ampliação",
+          "after": "conhece etapas"
+        },
+        {
+          "line": 2,
+          "line_text": "Dez dias a partir de primeiro de janeiro de 2027, quinze em 2028 e vinte em 2029, mas os vinte só valem se a condição fiscal prevista for cumprida.",
+          "facts": [
+            "new_ten",
+            "later"
+          ],
+          "kind": "fact",
+          "earlier_hypothesis": false,
+          "intent": "Cronograma",
+          "action": "linha temporal com condição",
+          "after": "entende anos e limite"
+        },
+        {
+          "line": 3,
+          "line_text": "A nova regra vale no nascimento, na adoção ou na guarda para adoção.",
+          "facts": [
+            "events"
+          ],
+          "kind": "fact",
+          "earlier_hypothesis": false,
+          "intent": "Eventos",
+          "action": "símbolos da documentação",
+          "after": "compreende abrangência"
+        },
+        {
+          "line": 4,
+          "line_text": "Durante o afastamento, o salário-paternidade será pago, em regra, pela empresa, com reembolso posterior; em outros casos previstos, pelo INSS.",
+          "facts": [
+            "pay"
+          ],
+          "kind": "fact",
+          "earlier_hypothesis": false,
+          "intent": "Pagamento",
+          "action": "diagrama de reembolso",
+          "after": "distingue vias"
+        },
+        {
+          "line": 5,
+          "line_text": "Na prática, a diferença aparece nas decisões da primeira semana: quem fica em casa, quem volta ao trabalho e como a família se organiza.",
+          "facts": [],
+          "kind": "mixed",
+          "earlier_hypothesis": false,
+          "intent": "Cotidiano",
+          "action": "ilustração de cuidado",
+          "after": "identifica consequência"
+        },
+        {
+          "line": 6,
+          "line_text": "Dez dias resolvem a primeira semana da sua família, ou a conta deveria ser dividida de outro jeito?",
+          "facts": [],
+          "kind": "reflection",
+          "earlier_hypothesis": false,
+          "intent": "Debate",
+          "action": "quadro de família",
+          "after": "pergunta aberta"
+        }
+      ]
+    },
+    "B": {
+      "script": "S1",
+      "visual_style": "action",
+      "beats": [
+        {
+          "line": 0,
+          "line_text": "Seu filho nasceu. Hoje, a regra geral dá cinco dias de licença. A partir de janeiro, para quem se enquadrar na regra, serão dez.",
+          "facts": [
+            "current_five",
+            "new_ten"
+          ],
+          "kind": "fact",
+          "earlier_hypothesis": false,
+          "intent": "Família enfrenta o relógio do trabalho",
+          "action": "pai pega mochila e hesita; cenário hipotético",
+          "after": "mochila guardada na simulação de janeiro"
+        },
+        {
+          "line": 1,
+          "line_text": "A nova lei amplia a licença-paternidade por etapas.",
+          "facts": [
+            "new_ten"
+          ],
+          "kind": "fact",
+          "earlier_hypothesis": false,
+          "intent": "Lei muda escolha",
+          "action": "pai aponta calendário e acompanha os dias",
+          "after": "conhece a extensão"
+        },
+        {
+          "line": 2,
+          "line_text": "Dez dias a partir de primeiro de janeiro de 2027, quinze em 2028 e vinte em 2029, mas os vinte só valem se a condição fiscal prevista for cumprida.",
+          "facts": [
+            "new_ten",
+            "later"
+          ],
+          "kind": "fact",
+          "earlier_hypothesis": false,
+          "intent": "Cronograma tem limite",
+          "action": "marca etapas e para na data condicionada",
+          "after": "vê que 20 dias não são garantidos"
+        },
+        {
+          "line": 3,
+          "line_text": "A nova regra vale no nascimento, na adoção ou na guarda para adoção.",
+          "facts": [
+            "events"
+          ],
+          "kind": "fact",
+          "earlier_hypothesis": false,
+          "intent": "Quem tem direito",
+          "action": "casal consulta documentação genérica",
+          "after": "entende os eventos cobertos"
+        },
+        {
+          "line": 4,
+          "line_text": "Durante o afastamento, o salário-paternidade será pago, em regra, pela empresa, com reembolso posterior; em outros casos previstos, pelo INSS.",
+          "facts": [
+            "pay"
+          ],
+          "kind": "fact",
+          "earlier_hypothesis": false,
+          "intent": "Renda não é favor",
+          "action": "pai consulta quem paga e mostra o celular",
+          "after": "família distingue as vias de pagamento"
+        },
+        {
+          "line": 5,
+          "line_text": "Na prática, a diferença aparece nas decisões da primeira semana: quem fica em casa, quem volta ao trabalho e como a família se organiza.",
+          "facts": [],
+          "kind": "mixed",
+          "earlier_hypothesis": false,
+          "intent": "Cuidado muda rotina",
+          "action": "pai pega mamadeira e depois mochila",
+          "after": "cuidado passa de uma pessoa para outra"
+        },
+        {
+          "line": 6,
+          "line_text": "Dez dias resolvem a primeira semana da sua família, ou a conta deveria ser dividida de outro jeito?",
+          "facts": [],
+          "kind": "reflection",
+          "earlier_hypothesis": false,
+          "intent": "Convite ao debate",
+          "action": "pai hesita na porta e olha para a família",
+          "after": "pergunta aberta permanece"
+        }
+      ]
+    },
+    "C": {
+      "script": "S2",
+      "visual_style": "action",
+      "beats": [
+        {
+          "line": 0,
+          "line_text": "Seu filho nasceu. Hoje, a regra geral dá cinco dias de licença. A partir de janeiro, para quem se enquadrar na regra, serão dez.",
+          "facts": [
+            "current_five",
+            "new_ten"
+          ],
+          "kind": "fact",
+          "earlier_hypothesis": false,
+          "intent": "Consequência primeiro",
+          "action": "pai pega mochila e hesita; simulação de janeiro",
+          "after": "mochila guardada"
+        },
+        {
+          "line": 1,
+          "line_text": "Imagine que a primeira consulta seja no sétimo dia.",
+          "facts": [],
+          "kind": "hypothesis",
+          "earlier_hypothesis": false,
+          "intent": "Obstáculo concreto",
+          "action": "calendário da família destaca o sétimo dia",
+          "after": "consulta apenas hipotética"
+        },
+        {
+          "line": 2,
+          "line_text": "Com cinco dias, a licença geral já terminou e você pode precisar negociar uma saída, faltar ou deixar outra pessoa ir.",
+          "facts": [],
+          "kind": "hypothesis",
+          "earlier_hypothesis": true,
+          "intent": "Conflito",
+          "action": "pai consulta relógio no trabalho; parceira sai com bebê",
+          "after": "pode precisar reorganizar o cuidado"
+        },
+        {
+          "line": 3,
+          "line_text": "Com dez, a licença ainda pode cobrir essa consulta.",
+          "facts": [],
+          "kind": "hypothesis",
+          "earlier_hypothesis": true,
+          "intent": "Contraste",
+          "action": "a dupla simuladamente sai junta",
+          "after": "a consulta pode caber na licença"
+        },
+        {
+          "line": 4,
+          "line_text": "É essa decisão que a nova lei muda: dez dias a partir de primeiro de janeiro de 2027, quinze em 2028 e vinte em 2029, apenas se a condição fiscal prevista for cumprida.",
+          "facts": [
+            "new_ten",
+            "later"
+          ],
+          "kind": "fact",
+          "earlier_hypothesis": false,
+          "intent": "Causa pública e limite",
+          "action": "mostra calendário de etapas e condição",
+          "after": "prazo futuro compreendido"
+        },
+        {
+          "line": 5,
+          "line_text": "A nova regra vale para nascimento, adoção ou guarda para adoção.",
+          "facts": [
+            "events"
+          ],
+          "kind": "fact",
+          "earlier_hypothesis": false,
+          "intent": "Elegibilidade",
+          "action": "casal confere documento genérico",
+          "after": "situações cobertas entendidas"
+        },
+        {
+          "line": 6,
+          "line_text": "Durante o afastamento, o salário-paternidade será pago, em regra, pela empresa, com reembolso posterior; em outros casos previstos, pelo INSS.",
+          "facts": [
+            "pay"
+          ],
+          "kind": "fact",
+          "earlier_hypothesis": false,
+          "intent": "Pagamento",
+          "action": "consultam celular e orientações, sem afirmar depósito",
+          "after": "entendem quem paga"
+        },
+        {
+          "line": 7,
+          "line_text": "Dez dias resolvem a primeira semana da sua família, ou a conta deveria ser dividida de outro jeito?",
+          "facts": [],
+          "kind": "reflection",
+          "earlier_hypothesis": false,
+          "intent": "Debate",
+          "action": "pai olha para família na porta",
+          "after": "pergunta aberta"
+        }
+      ]
+    }
+  }
+}
