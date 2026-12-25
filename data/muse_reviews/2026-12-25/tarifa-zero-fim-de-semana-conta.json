@@ -13,23 +13,18 @@
     "visual_variety": true,
     "edge_quality": true
   },
-  "evidence": "Aprovação fundamentada nas fontes oficiais e na verificação integral da mídia. 1. Afirmação sobre a promessa de tarifa zero nos fins de semana feita no pronunciamento de Natal de 24/12/2026 sustentada pela Agência Gov (índice 1): 'E, para garantir direito ao lazer e ao convívio familiar, vamos implantar no próximo ano a tarifa zero nos finais de semana em todo o transporte público do país, incluindo o metrô.' 2. Afirmação sobre a PEC 18/2026 enviada em 21/10/2026 e a destinação de 26,8% das emendas parlamentares impositivas respaldada pelo gov.br (índice 0): 'Na mesma data, Lula encaminhou ao Congresso Nacional Proposta de Emenda à Constituição (PEC) que destina recursos de emendas parlamentares impositivas ao custeio da gratuidade dos serviços de transporte público coletivo urbano... a fim de estabelecer a destinação de, no mínimo, 26,8% do montante global anual...'. 3. Tramitação e situação de aguardando despacho confirmadas pela Câmara dos Deputados (índice 2): 'Situação: Aguardando Despacho do Presidente da Câmara dos Deputados' e 'Apresentação 21/10/2026'. 4. Contexto de exigências de votação de PEC (três quintos e dois turnos) validado pela Constituição Federal (índice 6): art. 60, § 2º. 5. Legenda e roteiro mantêm rigor factual, distinção clara entre anúncio político, proposta legislativa e viabilidade orçamentária, cumprindo todas as normas editoriais do FatoVia.",
-  "media_notes": "O arquivo MP4 foi inspecionado em sua totalidade (duração exata de 62.5 segundos). O primeiro quadro exibe o gancho completo 'Sábado livre, passagem paga: quando o ônibus fica de graça?', legível sem som por mais de 3 segundos, posicionado na zona segura e sem duplicação de texto com a legenda inferior. A identidade visual respeita a paleta verde e creme com a marca discreta @fato.via no canto superior esquerdo. As transições visuais acompanham o ritmo narrativo de forma fluida e útil, mostrando personagens contextuais em diferentes situações (ponto de ônibus, validação de cartão, parque, esquemas explicativos limpos), sem duplicação de elementos ou falsos documentos. Áudio limpo, com narração natural, pausas adequadas e sincronismo perfeito com as legendas palavra por palavra. Não há vinheta posterior excessiva após a pergunta final.",
+  "evidence": "O roteiro e os documentos comprovam rigorosamente os fatos abordados: o pronunciamento do presidente Lula em 24/12/2026 prometendo tarifa zero nos fins de semana (fonte Agência Gov), o envio da PEC 18/2026 em 21/10/2026 destinando 26,8% das emendas parlamentares impositivas (fonte gov.br e Câmara dos Deputados), a tramitação e a exigência de aprovação em dois turnos com quórum qualificado.",
+  "media_notes": "O MP4 apresenta alta qualidade técnica com duração exata de 62.5 segundos. O primeiro quadro contém o gancho completo, legível sem som e sem duplicação com a legenda. A direção visual utiliza ilustrações vetoriais coerentes com a identidade verde e creme da marca FatoVia, sem textos sobrepostos indevidos e com transições suaves que mantêm o ritmo narrativo e a legibilidade. O áudio é limpo, com sincronia perfeita entre narração e legendas na zona segura.",
   "citations": [
     {
-      "claim": "prometeu ônibus e metrô de graça nos fins de semana no próximo ano",
-      "document": 1,
-      "quote": "E, para garantir direito ao lazer e ao convívio familiar, vamos implantar no próximo ano a tarifa zero nos finais de semana em todo o transporte público do país, incluindo o metrô."
-    },
-    {
-      "claim": "enviou ao Congresso a PEC que destina ao menos 26,8% das emendas para o custeio",
+      "claim": "destina ao menos 26,8% das emendas",
       "document": 0,
-      "quote": "Na mesma data, Lula encaminhou ao Congresso Nacional Proposta de Emenda à Constituição (PEC) que destina recursos de emendas parlamentares impositivas ao custeio da gratuidade dos serviços de transporte público coletivo urbano ou de caráter urbano, com potencial para financiar a tarifa zero aos fins de semana e feriados."
+      "quote": "destina ao menos 26,8% das emendas parlamentares impositivas ao custeio da gratuidade"
     },
     {
-      "claim": "PEC 18/2026 apresentada em 21/10/2026 aguardando despacho na Câmara",
-      "document": 2,
-      "quote": "Situação: Aguardando Despacho do Presidente da Câmara dos Deputados Identificação da Proposição Autor Poder Executivo Apresentação 21/10/2026"
+      "claim": "potencial para fins de semana e feriados",
+      "document": 0,
+      "quote": "com potencial para financiar a tarifa zero aos fins de semana e feriados"
     }
   ],
   "technical": {
@@ -39,22 +34,22 @@
   },
   "reviewer": "independent_media_auditor",
   "model": "gemini-3.5-flash-lite",
-  "manifest_sha256": "7ce26da2ed1299d234a68ae60995625b34b6915a42f508aacbe5b4dfe66d952b",
-  "run_id": 51800485437,
-  "checked_at": "2026-12-25T11:37:32.954454-03:00",
-  "audit_run": 51800774259,
+  "manifest_sha256": "046b1ae86dfdc4a4cab6ecaaaffb41cccaa9e7555505b8cdf403a3e9f419b70b",
+  "run_id": 51804878335,
+  "checked_at": "2026-12-25T12:21:48.704308-03:00",
+  "audit_run": 51806259498,
   "documents": [
     {
       "url": "https://www.gov.br/memp/pt-br/assuntos/noticias/lula-sanciona-lei-que-amplia-beneficios-para-meis-e-envia-ao-congresso-pec-sobre-tarifa-zero-no-transporte-coletivo?activeAccordion=1a06f659-459a-4a81-88d6-e5e10ac00568%2C70123198-19e7-454e-a5c3-0d6038083918%2C8f3ac5ac-54cc-4719-8c50-ba4b5854fbea%2C001ce154-3d4c-41d0-93c9-8980c12b5d62%2C93d527a7-bb31-48cc-a119-98b23166cc01%2C569d6bc3-8548-4151-b776-61a6fc56d199",
       "retrieved_from": "https://www.gov.br/memp/pt-br/assuntos/noticias/lula-sanciona-lei-que-amplia-beneficios-para-meis-e-envia-ao-congresso-pec-sobre-tarifa-zero-no-transporte-coletivo?activeAccordion=1a06f659-459a-4a81-88d6-e5e10ac00568%2C70123198-19e7-454e-a5c3-0d6038083918%2C8f3ac5ac-54cc-4719-8c50-ba4b5854fbea%2C001ce154-3d4c-41d0-93c9-8980c12b5d62%2C93d527a7-bb31-48cc-a119-98b23166cc01%2C569d6bc3-8548-4151-b776-61a6fc56d199",
-      "version": "d738289353d1c889bbb80c4f4055f4599dfdf233b2e49a65648be26641358bc6",
+      "version": "34b2a5b97569b21d11bbe22e0d65bde026821f622e1e1cce4ca3e0169ed71e07",
       "context_sha256": "ea44e9d7eb8918d784fd9fe237e725d016389f40c626d10ab29c9014dacae170",
       "context_scope": "selected_complete_articles_and_windows"
     },
     {
       "url": "https://agenciagov.ebc.com.br/noticias/202612/pronunciamento-presidente-lula-natal-2026",
       "retrieved_from": "https://agenciagov.ebc.com.br/noticias/202612/pronunciamento-presidente-lula-natal-2026",
-      "version": "a5497f0077512c8042d24db6825fafa3574e1a183dc7eadb4c2d7ef6d5da8486",
+      "version": "992252c97e717e6c504e01ab009796717bc85aa48e58aa1bddcc9fe2ce21878a",
       "context_sha256": "78a7105e110dc9d7bda132a3c4563cf4872774f7b631895a5d241e92c74a2e4b",
       "context_scope": "selected_complete_articles_and_windows"
     },
