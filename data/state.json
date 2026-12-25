@@ -1578,6 +1578,32 @@
     }
   ],
   "metrics": [],
+  "muse_pending": [
+    {
+      "caption": "Projeto aprovado é porta aberta. Não é dinheiro na conta, nem exame marcado.\n\nO fato: em 23/12/2026, o Ministério da Saúde divulgou a seleção de 194 instituições com projetos aprovados no Pronon, Programa Nacional de Apoio à Atenção Oncológica, e no Pronas/PCD, voltado à saúde da pessoa com deficiência. O resultado definitivo saiu no Diário Oficial da União pelas Portarias SE/MS nº 1.014 e nº 1.015. São 259 iniciativas, 146 de oncologia e 113 de pessoa com deficiência, em hospitais privados e filantrópicos de 25 unidades da federação, nas áreas de assistência, pesquisa e formação.\n\nA conta, com o limite na frente: juntas, elas poderão captar até R$ 554,4 milhões, sendo o limite anual de R$ 380 milhões para o Pronon e R$ 174,4 milhões para o Pronas/PCD. O financiamento é por doações de pessoas físicas e jurídicas, que podem destinar 1% do imposto de renda devido a cada programa, como incentivo fiscal. O recebimento só começa após a notificação do Ministério sobre a abertura da conta bancária específica. Instituição aprovada sem doador capta zero, por isso teto não é entrega.\n\nPara que serve: fortalecer a atenção especializada, ampliar oferta de serviços, formar profissionais e pesquisar prevenção, diagnóstico e tratamento do câncer, além de promoção, habilitação e reabilitação de pessoas com deficiência, incluindo tecnologias assistivas. Os projetos são de instituições privadas sem fins lucrativos que já atuam nessas áreas.\n\nO que cobrar, e de quem: do Ministério da Saúde, a lista completa por cidade e o acompanhamento da captação; de cada instituição, quanto captou, o que executou e quantas pessoas atendeu; de quem doa com incentivo, transparência sobre o projeto escolhido.\n\nFontes para o dossiê conferir: Ministério da Saúde, notícia de 23/12/2026; Portarias SE/MS nº 1.014 e nº 1.015 no DOU de 23/12/2026.\n\n#FatoVia #SUS #Cancer #PessoaComDeficiencia #Saude #PoliticaNoCotidiano\n\nID editorial: politizei-2026-12-25-pronon-pronas-captacao-projetos/c99b77515c633e",
+      "cards": [
+        "docs/media/politizei/2026-12-25/pronon-pronas-captacao-projetos/c99b77515c633e/01.jpg",
+        "docs/media/politizei/2026-12-25/pronon-pronas-captacao-projetos/c99b77515c633e/02.jpg",
+        "docs/media/politizei/2026-12-25/pronon-pronas-captacao-projetos/c99b77515c633e/03.jpg",
+        "docs/media/politizei/2026-12-25/pronon-pronas-captacao-projetos/c99b77515c633e/04.jpg",
+        "docs/media/politizei/2026-12-25/pronon-pronas-captacao-projetos/c99b77515c633e/05.jpg",
+        "docs/media/politizei/2026-12-25/pronon-pronas-captacao-projetos/c99b77515c633e/06.jpg",
+        "docs/media/politizei/2026-12-25/pronon-pronas-captacao-projetos/c99b77515c633e/07.jpg"
+      ],
+      "editorial_score": 1,
+      "evidence": {
+        "content_sha256": "20524655fc6086ae0dc1d00a403364fe132687895a64a213af9cc9fe2a670a4e"
+      },
+      "format": "carousel",
+      "id": "politizei-2026-12-25-pronon-pronas-captacao-projetos",
+      "muse_slug": "pronon-pronas-captacao-projetos",
+      "source": "https://www.gov.br/saude/pt-br/assuntos/noticias/2026/dezembro/ministerio-da-saude-seleciona-194-instituicoes-para-receber-recursos-destinados-a-projetos-de-oncologia-e-atencao-a-pessoa-com-deficiencia",
+      "status": "ready",
+      "summary_hash": "76f1997a6b2405e530c02382d9babd00bdf1f64d7bb4de230885d2b065c5038d",
+      "title": "Carrossel — projeto aprovado não é dinheiro na conta",
+      "version": "c99b77515c633e"
+    }
+  ],
   "pending": [
     {
       "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
@@ -3006,7 +3032,25 @@
       "version": "f782f4879869e6"
     }
   ],
-  "publishing": null,
+  "publishing": {
+    "distribution": {
+      "basis": "deterministic_default",
+      "cohort_hours": 24,
+      "estimated_lifts": {},
+      "local_hour_bucket": 12,
+      "max_history_days": 60,
+      "quota_changed": false,
+      "reason": "no_competing_formats",
+      "revision": "muse-distribution-v1",
+      "selected_format": "carousel"
+    },
+    "format": "carousel",
+    "id": "politizei-2026-12-25-pronon-pronas-captacao-projetos",
+    "protocol": 2,
+    "started_at": "2026-12-25T12:41:57.527375-03:00",
+    "status": "checkpointed",
+    "version": "c99b77515c633e"
+  },
   "reel_pending": [],
   "rejected_candidates": [
     {
