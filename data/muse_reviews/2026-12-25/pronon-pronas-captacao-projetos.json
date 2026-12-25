@@ -1,0 +1,45 @@
+{
+  "decision": "approved",
+  "criteria": {
+    "facts": true,
+    "stage": true,
+    "caption": true,
+    "media": true,
+    "neutrality": true,
+    "brand": true
+  },
+  "evidence": "O conteúdo apresenta com exatidão os dados da seleção do Ministério da Saúde publicada em 23/12/2026 via Portarias SE/MS nº 1.014 e nº 1.015, detalhando as 194 instituições, os 259 projetos, os tetos de captação de até R$ 554,4 milhões e as regras de financiamento por doações com incentivo fiscal de 1% do imposto de renda, conforme verificado nas fontes oficiais.",
+  "media_notes": "Os 7 cards do carrossel seguem rigorosamente a identidade visual FatoVia com paleta verde e creme, tipografia clara e sem travessões, rostos ou riscos inadequados. O card 07 apresenta corretamente os ícones ao lado de Salve para e Compartilhe. As informações estão distribuídas de forma lógica e legível.",
+  "citations": [
+    {
+      "claim": "194 instituições selecionadas",
+      "document": 0,
+      "quote": "O Ministério da Saúde selecionou 194 instituições com projetos aprovados"
+    },
+    {
+      "claim": "poderão captar até R$ 554,4 milhões",
+      "document": 0,
+      "quote": "poderão captar um total de até R$ 554,4 milhões"
+    },
+    {
+      "claim": "doação de 1% do imposto de renda",
+      "document": 0,
+      "quote": "Cada doador pode destinar o percentual de 1% do imposto de renda devido ao Pronon e 1% ao Pronas/PCD"
+    }
+  ],
+  "reviewer": "independent_media_auditor",
+  "model": "gemini-3.5-flash-lite",
+  "manifest_sha256": "20524655fc6086ae0dc1d00a403364fe132687895a64a213af9cc9fe2a670a4e",
+  "run_id": 51799861133,
+  "checked_at": "2026-12-25T11:33:28.327179-03:00",
+  "audit_run": 51800300438,
+  "documents": [
+    {
+      "url": "https://www.gov.br/saude/pt-br/assuntos/noticias/2026/dezembro/ministerio-da-saude-seleciona-194-instituicoes-para-receber-recursos-destinados-a-projetos-de-oncologia-e-atencao-a-pessoa-com-deficiencia",
+      "retrieved_from": "https://www.gov.br/saude/pt-br/assuntos/noticias/2026/dezembro/ministerio-da-saude-seleciona-194-instituicoes-para-receber-recursos-destinados-a-projetos-de-oncologia-e-atencao-a-pessoa-com-deficiencia",
+      "version": "727d65611656a5cb378e7fd2bcc4066f99466f30f0291cde4afbf8aff63ce487",
+      "context_sha256": "5e153d807cd481d02cca95a012fb4332c9fea5581b5ed1ba4d068f2846215264",
+      "context_scope": "selected_complete_articles_and_windows"
+    }
+  ]
+}
