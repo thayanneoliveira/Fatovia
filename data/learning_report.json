@@ -1,6 +1,6 @@
 {
   "collection": {
-    "attempted": 4,
+    "attempted": 2,
     "new_reel_samples": 1,
     "note": "No retroactive reconstruction; base incomplete samples excluded. Optional null is unavailable, not zero; watch time is raw API value. No changes to ranking or quotas.",
     "recent_media": 50,
@@ -14,8 +14,8 @@
         "unavailable": 0
       }
     },
-    "samples_24h": 27,
-    "samples_72h": 20
+    "samples_24h": 28,
+    "samples_72h": 21
   },
   "learning": {
     "cohort_breakdown": {
@@ -33,33 +33,33 @@
           "n": 0
         },
         "reach": {
-          "median": 2.0,
-          "n": 22
+          "median": 2,
+          "n": 23
         },
         "reels_skip_rate": {
           "median": null,
           "n": 0
         },
-        "samples": 22,
+        "samples": 23,
         "saved": {
-          "median": 0.0,
-          "n": 22
+          "median": 0,
+          "n": 23
         },
         "saved_per_reach": {
           "median": 0.0,
-          "n": 22
+          "n": 23
         },
         "shares": {
-          "median": 0.0,
-          "n": 22
+          "median": 0,
+          "n": 23
         },
         "shares_per_reach": {
           "median": 0.0,
-          "n": 22
+          "n": 23
         },
         "views": {
-          "median": 8.5,
-          "n": 22
+          "median": 9,
+          "n": 23
         }
       },
       "24h_reel": {
@@ -158,41 +158,41 @@
           "n": 0
         },
         "ig_reels_avg_watch_time": {
-          "median": null,
-          "n": 0
+          "median": 8901,
+          "n": 1
         },
         "reach": {
-          "median": 172.5,
-          "n": 2
+          "median": 112,
+          "n": 3
         },
         "reels_skip_rate": {
-          "median": null,
-          "n": 0
+          "median": 60.2,
+          "n": 1
         },
-        "samples": 2,
+        "samples": 3,
         "saved": {
-          "median": 0.5,
-          "n": 2
+          "median": 0,
+          "n": 3
         },
         "saved_per_reach": {
-          "median": 0.002066,
-          "n": 2
+          "median": 0.0,
+          "n": 3
         },
         "shares": {
-          "median": 1.0,
-          "n": 2
+          "median": 0,
+          "n": 3
         },
         "shares_per_reach": {
-          "median": 0.004132,
-          "n": 2
+          "median": 0.0,
+          "n": 3
         },
         "views": {
-          "median": 203.0,
-          "n": 2
+          "median": 125,
+          "n": 3
         }
       }
     },
-    "eligible_72h": 2,
+    "eligible_72h": 3,
     "min_samples": 20,
     "recommended_daily_limit": 4,
     "recommended_hours": [
