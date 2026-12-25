@@ -1660,32 +1660,6 @@
     }
   ],
   "metrics": [],
-  "muse_pending": [
-    {
-      "caption": "A universidade pública mudou de cara. A pergunta agora é se quem entrou consegue ficar até o diploma.\n\nPara quem vem de família de baixa renda, ônibus, comida, material e aluguel cobram todo mês, e permanecer pode ser tão difícil quanto entrar. É essa conta mensal que o desenho anunciado tenta aliviar, sem ainda dizer quem exatamente entra, em quais instituições primeiro, nem a partir de qual mês o dinheiro chegaria. Por isso, a cobrança é por regra publicada, não por promessa repetida.\n\nEm 24/12/2026, no pronunciamento de Natal, Lula reiterou: vem aí o Pé-de-Meia Universitário, para estudantes de baixa renda em universidades públicas. Anúncio reiterado não substitui o ato que cria regras, critério e calendário.\n\nO desenho anunciado prevê R$ 700 por parcela e depósito de R$ 250 por parcela em poupança, em 10 parcelas por ano. Em quatro anos, 40 depósitos de R$ 250 somam até R$ 10 mil, com saque após a conclusão. O recebimento foi anunciado como ligado a permanecer na graduação e concluir no prazo. O estudo do Ipea que confirma esse desenho é simulação, não ato regulamentador, e simula custos que dependem de orçamento ainda não definido em ato.\n\nNão confunda com o Pé-de-Meia do ensino médio nem com o de Licenciaturas, que já têm regras próprias. Para o Universitário, faltam limite de renda, tratamento de quem já recebe outro auxílio, instituições de cada etapa, frequência e desempenho exigidos, forma de inscrição e data do primeiro pagamento. Sem isso, ninguém pode prometer que você está dentro, e quem pedir dinheiro ou senha para garantir vaga está aplicando golpe.\n\nO que cobrar, e de quem: do MEC, o ato publicado com critério, data, inscrição e fonte do dinheiro; das universidades federais, como vão identificar e acompanhar quem tem direito; do Congresso e do governo, o dinheiro no Orçamento.\n\nFontes: Ipea, estudo sobre o desenho anunciado do Pé-de-Meia Universitário; Agência Gov, íntegra do pronunciamento de 24/12/2026.\n\n#FatoVia #PeDeMeia #Universidade #Educacao #CadUnico #PoliticaNoCotidiano\n\nID editorial: politizei-2026-12-25-pe-de-meia-universitario-permanencia/9bf99b65ec5546",
-      "cards": [
-        "docs/media/politizei/2026-12-25/pe-de-meia-universitario-permanencia/9bf99b65ec5546/01.jpg",
-        "docs/media/politizei/2026-12-25/pe-de-meia-universitario-permanencia/9bf99b65ec5546/02.jpg",
-        "docs/media/politizei/2026-12-25/pe-de-meia-universitario-permanencia/9bf99b65ec5546/03.jpg",
-        "docs/media/politizei/2026-12-25/pe-de-meia-universitario-permanencia/9bf99b65ec5546/04.jpg",
-        "docs/media/politizei/2026-12-25/pe-de-meia-universitario-permanencia/9bf99b65ec5546/05.jpg",
-        "docs/media/politizei/2026-12-25/pe-de-meia-universitario-permanencia/9bf99b65ec5546/06.jpg",
-        "docs/media/politizei/2026-12-25/pe-de-meia-universitario-permanencia/9bf99b65ec5546/07.jpg"
-      ],
-      "editorial_score": 4,
-      "evidence": {
-        "content_sha256": "f44bba3e5ceb03fd6e4069d2c0a1ec6d3db82941c26708007f3d31c0b12e068f"
-      },
-      "format": "carousel",
-      "id": "politizei-2026-12-25-pe-de-meia-universitario-permanencia",
-      "muse_slug": "pe-de-meia-universitario-permanencia",
-      "source": "https://www.ipea.gov.br/portal/publicacao-item?id=01ec7db0-465d-4f77-a8ae-18e1f85ec2ea",
-      "status": "ready",
-      "summary_hash": "4c072f2945d898cae656d88b177c35060b7fe27726bf87c4921edc3a1e6c1b2c",
-      "title": "Carrossel — Pé-de-Meia Universitário e a permanência",
-      "version": "9bf99b65ec5546"
-    }
-  ],
   "pending": [
     {
       "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
@@ -3136,29 +3110,33 @@
       "title": "Carrossel — projeto aprovado não é dinheiro na conta",
       "topics": [],
       "version": "c99b77515c633e"
+    },
+    {
+      "distribution": {
+        "basis": "deterministic_default",
+        "cohort_hours": 24,
+        "estimated_lifts": {},
+        "local_hour_bucket": 20,
+        "max_history_days": 60,
+        "quota_changed": false,
+        "reason": "no_competing_formats",
+        "revision": "muse-distribution-v1",
+        "selected_format": "carousel"
+      },
+      "evidence_sha256": "f44bba3e5ceb03fd6e4069d2c0a1ec6d3db82941c26708007f3d31c0b12e068f",
+      "format": "carousel",
+      "id": "politizei-2026-12-25-pe-de-meia-universitario-permanencia",
+      "media_id": "18252804070313230",
+      "permalink": "https://www.instagram.com/p/DhY8-7OEQYe/",
+      "published_at": "2026-12-25T20:25:53.100293-03:00",
+      "summary": "",
+      "summary_hash": "4c072f2945d898cae656d88b177c35060b7fe27726bf87c4921edc3a1e6c1b2c",
+      "title": "Carrossel — Pé-de-Meia Universitário e a permanência",
+      "topics": [],
+      "version": "9bf99b65ec5546"
     }
   ],
-  "publishing": {
-    "container_id": "18120272615156683",
-    "distribution": {
-      "basis": "deterministic_default",
-      "cohort_hours": 24,
-      "estimated_lifts": {},
-      "local_hour_bucket": 20,
-      "max_history_days": 60,
-      "quota_changed": false,
-      "reason": "no_competing_formats",
-      "revision": "muse-distribution-v1",
-      "selected_format": "carousel"
-    },
-    "format": "carousel",
-    "id": "politizei-2026-12-25-pe-de-meia-universitario-permanencia",
-    "protocol": 2,
-    "staged_at": "2026-12-25T20:24:46.946902-03:00",
-    "started_at": "2026-12-25T20:24:43.335560-03:00",
-    "status": "publish_pending",
-    "version": "9bf99b65ec5546"
-  },
+  "publishing": null,
   "reel_pending": [],
   "rejected_candidates": [
     {
