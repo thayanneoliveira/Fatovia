@@ -20,6 +20,8 @@ def person(t,x,y,z,role,gesture=0,angle=0):
     # Different age, silhouette, wardrobe, face and hair per role.
     style={
       'mother':('ab7257','716969','a65b49',.79,.78),
+      'relative':('80513c','252328','47718b',.85,.90),
+      'victim_family':('cd9b7b','3e292a','737d68',.78,.83),
       'officer':('ae896c','2b3035','334b60',.94,1.02),
       'judge':('be8a70','b6aaa0','31313e',.88,.92),
       'defense':('84563f','251d21','35766c',.74,.83),
@@ -177,7 +179,7 @@ def years(dt,filled):
         cube(x,-.97,.82,.24,.045,.25,'b9be9f')
     label('INDULTO_1' if filled else 'INDULTO_5',0,1.38,.55,1.24,.53)
 
-def scene(t,kind,dt):
+def original_scene(t,kind,dt):
     fb.use();ctx.clear(.14,.20,.23,1,depth=1)
     if kind in ('opening','mother','calendar','question','ending'):
         camx=0;camy=.25;dist=8.1
@@ -256,3 +258,51 @@ def scene(t,kind,dt):
         for j in range(3):cube(0,.22-j*.19,.045,.30,.022,.012,'899a8e',p)
     else:raise ValueError('unknown Indulto scene '+kind)
     return Image.frombytes('RGB',(W,H),fb.read(components=3)).transpose(Image.Transpose.FLIP_TOP_BOTTOM)
+
+def other_home(t,dt,kind):
+    fb.use();ctx.clear(.18,.20,.25,1,depth=1)
+    camera(.08,.72,6.65-.12*ease(dt/2),t)
+    # Another home, cool daylight outside and warm lamp; picture frames and sofa.
+    cube(0,.3,-4,8,5,.1,'657678')
+    cube(0,-2.25,-.2,8,.13,6,'927e6d')
+    cube(-1.9,1.05,-3.7,1.17,1.12,.08,'3b4b58')
+    cube(-1.9,1.05,-3.58,1.06,1.00,.03,'334c67')
+    for v in (-2.45,-1.35):cube(v,1.05,-3.49,.045,1.0,.04,'bcc0aa')
+    cube(-1.9,1.05,-3.48,1.05,.04,.04,'bcc0aa')
+    ball(-2.18,1.59,-3.44,.18,.18,.025,'dad5ba')
+    cube(1.75,1.31,-3.65,.45,.35,.04,'c3a981')
+    cube(1.75,1.31,-3.59,.37,.27,.025,'687e7a')
+    cube(.0,-1.22,-2.40,2.0,.46,.72,'455f62')
+    cube(.0,-.88,-2.93,2.0,.72,.15,'57797a')
+    for x in (-1.94,1.94):cube(x,-1.03,-2.4,.18,.32,.73,'3b5356')
+    cube(2.35,-1.6,-2.4,.38,.38,.38,'5f594b')
+    cube(2.35,-.66,-2.4,.035,.60,.035,'bca484')
+    ball(2.35,.06,-2.4,.34,.26,.34,'d2ab72')
+    # Two people face one another. Eye-line and arms move with the conversation,
+    # not straight to the audience. They are not depicted as victims of this particular case.
+    person(t,-.95,0,-.75,'relative',.28+.40*ease(dt),.42)
+    person(t,.97,0,-.78,'victim_family',.25,-.44)
+    cube(0,-1.23,.60,1.13,.10,.68,'6a5947')
+    for x in (-.94,.94):cube(x,-1.78,.58,.055,.47,.055,'685246')
+    # Phone stays on table rather than floating; both faces remain visible.
+    p=transform(.02,-1.04,.70,-.02,0,-1.43)
+    cube(0,0,0,.19,.32,.031,'263a42',p)
+    cube(0,0,.035,.164,.28,.004,'8ca6ad',p)
+    for j in range(3):cube(0,.15-j*.10,.04,.11,.019,.007,'e3e9df',p)
+    return Image.frombytes('RGB',(W,H),fb.read(components=3)).transpose(Image.Transpose.FLIP_TOP_BOTTOM)
+
+def paired(t,dt):
+    a=original_scene(t,'mother',dt)
+    b=other_home(t,dt,'other')
+    # Full-width upper and lower panels, crop only excess ceiling and floor.
+    cut=Image.new('RGB',(W,H),'#143b32')
+    aa=a.crop((0,460,W,1420))
+    bb=b.crop((0,420,W,1380))
+    cut.paste(aa,(0,0));cut.paste(bb,(0,960))
+    d=ImageDraw.Draw(cut);d.rectangle((0,954,W,966),fill='#fff4d9')
+    return cut
+
+def scene(t,kind,dt):
+    if kind in ('two_homes','two_homes_final'):return paired(t,dt)
+    if kind in ('other','other_return'):return other_home(t,dt,kind)
+    return original_scene(t,kind,dt)

@@ -1,0 +1,64 @@
+name: FatoVia | Indulto manual v2
+on:
+  push:
+    branches: [lab/indulto-manual-20261225]
+    paths: ['.github/workflows/lab-indulto-manual.yml']
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify zero cost using existing guard
+        id: cost
+        env:
+          FATOVIA_GEMINI_API_KEY: ${{ secrets.FATOVIA_GEMINI_API_KEY }}
+          FREE_OVERRIDE: ${{ vars.FATOVIA_GEMINI_FREE_TIER_VERIFIED }}
+        run: python -m fatovia.free_tier
+      - name: Generate narration once
+        env:
+          FATOVIA_GEMINI_FREE_TIER_VERIFIED: ${{ steps.cost.outputs.verified }}
+          FATOVIA_GEMINI_API_KEY: ${{ secrets.FATOVIA_GEMINI_API_KEY }}
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from fatovia.narration import generate, STYLE
+          row=json.load(open('production/politizei/issues/2026-12-23.json'))['pieces'][0]
+          assert row['slug']=='Indulto' and row['publish_allowed'] is False
+          generate(row['script'],Path('voice'),STYLE+' Read verbatim at 158 words per minute in Brazilian Portuguese.')
+          PY
+      - name: Decode and align audio
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core libegl1 libgl1-mesa-dri
+          pip install -q -r requirements.txt moderngl trimesh scipy faster-whisper
+          python - <<'PY'
+          from faster_whisper import WhisperModel
+          from scipy.io.wavfile import read
+          from scipy.signal import resample_poly
+          import glob,json
+          rate,data=read(glob.glob('voice/*.wav')[0])
+          assert rate==24000
+          model=WhisperModel('small',device='cpu',compute_type='int8',cpu_threads=4)
+          segments,_=model.transcribe(resample_poly(data.astype('float32')/32768,2,3),language='pt',word_timestamps=True)
+          json.dump([[w.start,w.end,w.word] for seg in segments for w in seg.words],open('alignment.json','w'))
+          PY
+      - name: Render manual preview only
+        run: |
+          PYTHONPATH=. python production/politizei/reel.py 2026-12-23
+          ffprobe -v error -show_entries stream=width,height,codec_name:format=duration -of json video/Indulto/reel.mp4
+          git diff --exit-code -- data/state.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: indulto-manual-v2
+          path: video/Indulto/
+          retention-days: 3
+          if-no-files-found: error
