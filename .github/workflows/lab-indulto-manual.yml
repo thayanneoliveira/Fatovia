@@ -34,11 +34,11 @@ jobs:
           from fatovia.muse_package import issue
           row,=[r for r in issue('2026-12-23')['pieces'] if r['format']=='reel']
           assert row['slug']=='Indulto' and row['publish_allowed'] is False and not row['problems']
-          generate('Você teria a mesma opinião sobre o indulto se estivesse do outro lado dessa história?',Path('voice'),STYLE+' Read verbatim at 158 words per minute in Brazilian Portuguese.')
+          generate('Você teria a mesma opinião sobre o indulto se estivesse do outro lado dessa história?',Path('voice'),STYLE+' Read verbatim at 145 words per minute in Brazilian Portuguese. Articulate all syllables clearly, especially the initial ES in estivesse. Make a brief natural pause after indulto, then say se estivesse distinctly. End as a genuine question.')
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: indulto-manual-question-voice
+          name: indulto-manual-question-voice-clear
           path: voice/
           retention-days: 3
           if-no-files-found: error
@@ -58,7 +58,7 @@ jobs:
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: indulto-manual-question-timing
+          name: indulto-manual-question-timing-clear
           path: alignment.json
           retention-days: 3
           if-no-files-found: error
