@@ -1578,6 +1578,32 @@
     }
   ],
   "metrics": [],
+  "muse_pending": [
+    {
+      "caption": "Vale-alimentação é salário em forma de comida. Quando ele só passa longe de casa, parte do benefício se perde no caminho.\n\nO caminho até aqui: o Programa de Alimentação do Trabalhador, o PAT, organiza auxílio-alimentação e auxílio-refeição pagos por empresas por meio de operadoras, as empresas facilitadoras. Em 21/12/2026, o Comitê Gestor do PAT aprovou, por maioria absoluta, a minuta de resolução que estabelece regras para arranjos abertos e interoperabilidade, abrangendo inclusive arranjos de pagamento instituídos fora do programa. Em 22/12, o Aviso de Chamamento Público nº 1/2026 saiu no Diário Oficial, e o MTE abriu inscrições, até 4/1/2027, para selecionar até seis facilitadoras para o teste piloto do Portal do PAT.\n\nO cronograma anunciado: selecionadas divulgadas em 6/1/2027, habilitação e alinhamento técnico de 9 a 13/1 e teste de 14 a 25/1/2027, com empresas beneficiárias e estabelecimentos credenciados indicados pelas participantes. O ministério também informou que elabora normativos para tornar obrigatório o uso da plataforma pelas empresas, para assegurar qualidade e disponibilidade das informações das operações.\n\nO limite, dito sem rodeio: minuta não é resolução publicada, e piloto não é benefício novo. O teste será em ambiente produtivo controlado, só para validação técnica, sem efeitos jurídicos ou operacionais reais. Saldo, valor do vale e rede atual do seu cartão seguem os do contrato da sua empresa até norma e implantação dizerem outra coisa, com data.\n\nO que cobrar, e de quem: do MTE e do comitê gestor, a resolução publicada e o prazo da interoperabilidade; das operadoras, rede aceita fácil de consultar; da sua empresa, por que escolheu aquela facilitadora e o que muda para você.\n\nFontes para o dossiê conferir: MTE, notícia de 22-23/12/2026 sobre o piloto do Portal do PAT; Aviso de Chamamento Público nº 1/2026 no DOU de 22/12/2026, Seção 3, página 159.\n\n#FatoVia #ValeAlimentacao #PAT #Trabalho #Comida #Bolso #PoliticaNoCotidiano\n\nID editorial: politizei-2026-12-25-pat-vale-alimentacao-interoperabilidade/cc1fa4f6407f45",
+      "cards": [
+        "docs/media/politizei/2026-12-25/pat-vale-alimentacao-interoperabilidade/cc1fa4f6407f45/01.jpg",
+        "docs/media/politizei/2026-12-25/pat-vale-alimentacao-interoperabilidade/cc1fa4f6407f45/02.jpg",
+        "docs/media/politizei/2026-12-25/pat-vale-alimentacao-interoperabilidade/cc1fa4f6407f45/03.jpg",
+        "docs/media/politizei/2026-12-25/pat-vale-alimentacao-interoperabilidade/cc1fa4f6407f45/04.jpg",
+        "docs/media/politizei/2026-12-25/pat-vale-alimentacao-interoperabilidade/cc1fa4f6407f45/05.jpg",
+        "docs/media/politizei/2026-12-25/pat-vale-alimentacao-interoperabilidade/cc1fa4f6407f45/06.jpg",
+        "docs/media/politizei/2026-12-25/pat-vale-alimentacao-interoperabilidade/cc1fa4f6407f45/07.jpg"
+      ],
+      "editorial_score": 2,
+      "evidence": {
+        "content_sha256": "9e690882e56094d22846237fa5a73cdd293edc857e8c1b22707f21883ff280b0"
+      },
+      "format": "carousel",
+      "id": "politizei-2026-12-25-pat-vale-alimentacao-interoperabilidade",
+      "muse_slug": "pat-vale-alimentacao-interoperabilidade",
+      "source": "https://www.gov.br/trabalho-e-emprego/pt-br/noticias-e-conteudo/2026/dezembro/mte-abre-inscricoes-para-teste-piloto-do-portal-do-programa-de-alimentacao-do-trabalhador",
+      "status": "ready",
+      "summary_hash": "76f1997a6b2405e530c02382d9babd00bdf1f64d7bb4de230885d2b065c5038d",
+      "title": "Carrossel — vale-alimentação e o cartão recusado",
+      "version": "cc1fa4f6407f45"
+    }
+  ],
   "pending": [
     {
       "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
@@ -2949,7 +2975,25 @@
       "version": "731afd16b1a354"
     }
   ],
-  "publishing": null,
+  "publishing": {
+    "distribution": {
+      "basis": "deterministic_default",
+      "cohort_hours": 24,
+      "estimated_lifts": {},
+      "local_hour_bucket": 8,
+      "max_history_days": 60,
+      "quota_changed": false,
+      "reason": "no_competing_formats",
+      "revision": "muse-distribution-v1",
+      "selected_format": "carousel"
+    },
+    "format": "carousel",
+    "id": "politizei-2026-12-25-pat-vale-alimentacao-interoperabilidade",
+    "protocol": 2,
+    "started_at": "2026-12-25T11:36:33.511089-03:00",
+    "status": "checkpointed",
+    "version": "cc1fa4f6407f45"
+  },
   "reel_pending": [],
   "rejected_candidates": [
     {
