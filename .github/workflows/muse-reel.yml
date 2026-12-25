@@ -154,11 +154,18 @@ jobs:
         id: rework
         run: |
           day=$(TZ=America/Sao_Paulo date +%F)
-          [ "$day" = "2026-12-22" ] || exit 0
           marker="production/politizei/rework/$day.json"
           git diff --name-only HEAD^ HEAD -- "$marker" | grep -Fxq "$marker" || exit 0
-          proof=$(jq -er 'select(.day=="2026-12-22" and .slug=="Escala" and .publish_allowed==false and .proof==51144372965) | .proof' "$marker")
+          if [ "$day" = "2026-12-22" ]; then
+            proof=$(jq -er 'select(.day=="2026-12-22" and .slug=="Escala" and .publish_allowed==false and .proof==51144372965) | .proof' "$marker")
+            mode=legacy
+          else
+            proof=$(jq -er --arg day "$day" 'select(.day==$day and .publish_allowed==false and .mode=="hybrid-2d-caption-rework" and (.slug|test("^[A-Za-z0-9_-]+$")) and (.original_manifest_sha256|test("^[a-f0-9]{64}$")) and (.video_sha256|test("^[a-f0-9]{64}$"))) | .proof|numbers' "$marker")
+            mode=hybrid
+          fi
+          [[ "$proof" =~ ^[0-9]+$ ]]
           echo "proof=$proof" >> "$GITHUB_OUTPUT"
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
         if: steps.rework.outputs.proof
         with:
@@ -172,10 +179,16 @@ jobs:
           path: rework_input
       - if: steps.rework.outputs.proof
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core libegl1 libgl1-mesa-dri
-          pip install -q -r requirements.txt moderngl trimesh
-          PYTHONPATH=. FATOVIA_REWORK_INPUT=rework_input python production/politizei/render_escala_reworked.py
+          if [ "${{ steps.rework.outputs.mode }}" = "hybrid" ]; then
+            command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core)
+            pip install -q -r requirements.txt
+            PYTHONPATH=. python production/politizei/render_hybrid_rework.py "$(TZ=America/Sao_Paulo date +%F)"
+          else
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg fonts-dejavu-core libegl1 libgl1-mesa-dri
+            pip install -q -r requirements.txt moderngl trimesh
+            PYTHONPATH=. FATOVIA_REWORK_INPUT=rework_input python production/politizei/render_escala_reworked.py
+          fi
       - uses: actions/upload-artifact@v4
         if: steps.rework.outputs.proof
         with:

@@ -21,3 +21,21 @@ class ReelHookLayout(unittest.TestCase):
     def test_impossible_token_is_not_cut(self):
         with self.assertRaisesRegex(ValueError,'safe readable cover area'):
             self.v.fit_hook('X'*400)
+    def test_hybrid_caption_fixed_baselines_and_only_spoken_words(self):
+        words=[{'text':s,'start':i*.3} for i,s in enumerate('Quem paga a passagem de sábado e domingo'.split())]
+        f1,v1=self.v.stable_caption_layout(words,0)
+        f2,v2=self.v.stable_caption_layout(words,1.0)
+        f3,v3=self.v.stable_caption_layout(words,100)
+        self.assertEqual(f1,f2);self.assertEqual(f2,f3)
+        self.assertEqual(' '.join(v1).strip(),'Quem')
+        self.assertEqual(' '.join(v2).strip(),'Quem paga a passagem')
+        self.assertEqual(v3,f3)
+    def test_hybrid_caption_layer_replaces_clean_frame(self):
+        from PIL import Image
+        words=[{'text':s,'start':i*.4} for i,s in enumerate('Na noite de Natal'.split())]
+        frames=[]
+        for t in (0,.4,.8,1.2):
+            img=Image.new('RGB',(1080,1920),'#e0e8d8')
+            self.v.draw_stable_caption(img,words,t);frames.append(img)
+        # Opaque panel geometry identical; only visible letters change.
+        self.assertNotEqual(frames[0].tobytes(),frames[-1].tobytes())

@@ -37,6 +37,39 @@ def wrap(text,z,width):
         if font(z).getlength(b+' '+lines[-1])<=width:lines[-2],lines[-1]=a,b+' '+lines[-1]
     return lines
 
+def stable_caption_layout(words,t,z=53,width=836):
+    """Layout a whole phrase once, while emitting only its already spoken prefix.
+    Fixed baselines prevent text reflow or overlap at word transitions.
+    """
+    full=wrap(' '.join(w['text'] for w in words),z,width)
+    if len(full)>3:raise ValueError('caption phrase exceeds safe area')
+    count=sum(len(w['text'].split()) for w in words if w['start']<=t)
+    visible=[]
+    for l in full:
+        tokens=l.split()
+        visible.append(' '.join(tokens[:count]))
+        count=max(0,count-len(tokens))
+    return full,visible
+
+def draw_stable_caption(im,words,t):
+    full,visible=stable_caption_layout(words,t)
+    if not any(visible):return
+    z=53;lh=z+12;x=505;y=1375-(len(full)-1)*65
+    # Keep fixed text origins, let the single opaque box grow with spoken words.
+    lefts=[x-font(z).getlength(l)/2 for l in full]
+    active=[j for j,l in enumerate(visible) if l]
+    left=min(lefts[j] for j in active)-27
+    right=max(lefts[j]+font(z).getlength(visible[j]) for j in active)+27
+    bottom=y+42+(max(active)+1)*lh
+    assert left>=48 and right<=970 and bottom<=1510
+    d=ImageDraw.Draw(im)
+    d.rounded_rectangle((left,y,right,bottom),radius=31,fill='#052320')
+    for j,l in enumerate(visible):
+        if l:
+            # Anchor each partial line to the full line's left edge.
+            line_left=x-font(z).getlength(full[j])/2
+            d.text((line_left,y+20+j*lh+lh//2),l,font=font(z),anchor='lm',fill='#fffbeb')
+
 def fit_hook(text):
     # Preserve the exact approved hook while making long hooks fit the safe area.
     # Keep familiar short hooks at the previous size; longer ones get up to four lines.
@@ -98,6 +131,10 @@ def render(row,plan,aligned,groups,fp,duration,out):
             if banner:panel(im,[banner],40,290)
             g=bisect_right(ts,t)-1
             if g<0:return im
+            # Hybrid mode keeps one stable opaque caption layer with fixed baselines.
+            if plan.get('renderer')=='hybrid-2d':
+                draw_stable_caption(im,groups[g][1],t)
+                return im
             # Reveal only spoken words, including the closing question.
             current=spoken_at(groups[g][1],t)
             lines=wrap(current,53,836)

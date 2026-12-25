@@ -92,7 +92,12 @@ def illustration(d,s,t):
         city(d,setting=='park')
         if setting=='street':
             bus(d,lerp(1100,505,u) if act=='wait' else 505,778,1.05,doors=act=='tap')
-        else:bus(d,810-u*190,790,.42)
+        else:
+            # A rear bus lane establishes contact with the landscape; no bus over the grass.
+            d.rectangle((0,780,W,910),fill='#657970')
+            line(d,[(0,903),(W,903)],CREAM,6)
+            for xx in range(45,1080,200):line(d,[(xx,850),(xx+100,850)],'#cdd4c2',5)
+            bus(d,810-u*190,784,.42)
     elif setting=='bus':
         d.rectangle((0,0,W,H),fill='#dae5d6');box(d,(35,480,1045,850),SKY,16,GREEN,8)
         line(d,[(540,480),(540,850)],GREEN,14);box(d,(670,875,1018,1070),TEAL,24)
@@ -134,8 +139,10 @@ def diagram(d,s,t):
     y0=560;gap=min(195,690/max(1,n-1))
     for j,l in enumerate(labels):
         y=y0+j*gap;active=ease(t*1.7-j*.28)
-        box(d,(170,y,910,y+100),CREAM if j else GREEN,22,INK,3)
-        label(d,l,540,y+50,680,46,CREAM if j==0 else INK)
+        focus=min(n-1,int(max(0,t)//2.2))
+        bg=GREEN if j==focus else CREAM
+        box(d,(170,y,910,y+100),bg,22,INK,3)
+        label(d,l,540,y+50,680,46,CREAM if j==focus else INK)
         if j<n-1:
             yy=y+102;arrow(d,540,yy,540,lerp(yy+8,y+gap-8,max(.35,active)),RUST if layout=='steps' and j==n-2 else GREEN)
 
