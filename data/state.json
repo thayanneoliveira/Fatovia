@@ -1578,6 +1578,32 @@
     }
   ],
   "metrics": [],
+  "muse_pending": [
+    {
+      "caption": "Dinheiro parado com seu nome não é favor: é direito de quem trabalhou. Mas direito que ninguém consulta vira estatística.\n\nO fato: em 22/12/2026, o Ministério do Trabalho e Emprego informou que 239.683 pagamentos do Abono Salarial 2026 ainda estavam pendentes de saque, totalizando aproximadamente R$ 263,3 milhões na Caixa Econômica Federal e no Banco do Brasil. O levantamento, atualizado em 21/12, contou 26.873.350 ordens de pagamento, de R$ 33,42 bilhões, referentes ao ano-base 2024 e a revisões de anos anteriores, com cobertura de 99,11%. São Paulo, Minas Gerais e Rio de Janeiro concentravam os maiores números de pagamentos não sacados.\n\nQuem tem direito ao abono de 2026: estar cadastrado no PIS/Pasep há pelo menos cinco anos, ter recebido remuneração média mensal de até R$ 2.766 em 2024, ter exercido atividade remunerada por no mínimo 30 dias no ano-base e ter os dados informados corretamente pelo empregador no eSocial. O valor é proporcional ao tempo trabalhado, de R$ 136 a R$ 1.621. Quem já teve o direito reconhecido não precisa apresentar novo requerimento.\n\nO prazo e o limite: o calendário atual vai até 30/12/2026. Depois disso, as ordens não efetivadas são devolvidas pelos bancos e o trabalhador busca regularização, respeitado o prazo prescricional de cinco anos da Resolução Codefat/MTE nº 1.032/2025, contado da primeira disponibilização. Ou seja: não perde na virada do ano, mas também não deve deixar para depois.\n\nO que cobrar, e de quem: do MTE, aviso ativo a quem tem valor parado; da Caixa e do Banco do Brasil, saque sem fila desnecessária; do empregador, dado correto no eSocial quando o direito não aparece.\n\nFontes para o dossiê conferir: Ministério do Trabalho e Emprego, notícia de 22/12/2026; Resolução Codefat/MTE nº 1.032/2025; página oficial do Abono Salarial no portal do MTE.\n\n#FatoVia #AbonoSalarial #PIS #Pasep #Trabalho #Bolso #PoliticaNoCotidiano\n\nID editorial: politizei-2026-12-25-abono-salarial-prazo-30-dezembro/731afd16b1a354",
+      "cards": [
+        "docs/media/politizei/2026-12-25/abono-salarial-prazo-30-dezembro/731afd16b1a354/01.jpg",
+        "docs/media/politizei/2026-12-25/abono-salarial-prazo-30-dezembro/731afd16b1a354/02.jpg",
+        "docs/media/politizei/2026-12-25/abono-salarial-prazo-30-dezembro/731afd16b1a354/03.jpg",
+        "docs/media/politizei/2026-12-25/abono-salarial-prazo-30-dezembro/731afd16b1a354/04.jpg",
+        "docs/media/politizei/2026-12-25/abono-salarial-prazo-30-dezembro/731afd16b1a354/05.jpg",
+        "docs/media/politizei/2026-12-25/abono-salarial-prazo-30-dezembro/731afd16b1a354/06.jpg",
+        "docs/media/politizei/2026-12-25/abono-salarial-prazo-30-dezembro/731afd16b1a354/07.jpg"
+      ],
+      "editorial_score": 3,
+      "evidence": {
+        "content_sha256": "abc0762f3c361564067fc9cdaf38efa9806bc49a0e93eb6bca99a79e6701952d"
+      },
+      "format": "carousel",
+      "id": "politizei-2026-12-25-abono-salarial-prazo-30-dezembro",
+      "muse_slug": "abono-salarial-prazo-30-dezembro",
+      "source": "https://www.gov.br/trabalho-e-emprego/pt-br/noticias-e-conteudo/2026/dezembro/mais-de-r-263-milhoes-do-abono-salarial-2026-ainda-estao-disponiveis-para-saque",
+      "status": "ready",
+      "summary_hash": "76f1997a6b2405e530c02382d9babd00bdf1f64d7bb4de230885d2b065c5038d",
+      "title": "Carrossel — abono salarial parado até 30 de dezembro",
+      "version": "731afd16b1a354"
+    }
+  ],
   "pending": [
     {
       "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
@@ -2925,7 +2951,25 @@
       "version": "86fed97108959c"
     }
   ],
-  "publishing": null,
+  "publishing": {
+    "distribution": {
+      "basis": "deterministic_default",
+      "cohort_hours": 24,
+      "estimated_lifts": {},
+      "local_hour_bucket": 8,
+      "max_history_days": 60,
+      "quota_changed": false,
+      "reason": "no_competing_formats",
+      "revision": "muse-distribution-v1",
+      "selected_format": "carousel"
+    },
+    "format": "carousel",
+    "id": "politizei-2026-12-25-abono-salarial-prazo-30-dezembro",
+    "protocol": 2,
+    "started_at": "2026-12-25T11:33:50.100560-03:00",
+    "status": "checkpointed",
+    "version": "731afd16b1a354"
+  },
   "reel_pending": [],
   "rejected_candidates": [
     {
