@@ -31,8 +31,9 @@ jobs:
           import json
           from pathlib import Path
           from fatovia.narration import generate, STYLE
-          row=json.load(open('production/politizei/issues/2026-12-23.json'))['pieces'][0]
-          assert row['slug']=='Indulto' and row['publish_allowed'] is False
+          from fatovia.muse_package import issue
+          row,=[r for r in issue('2026-12-23')['pieces'] if r['format']=='reel']
+          assert row['slug']=='Indulto' and row['publish_allowed'] is False and not row['problems']
           generate(row['script'],Path('voice'),STYLE+' Read verbatim at 158 words per minute in Brazilian Portuguese.')
           PY
       - name: Decode and align audio
