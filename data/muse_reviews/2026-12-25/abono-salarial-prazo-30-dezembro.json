@@ -1,0 +1,45 @@
+{
+  "decision": "approved",
+  "criteria": {
+    "facts": true,
+    "stage": true,
+    "caption": true,
+    "media": true,
+    "neutrality": true,
+    "brand": true
+  },
+  "evidence": "Todos os dados apresentados na legenda e nos cards foram rigorosamente verificados com base na notícia oficial do Ministério do Trabalho e Emprego de 22/12/2026. A citação dos 239.683 pagamentos pendentes encontra amparo direto no texto oficial ('239.683 pagamentos do Abono Salarial 2026 ainda estão pendentes de saque'). O prazo de 30 de dezembro de 2026 está respaldado pelo trecho ('Os trabalhadores têm até o dia 30 de dezembro de 2026 para retirar os valores'). Os valores de R$ 136 a R$ 1.621 constam expressamente no documento oficial ('variando de R$ 136,00 a R$ 1.621,00 em 2026').",
+  "media_notes": "A inspeção dos 7 cards do carrossel confirma o rigor visual e editorial exigido. A identidade visual padronizada nas cores verde e creme foi mantida em todas as peças, com tipografia legível, ausência total de travessões nos textos, presença da marca FatoVia e paginação correta (01/07 a 07/07). O card 07 encerra adequadamente com os ícones de salvamento e compartilhamento ao lado de 'Salve para lembrar do prazo.' e 'Compartilhe com quem trabalhou...'.",
+  "citations": [
+    {
+      "claim": "239.683 pagamentos pendentes",
+      "document": 0,
+      "quote": "239.683 pagamentos do Abono Salarial 2026 ainda estão pendentes de saque"
+    },
+    {
+      "claim": "prazo até 30 de dezembro de 2026",
+      "document": 0,
+      "quote": "Os trabalhadores têm até o dia 30 de dezembro de 2026 para retirar os valores."
+    },
+    {
+      "claim": "valor de R$ 136 a R$ 1.621",
+      "document": 0,
+      "quote": "variando de R$ 136,00 a R$ 1.621,00 em 2026"
+    }
+  ],
+  "reviewer": "independent_media_auditor",
+  "model": "gemini-3.5-flash-lite",
+  "manifest_sha256": "abc0762f3c361564067fc9cdaf38efa9806bc49a0e93eb6bca99a79e6701952d",
+  "run_id": 51799861133,
+  "checked_at": "2026-12-25T11:30:39.971818-03:00",
+  "audit_run": 51799944840,
+  "documents": [
+    {
+      "url": "https://www.gov.br/trabalho-e-emprego/pt-br/noticias-e-conteudo/2026/dezembro/mais-de-r-263-milhoes-do-abono-salarial-2026-ainda-estao-disponiveis-para-saque",
+      "retrieved_from": "https://www.gov.br/trabalho-e-emprego/pt-br/noticias-e-conteudo/2026/dezembro/mais-de-r-263-milhoes-do-abono-salarial-2026-ainda-estao-disponiveis-para-saque",
+      "version": "b922696723e59c343dc49e158a919bde2fa94cbb39ea7e422bca1f8c88c877b5",
+      "context_sha256": "e272bf427417559ba0fde5461cf378ac46e9670ba027ab3131699cddcb8fe897",
+      "context_scope": "selected_complete_articles_and_windows"
+    }
+  ]
+}

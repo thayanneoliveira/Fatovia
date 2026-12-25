@@ -1,0 +1,45 @@
+{
+  "decision": "approved",
+  "criteria": {
+    "facts": true,
+    "stage": true,
+    "caption": true,
+    "media": true,
+    "neutrality": true,
+    "brand": true
+  },
+  "evidence": "Todas as alegações contidas no texto, legenda e cards estão estritamente fundamentadas nas fontes oficiais do MTE. A aprovação da minuta de resolução pelo CGEPAT em 21/12/2026, por maioria absoluta, está documentada na citação: 'aprovou, por maioria absoluta, a minuta de resolução que estabelece regras para o funcionamento dos arranjos abertos e a interoperabilidade no âmbito do PAT'. A seleção de até seis facilitadoras e o teste piloto constam em: 'selecionará até seis empresas facilitadoras para participar do teste piloto do Portal do Programa de Alimentação do Trabalhador (PAT)'. A ausência de efeitos práticos imediatos é confirmada em: 'sem efeitos jurídicos ou operacionais reais'.",
+  "media_notes": "Os 7 cards do carrossel foram inspecionados individualmente. Todos apresentam rigorosamente a identidade visual verde e creme da marca FatoVia, logotipo correto, paginação clara (01/07 a 07/07), tipografia legível sem travessões indevidos, margens preservadas e ausência de rostos distorcidos ou riscos. O card 07 encerra corretamente com os ícones ao lado de 'Salve para acompanhar a resolução.' e 'Compartilhe com quem já voltou do mercado com o vale recusado.'. A legenda está completa e o conteúdo informativo respeita a neutralidade editorial.",
+  "citations": [
+    {
+      "claim": "teste com até seis empresas",
+      "document": 0,
+      "quote": "selecionará até seis empresas facilitadoras para participar do teste piloto do Portal do Programa de Alimentação do Trabalhador (PAT)"
+    },
+    {
+      "claim": "piloto sem efeitos reais",
+      "document": 0,
+      "quote": "sem efeitos jurídicos ou operacionais reais"
+    },
+    {
+      "claim": "minuta de interoperabilidade aprovada",
+      "document": 0,
+      "quote": "aprovou, por maioria absoluta, a minuta de resolução que estabelece regras para o funcionamento dos arranjos abertos e a interoperabilidade no âmbito do PAT"
+    }
+  ],
+  "reviewer": "independent_media_auditor",
+  "model": "gemini-3.5-flash-lite",
+  "manifest_sha256": "9e690882e56094d22846237fa5a73cdd293edc857e8c1b22707f21883ff280b0",
+  "run_id": 51799861133,
+  "checked_at": "2026-12-25T11:30:45.577322-03:00",
+  "audit_run": 51799944840,
+  "documents": [
+    {
+      "url": "https://www.gov.br/trabalho-e-emprego/pt-br/noticias-e-conteudo/2026/dezembro/mte-abre-inscricoes-para-teste-piloto-do-portal-do-programa-de-alimentacao-do-trabalhador",
+      "retrieved_from": "https://www.gov.br/trabalho-e-emprego/pt-br/noticias-e-conteudo/2026/dezembro/mte-abre-inscricoes-para-teste-piloto-do-portal-do-programa-de-alimentacao-do-trabalhador",
+      "version": "28824cfd215a584569efb89f8fc7e3134c35d00570532d7f3365088f92a02e5c",
+      "context_sha256": "907aae57ca5c38e6028fec69b23485a53a28301fb9010ccc77048e1ebe5ed601",
+      "context_scope": "selected_complete_articles_and_windows"
+    }
+  ]
+}
