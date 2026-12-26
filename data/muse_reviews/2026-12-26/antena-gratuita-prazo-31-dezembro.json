@@ -1,0 +1,45 @@
+{
+  "decision": "approved",
+  "criteria": {
+    "facts": true,
+    "stage": true,
+    "caption": true,
+    "media": true,
+    "neutrality": true,
+    "brand": true
+  },
+  "evidence": "Etapa de apuração e checagem confirmada pelo aviso do Ministério das Comunicações de 18/12/2026. A alegação de que o prazo termina em 31 de dezembro é sustentada pelo trecho: 'O prazo para solicitar os equipamentos pelo Brasil Antenado termina em 31 de dezembro.' (documento 0). A alegação sobre kit e instalação gratuitos sem mensalidade está fundamentada no trecho: 'distribui gratuitamente o kit e a instalação, sem cobrança de mensalidade.' (documento 0). A exigência de inscrição ativa no CadÚnico é comprovada pelo trecho: 'é necessário estar com a inscrição ativa no Cadastro Único (CadÚnico) do Governo Federal' (documento 0).",
+  "media_notes": "O carrossel está estruturado em 7 cards seguindo a identidade visual padrão do FatoVia (verde e creme, tipografia clara, sem travessões e com logomarca visível). O card 01 traz o gancho claro sobre o prazo de 31 de dezembro. Os cards intermediários detalham critérios, estados contemplados, canais de atendimento e o alerta contra cobranças. O card 07 fecha com os ícones corretos de salvamento e compartilhamento, indicando de forma útil para o leitor guardar as informações e repassar a quem possui TV aberta. Informação concreta utilizável: o link brasilantenado.org.br e o telefone/WhatsApp 0800 729 2404 para agendamento até 31/12.",
+  "citations": [
+    {
+      "claim": "prazo termina em 31 de dezembro",
+      "document": 0,
+      "quote": "O prazo para solicitar os equipamentos pelo Brasil Antenado termina em 31 de dezembro"
+    },
+    {
+      "claim": "kit e instalação gratuitos, sem mensalidade",
+      "document": 0,
+      "quote": "distribui gratuitamente o kit e a instalação, sem cobrança de mensalidade"
+    },
+    {
+      "claim": "CadÚnico ativo é condição",
+      "document": 0,
+      "quote": "estar com a inscrição ativa no Cadastro Único (CadÚnico) do Governo Federal"
+    }
+  ],
+  "reviewer": "independent_media_auditor",
+  "model": "gemini-3.5-flash-lite",
+  "manifest_sha256": "3f879fabb1483f75f5c323aa54ef83dd76705d22894a31aa6e2ddef0f67eedec",
+  "run_id": 52016135416,
+  "checked_at": "2026-12-26T20:08:40.488620-03:00",
+  "audit_run": 52022640407,
+  "documents": [
+    {
+      "url": "https://www.gov.br/mcom/pt-br/noticias/2026/dezembro/familias-tem-ate-31-de-dezembro-para-solicitar-antena-digital-gratuita-pelo-brasil-antenado",
+      "retrieved_from": "https://www.gov.br/mcom/pt-br/noticias/2026/dezembro/familias-tem-ate-31-de-dezembro-para-solicitar-antena-digital-gratuita-pelo-brasil-antenado",
+      "version": "e1f671928f76ea36453b935f92457b0dfaf94b72c3dfe37245b7cb3c6a3757b6",
+      "context_sha256": "32f7d15161fbab640fed49235893185b5948849bcca84046ce1ef8a75238b97f",
+      "context_scope": "full"
+    }
+  ]
+}
