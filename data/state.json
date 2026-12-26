@@ -1850,6 +1850,32 @@
     }
   ],
   "metrics": [],
+  "muse_pending": [
+    {
+      "caption": "Prazo curto e direito pouco conhecido são uma combinação perigosa: quem mais precisa é quem costuma ficar sabendo por último.\n\nEm 18/12/2026, o Ministério das Comunicações avisou que famílias de baixa renda em regiões com baixa ou nenhuma cobertura de TV aberta têm até 31 de dezembro para solicitar os equipamentos do Brasil Antenado. O programa distribui gratuitamente o kit e a instalação da nova parabólica digital, sem cobrança de mensalidade. É parceria do ministério com a Anatel, executada pela Entidade Administradora da Faixa 3.5 GHz.\n\nO direito tem condições claras: inscrição ativa no Cadastro Único, televisão em funcionamento, inclusive modelo antigo de tubo e moradia em um dos 323 municípios contemplados, distribuídos em 16 estados. Segundo o ministério, mais de 336 mil famílias já receberam os equipamentos. Quem está fora da lista de municípios não entra por esse caminho, e é exatamente isso que precisa estar transparente.\n\nO passo usável: conferir o município e agendar até 31/12 pelo site brasilantenado.org.br ou pelo telefone e WhatsApp 0800 729 2404. E a cobrança: lista pública e fácil de consultar, prazo de instalação depois do pedido e resposta para quem tiver o cadastro recusado. Informação também é serviço público e TV aberta, para muita família, ainda é a principal janela.\n\nFontes para o dossiê conferir: Ministério das Comunicações, aviso de 18/12/2026 sobre o prazo do Brasil Antenado; canais oficiais do programa.\n\n#FatoVia #BrasilAntenado #TVAberta #CadUnico #InclusaoDigital #PoliticaNoCotidiano\n\nID editorial: politizei-2026-12-26-antena-gratuita-prazo-31-dezembro/5e431f781ccce4",
+      "cards": [
+        "docs/media/politizei/2026-12-26/antena-gratuita-prazo-31-dezembro/5e431f781ccce4/01.jpg",
+        "docs/media/politizei/2026-12-26/antena-gratuita-prazo-31-dezembro/5e431f781ccce4/02.jpg",
+        "docs/media/politizei/2026-12-26/antena-gratuita-prazo-31-dezembro/5e431f781ccce4/03.jpg",
+        "docs/media/politizei/2026-12-26/antena-gratuita-prazo-31-dezembro/5e431f781ccce4/04.jpg",
+        "docs/media/politizei/2026-12-26/antena-gratuita-prazo-31-dezembro/5e431f781ccce4/05.jpg",
+        "docs/media/politizei/2026-12-26/antena-gratuita-prazo-31-dezembro/5e431f781ccce4/06.jpg",
+        "docs/media/politizei/2026-12-26/antena-gratuita-prazo-31-dezembro/5e431f781ccce4/07.jpg"
+      ],
+      "editorial_score": 2,
+      "evidence": {
+        "content_sha256": "3f879fabb1483f75f5c323aa54ef83dd76705d22894a31aa6e2ddef0f67eedec"
+      },
+      "format": "carousel",
+      "id": "politizei-2026-12-26-antena-gratuita-prazo-31-dezembro",
+      "muse_slug": "antena-gratuita-prazo-31-dezembro",
+      "source": "https://www.gov.br/mcom/pt-br/noticias/2026/dezembro/familias-tem-ate-31-de-dezembro-para-solicitar-antena-digital-gratuita-pelo-brasil-antenado",
+      "status": "ready",
+      "summary_hash": "c85e9b8837853aeeae353fc766b39339e401034e77a2e5a10398d6b19ef7a3e3",
+      "title": "Carrossel — antena gratuita até 31 de dezembro",
+      "version": "5e431f781ccce4"
+    }
+  ],
   "pending": [
     {
       "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
@@ -3326,7 +3352,25 @@
       "version": "9bf99b65ec5546"
     }
   ],
-  "publishing": null,
+  "publishing": {
+    "distribution": {
+      "basis": "deterministic_default",
+      "cohort_hours": 24,
+      "estimated_lifts": {},
+      "local_hour_bucket": 20,
+      "max_history_days": 60,
+      "quota_changed": false,
+      "reason": "no_competing_formats",
+      "revision": "muse-distribution-v1",
+      "selected_format": "carousel"
+    },
+    "format": "carousel",
+    "id": "politizei-2026-12-26-antena-gratuita-prazo-31-dezembro",
+    "protocol": 2,
+    "started_at": "2026-12-26T20:11:43.595446-03:00",
+    "status": "checkpointed",
+    "version": "5e431f781ccce4"
+  },
   "reel_pending": [],
   "rejected_candidates": [
     {
