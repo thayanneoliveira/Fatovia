@@ -22,6 +22,11 @@ def official(url):
 # covers only the specified purpose, never an unrelated act or a private mirror.
 # Do not expand the accepted input-origin list merely for these exact routes.
 OFFICIAL_ROUTES = {
+    # Complete presidential address reproduced by Agência Gov, not a summary.
+    'https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/noticias/2026/12/pronunciamento-do-presidente-lula-por-ocasiao-do-natal': (
+        'https://agenciagov.ebc.com.br/noticias/202612/pronunciamento-presidente-lula-natal-2026',
+        ('24/12/2026', 'Leia a íntegra do pronunciamento do presidente Lula',
+         'Sei que o custo de vida ainda está alto', 'com a criação do Ministério da Segurança Pública')),
     # Exact alternatives for Conanda. The Câmara DVT is a documented
     # opposing position, not the MDHC statement; the RIC contains the
     # authenticated copy of Resolution 258. Health Ministry guidance
