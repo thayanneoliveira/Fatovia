@@ -137,3 +137,8 @@ jobs:
           name: private-timing
           path: alignment.json
           retention-days: 3
+      - name: Check official excerpts for private proofs
+        if: success() && inputs.only_slug == ''
+        continue-on-error: true
+        timeout-minutes: 3
+        run: python -m fatovia.muse_sources "$DAY"

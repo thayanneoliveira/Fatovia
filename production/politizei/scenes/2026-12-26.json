@@ -1,0 +1,73 @@
+{
+  "renderer": "hybrid-2d",
+  "script_sha256": "808b7fc71722174d46d22da9ccac7f6833ee9f484eb8a0e628937f545de7ebba",
+  "scenes": [
+    [
+      0,
+      "mercado",
+      ""
+    ],
+    [
+      27,
+      "promessa",
+      ""
+    ],
+    [
+      65,
+      "fluxo",
+      ""
+    ],
+    [
+      130,
+      "nota",
+      ""
+    ],
+    [
+      151,
+      "casa",
+      ""
+    ]
+  ],
+  "visuals": {
+    "mercado": {
+      "layout": "illustration",
+      "purpose": "reconhecimento no caixa do mercado",
+      "setting": "office",
+      "action": "consider",
+      "cast": "compradora"
+    },
+    "promessa": {
+      "layout": "compare",
+      "purpose": "promessa anunciada versus o que falta definir",
+      "labels": [
+        "promessa de Natal",
+        "lista e data a publicar"
+      ]
+    },
+    "fluxo": {
+      "layout": "flow",
+      "purpose": "imposto é só uma parte do preço",
+      "labels": [
+        "imposto",
+        "transporte e energia",
+        "preço no caixa"
+      ]
+    },
+    "nota": {
+      "layout": "steps",
+      "purpose": "como conferir a promessa",
+      "labels": [
+        "guarde a nota",
+        "compare os mesmos itens",
+        "mesmo mercado"
+      ]
+    },
+    "casa": {
+      "layout": "illustration",
+      "purpose": "fechamento respondível com a própria compra",
+      "setting": "home",
+      "action": "consider",
+      "cast": "compradora"
+    }
+  }
+}

@@ -9,9 +9,7 @@
     {
       "name": "Reel — cesta básica sem imposto e o preço no caixa",
       "publish_allowed": false,
-      "problems": [
-        "plano_visual_pendente_produtor"
-      ],
+      "problems": [],
       "caption": "Comida mais barata foi a promessa. A pergunta que importa é outra: quanto dessa promessa aparece no total da sua compra?\n\nEm 24/12/2026, no pronunciamento de Natal, o presidente afirmou: “a partir do ano que vem, os alimentos vão ficar mais baratos, com o fim do imposto sobre a cesta básica”. Na mesma fala, reconheceu que o custo de vida ainda está alto. É um anúncio sustentado como anúncio: o pronunciamento não lista os alimentos alcançados, não fixa o dia em que a mudança começa e não promete um percentual de queda na prateleira.\n\nIsso importa porque imposto é só uma parte do preço. Plantação, clima, transporte, energia, armazenamento e margem de quem vende também entram na conta. Tirar o imposto pode aliviar, mas não transforma alimento em gratuidade nem garante, sozinho, que cada mercado reduza o preço na mesma medida.\n\nO caminho de cobrança é concreto. Do governo federal: publicar quais itens entram, qual imposto sai, a partir de quando e como a mudança será acompanhada. Dos órgãos de defesa do consumidor: comparar preços antes e depois e apurar retenção indevida da redução. E você pode fazer a sua parte mais simples: guardar a nota de uma compra de itens básicos e, quando a regra valer, comparar os mesmos produtos no mesmo mercado.\n\nPromessa boa é a que dá para conferir no caixa.\n\nFontes para o dossiê conferir: Planalto, íntegra do pronunciamento de Natal de 24/12/2026; ato oficial que definir lista, alcance e data da medida, quando publicado.\n\n#FatoVia #CestaBasica #Comida #Bolso #Imposto #PoliticaNoCotidiano",
       "notes": "de conferência e fontes\n\nFontes a conferir: Planalto, pronunciamento de Natal de 24/12/2026 (custo de vida alto; fim do imposto sobre a cesta básica no ano que vem). Incertezas: lista de alimentos, imposto alcançado, data exata e efeito no preço — não afirmar além do anúncio. Assunto volta com história diferente da reforma tributária de 21/12: lá era o imposto na nota em janeiro/março; aqui é a promessa de comida mais barata e a conferência no caixa.\n\n**Dossiê técnico JSON**\n```json\n{\n  \"slug\": \"cesta-basica-imposto-zero-caixa\",\n  \"section\": \"Reel\",\n  \"reference\": \"Pronunciamento de Natal de 24/12/2026 — fim do imposto sobre a cesta básica\",\n  \"source\": \"https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/noticias/2026/12/pronunciamento-do-presidente-lula-por-ocasiao-do-natal\",\n  \"claims\": [\n    [\"os alimentos vão ficar mais baratos\", \"os alimentos vão ficar mais baratos, com o fim do imposto sobre a cesta básica\"],\n    [\"o custo de vida ainda está alto\", \"Sei que o custo de vida ainda está alto\"]\n  ],\n  \"additional\": [],\n  \"problems\": [],\n  \"notes\": [\"experimento gancho: consequencia; motivo: promessa mexe direto no total da compra do mês, abertura natural pelo bolso.\", \"Acompanhar ato oficial com lista de itens, alcance e data; anúncio sustentado como anúncio, sem afirmar vigência nem queda de preço.\"],\n  \"visual_plan\": {\n    \"shots\": [\n      {\"anchor\": \"Você faz a compra do mês\", \"visual\": \"mercado\"},\n      {\"anchor\": \"Na véspera de Natal\", \"visual\": \"promessa\"},\n      {\"anchor\": \"Mas atenção ao limite\", \"visual\": \"fluxo\"},\n      {\"anchor\": \"guarde a nota da sua próxima compra\", \"visual\": \"nota\"},\n      {\"anchor\": \"qual alimento precisaria baixar de verdade\", \"visual\": \"casa\"}\n    ],\n    \"visuals\": {\n      \"mercado\": {\"layout\": \"illustration\", \"purpose\": \"reconhecimento no caixa do mercado\", \"setting\": \"office\", \"action\": \"consider\", \"cast\": \"compradora\"},\n      \"promessa\": {\"layout\": \"compare\", \"purpose\": \"promessa anunciada versus o que falta definir\", \"labels\": [\"promessa de Natal\", \"lista e data a publicar\"]},\n      \"fluxo\": {\"layout\": \"flow\", \"purpose\": \"imposto é só uma parte do preço\", \"labels\": [\"imposto\", \"transporte e energia\", \"preço no caixa\"]},\n      \"nota\": {\"layout\": \"steps\", \"purpose\": \"como conferir a promessa\", \"labels\": [\"guarde a nota\", \"compare os mesmos itens\", \"mesmo mercado\"]},\n      \"casa\": {\"layout\": \"illustration\", \"purpose\": \"fechamento respondível com a própria compra\", \"setting\": \"home\", \"action\": \"consider\", \"cast\": \"compradora\"}\n    }\n  }\n}\n```\n\n---",
       "direction": "pessoa comum no mercado comparando preços e olhando o total no caixa, sacola com alimentos básicos; depois gráfico simples de fluxo imposto → preço → caixa, sem inventar valores. Clareza e ritmo antes do visual. Gancho em texto no primeiro quadro, inteiro, grande e legível sem som por 3 segundos, fora da zona da interface e sem duplicar com a legenda, saindo depois e não voltando; legenda falada na zona segura o vídeo todo, em progressão palavra por palavra sincronizada com a narração, nunca a frase inteira de uma vez; zero texto sobreposto, duplicado ou cortado; movimento a cada poucos segundos; emoção e idade legíveis, marca discreta da @fato.via fora da zona da interface; teste do primeiro quadro sem som antes de entregar. Sem tela de logo longa depois da pergunta.",
@@ -84,9 +82,7 @@
     {
       "name": "Carrossel — a prévia da inflação e o tomate",
       "publish_allowed": false,
-      "problems": [
-        "dossie_invalido: primary source not supported"
-      ],
+      "problems": [],
       "caption": "Um tomate caro chama atenção. Mas ele, sozinho, não conta a inflação do país nem a da sua casa.\n\nEm 23/12/2026, o IBGE divulgou o IPCA-15 de dezembro: alta de 0,67% no mês, acima dos 0,22% de novembro, fechando 2026 com 5,08%. A alimentação no domicílio variou 1,43%, com tomate a 16,52%, cebola a 15,76%, batata-inglesa a 11,81% e carnes a 2,47%; do outro lado, leite longa vida e café moído recuaram. Alimentação e bebidas, transportes e habitação responderam por cerca de 82% do resultado do mês.\n\nO nome importa: IPCA-15 é prévia. Os preços foram coletados de 17 de novembro a 15 de dezembro de 2026 e comparados ao período anterior, em 11 localidades, para famílias com renda de 1 a 40 salários mínimos. O índice fechado de dezembro, o IPCA, usa coleta e abrangência próprias, pode confirmar, aliviar ou apertar esse retrato.\n\nPara usar o número: separe variação de um item, variação do grupo e impacto no índice. E cobre explicação de quem decide política econômica e de abastecimento sobre os três motores do mês, comida, transporte e habitação, em vez de aceitar manchete com um legume só.\n\nFontes para o dossiê conferir: Agência de Notícias do IBGE, prévia da inflação de dezembro divulgada em 23/12/2026; metodologia do IPCA-15 no IBGE.\n\n#FatoVia #Inflacao #IPCA15 #IBGE #Comida #Bolso #PoliticaNoCotidiano",
       "notes": "de conferência e fontes\n\nFontes a conferir: Agência IBGE Notícias, IPCA-15 de dezembro (0,67%; 5,08% no ano; alimentação no domicílio 1,43%; coleta 17/11–15/12). Incertezas: IPCA fechado de dezembro ainda não divulgado nesta peça — não tratar prévia como índice final.\n\n**Dossiê técnico JSON**\n```json\n{\n  \"slug\": \"previa-inflacao-tomate\",\n  \"section\": \"Carrossel\",\n  \"reference\": \"IBGE, IPCA-15 de dezembro de 2026\",\n  \"source\": \"https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/49167-previa-da-inflacao-foi-de-0-67-em-dezembro\",\n  \"claims\": [\n    [\n      \"prévia da inflação de dezembro foi de 0,67%\",\n      \"A prévia da inflação de dezembro foi de 0,67%\"\n    ],\n    [\n      \"alimentação no domicílio variou 1,43%\",\n      \"A alimentação no domicílio variou 1,43%\"\n    ],\n    [\n      \"coleta de 17 de novembro a 15 de dezembro\",\n      \"os preços foram coletados no período de 17 de novembro a 15 de dezembro de 2026\"\n    ]\n  ],\n  \"additional\": [],\n  \"problems\": [],\n  \"notes\": [\n    \"utilidade: separar variação de item, grupo e índice geral ao ler a prévia.\"\n  ]\n}\n```\n\n---",
       "format": "carousel",
@@ -99,11 +95,27 @@
         "Sua inflação pode ser outra.\nQuem compra mais comida e paga passagem sente um mês; quem gasta mais com aluguel e energia sente outro.",
         "Salve para ler a próxima prévia sem confundir item, grupo e índice geral.\nCompartilhe com quem viu o tomate e achou que tudo subiu igual."
       ],
-      "slug": "Peca3",
-      "section": "Política no cotidiano",
-      "reference": "2026-12-26",
-      "source": "",
-      "claims": [],
+      "follow_up_notes": [
+        "utilidade: separar variação de item, grupo e índice geral ao ler a prévia."
+      ],
+      "slug": "previa-inflacao-tomate",
+      "section": "Carrossel",
+      "reference": "IBGE, IPCA-15 de dezembro de 2026",
+      "source": "https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/49167-previa-da-inflacao-foi-de-0-67-em-dezembro",
+      "claims": [
+        [
+          "prévia da inflação de dezembro foi de 0,67%",
+          "A prévia da inflação de dezembro foi de 0,67%"
+        ],
+        [
+          "alimentação no domicílio variou 1,43%",
+          "A alimentação no domicílio variou 1,43%"
+        ],
+        [
+          "coleta de 17 de novembro a 15 de dezembro",
+          "os preços foram coletados no período de 17 de novembro a 15 de dezembro de 2026"
+        ]
+      ],
       "additional": [],
       "origin": "c85e9b8837853aeeae353fc766b39339e401034e77a2e5a10398d6b19ef7a3e3",
       "day": "2026-12-26"

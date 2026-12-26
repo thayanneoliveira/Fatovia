@@ -146,10 +146,144 @@ def diagram(d,s,t):
         if j<n-1:
             yy=y+102;arrow(d,540,yy,540,lerp(yy+8,y+gap-8,max(.35,active)),RUST if layout=='steps' and j==n-2 else GREEN)
 
+def grocery(d,x,y):
+    # A reusable bag with bread, fresh greens and produce.
+    for j in range(3):
+        d.ellipse((x-65+j*23,y-75-j*16,x-13+j*23,y+30),fill=['#478357','#76a054',GREEN][j])
+    box(d,(x+20,y-119,x+67,y+38),GOLD,23,INK,3)
+    for j in range(3):line(d,[(x+31,y-88+j*24),(x+56,y-100+j*24)],CREAM,6)
+    circle(d,x-7,y-15,34,'#d85939')
+    d.polygon([(x-91,y-9),(x+91,y-9),(x+75,y+137),(x-75,y+137)],fill='#c38a52')
+    d.arc((x-42,y-40,x+42,y+58),0,180,fill=CREAM,width=8)
+
+def receipt(d,x,y):
+    box(d,(x-60,y-91,x+60,y+91),CREAM,6,INK,3)
+    for j in range(4):
+        line(d,[(x-42,y-61+26*j),(x+3,y-61+26*j)],TEAL,5)
+        line(d,[(x+21,y-61+26*j),(x+42,y-61+26*j)],INK,5)
+    line(d,[(x-44,y+44),(x+44,y+44)],INK,3)
+    line(d,[(x+5,y+63),(x+44,y+63)],GREEN,8)
+
+def shopper(d,t,home):
+    if home:indoor(d,'home')
+    else:
+        d.rectangle((0,0,W,H),fill='#e3ebdd')
+        for y in (490,675,860):
+            for i in range(10):
+                x=i*116-40
+                box(d,(x,y-112,x+86,y),['#d39767','#9bb699','#f7d990'][i%3],13)
+                box(d,(x+8,y-74,x+78,y-32),CREAM,6)
+            box(d,(0,y,W,y+22),TEAL,3)
+    u=ease(t/2);v=ease((t-3)/2)
+    skin='#b96e4e';hair='#392a30'
+    x=330 if not home else 636
+    side=1 if not home else -1
+    box(d,(x-154,821,x+154,1180),GREEN,86)
+    box(d,(x-46,750,x+46,886),skin,36)
+    circle(d,x-80*side,674,69,hair)
+    circle(d,x,716,130,hair)
+    circle(d,x+16*side,739,104,skin)
+    circle(d,x-83*side,741,22,skin)
+    circle(d,x-86*side,765,11,GOLD)
+    d.pieslice((x-107,596,x+125,718),180,360,fill=hair)
+    gaze=math.sin(t*2.3)
+    for j in (-1,1):
+        a=x+44*side+j*36
+        circle(d,a,730,15,CREAM)
+        circle(d,a+side*(5+3*gaze),736,8,INK)
+        line(d,[(a-15,704-j*6),(a+15,701+j*6)],hair,7)
+    d.arc((x+side*43-21,774,x+side*43+21,796),0 if home else 180,180 if home else 360,fill=hair,width=5)
+    box(d,(-10,1060,1090,1920),'#b88a66' if home else TEAL,0)
+    box(d,(-10,1120,1090,1920),'#825d49' if home else INK,0)
+    if not home:
+        box(d,(752,867,814,1059),INK)
+        box(d,(641,710,929,897),INK,25)
+        box(d,(660,730,910,875),PALE,13)
+        label(d,'Total',785,773,215,43)
+        label(d,'?',785,836,180,53)
+        grocery(d,147+48*u,949)
+    else:
+        grocery(d,205,947)
+        for i in range(3):circle(d,762+i*47,1060-22*(i%2),33,'#da5c3d')
+    hx=x+side*(167+60*u-35*v);hy=1024-135*u+25*math.sin(t*1.9)
+    line(d,[(x+side*87,917),(x+side*130,1022),(hx,hy)],skin,47)
+    receipt(d,hx+side*42,hy-38)
+    circle(d,hx,hy,26,skin)
+
+def cost_flow(d,s,t):
+    # Parallel inputs to a total, never a chain implying tax causes freight.
+    d.rectangle((0,0,W,H),fill=PALE)
+    for i,x in enumerate((297,746)):
+        y=570
+        box(d,(x-204,y,x+204,y+164),GREEN if i==0 else TEAL,27)
+        label(d,s['labels'][i],x,y+82,363,44,CREAM)
+        arrow(d,x,744,lerp(x,430 if i==0 else 610,ease(t/1.7)),920)
+    box(d,(235,934,805,1064),CREAM,25,INK,4)
+    label(d,s['labels'][2],520,999,520,49)
+    # Change focus from checkout to transport and back as the price is explained.
+    if t<7 or t>17:
+        grocery(d,413,360)
+        receipt(d,613,420-36*ease((t%7)/3))
+        return
+    x=132+656*ease((t-7)/9)
+    line(d,[(94,476),(931,476)],TEAL,5)
+    box(d,(x-37,352,x+85,450),GOLD,10,INK,4)
+    box(d,(x+83,384,x+144,450),GREEN,12)
+    box(d,(x+95,394,x+132,419),SKY,4)
+    for a in (x-9,x+110):
+        circle(d,a,454,22,INK);circle(d,a,454,9,CREAM)
+    if t>10:
+        for i in range(26):
+            a=356+13*i
+            line(d,[(a,1090),(a,1166)],INK,3+i%5)
+        y=1128+37*math.sin(t*2)
+        line(d,[(331,y),(709,y)],RUST,6)
+
+def shopping_scene(d,s,t):
+    if s['layout']=='illustration':
+        shopper(d,t,s['setting']=='home')
+    elif s['layout']=='flow':
+        cost_flow(d,s,t)
+    else:
+        diagram(d,s,t)
+        if s['layout']=='compare':
+            # A broadcast followed by an open question on the shopping list.
+            box(d,(325,274,715,527),INK,24)
+            box(d,(348,296,692,500),SKY,14)
+            for j in range(15):
+                h=14+65*abs(math.sin(3*t+.7*j))
+                line(d,[(380+20*j,399-h),(380+20*j,399+h)],GREEN,10)
+            receipt(d,463,1040-32*ease((t-3)/2))
+            label(d,'?',614,1040,160,92,RUST)
+        else:
+            receipt(d,516-98*ease(t/2),391)
+            if t>1.25:receipt(d,614,391)
+
+class SmoothDraw:
+    """Draw vector geometry at twice output resolution before downsampling."""
+    def __init__(self,im):
+        self.d=ImageDraw.Draw(im)
+    def __getattr__(self,key):
+        draw=getattr(self.d,key)
+        def scaled(coords,*args,**kw):
+            def twice(x):
+                return tuple(map(twice,x)) if isinstance(x,(list,tuple)) else 2*x
+            if 'width' in kw:kw['width']*=2
+            if 'font' in kw:kw['font']=font(2*kw['font'].size)
+            if key=='rounded_rectangle':args=(args[0]*2,)+args[1:]
+            draw(twice(coords),*args,**kw)
+        return scaled
+
 def make_scene(plan):
     specs=plan['visuals']
+    shopping=any(v.get('cast')=='compradora' and 'mercado' in v['purpose'].casefold() for v in specs.values())
     def scene(t,kind,dt):
-        s=specs[kind];im=Image.new('RGB',(W,H),CREAM);d=ImageDraw.Draw(im)
+        s=specs[kind]
+        if shopping:
+            im=Image.new('RGB',(2*W,2*H),CREAM)
+            shopping_scene(SmoothDraw(im),s,dt)
+            return im.resize((W,H),Image.Resampling.LANCZOS)
+        im=Image.new('RGB',(W,H),CREAM);d=ImageDraw.Draw(im)
         if s['layout']=='illustration':illustration(d,s,dt)
         else:diagram(d,s,dt)
         return im

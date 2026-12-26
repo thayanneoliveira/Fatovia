@@ -36,7 +36,14 @@ def compile_author_plan(draft,script):
             raise ValueError('author visual anchor')
         a=item['anchor'].split()
         if not 2<=len(a)<=18:raise ValueError('anchor length')
-        positions=[i for i in range(len(words)-len(a)+1) if words[i:i+len(a)]==a]
+        # An exact phrase may end immediately before a punctuation mark.
+        # Count both forms together so punctuation cannot hide ambiguity.
+        positions=[]
+        for i in range(len(words)-len(a)+1):
+            span=words[i:i+len(a)]
+            if span[:-1]!=a[:-1]:continue
+            if span[-1]==a[-1] or (span[-1][-1] in ',.:;!?' and span[-1][:-1]==a[-1]):
+                positions.append(i)
         if len(positions)!=1:raise ValueError('anchor missing or ambiguous')
         shots.append([positions[0],item['visual'],''])
     return validate({'renderer':'hybrid-2d','script_sha256':hashlib.sha256(script.encode()).hexdigest(),'scenes':shots,'visuals':draft['visuals']},script)

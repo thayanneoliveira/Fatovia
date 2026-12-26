@@ -13,6 +13,7 @@ def official(url):
     return (u.scheme=='https' and (u.netloc in ('www.camara.leg.br','www12.senado.leg.br',
         'www25.senado.leg.br','www.gov.br','noticias.stf.jus.br','www.planalto.gov.br',
         'www.agenciabrasilia.df.gov.br','www.congressonacional.leg.br') or
+        (u.netloc=='agenciadenoticias.ibge.gov.br' and u.path.startswith('/agencia-noticias/')) or
         (u.netloc=='agenciagov.ebc.com.br' and u.path.startswith('/noticias/')) or
         (u.netloc=='www.ipea.gov.br' and u.path=='/portal/publicacao-item')) and u.path.startswith('/') and not u.fragment)
 

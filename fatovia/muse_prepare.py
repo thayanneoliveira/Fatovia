@@ -39,7 +39,7 @@ def official_url(v, primary=False):
         return False
     u = urlparse(v)
     host = u.hostname or ""
-    allowed = host in HOSTS or (host=="agenciagov.ebc.com.br" and u.path.startswith("/noticias/")) or (host=="www.ipea.gov.br" and u.path=="/portal/publicacao-item")
+    allowed = host in HOSTS or (host=="agenciadenoticias.ibge.gov.br" and u.path.startswith("/agencia-noticias/")) or (host=="agenciagov.ebc.com.br" and u.path.startswith("/noticias/")) or (host=="www.ipea.gov.br" and u.path=="/portal/publicacao-item")
     return u.scheme == "https" and allowed and u.netloc == host and u.path.startswith("/") and not u.fragment
 
 def clean_punctuation(t):
