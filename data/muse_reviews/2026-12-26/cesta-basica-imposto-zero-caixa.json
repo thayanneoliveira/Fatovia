@@ -1,0 +1,50 @@
+{
+  "decision": "approved",
+  "criteria": {
+    "facts": true,
+    "stage": true,
+    "caption": true,
+    "media": true,
+    "neutrality": true,
+    "brand": true,
+    "audio": true,
+    "sync": true,
+    "visual_story": true,
+    "visual_variety": true,
+    "edge_quality": true
+  },
+  "evidence": "O pronunciamento oficial de Natal em 24/12/2026 afirma que 'a partir do ano que vem, os alimentos vão ficar mais baratos, com o fim do imposto sobre a cesta básica' (etapa: menção à promessa oficial) e traz o reconhecimento de que 'Sei que o custo de vida ainda está alto' (etapa: contexto econômico).",
+  "media_notes": "O ganho observado no primeiro quadro (00:00-00:03) traz um dilema cotidiano direto sobre o impacto real da promessa governamental no orçamento, estabelecendo com clareza o tom investigativo do reel. A abertura está totalmente alinhada à história central. O áudio é limpo, com excelente inteligibilidade. A legenda exibe progressão palavra por palavra sincronizada perfeitamente com a narração. A direção visual utiliza ilustrações em tons de verde e creme com contornos nítidos, marca discreta da @fato.via fora da zona de interface e transições fluidas que explicam o mecanismo do preço (imposto, custos de produção e margem) sem poluição visual.",
+  "citations": [
+    {
+      "claim": "os alimentos vão ficar mais baratos",
+      "document": 0,
+      "quote": "os alimentos vão ficar mais baratos, com o fim do imposto sobre a cesta básica"
+    },
+    {
+      "claim": "o custo de vida ainda está alto",
+      "document": 0,
+      "quote": "Sei que o custo de vida ainda está alto"
+    }
+  ],
+  "technical": {
+    "duration_seconds": 56.09,
+    "video_seconds": 56.083333333333336,
+    "audio_seconds": 56.111333333333334
+  },
+  "reviewer": "independent_media_auditor",
+  "model": "gemini-3.5-flash-lite",
+  "manifest_sha256": "523d543d4b3b4ca5a788602201448c68a0dc83410cd9da3a8e1d61089988be5a",
+  "run_id": 52022835745,
+  "checked_at": "2026-12-26T20:14:18.988154-03:00",
+  "audit_run": 52023318645,
+  "documents": [
+    {
+      "url": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/noticias/2026/12/pronunciamento-do-presidente-lula-por-ocasiao-do-natal",
+      "retrieved_from": "https://agenciagov.ebc.com.br/noticias/202612/pronunciamento-presidente-lula-natal-2026",
+      "version": "ad7370b94ec810c6fe4d6b9d304f54bd5434dfc1a5f3d3f5d1e35aab687d44e9",
+      "context_sha256": "c2e23c29d195a9a707c7503939cb05e765295a362dfce2a77cec92218141fbe8",
+      "context_scope": "full"
+    }
+  ]
+}
