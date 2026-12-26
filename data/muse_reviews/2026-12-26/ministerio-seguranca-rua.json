@@ -1,0 +1,45 @@
+{
+  "decision": "approved",
+  "criteria": {
+    "facts": true,
+    "stage": true,
+    "caption": true,
+    "media": true,
+    "neutrality": true,
+    "brand": true
+  },
+  "evidence": "A alegação sobre o anúncio da criação do Ministério da Segurança Pública está ancorada no documento oficial de 24/12/2026, trecho: 'com a criação do Ministério da Segurança Pública'. A menção ao esforço de integração consta no trecho: 'integração entre o Governo do Brasil, estados e municípios'. A ponderação sobre a ausência de soluções imediatas está fundamentada na citação: 'sabemos que não existem soluções imediatas'. A etapa é o anúncio presidencial de Natal.",
+  "media_notes": "Carrossel de 7 cards em conformidade total com a identidade visual verde e creme e a marca FatoVia. Card 1 exibe gancho claro e legível. Os cartões intermediários avançam a narrativa de forma lógica, diferenciando o anúncio oficial da falta de estrutura detalhada. O cartão 7 encerra adequadamente com os ícones ao lado de 'Salve para' e 'Compartilhe'. Informação útil entregue ao leitor: como cobrar transparência, prazos e atos oficiais de criação de políticas públicas de segurança. Sem travessões nos textos.",
+  "citations": [
+    {
+      "claim": "criação do Ministério da Segurança Pública",
+      "document": 0,
+      "quote": "com a criação do Ministério da Segurança Pública"
+    },
+    {
+      "claim": "integração entre União, estados e municípios",
+      "document": 0,
+      "quote": "integração entre o Governo do Brasil, estados e municípios"
+    },
+    {
+      "claim": "não existem soluções imediatas",
+      "document": 0,
+      "quote": "sabemos que não existem soluções imediatas"
+    }
+  ],
+  "reviewer": "independent_media_auditor",
+  "model": "gemini-3.5-flash-lite",
+  "manifest_sha256": "077def6ed1d6d15c8491c20ba99e7174c630c2f38d68b0eb4e209f332fc14e5b",
+  "run_id": 52016135416,
+  "checked_at": "2026-12-26T20:12:42.074509-03:00",
+  "audit_run": 52023134155,
+  "documents": [
+    {
+      "url": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/noticias/2026/12/pronunciamento-do-presidente-lula-por-ocasiao-do-natal",
+      "retrieved_from": "https://agenciagov.ebc.com.br/noticias/202612/pronunciamento-presidente-lula-natal-2026",
+      "version": "b0a88696b2e7a4f2fbb46cd8559e8a036ddf27782eba0d585231887a72c01086",
+      "context_sha256": "c2e23c29d195a9a707c7503939cb05e765295a362dfce2a77cec92218141fbe8",
+      "context_scope": "full"
+    }
+  ]
+}
