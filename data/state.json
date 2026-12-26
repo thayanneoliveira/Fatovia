@@ -3353,6 +3353,7 @@
     }
   ],
   "publishing": {
+    "container_id": "18120442091156683",
     "distribution": {
       "basis": "deterministic_default",
       "cohort_hours": 24,
@@ -3367,8 +3368,9 @@
     "format": "carousel",
     "id": "politizei-2026-12-26-antena-gratuita-prazo-31-dezembro",
     "protocol": 2,
+    "staged_at": "2026-12-26T20:11:47.452008-03:00",
     "started_at": "2026-12-26T20:11:43.595446-03:00",
-    "status": "checkpointed",
+    "status": "publish_pending",
     "version": "5e431f781ccce4"
   },
   "reel_pending": [],
