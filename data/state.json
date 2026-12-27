@@ -1932,6 +1932,27 @@
     }
   ],
   "metrics": [],
+  "muse_pending": [
+    {
+      "caption": "Uma casa de repouso com alvará regular pegou fogo na noite de Natal, em Porto Belo (SC), e catorze pessoas morreram. Segundo a prefeitura e os bombeiros, o local estava com os alvarás em dia, tinha passado por vistorias em 2026 e não tinha denúncias formais no município. A causa segue sob perícia: até aqui, ninguém pode afirmar por que o fogo começou nem por que a saída não foi possível para todos.\n\nNo sábado (26/12), o presidente prometeu vistoriar todas as casas de repouso do Brasil para conferir se cumprem o Estatuto da Pessoa Idosa e as normas da Anvisa. É uma promessa, não uma fiscalização já feita. O Ministério dos Direitos e Proteção à Pessoa Idosa, com Benedita da Silva, foi anunciado para o próximo governo; isso não prova fiscalização feita.\n\nEnquanto isso, a regra que já vale é esta: casa de repouso é instituição de longa permanência para idosos, com padrão mínimo nacional definido pela Anvisa (RDC nº 502/2021), alvará sanitário do órgão competente e inscrição do programa no Conselho do Idoso. A fiscalização do Estatuto, art. 52, cabe aos conselhos da pessoa idosa, à vigilância sanitária e ao Ministério Público, com licenciamento e alvará no âmbito municipal. Alvará é condição necessária; ele não prova, sozinho, que a saída estava livre, que havia equipe suficiente à noite ou que o plano de emergência funcionava.\n\nA cobrança concreta tem endereço: da prefeitura da sua cidade, a data e o resultado da última vistoria em cada casa de repouso; dos bombeiros, a situação do alvará de prevenção de incêndio; do governo federal, o ato que cria a estrutura prometida e o plano de vistorias com prazo e publicação dos resultados. Quem tem mãe, pai ou avó numa instituição pode pedir esses três documentos hoje, sem esperar tragédia.\n\nFontes para o dossiê conferir: Planalto, nota de 23/12/2026 (Ministério da Pessoa Idosa); Anvisa, RDC nº 502/2021; Estatuto da Pessoa Idosa; Prefeitura de Porto Belo e Corpo de Bombeiros de Santa Catarina sobre alvarás e perícia.\n\n#FatoVia #PessoaIdosa #CasaDeRepouso #Fiscalizacao #Direitos #PoliticaNoCotidiano\n\nID editorial: reel:politizei-2026-12-27-casa-repouso-alvara-fiscalizacao/317cb04068250b",
+      "evidence": {
+        "content_sha256": "682ca97dc1b0e9ab1f33368e80e8b3628579234d9f8491f5c3c30ae9e12563a5"
+      },
+      "format": "reel",
+      "id": "reel:politizei-2026-12-27-casa-repouso-alvara-fiscalizacao",
+      "muse_slug": "casa-repouso-alvara-fiscalizacao",
+      "script_sha256": "c7791921b9ac20fb50d8ebf3fd17057e13015125ddbcacd9c7d3955fe11b8602",
+      "source": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/casa-de-idosos-em-porto-belo-estava-com-alvara-regular-diz-prefeitura",
+      "status": "ready",
+      "summary_hash": "945ecdb62c79a3d09eff76287f0a4ef330465b8a9d63e86908f6c1ee66e2612b",
+      "title": "Reel — casa de repouso, alvará e fiscalização",
+      "version": "317cb04068250b",
+      "video_path": "docs/media/reels/politizei-2026-12-27-casa-repouso-alvara-fiscalizacao-317cb04068250b.mp4",
+      "video_sha256": "2faef772fc68a2178c39665240661af6995b080fbf6ff359efc63ab4c9bc239c",
+      "visual_revision": "V6",
+      "voice": "Algenib"
+    }
+  ],
   "pending": [
     {
       "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
@@ -3576,7 +3597,25 @@
       "version": "400eb83f1b6041"
     }
   ],
-  "publishing": null,
+  "publishing": {
+    "distribution": {
+      "basis": "deterministic_default",
+      "cohort_hours": 24,
+      "estimated_lifts": {},
+      "local_hour_bucket": 12,
+      "max_history_days": 60,
+      "quota_changed": false,
+      "reason": "no_competing_formats",
+      "revision": "muse-distribution-v1",
+      "selected_format": "reel"
+    },
+    "format": "reel",
+    "id": "reel:politizei-2026-12-27-casa-repouso-alvara-fiscalizacao",
+    "protocol": 2,
+    "started_at": "2026-12-27T13:39:39.939862-03:00",
+    "status": "checkpointed",
+    "version": "317cb04068250b"
+  },
   "reel_pending": [],
   "rejected_candidates": [
     {
