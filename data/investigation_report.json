@@ -39,19 +39,19 @@
     },
     {
       "decision": "research_only",
-      "dossier_sha256": "5986eea0c4bedae97b255a13ae01075dd910d1d34a3960bae18465f754fd2831",
+      "dossier_sha256": "2820866a19fe05baccc49daac3944223704e46085ecc53ccce2a5c94d0703af0",
       "evidence": [
         {
           "frequency": "daily",
           "limitation": "Meta anualizada, não taxa efetiva de empréstimos nem rendimento diário.",
           "metric": "Meta Selic definida pelo Copom",
-          "period": "2026-12-26",
+          "period": "2026-12-27",
           "query_params": {
-            "dataFinal": "26/12/2026",
-            "dataInicial": "27/11/2026",
+            "dataFinal": "27/12/2026",
+            "dataInicial": "28/11/2026",
             "formato": "json"
           },
-          "response_sha256": "f98025db0a8865aa706ccfce0a54a170f07be1db6d9ed6773378ae3bd834a159",
+          "response_sha256": "454c03d5cc6ab3dd6cb5598e2865f8f953c150b996a75fcd7e55e39e256987b2",
           "source_url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados",
           "unit": "% a.a.",
           "value": "13.75"
@@ -109,7 +109,7 @@
       ]
     }
   ],
-  "generated_at": "2026-12-26T15:14:03.016406-03:00",
+  "generated_at": "2026-12-27T15:31:35.163817-03:00",
   "limitations": "Descriptive context; no cross-source causal conclusions. Dossiers require editorial review.",
   "publication_authorized": false
 }
