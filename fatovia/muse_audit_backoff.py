@@ -76,7 +76,7 @@ def remember_source(root,row,manifest,error,now,url=None):
         return False
     prev=load(root,row,manifest)
     attempt=(prev.get("attempt",0) if prev and prev.get("failure_kind")=="source" else 0)+1
-    delay=min(1800*2**min(attempt-1,2),7200)
+    delay=min(120*2**min(attempt-1,3),900)
     record=dict(schema=1,day=row["day"],slug=row["slug"],manifest_sha256=manifest,
         failure_kind="source",limit="source_unavailable",http_status=status,
         retry_after_seconds=0,quota_ids=[],attempt=attempt,recorded_at=now.isoformat(),

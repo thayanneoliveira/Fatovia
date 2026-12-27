@@ -205,10 +205,11 @@ def audit(row,folder,run,key,day):
         if lineage:
             audit_visual(row,files[0],raw,run,key,day,dest,lineage)
             return
+    from .muse_document_checkpoint import get as source_checkpoint
     docs=[]
     for url in [row['source']]+row.get('additional',[]):
         try:
-            docs.append(document(url))
+            docs.append(source_checkpoint(url,day,sha(raw),document))
         except requests.RequestException as exc:
             if remember_source('.',row,sha(raw),exc,now_local(),url):
                 print(row['slug'],'temporary source retrieval; retry receipt updated',flush=True)

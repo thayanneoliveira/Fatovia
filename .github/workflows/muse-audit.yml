@@ -14,7 +14,7 @@ on:
     - cron: '46 * * * *'
   push:
     branches: [main]
-    paths: ['.github/workflows/muse-audit.yml', 'fatovia/muse_auditor.py', 'fatovia/muse_sources.py', 'fatovia/muse_proof_index.py', 'fatovia/muse_audit_backoff.py', 'data/muse_proofs/*/*.json']
+    paths: ['.github/workflows/muse-audit.yml', 'fatovia/muse_auditor.py', 'fatovia/muse_sources.py', 'fatovia/muse_proof_index.py', 'fatovia/muse_audit_backoff.py', 'data/muse_proofs/*/*.json', 'fatovia/muse_document_checkpoint.py']
 permissions:
   contents: write
   actions: read
@@ -54,6 +54,7 @@ jobs:
           set -euo pipefail
           day=$(TZ=America/Sao_Paulo date +%F)
           test -f "production/politizei/issues/$day.json" || exit 0
+          echo "day=$day" >> "$GITHUB_OUTPUT"
           if [ -z "$PROOF" ]; then
             echo 'enabled=true' >> "$GITHUB_OUTPUT"
             echo 'recover=true' >> "$GITHUB_OUTPUT"
@@ -70,6 +71,12 @@ jobs:
           github-token: ${{ github.token }}
           run-id: ${{ env.PROOF }}
           path: proof
+      - uses: actions/cache/restore@v4
+        if: steps.day.outputs.enabled
+        with:
+          path: .cache/muse-documents
+          key: muse-docs-v1-${{ steps.day.outputs.day }}-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: muse-docs-v1-${{ steps.day.outputs.day }}-${{ matrix.name }}-
       - if: steps.day.outputs.enabled
         run: pip install -q -r requirements.txt beautifulsoup4
       - if: steps.day.outputs.enabled
@@ -91,6 +98,11 @@ jobs:
           else
             python -m fatovia.muse_auditor "$PROOF"
           fi
+      - uses: actions/cache/save@v4
+        if: ${{ always() && steps.day.outputs.enabled && hashFiles('.cache/muse-documents/**') != '' }}
+        with:
+          path: .cache/muse-documents
+          key: muse-docs-v1-${{ steps.day.outputs.day }}-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
       - if: steps.day.outputs.enabled
         run: |
           for dir in data/muse_reviews data/muse_review_history data/muse_proofs data/muse_audit_retries; do

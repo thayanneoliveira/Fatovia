@@ -10,8 +10,9 @@
   "quota_ids": [],
   "attempt": 2,
   "recorded_at": "2026-12-27T13:26:09.082303-03:00",
-  "next_retry_at": "2026-12-27T14:26:09.082303-03:00",
+  "next_retry_at": "2026-12-27T13:30:09.082303-03:00",
   "publish_allowed": false,
   "source_url": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/casa-de-idosos-em-porto-belo-estava-com-alvara-regular-diz-prefeitura",
-  "retrieval_url_at_failure": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/casa-de-idosos-em-porto-belo-estava-com-alvara-regular-diz-prefeitura"
+  "retrieval_url_at_failure": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/casa-de-idosos-em-porto-belo-estava-com-alvara-regular-diz-prefeitura",
+  "backoff_policy": "source-120s-exp-max900s"
 }
