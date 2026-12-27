@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "criteria": {
+    "facts": true,
+    "stage": true,
+    "caption": true,
+    "media": true,
+    "neutrality": true,
+    "brand": true
+  },
+  "evidence": "A peça explica com precisão editorial o impacto da nomeação de parlamentares para ministérios sobre as cadeiras do Congresso com base no art. 56 da Constituição Federal e em atos do Executivo. A afirmação sobre a manutenção do mandato está fundamentada no art. 56, I: 'Não perderá o mandato o Deputado ou Senador: I - investido no cargo de Ministro de Estado'. A convocação de suplentes encontra amparo direto no § 1º do mesmo artigo: 'O suplente será convocado nos casos de vaga, de investidura em funções previstas neste artigo'. Os dados sobre os anúncios ministeriais e as datas estão respaldados pela nota oficial do Planalto de 23/12/2026.",
+  "media_notes": "Carrossel de 7 cards inspecionado visualmente. Paleta verde e creme correta, logotipos e marca FatoVia presentes e legíveis, sem travessões nos textos. O card 01 apresenta gancho claro sobre o voto e a substituição. Os cards intermediários detalham o mecanismo constitucional e a dinâmica de suplência na Câmara e no Senado. O card 07 traz o fechamento correto com os ícones ao lado de 'Salve para' e 'Compartilhe'. A utilidade prática para o leitor consiste em aprender a acompanhar e cobrar os atos oficiais de convocação de suplentes publicados pela Câmara e pelo Senado em janeiro e fevereiro de 2027.",
+  "citations": [
+    {
+      "claim": "deputado ou senador investido no cargo de ministro de Estado não perde o mandato",
+      "document": 0,
+      "quote": "Não perderá o mandato o Deputado ou Senador: I - investido no cargo de Ministro de Estado"
+    },
+    {
+      "claim": "o suplente é convocado",
+      "document": 0,
+      "quote": "O suplente será convocado nos casos de vaga, de investidura em funções previstas neste artigo"
+    }
+  ],
+  "reviewer": "independent_media_auditor",
+  "model": "gemini-3.5-flash-lite",
+  "manifest_sha256": "80115e88c68a081d4eda19fdbf16cb0f931fb13a779264f2ac5c5cfb301ed0e4",
+  "run_id": 52119455645,
+  "checked_at": "2026-12-27T11:33:03.147375-03:00",
+  "audit_run": 52123221494,
+  "documents": [
+    {
+      "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+      "retrieved_from": "https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html",
+      "version": "9ea4791f0a58e50ad20cd6934f5a25f8aafa7227c6049460b1ec7cf09d6df9d4",
+      "context_sha256": "c48da0ff36691b31d528a32c6c0ea22bcc5ffe532d25950af46c9d63c86efd52",
+      "context_scope": "selected_complete_articles_and_windows"
+    },
+    {
+      "url": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/noticias/2026/12/nota-a-imprensa-4",
+      "retrieved_from": "https://agenciagov.ebc.com.br/noticias/202612/lula-confirma-rui-costa-como-ministro-de-minas-e-energia",
+      "version": "2afeac657463bd38226e016967ea3755cae9ebd5ca8bfc3eae516d115b6310f8",
+      "context_sha256": "5fd03962e46508fe99ea3cb3b4ab09bac1bf6042138591ce802b2f147f741d71",
+      "context_scope": "full"
+    }
+  ]
+}

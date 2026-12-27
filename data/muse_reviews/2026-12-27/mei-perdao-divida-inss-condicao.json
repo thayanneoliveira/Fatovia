@@ -1,0 +1,52 @@
+{
+  "decision": "approved",
+  "criteria": {
+    "facts": true,
+    "stage": true,
+    "caption": true,
+    "media": true,
+    "neutrality": true,
+    "brand": true
+  },
+  "evidence": "A alegação de que a dívida perdoada refere-se à parte do INSS do DAS-MEI vencida até 13 de outubro de 2026 é respaldada pelo documento 0, que indica: 'a parte do INSS do DAS-MEI com vencimento até 13 de outubro de 2026, incluídos juros e multas'. A alegação sobre o ICMS e o ISS cobrados na mesma guia não serem perdoados é confirmada no documento 0: 'O ICMS e o ISS cobrados no mesmo DAS não são perdoados e continuam devidos ao estado e ao município'. A exigência de pagar em dia o DAS de janeiro a junho de 2027 está sustentada no documento 0: 'quem continuar como MEI deverá pagar em dia o DAS-MEI dos meses de janeiro a junho de 2027'.",
+  "media_notes": "Carrossel com 7 cards visuais bem formatados, seguindo rigorosamente a identidade visual verde e creme da marca FatoVia. Card 01 apresenta o gancho completo e claro. Cards intermediários detalham a regra do perdão, o que fica excluído e os prazos. Card 07 encerra adequadamente com os ícones de salvamento e compartilhamento ao lado das instruções para consulta no e-CAC e Regularize. Informação concreta entregue: o contribuinte MEI compreende exatamente quais débitos serão cancelados automaticamente em janeiro de 2027, quais impostos permanecem devidos e quais condições deve cumprir.",
+  "citations": [
+    {
+      "claim": "a parte do INSS do DAS-MEI vencida até 13 de outubro de 2026",
+      "document": 0,
+      "quote": "a parte do INSS do DAS-MEI com vencimento até 13 de outubro de 2026, incluídos juros e multas"
+    },
+    {
+      "claim": "O ICMS e o ISS cobrados na mesma guia não são perdoados",
+      "document": 0,
+      "quote": "O ICMS e o ISS cobrados no mesmo DAS não são perdoados e continuam devidos ao estado e ao município"
+    },
+    {
+      "claim": "pagar em dia o DAS de janeiro a junho de 2027",
+      "document": 0,
+      "quote": "quem continuar como MEI deverá pagar em dia o DAS-MEI dos meses de janeiro a junho de 2027"
+    }
+  ],
+  "reviewer": "independent_media_auditor",
+  "model": "gemini-3.5-flash-lite",
+  "manifest_sha256": "328549bd9ea77c78bb09d94afa979587ccc5ba997a1ad4a98d6f7ef8a47db7cd",
+  "run_id": 52121786007,
+  "checked_at": "2026-12-27T11:32:42.467009-03:00",
+  "audit_run": 52123221494,
+  "documents": [
+    {
+      "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/novembro/perdao-das-dividas-do-mei-sera-automatico-nao-e-preciso-fazer-pedido",
+      "retrieved_from": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/novembro/perdao-das-dividas-do-mei-sera-automatico-nao-e-preciso-fazer-pedido",
+      "version": "8d2059f27f90cb2c4e52c30cc6dc7f2ff516b2a57d5ce192dea8c06ce297c6a2",
+      "context_sha256": "0ca7bfb05086402b7dd8f8c6d30bdb71934a48316e43353de018900926ba0e15",
+      "context_scope": "selected_complete_articles_and_windows"
+    },
+    {
+      "url": "https://www.gov.br/pgfn/pt-br/servicos/perguntas-frequentes/perguntas-frequentes-perdao-do-mei",
+      "retrieved_from": "https://www.gov.br/pgfn/pt-br/servicos/perguntas-frequentes/perguntas-frequentes-perdao-do-mei",
+      "version": "41da5e925c09ab22e5cf817ffb96c9a8dcb0743f78274b0885df0453904e1515",
+      "context_sha256": "ae76d8676935b666b48cff7bc86def0a010e6aaff010046ad833beb31621f6ff",
+      "context_scope": "selected_complete_articles_and_windows"
+    }
+  ]
+}

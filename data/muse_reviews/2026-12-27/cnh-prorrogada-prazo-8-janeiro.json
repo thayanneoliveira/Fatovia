@@ -1,0 +1,50 @@
+{
+  "decision": "approved",
+  "criteria": {
+    "facts": true,
+    "stage": true,
+    "caption": true,
+    "media": true,
+    "neutrality": true,
+    "brand": true
+  },
+  "evidence": "A peça informa corretamente os prazos de regularização da CNH com base na Resolução nº 1.033/2026 do Contran e na Lei nº 15.428/2026, conforme atestado no documento 0 (etapa de orientação sobre prazo e renovação simplificada da CNH): 'Para quem teve a habilitação vencida entre 05 de junho e 08 de dezembro de 2026, o prazo de 30 dias para realizar o procedimento começou em 09 de dezembro e termina em 08 de janeiro de 2027.' A obrigatoriedade do exame médico e as penalidades por infração gravíssima também estão respaldadas no texto oficial: 'Mesmo no processo simplificado, permanece a obrigatoriedade da realização dos exames de aptidão física e mental' e 'A partir do 31º dia, conduzir com a habilitação vencida constitui infração gravíssima, conforme estabelece o CTB... multa de R$ 293,47, sete pontos no prontuário e retenção do veículo'.",
+  "media_notes": "A peça em carrossel apresenta 7 cards com excelente legibilidade, identidade visual rigorosa em verde e creme, uso correto da marca FatoVia e ausência de travessões. A utilidade prática entregue ao leitor está no card 07, instruindo a conferir a data da CNH e a buscar o Detran estadual, além de alertar quem depende do veículo para o trabalho. Todos os elementos visuais e de texto cumprem rigorosamente os padrões editoriais.",
+  "citations": [
+    {
+      "claim": "habilitação vencida entre 5 de junho e 8 de dezembro de 2026",
+      "document": 0,
+      "quote": "Para quem teve a habilitação vencida entre 05 de junho e 08 de dezembro de 2026"
+    },
+    {
+      "claim": "o limite cai em 8 de janeiro de 2027",
+      "document": 0,
+      "quote": "termina em 08 de janeiro de 2027"
+    },
+    {
+      "claim": "o exame de aptidão física e mental continua obrigatório",
+      "document": 0,
+      "quote": "permanece a obrigatoriedade da realização dos exames de aptidão física e mental"
+    },
+    {
+      "claim": "multa de R$ 293,47, sete pontos",
+      "document": 0,
+      "quote": "multa de R$ 293,47, sete pontos no prontuário e retenção do veículo"
+    }
+  ],
+  "reviewer": "independent_media_auditor",
+  "model": "gemini-3.5-flash-lite",
+  "manifest_sha256": "258509263881c03085222c5c78ceecd26d2d75887968699bbffdafaa03e92d59",
+  "run_id": 52121786007,
+  "checked_at": "2026-12-27T11:32:52.688334-03:00",
+  "audit_run": 52123221494,
+  "documents": [
+    {
+      "url": "https://portal.rr.gov.br/detran-rr-orienta-condutores-sobre-prazo-para-renovacao-simplificada-da-cnh/",
+      "retrieved_from": "https://portal.rr.gov.br/detran-rr-orienta-condutores-sobre-prazo-para-renovacao-simplificada-da-cnh/",
+      "version": "c87758d4a7b8368d2539fb15481a4c7e2aaac96ec2d08424cc1ef2c87dd68051",
+      "context_sha256": "28d6c5ca186bdb4901e8af58a2a236d2e2099f3a078c9495fec4196eedf85714",
+      "context_scope": "full"
+    }
+  ]
+}
