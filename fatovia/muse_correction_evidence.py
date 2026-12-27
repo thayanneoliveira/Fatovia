@@ -24,22 +24,30 @@ def permits_correction(root, row, rejected_manifest):
             if review["manifest_sha256"]!=rejected_manifest:return False
             if review["decision"] in ("rejected","needs_fixes"):return True
             if review["decision"]!="approved" or review["reviewer"] not in ("fatovia_supervisor","independent_media_auditor"):return False
-        if row["format"]!="reel":return False
         proof=checked_record(root,row)
         if not proof or proof["manifest_sha256"]!=rejected_manifest:return False
         if review is not None:
-            if proof["run_id"]!=review["run_id"]:return False
+            if row["format"]!="reel" or proof["run_id"]!=review["run_id"]:return False
         else:
-            # A genuine failed source attempt is not a verdict. Only the exact
-            # full-video Muse rejection below authorizes a private correction.
+            # A genuine failed source attempt is not a verdict. An identified
+            # documentary failure can reopen only a private carousel; a Reel
+            # also needs the exact full-video Muse rejection below.
             retry=json.loads(Path(root,"data/muse_audit_retries",day,slug+".json").read_bytes())
             failed_at=datetime.fromisoformat(retry["recorded_at"])
             if not (retry["schema"]==1 and retry["day"]==day and retry["slug"]==slug
                     and retry["manifest_sha256"]==rejected_manifest
-                    and retry["failure_kind"]=="source" and retry["limit"]=="source_unavailable"
                     and retry["publish_allowed"] is False and type(retry["attempt"]) is int and retry["attempt"]>0
                     and failed_at.tzinfo and failed_at.astimezone(TZ).date().isoformat()==day
                     and failed_at<=datetime.now(TZ)):return False
+            if (retry["failure_kind"]=="document" and retry["limit"]=="source_unverified"
+                    and retry["reason"] in ("source unavailable","source check","official alternative identity")
+                    and retry["source_url"] in [row["source"]]+row.get("additional",[])
+                    and type(retry["audit_run"]) is int and retry["audit_run"]>0):
+                if row["format"]=="carousel":return True
+                # The Reel still needs the full-video Muse critique below.
+            elif not (retry["failure_kind"]=="source" and retry["limit"]=="source_unavailable"):
+                return False
+        if row["format"]!="reel":return False
         critique=json.loads(Path(root,"data/muse_creative_reviews",day,slug+".json").read_bytes())
         when=datetime.fromisoformat(critique["checked_at"])
         blockers=critique["material_blockers"]

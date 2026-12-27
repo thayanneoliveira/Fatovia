@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "day": "2026-12-27",
+  "slug": "ministro-partido-voto-governo-fidelidade",
+  "manifest_sha256": "79f17ca0bc79633af7f8cc1419086fac575659ef5c273e9dc420d47c0c4d5f89",
+  "failure_kind": "document",
+  "limit": "source_unverified",
+  "reason": "source unavailable",
+  "source_url": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/noticias/2026/12/nota-a-imprensa-6",
+  "audit_run": 52123221494,
+  "audit_job": 161172678731,
+  "attempt": 1,
+  "recorded_at": "2026-12-27T11:32:53.508918-03:00",
+  "next_retry_at": "2026-12-27T12:02:53.508918-03:00",
+  "publish_allowed": false,
+  "evidence": "2026-12-27T14:32:53.5089183Z ##[warning] ministro-partido-voto-governo-fidelidade ValueError source unavailable"
+}

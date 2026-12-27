@@ -12,7 +12,7 @@ from .engine import now_local
 from .muse_proof_index import remember as remember_proof, retry_plan
 from .muse_evidence_context import prepare_context
 from .muse_retry_target import exact_recovery_packet
-from .muse_audit_backoff import remember as remember_provider, deferred as provider_deferred, remember_source
+from .muse_audit_backoff import remember as remember_provider, deferred as provider_deferred, remember_source, remember_document_failure
 from .carousel_provider import MODEL,ENDPOINT
 from .muse_learning_guidance import feedback as learning_feedback
 
@@ -205,16 +205,23 @@ def audit(row,folder,run,key,day):
         if lineage:
             audit_visual(row,files[0],raw,run,key,day,dest,lineage)
             return
-    try:
-        docs=[document(url) for url in [row['source']]+row.get('additional',[])]
-    except requests.RequestException as exc:
-        if remember_source('.',row,sha(raw),exc,now_local()):
-            print(row['slug'],'temporary source retrieval; retry receipt updated',flush=True)
-        raise
+    docs=[]
+    for url in [row['source']]+row.get('additional',[]):
+        try:
+            docs.append(document(url))
+        except requests.RequestException as exc:
+            if remember_source('.',row,sha(raw),exc,now_local()):
+                print(row['slug'],'temporary source retrieval; retry receipt updated',flush=True)
+            raise
+        except ValueError as exc:
+            remember_document_failure('.',row,sha(raw),str(exc),url,now_local(),int(os.getenv('GITHUB_RUN_ID','0')))
+            raise
     # One retrieval of the primary source covers both the excerpt check and review.
     # The exact manifest check remains before any request.
     primary=normalize(docs[0]['text'])
-    require(bool(row['claims']) and all(excerpt.strip() and normalize(excerpt) in primary for _,excerpt in row['claims']),'source check')
+    if not (bool(row['claims']) and all(excerpt.strip() and normalize(excerpt) in primary for _,excerpt in row['claims'])):
+        remember_document_failure('.',row,sha(raw),'source check',row['source'],now_local(),int(os.getenv('GITHUB_RUN_ID','0')))
+        raise ValueError('source check')
     fields=review_criteria(row)
     review_docs=prepare_context(docs,row)
     print(row['slug'],'source context chars',sum(len(d['text']) for d in docs),'->',sum(len(d['text']) for d in review_docs),flush=True)

@@ -77,3 +77,23 @@ def remember_source(root,row,manifest,error,now):
     path=retry_path(root,row);path.parent.mkdir(parents=True,exist_ok=True)
     tmp=path.with_suffix(".tmp");tmp.write_text(json.dumps(record,ensure_ascii=False,indent=2)+"\n");tmp.replace(path)
     return True
+
+def remember_document_failure(root,row,manifest,reason,url,now,audit_run):
+    """Record a concrete documentary pre-review failure, not a verdict.
+    The caller has already checked the exact artifact. A correction still needs
+    an authenticated author package and a new independent opinion.
+    """
+    if (reason not in ("source unavailable","source check","official alternative identity")
+        or url not in [row['source']]+row.get('additional',[])
+        or type(audit_run) is not int or audit_run<=0):
+        return False
+    prev=load(root,row,manifest)
+    attempt=(prev.get("attempt",0) if prev and prev.get("failure_kind")=="document" else 0)+1
+    delay=min(1800*2**min(attempt-1,2),7200)
+    record=dict(schema=1,day=row['day'],slug=row['slug'],manifest_sha256=manifest,
+        failure_kind="document",limit="source_unverified",reason=reason,source_url=url,audit_run=audit_run,
+        attempt=attempt,recorded_at=now.isoformat(),next_retry_at=(now+timedelta(seconds=delay)).isoformat(),
+        publish_allowed=False)
+    path=retry_path(root,row);path.parent.mkdir(parents=True,exist_ok=True)
+    tmp=path.with_suffix(".tmp");tmp.write_text(json.dumps(record,ensure_ascii=False,indent=2)+"\n");tmp.replace(path)
+    return True
