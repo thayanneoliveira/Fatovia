@@ -64,7 +64,7 @@ def indoor(d,setting):
     box(d,(92,505,445,868),SKY,14,INK,5)
     line(d,[(270,505),(270,868)],CREAM,9);line(d,[(92,689),(445,689)],CREAM,9)
     box(d,(620,790,1002,1010),TEAL,35);box(d,(609,958,1012,1052),GREEN,22)
-def person(d,x,y,s,skin,shirt,hair,t,action,face=1,child=False,hand=None):
+def person(d,x,y,s,skin,shirt,hair,t,action,face=1,child=False,hand=None,elder=False):
     # y=head; consistent skin/clothes; motion linked to the action, not camera.
     p=lambda a,b:(x+a*s,y+b*s);step=math.sin(t*7)*25 if action=='walk' else 0
     def limb(a,b,c,w):line(d,[p(*a),p(*b)],c,max(2,round(w*s)));circle(d,*p(*b),w*s/2,c)
@@ -76,6 +76,11 @@ def person(d,x,y,s,skin,shirt,hair,t,action,face=1,child=False,hand=None):
     circle(d,*p(0,30),42*s,hair,INK,2);circle(d,*p(face*5,37),34*s,skin,INK,2)
     for off in (-13,13):circle(d,*p(off+face*6,34),3.9*s,INK)
     line(d,[p(face*4,49),p(face*12,49)],INK,3)
+    if elder:
+        # Adult head/body proportions, grey hair and subtle age cues; not a child.
+        line(d,[p(-21,43),p(-15,45)],'#7e5946',2)
+        line(d,[p(16,43),p(21,45)],'#7e5946',2)
+        line(d,[p(-10,21),p(9,21)],'#a27b68',2)
     for side in (-1,1):
         arm=(side*42,91);end=(side*49,160)
         if side==face and hand is not None:
@@ -85,6 +90,7 @@ def person(d,x,y,s,skin,shirt,hair,t,action,face=1,child=False,hand=None):
             limb(arm,(side*55,126),shirt,19);limb((side*55,126),end,skin,13)
 def illustration(d,s,t):
     setting=s['setting'];act=s['action'];cast=s['cast'];u=ease(t/2.6)
+    elder_pair=cast=='filha_adulta_e_mae_idosa'
     rng=random.Random(cast)
     skin=rng.choice(['#916048','#b77e58','#704b3a']);shirt=rng.choice([TEAL,'#b76453','#537b9c'])
     second=rng.choice(['#a86d49','#daa17d'])
@@ -98,6 +104,13 @@ def illustration(d,s,t):
             line(d,[(0,903),(W,903)],CREAM,6)
             for xx in range(45,1080,200):line(d,[(xx,850),(xx+100,850)],'#cdd4c2',5)
             bus(d,810-u*190,784,.42)
+    elif elder_pair and setting=='home' and act=='walk':
+        # A corridor makes the exit/inspection mechanism visible, not just a generic room.
+        d.rectangle((0,0,W,H),fill='#e7e1d2');d.rectangle((0,1095,W,H),fill='#c1beb0')
+        d.polygon([(0,1095),(510,710),(1080,1095),(1080,1250),(0,1250)],fill='#d4cdba')
+        box(d,(718,602,984,1102),'#557968',16,INK,5);box(d,(752,647,950,1102),'#bfd2c3',8,INK,4)
+        box(d,(748,525,954,591),GREEN,10);label(d,'SAÍDA',851,558,175,41,CREAM)
+        circle(d,783,865,9,INK);line(d,[(90,985),(495,765)],'#7c927c',10)
     elif setting=='bus':
         d.rectangle((0,0,W,H),fill='#dae5d6');box(d,(35,480,1045,850),SKY,16,GREEN,8)
         line(d,[(540,480),(540,850)],GREEN,14);box(d,(670,875,1018,1070),TEAL,24)
@@ -115,7 +128,15 @@ def illustration(d,s,t):
         hand=(adultx+79,875) if act in ('consider','wait') else None
         person(d,adultx,729,1.18,skin,shirt,'#302b27',t,act,1,hand=hand)
         if hand:box(d,(hand[0]-15,hand[1]-25,hand[0]+18,hand[1]+25),CREAM,5,INK,3)
-    person(d,childx,855,.74,second,GOLD,'#472e2a',t,act,1,child=True)
+    if elder_pair and act=='consider':
+        # A document on the table makes the final question actionable.
+        box(d,(464,988,631,1095),CREAM,6,INK,3)
+        for i in range(3):line(d,[(488,1017+i*20),(601,1017+i*20)],GREEN,4)
+    if elder_pair:
+        # Match adults at the same floor level, with distinct clothes and body proportions.
+        person(d,adultx+260,744,1.12,second,'#8275a0','#c5c6c4',t,act,-1,elder=True)
+    else:
+        person(d,childx,855,.74,second,GOLD,'#472e2a',t,act,1,child=True)
     if setting=='park':
         tree(d,92,1010,.65);box(d,(650,1050,952,1104),'#856749',9);line(d,[(690,1104),(690,1170)],INK,9);line(d,[(914,1104),(914,1170)],INK,9)
 
@@ -136,7 +157,7 @@ def diagram(d,s,t):
             label(d,l,540,yy+62,720,48)
         return
     # Ordered nodes, never quantitative bars unless data explicitly supplied (labels alone).
-    y0=560;gap=min(195,690/max(1,n-1))
+    y0=530;gap=min(180,540/max(1,n-1))
     for j,l in enumerate(labels):
         y=y0+j*gap;active=ease(t*1.7-j*.28)
         focus=min(n-1,int(max(0,t)//2.2))
@@ -276,6 +297,7 @@ class SmoothDraw:
 
 def make_scene(plan):
     specs=plan['visuals']
+    elder_context=any(v.get('cast')=='filha_e_mae' and ('casa de repouso' in v['purpose'].casefold() or 'pessoa idosa' in v['purpose'].casefold()) for v in specs.values())
     shopping=any(v.get('cast')=='compradora' and 'mercado' in v['purpose'].casefold() for v in specs.values())
     def scene(t,kind,dt):
         s=specs[kind]
@@ -283,8 +305,10 @@ def make_scene(plan):
             im=Image.new('RGB',(2*W,2*H),CREAM)
             shopping_scene(SmoothDraw(im),s,dt)
             return im.resize((W,H),Image.Resampling.LANCZOS)
-        im=Image.new('RGB',(W,H),CREAM);d=ImageDraw.Draw(im)
+        im=Image.new('RGB',(2*W,2*H),CREAM);d=SmoothDraw(im)
+        if elder_context and s.get('cast')=='filha_e_mae':
+            s={**s,'cast':'filha_adulta_e_mae_idosa'}
         if s['layout']=='illustration':illustration(d,s,dt)
         else:diagram(d,s,dt)
-        return im
+        return im.resize((W,H),Image.Resampling.LANCZOS)
     return scene

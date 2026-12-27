@@ -16,6 +16,11 @@ from .muse_source_identity import official
 # covers only the specified purpose, never an unrelated act or a private mirror.
 # Do not expand the accepted input-origin list merely for these exact routes.
 OFFICIAL_ROUTES = {
+    # Updated official statute, same federal law. Never evidence of an incident or announcement.
+    'https://www.planalto.gov.br/ccivil_03/leis/2003/l10.741.htm': (
+        'https://www2.camara.leg.br/legin/fed/lei/2003/lei-10741-1-outubro-2003-497511-normaatualizada-pl.html',
+        ('Art. 48.', 'Art. 52.', 'serão fiscalizadas pelos Conselhos', 'Vigilância Sanitária', 'Ministério Público')),
+
     # Agência Gov, with information from Planalto, reproduces the 23/12
     # announced cabinet names. This does not establish an enacted ministry,
     # the fire, or any declaration made on a different date.

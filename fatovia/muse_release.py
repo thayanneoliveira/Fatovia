@@ -6,6 +6,7 @@ import json,re,shutil,subprocess
 from .engine import TZ,now_local
 from .muse_package import issue,manifest,sha
 from .muse_sources import live
+from .muse_proof_index import checked_record
 from .muse_prepare import unchanged_origin
 from . import multiformat as mf
 
@@ -147,16 +148,37 @@ def current_head(item,now):
         return problem_binding('HEAD',day,slug,source_sha256)==problem_binding('FETCH_HEAD',day,slug,source_sha256)
     except (*ERRORS,subprocess.SubprocessError):return False
 
+def exact_document_receipt(row,d,now):
+    """Reuse same-day independent source verification only for the identical proof.
+    Older approvals without documentary context still require live retrieval.
+    """
+    try:
+        when=datetime.fromisoformat(d['checked_at'])
+        proof=checked_record('.',row)
+        return (d['decision']=='approved' and d['reviewer']=='independent_media_auditor'
+                and independent(d,row) and when.tzinfo
+                and when.astimezone(TZ).date()==now.astimezone(TZ).date()
+                and when<=now and row['day']==when.astimezone(TZ).date().isoformat()
+                and all(d['criteria'].get(k) is True for k in review_criteria(row))
+                and proof is not None and proof['run_id']==d['run_id']
+                and proof['manifest_sha256']==d['manifest_sha256']
+                and all(mf.valid_hash(doc['context_sha256']) and doc['context_scope'] in ('full','selected_complete_articles_and_windows')
+                        for doc in d['documents']))
+    except ERRORS:
+        return False
+
 def source_ok(item,now):
-    row,_=review(now.astimezone(TZ).date().isoformat(),item['muse_slug'],now)
-    return live(row)
+    row,d=review(now.astimezone(TZ).date().isoformat(),item['muse_slug'],now)
+    # candidate reconstructs the approved bytes, manifest and Muse critique.
+    require(item==candidate(item['muse_slug'],now),'unreviewed candidate')
+    return exact_document_receipt(row,d,now) or live(row)
 
 def promote(row,d,folder):
     files=[folder/'reel.mp4'] if row['format']=='reel' else sorted(folder.glob('*.jpg'))
     m,raw=reconstruct(row,d,files)
     require(raw==(folder/'manifest.json').read_bytes() and m['caption']==(folder/'caption.txt').read_text(),'artifact')
     creative_review(row,d,m,now_local())
-    require(live(row),'source unavailable')
+    require(exact_document_receipt(row,d,now_local()) or live(row),'source unavailable')
     receipt=Path('data/muse_ready',row['day'],row['slug']+'.json')
     for src,dst in zip(files,paths(row,m['version']),strict=True):
         dst.parent.mkdir(parents=True,exist_ok=True)

@@ -15,12 +15,31 @@ def permits_correction(root, row, rejected_manifest):
         day,slug=row["day"],row["slug"]
         if not SLUG.fullmatch(slug) or not HASH.fullmatch(rejected_manifest):return False
         if datetime.fromisoformat(day).date().isoformat()!=day:return False
-        review=json.loads(Path(root,"data/muse_reviews",day,slug+".json").read_bytes())
-        if review["manifest_sha256"]!=rejected_manifest:return False
-        if review["decision"] in ("rejected","needs_fixes"):return True
-        if row["format"]!="reel" or review["decision"]!="approved" or review["reviewer"] not in ("fatovia_supervisor","independent_media_auditor"):return False
+        review_path=Path(root,"data/muse_reviews",day,slug+".json")
+        try:
+            review=json.loads(review_path.read_bytes())
+        except FileNotFoundError:
+            review=None
+        if review is not None:
+            if review["manifest_sha256"]!=rejected_manifest:return False
+            if review["decision"] in ("rejected","needs_fixes"):return True
+            if review["decision"]!="approved" or review["reviewer"] not in ("fatovia_supervisor","independent_media_auditor"):return False
+        if row["format"]!="reel":return False
         proof=checked_record(root,row)
-        if not proof or proof["manifest_sha256"]!=rejected_manifest or proof["run_id"]!=review["run_id"]:return False
+        if not proof or proof["manifest_sha256"]!=rejected_manifest:return False
+        if review is not None:
+            if proof["run_id"]!=review["run_id"]:return False
+        else:
+            # A genuine failed source attempt is not a verdict. Only the exact
+            # full-video Muse rejection below authorizes a private correction.
+            retry=json.loads(Path(root,"data/muse_audit_retries",day,slug+".json").read_bytes())
+            failed_at=datetime.fromisoformat(retry["recorded_at"])
+            if not (retry["schema"]==1 and retry["day"]==day and retry["slug"]==slug
+                    and retry["manifest_sha256"]==rejected_manifest
+                    and retry["failure_kind"]=="source" and retry["limit"]=="source_unavailable"
+                    and retry["publish_allowed"] is False and type(retry["attempt"]) is int and retry["attempt"]>0
+                    and failed_at.tzinfo and failed_at.astimezone(TZ).date().isoformat()==day
+                    and failed_at<=datetime.now(TZ)):return False
         critique=json.loads(Path(root,"data/muse_creative_reviews",day,slug+".json").read_bytes())
         when=datetime.fromisoformat(critique["checked_at"])
         blockers=critique["material_blockers"]

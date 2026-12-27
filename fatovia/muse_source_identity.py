@@ -13,6 +13,15 @@ STATE_ROUTES = frozenset({
     "https://vigilanciasanitaria.saude.sc.gov.br/index.php/regimento-interno.html?view=category&download=782:resolucao-rdc-no-502-de-27-de-maio-de-2021&id=50:ilpi",
 })
 
+# Exact public-broadcaster reports of attributed authority statements, not enacted acts.
+# Direct official updated legislation is admissible for the specific document.
+DOCUMENTARY_ROUTES=frozenset({
+    "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/casa-de-idosos-em-porto-belo-estava-com-alvara-regular-diz-prefeitura",
+    "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/lula-lamenta-incendio-em-lar-de-idosos-de-sc-e-promete-fiscalizacao",
+    "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/lula-anuncia-kassab-em-cidades-e-fatima-bezerra-na-pasta-de-mulheres",
+    "https://www2.camara.leg.br/legin/fed/lei/2003/lei-10741-1-outubro-2003-497511-normaatualizada-pl.html",
+})
+
 def official(url):
     if not isinstance(url,str) or not 0 < len(url) <= 2000 or any(ord(c)<32 for c in url):
         return False
@@ -21,7 +30,7 @@ def official(url):
         host=u.hostname or ""
         if u.scheme!="https" or u.netloc!=host or not u.path.startswith("/") or u.fragment:
             return False
-        return (url in STATE_ROUTES or host in HOSTS or
+        return (url in STATE_ROUTES or url in DOCUMENTARY_ROUTES or host in HOSTS or
             (host=="agenciadenoticias.ibge.gov.br" and u.path.startswith("/agencia-noticias/")) or
             (host=="agenciagov.ebc.com.br" and u.path.startswith("/noticias/")) or
             (host=="www.ipea.gov.br" and u.path=="/portal/publicacao-item"))
