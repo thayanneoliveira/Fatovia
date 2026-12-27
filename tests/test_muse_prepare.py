@@ -113,3 +113,36 @@ class TestPrepare(unittest.TestCase):
             other=dict(record,idempotency_key="alternate")
             (receipt.parent/("mail-"+sha256(b"alternate").hexdigest()+".json")).write_text(json.dumps(other))
             self.assertFalse(unchanged_origin(root,D,"b",origin,target))
+
+    def test_reference_length_and_exact_state_sources(self):
+        from fatovia.muse_source_identity import STATE_ROUTES
+        from fatovia.muse_prepare import official_url
+        for u in STATE_ROUTES:
+            self.assertTrue(official_url(u))
+            self.assertFalse(official_url(u+"#bad"))
+            self.assertFalse(official_url(u.replace("https://","http://")))
+        a=meta("a");a["reference"]="Lei: "+("referência "*10); a["source"]="https://portal.rr.gov.br/detran-rr-orienta-condutores-sobre-prazo-para-renovacao-simplificada-da-cnh/"
+        b=meta("b");b["reference"]="x"*161
+        c=meta("c");c["source"]="https://portal.rr.gov.br/unverified"
+        res=issue_for(edition(piece(1,a),piece(2,b),piece(3,c)),D,".")["pieces"]
+        self.assertFalse(res[0]["problems"]);self.assertIn("dossie_invalido: section/reference",res[1]["problems"])
+        self.assertIn("dossie_invalido: primary source not supported",res[2]["problems"])
+
+    def test_recover_only_placeholder_same_origin_and_no_receipt(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td);src=root/"intake/politizei"/(str(D)+".md");src.parent.mkdir(parents=True)
+            a=meta("a");a["reference"]="referência "*10
+            b=meta("b")
+            src.write_bytes(edition(piece(1,a),piece(2,b)))
+            prepare(root,D);out=root/"production/politizei/issues"/(str(D)+".json")
+            p=json.loads(out.read_bytes())
+            row=p["pieces"][0];row.update(slug="Peca1",source="",claims=[],additional=[],problems=["dossie_invalido: section/reference"])
+            p["pieces"][1]["caption"]="A valid existing row must remain byte-for-byte equivalent."
+            out.write_text(json.dumps(p))
+            proof=root/"data/muse_proofs"/str(D)/"Peca1.json";proof.parent.mkdir(parents=True);proof.write_text("{}")
+            self.assertEqual(prepare(root,D)["status"],"preserved_existing_issue");proof.unlink()
+            r=prepare(root,D);self.assertEqual(r["ready"],["a"])
+            recovered=json.loads(out.read_bytes())
+            self.assertFalse(recovered["pieces"][0]["problems"]);self.assertFalse(recovered["pieces"][0]["publish_allowed"])
+            self.assertEqual(recovered["pieces"][1],p["pieces"][1])
+            self.assertEqual(prepare(root,D)["status"],"preserved_existing_issue")

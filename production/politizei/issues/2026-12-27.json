@@ -9,31 +9,42 @@
     {
       "name": "Reel — casa de repouso, alvará e fiscalização",
       "publish_allowed": false,
-      "problems": [
-        "dossie_invalido: section/reference",
-        "plano_visual_pendente_produtor"
-      ],
+      "problems": [],
       "caption": "Uma casa de repouso com alvará regular pegou fogo na noite de Natal, em Porto Belo (SC), e catorze pessoas morreram. Segundo a prefeitura e os bombeiros, o local estava com os alvarás em dia, tinha passado por vistorias em 2026 e não tinha denúncias formais no município. A causa segue sob perícia: até aqui, ninguém pode afirmar por que o fogo começou nem por que a saída não foi possível para todos.\n\nNo sábado (26/12), o presidente prometeu vistoriar todas as casas de repouso do Brasil para conferir se cumprem o Estatuto da Pessoa Idosa e as normas da Anvisa. É uma promessa, não uma fiscalização já feita. O Ministério dos Direitos e Proteção à Pessoa Idosa, anunciado em 23/12 com Benedita da Silva, ainda depende de medida provisória para entrar em funcionamento em 2027.\n\nEnquanto isso, a regra que já vale é esta: casa de repouso é instituição de longa permanência para idosos, com padrão mínimo nacional definido pela Anvisa (RDC nº 502/2021), alvará sanitário do órgão competente e inscrição do programa no Conselho do Idoso. Quem licencia e fiscaliza de perto, no dia a dia, é o município, vigilância sanitária, bombeiros e conselho municipal. Alvará é condição necessária; ele não prova, sozinho, que a saída estava livre, que havia equipe suficiente à noite ou que o plano de emergência funcionava.\n\nA cobrança concreta tem endereço: da prefeitura da sua cidade, a data e o resultado da última vistoria em cada casa de repouso; dos bombeiros, a situação do alvará de prevenção de incêndio; do governo federal, o ato que cria a estrutura prometida e o plano de vistorias com prazo e publicação dos resultados. Quem tem mãe, pai ou avó numa instituição pode pedir esses três documentos hoje, sem esperar tragédia.\n\nFontes para o dossiê conferir: Planalto, nota de 23/12/2026 (Ministério da Pessoa Idosa); Anvisa, RDC nº 502/2021; Estatuto da Pessoa Idosa; Prefeitura de Porto Belo e Corpo de Bombeiros de Santa Catarina sobre alvarás e perícia.\n\n#FatoVia #PessoaIdosa #CasaDeRepouso #Fiscalizacao #Direitos #PoliticaNoCotidiano",
       "notes": "de conferência e fontes\n\nFontes a conferir: relatos de 26/12/2026 da coletiva da Prefeitura de Porto Belo e do Corpo de Bombeiros Militar de Santa Catarina (14 mortos, alvarás regulares, vistorias em fevereiro e setembro, causa sob perícia); fala presidencial de 26/12 prometendo vistoriar todas as casas de repouso; Planalto, nota de 23/12/2026 anunciando Benedita da Silva no Ministério dos Direitos e Proteção à Pessoa Idosa; Anvisa, RDC nº 502/2021. Incertezas: causa do incêndio e dinâmica da evacuação sob perícia — a peça não afirma causa nem culpa; a criação do ministério depende de medida provisória ainda não publicada, tratado como anúncio. Sobriedade: sem imagem do incêndio ou das vítimas.\n\n**Dossiê técnico JSON**\n```json\n{\n  \"slug\": \"casa-repouso-alvara-fiscalizacao\",\n  \"section\": \"Reel\",\n  \"reference\": \"Incêndio em casa de repouso em Porto Belo (SC) em 25/12/2026 e promessa de vistoria nacional em 26/12/2026\",\n  \"source\": \"https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/noticias/2026/12/nota-a-imprensa-4\",\n  \"claims\": [\n    [\"o ministério anunciado para cuidar da pessoa idosa\", \"Ministério dos Direitos e Proteção à Pessoa Idosa\"],\n    [\"Benedita da Silva no Ministério dos Direitos e Proteção à Pessoa Idosa\", \"Benedita da Silva\"]\n  ],\n  \"additional\": [\n    \"https://www.planalto.gov.br/ccivil_03/leis/2003/l10.741.htm\",\n    \"https://vigilanciasanitaria.saude.sc.gov.br/index.php/regimento-interno.html?view=category&download=782:resolucao-rdc-no-502-de-27-de-maio-de-2021&id=50:ilpi\"\n  ],\n  \"problems\": [],\n  \"notes\": [\"experimento gancho: consequencia; motivo: o contraste entre alvará regular e o desfecho é a pergunta real da família, sem sensacionalismo.\", \"Acompanhar perícia oficial sobre a causa e a medida provisória de criação do ministério; promessa de vistoria tratada como anúncio, sem afirmar fiscalização feita.\"],\n  \"visual_plan\": {\n    \"shots\": [\n      {\"anchor\": \"O alvará estava em dia\", \"visual\": \"visita\"},\n      {\"anchor\": \"Segundo a prefeitura e os bombeiros\", \"visual\": \"documentos\"},\n      {\"anchor\": \"promessa de vistoria não é vistoria feita\", \"visual\": \"conferencia\"},\n      {\"anchor\": \"saída livre, gente suficiente durante a noite\", \"visual\": \"corredor\"},\n      {\"anchor\": \"você sabe quem fiscalizou o lugar\", \"visual\": \"familia\"}\n    ],\n    \"visuals\": {\n      \"visita\": {\"layout\": \"illustration\", \"purpose\": \"reconhecimento sóbrio de quem tem família em casa de repouso\", \"setting\": \"home\", \"action\": \"wait\", \"cast\": \"filha_e_mae\"},\n      \"documentos\": {\"layout\": \"compare\", \"purpose\": \"alvará regular versus o que ainda falta saber\", \"labels\": [\"alvarás regulares\", \"causa sob perícia\"]},\n      \"conferencia\": {\"layout\": \"steps\", \"purpose\": \"o que conferir numa casa de repouso\", \"labels\": [\"última vistoria\", \"saída livre\", \"equipe da noite\", \"plano de emergência\"]},\n      \"corredor\": {\"layout\": \"illustration\", \"purpose\": \"saída de emergência e plantão noturno\", \"setting\": \"home\", \"action\": \"walk\", \"cast\": \"filha_e_mae\"},\n      \"familia\": {\"layout\": \"illustration\", \"purpose\": \"fechamento respondível com a própria família\", \"setting\": \"home\", \"action\": \"consider\", \"cast\": \"filha_e_mae\"}\n    }\n  }\n}\n```\n\n---",
       "direction": "sobriedade total, sem imagem de incêndio nem de vítimas. Filha adulta visitando a mãe numa casa de repouso, corredor limpo, placa de saída de emergência, profissional de plantão à noite; depois gráfico simples de conferência (alvará, saída livre, equipe da noite, última vistoria). Clareza e ritmo antes do visual. Gancho em texto no primeiro quadro, inteiro, grande e legível sem som por 3 segundos, fora da zona da interface e sem duplicar com a legenda, saindo depois e não voltando; legenda falada na zona segura o vídeo todo, em progressão palavra por palavra sincronizada com a narração, nunca a frase inteira de uma vez; zero texto sobreposto, duplicado ou cortado; movimento a cada poucos segundos; emoção e idade legíveis, marca discreta da @fato.via fora da zona da interface; teste do primeiro quadro sem som antes de entregar. Sem tela de logo longa depois da pergunta.",
       "format": "reel",
       "script": "O alvará estava em dia. Mesmo assim, catorze pessoas não conseguiram sair de uma casa de repouso que pegou fogo na noite de Natal.\n\nIsso aconteceu em Porto Belo, em Santa Catarina. Segundo a prefeitura e os bombeiros, o local tinha os alvarás regulares e havia passado por vistorias neste ano. A causa do incêndio ainda está sob perícia.\n\nNo sábado, o presidente prometeu vistoriar todas as casas de repouso do país. Mas atenção ao limite: promessa de vistoria não é vistoria feita. E o ministério anunciado para cuidar da pessoa idosa ainda depende de medida provisória para funcionar.\n\nHoje, quem licencia e fiscaliza de perto é, principalmente, o município, seguindo regras nacionais de saúde e de direitos. Papel regular precisa virar saída livre, gente suficiente durante a noite e um plano que funcione quando o alarme toca.\n\nSe alguém da sua família mora numa casa de repouso, você sabe quem fiscalizou o lugar pela última vez e o que foi encontrado?",
       "opening": "O alvará estava em dia. Catorze pessoas não saíram.",
-      "slug": "Peca1",
-      "section": "Política no cotidiano",
-      "reference": "2026-12-27",
-      "source": "",
-      "claims": [],
-      "additional": [],
+      "follow_up_notes": [
+        "experimento gancho: consequencia; motivo: o contraste entre alvará regular e o desfecho é a pergunta real da família, sem sensacionalismo.",
+        "Acompanhar perícia oficial sobre a causa e a medida provisória de criação do ministério; promessa de vistoria tratada como anúncio, sem afirmar fiscalização feita."
+      ],
+      "slug": "casa-repouso-alvara-fiscalizacao",
+      "section": "Reel",
+      "reference": "Incêndio em casa de repouso em Porto Belo (SC) em 25/12/2026 e promessa de vistoria nacional em 26/12/2026",
+      "source": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/noticias/2026/12/nota-a-imprensa-4",
+      "claims": [
+        [
+          "o ministério anunciado para cuidar da pessoa idosa",
+          "Ministério dos Direitos e Proteção à Pessoa Idosa"
+        ],
+        [
+          "Benedita da Silva no Ministério dos Direitos e Proteção à Pessoa Idosa",
+          "Benedita da Silva"
+        ]
+      ],
+      "additional": [
+        "https://www.planalto.gov.br/ccivil_03/leis/2003/l10.741.htm",
+        "https://vigilanciasanitaria.saude.sc.gov.br/index.php/regimento-interno.html?view=category&download=782:resolucao-rdc-no-502-de-27-de-maio-de-2021&id=50:ilpi"
+      ],
       "origin": "b20fe6a7ecec2ae1d05be53f51124e0b4d85fad350d25c33414ba42d15c9a76c",
       "day": "2026-12-27"
     },
     {
       "name": "Carrossel — perdão da dívida do MEI, só o INSS",
       "publish_allowed": false,
-      "problems": [
-        "dossie_invalido: section/reference"
-      ],
+      "problems": [],
       "caption": "Se você é MEI e ouviu que “o governo zerou a dívida”, a frase certa é menor: em 1º de janeiro de 2027, a Receita Federal e a PGFN cancelam automaticamente a parte do INSS do DAS-MEI vencida até 13 de outubro de 2026, com juros e multas. É o perdão previsto na Lei Complementar nº 238/2026 e regulamentado pela Portaria Conjunta RFB/PGFN nº 740/2026. Não precisa fazer pedido, mesmo com a dívida parcelada ou em cobrança; parcelamento só dessas dívidas é encerrado, e o que mistura ICMS e ISS é recalculado.\n\nO limite importa: ICMS e ISS, cobrados na mesma guia, não são perdoados e continuam devidos ao estado e ao município. Valores já pagos não serão devolvidos. E até 31 de dezembro de 2026 as dívidas continuam válidas, o perdão só passa a valer em janeiro.\n\nDuas obrigações continuam suas. A declaração anual, a DASN-Simei, segue obrigatória, inclusive a de anos anteriores: quem tem declaração atrasada ou mês não apurado deve regularizar o registro até 31/12 para a dívida estar nos sistemas e entrar na baixa automática. E quem continuar como MEI precisa pagar em dia o DAS de janeiro a junho de 2027; se não pagar, o perdão é cancelado e a dívida volta.\n\nFalta uma resposta: os meses perdoados contam como tempo de contribuição para aposentadoria e benefícios? A Receita diz que enviará ao INSS a lista das dívidas perdoadas para análise. Até essa definição sair, não trate mês perdoado como mês contribuído.\n\nConfira sua situação no Portal e-CAC da Receita Federal; dívida inscrita em Dívida Ativa da União se consulta no Portal Regularize, da PGFN.\n\nFontes para o dossiê conferir: Receita Federal, comunicado sobre o perdão automático do MEI; PGFN, perguntas frequentes do perdão do MEI; Lei Complementar nº 238/2026 e Portaria Conjunta RFB/PGFN nº 740/2026.\n\n#FatoVia #MEI #Trabalho #INSS #Divida #Bolso #PoliticaNoCotidiano",
       "notes": "de conferência e fontes\n\nFontes a conferir: Receita Federal, “Perdão das dívidas do MEI será automático” (nov/2026); PGFN, perguntas frequentes do perdão do MEI; Lei Complementar nº 238/2026; Portaria Conjunta RFB/PGFN nº 740/2026. Incertezas: contagem dos meses perdoados para aposentadoria ainda em análise no INSS — a peça não afirma que contam. Assunto volta com história diferente do Desenrola de 23/12: lá era desconto em renegociação; aqui é perdão legal só do INSS, com condição de seis meses.\n\n**Dossiê técnico JSON**\n```json\n{\n  \"slug\": \"mei-perdao-divida-inss-condicao\",\n  \"section\": \"Carrossel\",\n  \"reference\": \"Lei Complementar nº 238/2026 e Portaria Conjunta RFB/PGFN nº 740/2026 — perdão da dívida previdenciária do MEI\",\n  \"source\": \"https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/novembro/perdao-das-dividas-do-mei-sera-automatico-nao-e-preciso-fazer-pedido\",\n  \"claims\": [\n    [\n      \"a parte do INSS do DAS-MEI vencida até 13 de outubro de 2026\",\n      \"a parte do INSS do DAS-MEI com vencimento até 13 de outubro de 2026, incluídos juros e multas\"\n    ],\n    [\n      \"O ICMS e o ISS cobrados na mesma guia não são perdoados\",\n      \"O ICMS e o ISS cobrados no mesmo DAS não são perdoados e continuam devidos ao estado e ao município\"\n    ],\n    [\n      \"pagar em dia o DAS de janeiro a junho de 2027\",\n      \"quem continuar como MEI deverá pagar em dia o DAS-MEI dos meses de janeiro a junho de 2027\"\n    ]\n  ],\n  \"additional\": [\n    \"https://www.gov.br/pgfn/pt-br/servicos/perguntas-frequentes/perguntas-frequentes-perdao-do-mei\"\n  ],\n  \"problems\": [],\n  \"notes\": [\n    \"utilidade: conferir registro até 31/12/2026 no e-CAC/Regularize e pagar em dia o DAS de janeiro a junho de 2027 para manter o perdão.\",\n    \"Acompanhar definição do INSS sobre contagem dos meses perdoados como tempo de contribuição.\"\n  ]\n}\n```\n\n---",
       "format": "carousel",
@@ -46,21 +57,38 @@
         "A condição dos seis meses\nQuem continuar como MEI precisa pagar em dia o DAS de janeiro a junho de 2027. Se atrasar, o perdão é cancelado e a dívida antiga volta a ser cobrada.",
         "Guarde o caminho de conferência\nSalve para conferir sua situação no e-CAC da Receita ou no Regularize da PGFN antes de 31 de dezembro. Compartilhe com quem é MEI e acha que a dívida inteira sumiu."
       ],
-      "slug": "Peca2",
-      "section": "Política no cotidiano",
-      "reference": "2026-12-27",
-      "source": "",
-      "claims": [],
-      "additional": [],
+      "follow_up_notes": [
+        "utilidade: conferir registro até 31/12/2026 no e-CAC/Regularize e pagar em dia o DAS de janeiro a junho de 2027 para manter o perdão.",
+        "Acompanhar definição do INSS sobre contagem dos meses perdoados como tempo de contribuição."
+      ],
+      "slug": "mei-perdao-divida-inss-condicao",
+      "section": "Carrossel",
+      "reference": "Lei Complementar nº 238/2026 e Portaria Conjunta RFB/PGFN nº 740/2026 — perdão da dívida previdenciária do MEI",
+      "source": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/novembro/perdao-das-dividas-do-mei-sera-automatico-nao-e-preciso-fazer-pedido",
+      "claims": [
+        [
+          "a parte do INSS do DAS-MEI vencida até 13 de outubro de 2026",
+          "a parte do INSS do DAS-MEI com vencimento até 13 de outubro de 2026, incluídos juros e multas"
+        ],
+        [
+          "O ICMS e o ISS cobrados na mesma guia não são perdoados",
+          "O ICMS e o ISS cobrados no mesmo DAS não são perdoados e continuam devidos ao estado e ao município"
+        ],
+        [
+          "pagar em dia o DAS de janeiro a junho de 2027",
+          "quem continuar como MEI deverá pagar em dia o DAS-MEI dos meses de janeiro a junho de 2027"
+        ]
+      ],
+      "additional": [
+        "https://www.gov.br/pgfn/pt-br/servicos/perguntas-frequentes/perguntas-frequentes-perdao-do-mei"
+      ],
       "origin": "b20fe6a7ecec2ae1d05be53f51124e0b4d85fad350d25c33414ba42d15c9a76c",
       "day": "2026-12-27"
     },
     {
       "name": "Carrossel — CNH prorrogada e renovação simplificada",
       "publish_allowed": false,
-      "problems": [
-        "dossie_invalido: primary source not supported"
-      ],
+      "problems": [],
       "caption": "Se a sua CNH venceu entre 5 de junho e 8 de dezembro de 2026, você ganhou tempo e ele está acabando. O Contran prorrogou excepcionalmente a validade dessas habilitações até 9 de dezembro de 2026, pela Resolução nº 1.033/2026, no período de adaptação às novas regras de renovação. Encerrada a prorrogação, corre o prazo de 30 dias de tolerância previsto no Código de Trânsito: o limite final para regularizar é 8 de janeiro de 2027.\n\nA partir de 9 de janeiro, dirigir com a habilitação vencida há mais de 30 dias é infração gravíssima: multa de R$ 293,47, sete pontos no prontuário e retenção do veículo até a apresentação de um condutor habilitado. Para quem dirige para trabalhar, o prejuízo não é só a multa: é ficar sem poder dirigir.\n\nA renovação simplificada, prevista na Lei nº 15.428/2026, é para quem está cadastrado no Registro Nacional Positivo de Condutores, o RNPC, sem infração sujeita a pontuação nos últimos 12 meses. Até os 49 anos, pode ser usada sem limite de vezes; dos 50 aos 69, uma única vez; a partir dos 70, não pode ser usada. E atenção ao limite: mesmo no caminho simplificado, o exame de aptidão física e mental continua obrigatório, com eventuais restrições médicas. A validade da nova habilitação segue a idade: até 10 anos para quem tem até 49, até cinco dos 50 aos 69 e até três a partir dos 70.\n\nA renovação é feita no Detran do estado onde você é habilitado, e o caminho concreto varia. Confira hoje a data da sua CNH, sua situação no RNPC e como agendar o exame, fim de ano aperta a agenda das clínicas credenciadas.\n\nFontes para o dossiê conferir: Contran, Resolução nº 1.033/2026; Lei nº 15.428/2026; Detran estadual, orientação de renovação simplificada e prazos.\n\n#FatoVia #CNH #Transito #Detran #Prazo #PoliticaNoCotidiano",
       "notes": "de conferência e fontes\n\nFontes a conferir: Detran-RR, orientação de 22/12/2026 sobre prazo e critérios da renovação simplificada conforme a Resolução Contran nº 1.033/2026; Lei nº 15.428/2026; Código de Trânsito Brasileiro, art. 162. Incertezas: caminho concreto, taxa e agenda de exame variam por estado — a peça manda conferir no Detran local, sem afirmar valor nacional.\n\n**Dossiê técnico JSON**\n```json\n{\n  \"slug\": \"cnh-prorrogada-prazo-8-janeiro\",\n  \"section\": \"Carrossel\",\n  \"reference\": \"Resolução Contran nº 1.033/2026 e Lei nº 15.428/2026 — prazo final de renovação da CNH em 8/01/2027\",\n  \"source\": \"https://portal.rr.gov.br/detran-rr-orienta-condutores-sobre-prazo-para-renovacao-simplificada-da-cnh/\",\n  \"claims\": [\n    [\n      \"habilitação vencida entre 5 de junho e 8 de dezembro de 2026\",\n      \"Para quem teve a habilitação vencida entre 05 de junho e 08 de dezembro de 2026\"\n    ],\n    [\n      \"o limite cai em 8 de janeiro de 2027\",\n      \"termina em 08 de janeiro de 2027\"\n    ],\n    [\n      \"o exame de aptidão física e mental continua obrigatório\",\n      \"permanece a obrigatoriedade da realização dos exames de aptidão física e mental\"\n    ],\n    [\n      \"multa de R$ 293,47, sete pontos\",\n      \"multa de R$ 293,47, sete pontos no prontuário e retenção do veículo\"\n    ]\n  ],\n  \"additional\": [],\n  \"problems\": [],\n  \"notes\": [\n    \"utilidade: conferir data da CNH, situação no RNPC e agendar exame no Detran do estado antes de 8/01/2027.\"\n  ]\n}\n```\n\n---",
       "format": "carousel",
@@ -73,11 +101,31 @@
         "Simplificada não é sem exame\nMesmo nesse caminho, o exame de aptidão física e mental continua obrigatório, e a validade da nova CNH segue a idade: até 10, 5 ou 3 anos.",
         "Não deixe para a última semana\nSalve para conferir hoje a data da sua CNH e o caminho de renovação no Detran do seu estado. Compartilhe com quem dirige para trabalhar e não pode ficar parado em janeiro."
       ],
-      "slug": "Peca3",
-      "section": "Política no cotidiano",
-      "reference": "2026-12-27",
-      "source": "",
-      "claims": [],
+      "follow_up_notes": [
+        "utilidade: conferir data da CNH, situação no RNPC e agendar exame no Detran do estado antes de 8/01/2027."
+      ],
+      "slug": "cnh-prorrogada-prazo-8-janeiro",
+      "section": "Carrossel",
+      "reference": "Resolução Contran nº 1.033/2026 e Lei nº 15.428/2026 — prazo final de renovação da CNH em 8/01/2027",
+      "source": "https://portal.rr.gov.br/detran-rr-orienta-condutores-sobre-prazo-para-renovacao-simplificada-da-cnh/",
+      "claims": [
+        [
+          "habilitação vencida entre 5 de junho e 8 de dezembro de 2026",
+          "Para quem teve a habilitação vencida entre 05 de junho e 08 de dezembro de 2026"
+        ],
+        [
+          "o limite cai em 8 de janeiro de 2027",
+          "termina em 08 de janeiro de 2027"
+        ],
+        [
+          "o exame de aptidão física e mental continua obrigatório",
+          "permanece a obrigatoriedade da realização dos exames de aptidão física e mental"
+        ],
+        [
+          "multa de R$ 293,47, sete pontos",
+          "multa de R$ 293,47, sete pontos no prontuário e retenção do veículo"
+        ]
+      ],
       "additional": [],
       "origin": "b20fe6a7ecec2ae1d05be53f51124e0b4d85fad350d25c33414ba42d15c9a76c",
       "day": "2026-12-27"
@@ -125,9 +173,7 @@
     {
       "name": "Carrossel — fidelidade do centrão e o preço do ministério",
       "publish_allowed": false,
-      "problems": [
-        "dossie_invalido: section/reference"
-      ],
+      "problems": [],
       "caption": "No sábado (26/12), o presidente anunciou mais dois nomes do governo que começa em 5 de janeiro de 2027: Gilberto Kassab, presidente nacional do PSD, no Ministério das Cidades, e Fátima Bezerra no Ministério das Mulheres. Com eles, são cerca de 20 nomes definidos; o restante da equipe deve ser anunciado na virada do ano e nos primeiros dias de janeiro. Outros nomes relatados para MDB, PP e União seguem em negociação, sem oficialização do Planalto, cotação não é nomeação.\n\nO anúncio mais importante do dia não foi um nome, foi uma regra. Segundo o relato da live, Lula afirmou que os ministros são indicações dos partidos com o compromisso de integrar diretamente a base governista: se o partido que está no governo não votar com o governo, os ministros estão convidados a sair e a legenda volta para a oposição. Ele reconheceu que o Congresso a partir de 2027 terá perfil mais conservador e que governar exige montar maioria.\n\nIsso coloca uma pergunta prática na sua vida. O Ministério das Cidades cuida de habitação, mobilidade e saneamento, a casa, o ônibus e a água. Se a permanência do ministro depende do voto da bancada, a cobrança precisa ser dupla: a pasta entrega moradia, transporte e saneamento com prazo e número? E o partido do ministro vota, no Congresso, a favor do programa que ele executa?\n\nA regra anunciada só se prova em 2027, votação a votação. O documento que verifica é público: o painel de votação da Câmara e do Senado, partido por partido, nas pautas do governo. Se um partido com ministro votar contra e nada acontecer, a regra era discurso. Se o ministro sair, ela era regra mesmo.\n\nFontes para o dossiê conferir: Planalto, nota de 26/12/2026 (Kassab e Fátima Bezerra); relato oficial da live de 26/12 com a condição de fidelidade; Câmara e Senado, painéis de votação de 2027.\n\n#FatoVia #Centrao #Ministerio #Congresso #Governabilidade #PoliticaNoCotidiano",
       "notes": "de conferência e fontes\n\nFontes a conferir: Planalto, nota de 26/12/2026; relatos de 26/12/2026 da live presidencial com a condição de fidelidade e o mapa em negociação de MDB, PSD, PP e União. Incertezas: nomes em negociação sem oficialização tratados como cotação; a regra de fidelidade é anúncio e só se verifica nas votações de 2027. Assunto volta com história diferente da Casa Civil de 24/12 e do ministério da segurança de 26/12: aqui é a condição de permanência ligada ao voto da bancada.\n\n**Dossiê técnico JSON**\n```json\n{\n  \"slug\": \"ministro-partido-voto-governo-fidelidade\",\n  \"section\": \"Carrossel\",\n  \"reference\": \"Anúncios de 26/12/2026 — Kassab nas Cidades, Fátima Bezerra nas Mulheres e condição de fidelidade dos partidos\",\n  \"source\": \"https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/noticias/2026/12/nota-a-imprensa-6\",\n  \"claims\": [\n    [\n      \"Gilberto Kassab, presidente nacional do PSD, no Ministério das Cidades\",\n      \"Gilberto Kassab - Ministério das Cidades\"\n    ],\n    [\n      \"Fátima Bezerra no Ministério das Mulheres\",\n      \"Fátima Bezerra - Ministério das Mulheres\"\n    ],\n    [\n      \"governo que começa em 5 de janeiro de 2027\",\n      \"Eles assumirão os cargos em janeiro de 2027\"\n    ]\n  ],\n  \"additional\": [],\n  \"problems\": [],\n  \"notes\": [\n    \"utilidade: acompanhar painéis de votação de 2027 dos partidos com ministro para verificar a regra anunciada.\",\n    \"Acompanhar oficialização dos demais nomes; negociação relatada não é nomeação.\"\n  ]\n}\n```\n\n---",
       "format": "carousel",
@@ -140,11 +186,28 @@
         "O risco que você conhece\nCargo dado por voto pode virar cargo mantido por silêncio: ministro que não entrega, mas cujo partido vota junto, continua. Quem fiscaliza a entrega?",
         "Cobre com a votação na mão\nSalve para acompanhar, em 2027, como votam os partidos que têm ministro. Compartilhe com quem quer saber se ministério é programa ou moeda de troca."
       ],
-      "slug": "Peca5",
-      "section": "Política no cotidiano",
-      "reference": "2026-12-27",
-      "source": "",
-      "claims": [],
+      "follow_up_notes": [
+        "utilidade: acompanhar painéis de votação de 2027 dos partidos com ministro para verificar a regra anunciada.",
+        "Acompanhar oficialização dos demais nomes; negociação relatada não é nomeação."
+      ],
+      "slug": "ministro-partido-voto-governo-fidelidade",
+      "section": "Carrossel",
+      "reference": "Anúncios de 26/12/2026 — Kassab nas Cidades, Fátima Bezerra nas Mulheres e condição de fidelidade dos partidos",
+      "source": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/noticias/2026/12/nota-a-imprensa-6",
+      "claims": [
+        [
+          "Gilberto Kassab, presidente nacional do PSD, no Ministério das Cidades",
+          "Gilberto Kassab - Ministério das Cidades"
+        ],
+        [
+          "Fátima Bezerra no Ministério das Mulheres",
+          "Fátima Bezerra - Ministério das Mulheres"
+        ],
+        [
+          "governo que começa em 5 de janeiro de 2027",
+          "Eles assumirão os cargos em janeiro de 2027"
+        ]
+      ],
       "additional": [],
       "origin": "b20fe6a7ecec2ae1d05be53f51124e0b4d85fad350d25c33414ba42d15c9a76c",
       "day": "2026-12-27"

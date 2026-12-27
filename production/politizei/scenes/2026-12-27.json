@@ -1,0 +1,72 @@
+{
+  "renderer": "hybrid-2d",
+  "script_sha256": "781395f8543a2c315bfc9f0beca080d9d1b9983f2609da7e395f7ad7cedb6b69",
+  "scenes": [
+    [
+      0,
+      "visita",
+      ""
+    ],
+    [
+      32,
+      "documentos",
+      ""
+    ],
+    [
+      76,
+      "conferencia",
+      ""
+    ],
+    [
+      122,
+      "corredor",
+      ""
+    ],
+    [
+      148,
+      "familia",
+      ""
+    ]
+  ],
+  "visuals": {
+    "visita": {
+      "layout": "illustration",
+      "purpose": "reconhecimento sóbrio de quem tem família em casa de repouso",
+      "setting": "home",
+      "action": "wait",
+      "cast": "filha_e_mae"
+    },
+    "documentos": {
+      "layout": "compare",
+      "purpose": "alvará regular versus o que ainda falta saber",
+      "labels": [
+        "alvarás regulares",
+        "causa sob perícia"
+      ]
+    },
+    "conferencia": {
+      "layout": "steps",
+      "purpose": "o que conferir numa casa de repouso",
+      "labels": [
+        "última vistoria",
+        "saída livre",
+        "equipe da noite",
+        "plano de emergência"
+      ]
+    },
+    "corredor": {
+      "layout": "illustration",
+      "purpose": "saída de emergência e plantão noturno",
+      "setting": "home",
+      "action": "walk",
+      "cast": "filha_e_mae"
+    },
+    "familia": {
+      "layout": "illustration",
+      "purpose": "fechamento respondível com a própria família",
+      "setting": "home",
+      "action": "consider",
+      "cast": "filha_e_mae"
+    }
+  }
+}

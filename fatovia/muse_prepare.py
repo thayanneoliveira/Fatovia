@@ -11,18 +11,13 @@ from datetime import date
 import json
 from pathlib import Path
 import re
-from urllib.parse import urlparse
 from .muse_edition import parse
 from .muse_correction_evidence import permits_correction
 
 BLOCK = re.compile(r"(?m)^\*\*Dossiê técnico JSON\*\*\s*\n```json\s*\n(.*?)\n```[ \t]*$", re.S)
 FIELDS = {"slug", "section", "reference", "source", "claims", "additional", "problems"}
 SLUG = re.compile(r"[A-Za-z0-9_-]{1,64}\Z")
-# Primary-source hosts already accepted by muse_sources. Additional official
-# sources may be read by the independent reviewer, never by this parser.
-HOSTS = {"www.camara.leg.br", "www12.senado.leg.br", "www25.senado.leg.br",
-         "www.gov.br", "noticias.stf.jus.br", "www.planalto.gov.br",
-         "www.agenciabrasilia.df.gov.br", "www.congressonacional.leg.br"}
+from .muse_source_identity import official
 
 def no_duplicates(pairs):
     out = {}
@@ -36,12 +31,7 @@ def safe_text(v, limit=300):
     return isinstance(v, str) and 0 < len(v.strip()) <= limit and not any(ord(c)<32 for c in v)
 
 def official_url(v, primary=False):
-    if not safe_text(v, 2000):
-        return False
-    u = urlparse(v)
-    host = u.hostname or ""
-    allowed = host in HOSTS or (host=="agenciadenoticias.ibge.gov.br" and u.path.startswith("/agencia-noticias/")) or (host=="agenciagov.ebc.com.br" and u.path.startswith("/noticias/")) or (host=="www.ipea.gov.br" and u.path=="/portal/publicacao-item")
-    return u.scheme == "https" and allowed and u.netloc == host and u.path.startswith("/") and not u.fragment
+    return safe_text(v, 2000) and official(v)
 
 def clean_punctuation(t):
     # Only punctuation and the Markdown formatting already handled by renderer.
@@ -68,7 +58,7 @@ def issue_for(raw, day, root, *, recompile_reel_slug=None):
                     raise ValueError("fields")
                 if not isinstance(candidate["slug"], str) or not SLUG.fullmatch(candidate["slug"]):
                     raise ValueError("slug")
-                if not all(safe_text(candidate[k],100) for k in ("section","reference")):
+                if not safe_text(candidate["section"],100) or not safe_text(candidate["reference"],160):
                     raise ValueError("section/reference")
                 if not isinstance(candidate["problems"],list) or not all(safe_text(v,1200) for v in candidate["problems"]):
                     raise ValueError("problems")
@@ -224,13 +214,79 @@ def prepare_correction(root,day,src,out,raw):
             "blocked":{slug:row["problems"]} if row["problems"] else {},
             "only_slug":slug if row["format"]=="carousel" else ""}
 
+def recover_unprepared(root,day,src,out,raw):
+    """Retry parser-only placeholders on unchanged authenticated source.
+
+    Never re-open a real prepared row, proof, opinion, or an authored repair.
+    The new parser must validate the replacement before it enters the private
+    production queue; nothing here grants a factual or publication verdict.
+    """
+    prior_bytes=out.read_bytes()
+    old=json.loads(prior_bytes)
+    current=hashlib.sha256(raw).hexdigest()
+    if (old.get("source_sha256")!=current or old.get("date")!=str(day)
+        or old.get("author")!="Muse" or old.get("publish_allowed") is not False):
+        return None
+    allowed={"dossie_invalido: section/reference","dossie_invalido: primary source not supported",
+             "dossie_invalido: additional sources","plano_visual_pendente_produtor"}
+    def placeholder(i,row):
+        problems=set(row["problems"])
+        return (row["slug"]==f"Peca{i}" and not row.get("source") and not row.get("claims")
+            and problems and problems<=allowed and any(p.startswith("dossie_invalido:") for p in problems)
+            and row.get("origin")==current and row.get("publish_allowed") is False)
+    if not any(placeholder(i,row) for i,row in enumerate(old["pieces"],1)):return None
+    fresh=issue_for(raw,day,root)
+    if fresh is None:return None
+    generated=fresh.pop("generated_scene_plan",None)
+    if (old.get("context")!=fresh["context"] or
+        [(r["name"],r["format"]) for r in old["pieces"]]!=
+        [(r["name"],r["format"]) for r in fresh["pieces"]]):
+        return None
+    candidates=[]; taken={r["slug"] for r in old["pieces"]}
+    for i,(previous,new) in enumerate(zip(old["pieces"],fresh["pieces"]),1):
+        if (not placeholder(i,previous) or new["problems"] or new["slug"] in taken):
+            continue
+        if any(Path(root,"data",kind,str(day),slug+".json").exists()
+               for kind in ("muse_proofs","muse_reviews","muse_ready")
+               for slug in (previous["slug"],new["slug"])):
+            continue
+        if new["format"]=="reel" and generated is None:
+            continue
+        candidates.append((i-1,new));taken.add(new["slug"])
+    if not candidates:return None
+    if out.read_bytes()!=prior_bytes or src.read_bytes()!=raw:
+        return {"status":"concurrent_preparation_preserved"}
+    if any(new["format"]=="reel" for _,new in candidates):
+        scene=Path(root,"production/politizei/scenes",str(day)+".json")
+        scene.parent.mkdir(parents=True,exist_ok=True)
+        try:
+            with scene.open("x",encoding="utf-8") as f:
+                json.dump(generated,f,ensure_ascii=False,indent=2);f.write("\n")
+        except FileExistsError:
+            if json.loads(scene.read_text())!=generated:
+                return {"status":"concurrent_visual_plan_preserved"}
+    for i,new in candidates: old["pieces"][i]=new
+    with tempfile.NamedTemporaryFile(dir=out.parent,delete=False) as f:
+        f.write((json.dumps(old,ensure_ascii=False,indent=2)+"\n").encode());temp=Path(f.name)
+    try:
+        if out.read_bytes()!=prior_bytes or src.read_bytes()!=raw:
+            return {"status":"concurrent_preparation_preserved"}
+        os.replace(temp,out)
+    finally:
+        temp.unlink(missing_ok=True)
+    return {"status":"prepared","day":str(day),"source_sha256":current,
+            "ready":[row["slug"] for _,row in candidates],
+            "blocked":{row["slug"]:row["problems"] for row in old["pieces"] if row["problems"]}}
+
 def prepare(root, day):
     root=Path(root)
     src=root/"intake/politizei"/(day.isoformat()+".md")
     out=root/"production/politizei/issues"/(day.isoformat()+".json")
     if not src.is_file(): return {"status":"missing_intake"}
     raw=src.read_bytes()
-    if out.exists(): return prepare_correction(root,day,src,out,raw)
+    if out.exists():
+        recovered=recover_unprepared(root,day,src,out,raw)
+        return recovered if recovered is not None else prepare_correction(root,day,src,out,raw)
     doc=issue_for(raw,day,root)
     if doc is None: return {"status":"missing_structured_dossier"}
     generated=doc.pop("generated_scene_plan",None)
