@@ -1,11 +1,23 @@
 {
-  "generated_at": "2026-12-26T22:03:45.286191-03:00",
+  "generated_at": "2026-12-27T04:50:04.432377-03:00",
   "note": "Topic co-occurrence is not corroboration of an individual claim or proof of virality.",
   "publication_authorized": false,
-  "signals": [],
+  "signals": [
+    {
+      "id": "6cd830c093cce09d1e38",
+      "published_at": "2026-12-26T17:00:00-03:00",
+      "source": "agencia_brasil",
+      "status": "discovery_only",
+      "title": "Polícia do Rio apura morte de jovem na Cidade de Deus",
+      "topics": [
+        "seguranca"
+      ],
+      "url": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/policia-do-rio-apura-morte-de-jovem-na-cidade-de-deus"
+    }
+  ],
   "sources": {
     "agencia_brasil": {
-      "eligible_signals": 0,
+      "eligible_signals": 1,
       "status": "ok"
     },
     "ibge": {
@@ -17,5 +29,16 @@
       "status": "ok"
     }
   },
-  "topic_groups": []
+  "topic_groups": [
+    {
+      "document_count": 1,
+      "explore_links": 0,
+      "source_count": 1,
+      "sources": [
+        "agencia_brasil"
+      ],
+      "status": "research_required",
+      "topic": "seguranca"
+    }
+  ]
 }
