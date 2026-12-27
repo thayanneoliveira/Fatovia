@@ -41,6 +41,11 @@ jobs:
   review:
     runs-on: ubuntu-latest
     timeout-minutes: 12
+    outputs:
+      day: ${{ steps.event.outputs.day }}
+      source: ${{ steps.event.outputs.source }}
+      carousels: ${{ steps.event.outputs.carousels }}
+      voice: ${{ steps.voice.outputs.key }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -90,6 +95,13 @@ jobs:
             fi
           fi
           cat package/report.json
+      - id: event
+        run: |
+          echo "day=$DAY" >> "$GITHUB_OUTPUT"
+          echo "source=$(jq -er .source_sha256 edition.json)" >> "$GITHUB_OUTPUT"
+          if find package -mindepth 2 -name manifest.json -print -quit | grep -q .; then
+            echo "carousels=true" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: exact-carousels
@@ -177,4 +189,28 @@ jobs:
           path: alignment.json
           retention-days: 3
       # Documentary verification belongs to the independent auditor, not the private renderer.
-
+  notify:
+    needs: review
+    if: ${{ always() && !cancelled() && github.ref == 'refs/heads/main' && (needs.review.outputs.carousels == 'true' || needs.review.outputs.voice != '') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Entregar evento da prova de carrosséis
+        if: needs.review.outputs.carousels == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DAY: ${{ needs.review.outputs.day }}
+        run: python -m fatovia.muse_event notify "$GITHUB_RUN_ID" "$GITHUB_SHA" "$DAY" exact-carousels
+      - name: Entregar evento da voz e alinhamento
+        if: needs.review.outputs.voice != '' && !cancelled()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DAY: ${{ needs.review.outputs.day }}
+          SOURCE: ${{ needs.review.outputs.source }}
+        run: python -m fatovia.muse_event notify "$GITHUB_RUN_ID" "$GITHUB_SHA" "$DAY" voice "$SOURCE"

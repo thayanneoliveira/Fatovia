@@ -1,10 +1,6 @@
 name: FatoVia | Reel do Politizei
 run-name: ${{ inputs.recovery_key && format('Recuperar {0}', inputs.recovery_key) || 'FatoVia | Reel do Politizei' }}
 on:
-  workflow_run:
-    workflows: ['FatoVia | Provas do Politizei']
-    types: [completed]
-    branches: [main]
   push:
     branches: [main]
     paths: ['production/politizei/delivery/*.json', 'docs/media/reels/politizei-*.mp4', 'production/politizei/rework/*.json']
@@ -12,6 +8,15 @@ on:
     inputs:
       proof:
         required: true
+        type: string
+      proof_head:
+        required: false
+        type: string
+      audio_digest:
+        required: false
+        type: string
+      timing_digest:
+        required: false
         type: string
       recovery_key:
         required: false
@@ -27,51 +32,65 @@ permissions:
   actions: read
 jobs:
   proof_available:
-    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.event != 'pull_request')
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 3
     outputs:
       ready: ${{ steps.check.outputs.ready }}
     env:
       GH_TOKEN: ${{ github.token }}
-      PROOF: ${{ github.event.workflow_run.id || inputs.proof }}
-    steps:
-      - name: Conferir se há áudio e alinhamento desta prova
-        id: check
-        run: |
-          set -euo pipefail
-          [[ "$PROOF" =~ ^[0-9]+$ ]]
-          artifacts=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$PROOF/artifacts" --jq '[.artifacts[] | select(.expired==false) | .name]')
-          audio=$(jq '[.[]|select(.=="private-audio")]|length' <<<"$artifacts")
-          timing=$(jq '[.[]|select(.=="private-timing")]|length' <<<"$artifacts")
-          if [ "$audio" = 1 ] && [ "$timing" = 1 ]; then
-            echo "ready=true" >> "$GITHUB_OUTPUT"
-          elif [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
-            echo "::error::Prova fornecida não contém áudio e alinhamento exatos"
-            exit 1
-          else
-            echo "Sem Reel elegível nesta prova; carrosséis seguem normalmente."
-          fi
-  render:
-    needs: proof_available
-    if: needs.proof_available.outputs.ready == 'true' && (github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.event != 'pull_request'))
-    runs-on: ubuntu-latest
-    timeout-minutes: 28
-    env:
-      PROOF: ${{ github.event.workflow_run.id || inputs.proof }}
+      PROOF: ${{ inputs.proof }}
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Conferir origem, áudio e alinhamento exatos
+        id: check
+        env:
+          HEAD: ${{ inputs.proof_head }}
+          AUDIO: ${{ inputs.audio_digest }}
+          TIMING: ${{ inputs.timing_digest }}
+          DAY: ${{ inputs.issue_day }}
+        run: |
+          set -euo pipefail
+          today=$(TZ=America/Sao_Paulo date +%F)
+          test -z "$DAY" || test "$DAY" = "$today"
+          if [ -n "$HEAD$AUDIO$TIMING" ]; then
+            test -n "$HEAD" && test -n "$AUDIO" && test -n "$TIMING"
+          fi
+          python -m fatovia.muse_event verify "$PROOF" private-audio "$today" "$HEAD" "$AUDIO"
+          python -m fatovia.muse_event verify "$PROOF" private-timing "$today" "$HEAD" "$TIMING"
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+
+  render:
+    needs: proof_available
+    if: needs.proof_available.outputs.ready == 'true' && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 28
+    concurrency:
+      group: muse-reel-render
+      cancel-in-progress: false
+    env:
+      PROOF: ${{ inputs.proof }}
+    outputs:
+      digest: ${{ steps.exact.outputs.artifact-digest }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - if: inputs.recovery_key != ''
+        run: pip install -q -r requirements.txt
       - name: Confirm recovery still needs the current private Reel
         id: freshness
         if: inputs.recovery_key != ''
         env:
           EXPECTED_DAY: ${{ inputs.issue_day }}
           EXPECTED_SOURCE: ${{ inputs.source_sha256 }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           python - <<'PY'
           import os
@@ -80,7 +99,24 @@ jobs:
           day=now_local().date().isoformat()
           packet=issue(day)
           assert day==os.environ["EXPECTED_DAY"] and packet["source_sha256"]==os.environ["EXPECTED_SOURCE"]
-          needed=any(r["format"]=="reel" for r in pending(packet))
+          rows=[r for r in pending(packet) if r["format"]=="reel"]
+          needed=bool(rows)
+          if needed:
+              # A second dispatch may arrive before the auditor recorded the
+              # first exact render. Inspect existing bytes, not just the queue.
+              from tempfile import TemporaryDirectory
+              from datetime import date
+              from fatovia.muse_producer_recovery import daily_runs, artifacts, exact_media, gh, REEL
+              repo=os.environ["GITHUB_REPOSITORY"]
+              runs=daily_runs(repo,date.fromisoformat(day),(REEL,))[REEL]
+              for run in runs:
+                  if str(run["id"])==os.environ["GITHUB_RUN_ID"] or "exact-reel" not in artifacts(repo,run["id"]):
+                      continue
+                  with TemporaryDirectory() as tmp:
+                      gh("run","download",str(run["id"]),"-R",repo,"-n","exact-reel","-D",tmp)
+                      if all(exact_media(row,tmp) for row in rows):
+                          needed=False
+                          break
           with open(os.environ["GITHUB_OUTPUT"],"a") as f:
               f.write("needed="+str(needed).lower()+"\n")
           PY
@@ -112,6 +148,7 @@ jobs:
           pip install -q -r requirements.txt moderngl trimesh scipy faster-whisper
           PYTHONPATH=. python production/politizei/reel.py "$(TZ=America/Sao_Paulo date +%F)"
       - uses: actions/upload-artifact@v4
+        id: exact
         if: inputs.recovery_key == '' || steps.freshness.outputs.needed == 'true'
         with:
           name: exact-reel
@@ -123,6 +160,8 @@ jobs:
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 8
+    outputs:
+      digest: ${{ steps.exact.outputs.artifact-digest }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -173,6 +212,7 @@ jobs:
           write(row,[mp4])
           PY
       - uses: actions/upload-artifact@v4
+        id: exact
         if: steps.revision.outputs.proof
         with:
           name: exact-reel
@@ -185,6 +225,8 @@ jobs:
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 28
+    outputs:
+      digest: ${{ steps.exact.outputs.artifact-digest }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -230,10 +272,26 @@ jobs:
             PYTHONPATH=. FATOVIA_REWORK_INPUT=rework_input python production/politizei/render_escala_reworked.py
           fi
       - uses: actions/upload-artifact@v4
+        id: exact
         if: steps.rework.outputs.proof
         with:
           name: exact-reel
           path: video/
           if-no-files-found: error
           retention-days: 7
-
+  notify:
+    needs: [render, revision, visual-rework]
+    if: ${{ always() && !cancelled() && github.ref == 'refs/heads/main' && (needs.render.outputs.digest != '' || needs.revision.outputs.digest != '' || needs.visual-rework.outputs.digest != '') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Entregar a prova de mídia exata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m fatovia.muse_event notify "$GITHUB_RUN_ID" "$GITHUB_SHA" "$(TZ=America/Sao_Paulo date +%F)" exact-reel

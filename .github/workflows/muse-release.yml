@@ -1,10 +1,6 @@
 name: FatoVia | Entrega revisada do Politizei
 on:
   workflow_dispatch:
-  workflow_run:
-    workflows: ['FatoVia | Revisão independente da mídia']
-    types: [completed]
-    branches: [main]
   push:
     branches: [main]
     paths: ['data/muse_reviews/*/*.json', 'data/muse_creative_reviews/*/*.json', '.github/workflows/muse-release.yml', 'fatovia/muse_release.py']
@@ -18,7 +14,7 @@ permissions:
   id-token: write
 jobs:
   promote:
-    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     concurrency:
@@ -164,3 +160,4 @@ jobs:
     permissions:
       contents: read
     uses: ./.github/workflows/muse-trial.yml
+

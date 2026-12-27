@@ -1,15 +1,15 @@
 name: FatoVia | Revisão independente da mídia
-run-name: ${{ github.event_name == 'workflow_dispatch' && format('Recuperar {0} {1} {2}', inputs.day, inputs.slug, inputs.manifest_sha256) || 'Revisão independente da mídia' }}
+run-name: ${{ inputs.proof_run && format('Prova {0} {1}', inputs.proof_type, inputs.proof_run) || (github.event_name == 'workflow_dispatch' && format('Recuperar {0} {1} {2}', inputs.day, inputs.slug, inputs.manifest_sha256)) || 'Revisão independente da mídia' }}
 on:
-  workflow_run:
-    workflows: ['FatoVia | Provas do Politizei','FatoVia | Reel do Politizei']
-    branches: [main]
-    types: [completed]
   workflow_dispatch:
     inputs:
       day: {required: true, type: string}
-      slug: {required: true, type: string}
-      manifest_sha256: {required: true, type: string}
+      slug: {required: false, type: string}
+      manifest_sha256: {required: false, type: string}
+      proof_run: {required: false, type: string}
+      proof_type: {required: false, type: string}
+      proof_head: {required: false, type: string}
+      proof_digest: {required: false, type: string}
   schedule:
     - cron: '46 * * * *'
   push:
@@ -20,48 +20,55 @@ permissions:
   actions: read
 jobs:
   examine:
-    if: github.run_attempt == 1 && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.actor == 'thayanneoliveira') || (github.event_name == 'push' && github.actor == 'thayanneoliveira') || (github.event_name == 'workflow_run' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.event != 'pull_request'))
+    if: github.run_attempt == 1 && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && (github.actor == 'thayanneoliveira' || (github.actor == 'github-actions[bot]' && inputs.proof_run != ''))) || (github.event_name == 'push' && github.actor == 'thayanneoliveira'))
+    permissions:
+      contents: write
+      actions: write
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - name: exact-reel
-            workflow: FatoVia | Reel do Politizei
-            file: muse-reel.yml
-          - name: exact-carousels
-            workflow: FatoVia | Provas do Politizei
-            file: muse-production.yml
+        name: ${{ fromJSON(inputs.proof_type == 'exact-reel' && '["exact-reel"]' || inputs.proof_type == 'exact-carousels' && '["exact-carousels"]' || '["exact-reel","exact-carousels"]') }}
     concurrency:
       group: audit-${{ matrix.name }}
       cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 16
     env:
-      PROOF: ${{ github.event.workflow_run.id }}
+      PROOF: ${{ inputs.proof_run }}
     steps:
       - uses: actions/checkout@v4
-        if: github.event_name != 'workflow_run' || github.event.workflow_run.path == format('.github/workflows/{0}', matrix.file)
+        if: inputs.proof_run == '' || inputs.proof_type == matrix.name
         with:
           ref: main
       - name: Selecionar edição
         id: day
-        if: github.event_name != 'workflow_run' || github.event.workflow_run.path == format('.github/workflows/{0}', matrix.file)
+        if: inputs.proof_run == '' || inputs.proof_type == matrix.name
         env:
           GH_TOKEN: ${{ github.token }}
-          FLOW: ${{ matrix.file }}
           ART: ${{ matrix.name }}
+          TARGET_DAY: ${{ inputs.day }}
+          TARGET_SLUG: ${{ inputs.slug }}
+          TARGET_HASH: ${{ inputs.manifest_sha256 }}
+          PROOF_HEAD: ${{ inputs.proof_head }}
+          PROOF_DIGEST: ${{ inputs.proof_digest }}
         run: |
           set -euo pipefail
           day=$(TZ=America/Sao_Paulo date +%F)
           test -f "production/politizei/issues/$day.json" || exit 0
           echo "day=$day" >> "$GITHUB_OUTPUT"
           if [ -z "$PROOF" ]; then
+            if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+              test "$TARGET_DAY" = "$day"
+              test -n "$TARGET_SLUG" && test -n "$TARGET_HASH"
+            fi
             echo 'enabled=true' >> "$GITHUB_OUTPUT"
             echo 'recover=true' >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          test -n "$PROOF" || exit 0
-          test "$(gh api "repos/{owner}/{repo}/actions/runs/$PROOF/artifacts" --jq ".artifacts | map(select(.name == \"$ART\" and .expired == false)) | length")" = 1 || exit 0
+          test "$TARGET_DAY" = "$day"
+          test -n "$PROOF_HEAD" && test -n "$PROOF_DIGEST"
+          export PYTHONPATH=.
+          python -m fatovia.muse_event verify "$PROOF" "$ART" "$day" "$PROOF_HEAD" "$PROOF_DIGEST"
           echo "PROOF=$PROOF" >> "$GITHUB_ENV"
           echo "enabled=true" >> "$GITHUB_OUTPUT"
       - uses: actions/download-artifact@v4
@@ -91,7 +98,7 @@ jobs:
           TARGET_HASH: ${{ inputs.manifest_sha256 }}
           EVENT_NAME: ${{ github.event_name }}
         run: |
-          if [ "$EVENT_NAME" = workflow_dispatch ]; then
+          if [ "$EVENT_NAME" = workflow_dispatch ] && [ -z "$PROOF" ]; then
             python -m fatovia.muse_auditor --recover-exact "$ART" "$TARGET_DAY" "$TARGET_SLUG" "$TARGET_HASH"
           elif [ "$RECOVER" = true ]; then
             python -m fatovia.muse_auditor --recover "$ART"
@@ -104,15 +111,26 @@ jobs:
           path: .cache/muse-documents
           key: muse-docs-v1-${{ steps.day.outputs.day }}-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
       - if: steps.day.outputs.enabled
+        id: commit
         run: |
           for dir in data/muse_reviews data/muse_review_history data/muse_proofs data/muse_audit_retries; do
             if [ -d "$dir" ]; then git add "$dir"; fi
           done
           git diff --cached --quiet && exit 0
+          while IFS= read -r review; do
+            if test -f "$review" && jq -e '.decision=="approved" and .reviewer=="independent_media_auditor"' "$review" >/dev/null; then
+              echo "review_changed=true" >> "$GITHUB_OUTPUT"
+              break
+            fi
+          done < <(git diff --cached --name-only -- data/muse_reviews)
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "FatoVia: registrar avaliação externa da mídia exata [skip ci]"
           git fetch origin main
           git rebase origin/main
           git push origin HEAD:main
-
+      - name: Entregar parecer recém-registrado ao fluxo existente
+        if: steps.commit.outputs.review_changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m fatovia.muse_event release
