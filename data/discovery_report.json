@@ -1,23 +1,45 @@
 {
-  "generated_at": "2026-12-27T11:52:38.388258-03:00",
+  "generated_at": "2026-12-27T17:09:42.385657-03:00",
   "note": "Topic co-occurrence is not corroboration of an individual claim or proof of virality.",
   "publication_authorized": false,
   "signals": [
     {
-      "id": "6cd830c093cce09d1e38",
-      "published_at": "2026-12-26T17:00:00-03:00",
+      "id": "70c4317399247b4cce7e",
+      "published_at": "2026-12-27T15:24:00-03:00",
       "source": "agencia_brasil",
       "status": "discovery_only",
-      "title": "Polícia do Rio apura morte de jovem na Cidade de Deus",
+      "title": "Prazo para autônomos de alta renda emitirem CNPJ técnico vai até março",
       "topics": [
-        "seguranca"
+        "economia"
       ],
-      "url": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/policia-do-rio-apura-morte-de-jovem-na-cidade-de-deus"
+      "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/prazo-para-autonomos-de-alta-renda-emitirem-cnpj-tecnico-vai-ate-marco"
+    },
+    {
+      "id": "c784fd54b97c39125c72",
+      "published_at": "2026-12-27T14:57:00-03:00",
+      "source": "agencia_brasil",
+      "status": "discovery_only",
+      "title": "Economia Circular vai integrar currículos da Educação Profissional",
+      "topics": [
+        "educacao"
+      ],
+      "url": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-12/economia-circular-vai-integrar-curriculos-da-educacao-profissional"
+    },
+    {
+      "id": "829969bc6739fe4dc16c",
+      "published_at": "2026-12-27T12:14:00-03:00",
+      "source": "agencia_brasil",
+      "status": "discovery_only",
+      "title": "Milhares de cariocas sofrem quinto dia de calor extremo sem energia",
+      "topics": [
+        "infraestrutura"
+      ],
+      "url": "https://agenciabrasil.ebc.com.br/meio-ambiente/noticia/2026-12/milhares-de-cariocas-sofrem-quinto-dia-de-calor-extremo-sem-energia"
     }
   ],
   "sources": {
     "agencia_brasil": {
-      "eligible_signals": 1,
+      "eligible_signals": 3,
       "status": "ok"
     },
     "ibge": {
@@ -38,7 +60,27 @@
         "agencia_brasil"
       ],
       "status": "research_required",
-      "topic": "seguranca"
+      "topic": "economia"
+    },
+    {
+      "document_count": 1,
+      "explore_links": 0,
+      "source_count": 1,
+      "sources": [
+        "agencia_brasil"
+      ],
+      "status": "research_required",
+      "topic": "educacao"
+    },
+    {
+      "document_count": 1,
+      "explore_links": 0,
+      "source_count": 1,
+      "sources": [
+        "agencia_brasil"
+      ],
+      "status": "research_required",
+      "topic": "infraestrutura"
     }
   ]
 }
