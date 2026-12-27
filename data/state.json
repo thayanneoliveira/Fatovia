@@ -3443,6 +3443,7 @@
     }
   ],
   "publishing": {
+    "container_id": "18120546005156683",
     "distribution": {
       "basis": "deterministic_default",
       "cohort_hours": 24,
@@ -3457,8 +3458,9 @@
     "format": "carousel",
     "id": "politizei-2026-12-27-mei-perdao-divida-inss-condicao",
     "protocol": 2,
+    "staged_at": "2026-12-27T11:37:03.845089-03:00",
     "started_at": "2026-12-27T11:37:00.953839-03:00",
-    "status": "checkpointed",
+    "status": "publish_pending",
     "version": "e0e0af25bd7b76"
   },
   "reel_pending": [],
