@@ -3377,6 +3377,7 @@
     }
   ],
   "publishing": {
+    "container_id": "18120447500156683",
     "distribution": {
       "basis": "deterministic_default",
       "cohort_hours": 24,
@@ -3391,8 +3392,9 @@
     "format": "carousel",
     "id": "politizei-2026-12-26-calor-temporal-alerta-celular",
     "protocol": 2,
+    "staged_at": "2026-12-26T21:18:27.768895-03:00",
     "started_at": "2026-12-26T21:18:25.164798-03:00",
-    "status": "checkpointed",
+    "status": "publish_pending",
     "version": "3823d23f8c0f25"
   },
   "reel_pending": [],
