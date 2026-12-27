@@ -3579,6 +3579,7 @@
     }
   ],
   "publishing": {
+    "container_id": "18120565778156683",
     "distribution": {
       "basis": "deterministic_default",
       "cohort_hours": 24,
@@ -3593,8 +3594,9 @@
     "format": "carousel",
     "id": "politizei-2026-12-27-ministro-partido-voto-governo-fidelidade",
     "protocol": 2,
+    "staged_at": "2026-12-27T13:21:09.078944-03:00",
     "started_at": "2026-12-27T13:21:06.475568-03:00",
-    "status": "checkpointed",
+    "status": "publish_pending",
     "version": "400eb83f1b6041"
   },
   "reel_pending": [],
