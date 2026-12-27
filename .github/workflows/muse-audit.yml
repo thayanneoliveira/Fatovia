@@ -40,12 +40,12 @@ jobs:
       PROOF: ${{ github.event.workflow_run.id }}
     steps:
       - uses: actions/checkout@v4
-        if: github.event_name != 'workflow_run' || github.event.workflow_run.name == matrix.workflow
+        if: github.event_name != 'workflow_run' || github.event.workflow_run.path == format('.github/workflows/{0}', matrix.file)
         with:
           ref: main
       - name: Selecionar edição
         id: day
-        if: github.event_name != 'workflow_run' || github.event.workflow_run.name == matrix.workflow
+        if: github.event_name != 'workflow_run' || github.event.workflow_run.path == format('.github/workflows/{0}', matrix.file)
         env:
           GH_TOKEN: ${{ github.token }}
           FLOW: ${{ matrix.file }}

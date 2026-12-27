@@ -16,6 +16,14 @@ from .muse_source_identity import official
 # covers only the specified purpose, never an unrelated act or a private mirror.
 # Do not expand the accepted input-origin list merely for these exact routes.
 OFFICIAL_ROUTES = {
+    # Agência Gov, with information from Planalto, reproduces the 23/12
+    # announced cabinet names. This does not establish an enacted ministry,
+    # the fire, or any declaration made on a different date.
+    'https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/noticias/2026/12/nota-a-imprensa-4': (
+        'https://agenciagov.ebc.com.br/noticias/202612/lula-confirma-rui-costa-como-ministro-de-minas-e-energia',
+        ('23/12', 'Ministério dos Direitos e Proteção à Pessoa Idosa', 'Benedita da Silva',
+         'Camilo Santana', 'Rui Costa', 'Reginaldo Lopes', 'Jack Rocha')),
+
     # Complete presidential address reproduced by Agência Gov, not a summary.
     'https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/noticias/2026/12/pronunciamento-do-presidente-lula-por-ocasiao-do-natal': (
         'https://agenciagov.ebc.com.br/noticias/202612/pronunciamento-presidente-lula-natal-2026',
