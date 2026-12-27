@@ -6,7 +6,10 @@ import requests
 from .muse_package import issue
 
 def normalize(text):
-    return ' '.join(unicodedata.normalize('NFC',text).casefold().split())
+    compact = ' '.join(unicodedata.normalize('NFC',text).casefold().split())
+    # HTML extraction can insert a space between an inline tag and its comma.
+    # Normalize only a comma followed by a word boundary, not numeric decimals.
+    return re.sub(r'(?<=\S) +,(?= |$)', ',', compact)
 
 def official(url):
     u=urlparse(url)

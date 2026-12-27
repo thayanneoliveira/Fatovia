@@ -44,3 +44,13 @@ def test_new_official_source_paths_match_intake():
     denied=["https://agenciagov.ebc.com.br@evil.example/noticias/202612/a","https://www.ipea.gov.br/redirect?id=a","https://agenciagov.ebc.com.br/admin","http://www.ipea.gov.br/portal/publicacao-item"]
     for x in allowed:assert official(x) and official_url(x)
     for x in denied:assert not official(x) and not official_url(x)
+
+
+def test_source_excerpt_recovers_inline_markup_comma_without_changing_numbers():
+    from fatovia.muse_sources import normalize
+    rendered = 'Cadastre-se: envie um SMS para o número 40199 , informando o CEP de sua residência.'
+    excerpt = 'envie um SMS para o número 40199, informando o CEP de sua residência'
+    assert normalize(excerpt) in normalize(rendered)
+    assert normalize(excerpt.replace('40199', '40198')) not in normalize(rendered)
+    assert normalize('0 ,67%') != normalize('0,67%')
+    assert normalize('O acesso não é gratuito') != normalize('O acesso é gratuito')
