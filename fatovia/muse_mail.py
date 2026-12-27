@@ -139,7 +139,10 @@ def plan_payload(row,raw,today,root,transport_meta):
     else:
         require(prev.is_file(),"missing current edition")
         current=prev.read_bytes()
-        require(sha(current)==row["origem_sha256"],"stale correction origin")
+        from .muse_prepare import correction_lineage
+        current_hash=sha(current)
+        chain=correction_lineage(root,day,slug,row['origem_sha256'],current_hash)
+        require(chain is not None,'stale correction origin or prior correction to target')
         issued=json.loads((root/"production/politizei/issues"/(day+".json")).read_text())
         require(issued["source_sha256"]==sha(current),"stale issue")
         target=[r for r in issued["pieces"] if r["slug"]==slug]
@@ -157,9 +160,19 @@ def plan_payload(row,raw,today,root,transport_meta):
             blocks[i]=replacement
             result=(blocks[0]+"".join("## "+x for x in blocks[1:])).encode()
         else:
-            require(len(incoming)==len(blocks) and all(x==y for j,(x,y) in enumerate(zip(blocks,incoming)) if j!=i),"correction changed another piece")
-            require(piece_name(incoming[i])==piece_name(blocks[i]),"different piece")
-            result=raw
+            require(len(incoming)==len(blocks) and incoming[0]==blocks[0],"correction changed edition context")
+            require(all(piece_name(incoming[j])==piece_name(blocks[j]) for j in range(1,len(blocks))),"different piece")
+            # A stale full package may contain older versions of other pieces
+            # already corrected through the authenticated lineage. Never copy
+            # those blocks; reject all other unexplained differences.
+            allowed_names={r["name"] for r in issued["pieces"] if r["slug"] in {x["slug"] for x in chain}}
+            require(all(x==y or piece_name(x) in allowed_names for j,(x,y) in enumerate(zip(blocks,incoming)) if j and j!=i),"correction changed another piece")
+            if chain:
+                blocks[i]=incoming[i]
+                result=(blocks[0]+"".join("## "+x for x in blocks[1:])).encode()
+            else:
+                result=raw
+        if chain:record["applied_to_sha256"]=current_hash
         require(result!=current,"no correction")
         validate_edition(result,today)
     record.update(transport_meta,result_sha256=sha(result),state="applied")

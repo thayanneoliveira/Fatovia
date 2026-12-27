@@ -145,24 +145,29 @@ def authenticated_corrections(root, day):
                 or not SLUG.fullmatch(r["slug"])
                 or not all(re.fullmatch(r"[0-9a-f]{64}",r[k]) for k in
                     ("origem_sha256","result_sha256","conteudo_sha256","manifesto_reprovado_sha256"))
-                or r["origem_sha256"]==r["result_sha256"]):
+                or not re.fullmatch(r"[0-9a-f]{64}",r.get("applied_to_sha256",r["origem_sha256"]))
+                or r.get("applied_to_sha256",r["origem_sha256"])==r["result_sha256"]):
                 continue
             yield r
         except (OSError,ValueError,KeyError,TypeError,AttributeError):
             continue
 
-def unchanged_origin(root, day, slug, origin, current):
-    """A different edition hash is valid only across other pieces' corrections."""
-    if origin==current: return True
+def correction_lineage(root, day, slug, origin, current):
+    """Return only authenticated intervening corrections to other pieces."""
+    if origin==current: return []
     receipts=list(authenticated_corrections(root,day))
-    seen=set()
+    seen=set();chain=[]
     while current!=origin:
-        if current in seen: return False
+        if current in seen: return None
         seen.add(current)
         matches=[r for r in receipts if r["result_sha256"]==current]
-        if len(matches)!=1 or matches[0]["slug"]==slug: return False
-        current=matches[0]["origem_sha256"]
-    return True
+        if len(matches)!=1 or matches[0]["slug"]==slug: return None
+        receipt=matches[0];chain.append(receipt)
+        current=receipt.get("applied_to_sha256",receipt["origem_sha256"])
+    return chain
+
+def unchanged_origin(root, day, slug, origin, current):
+    return correction_lineage(root,day,slug,origin,current) is not None
 
 def prepare_correction(root,day,src,out,raw):
     prior_bytes=out.read_bytes()
@@ -171,7 +176,7 @@ def prepare_correction(root,day,src,out,raw):
     if old["source_sha256"]==current:
         return {"status":"preserved_existing_issue"}
     matches=[r for r in authenticated_corrections(root,day)
-             if r["origem_sha256"]==old["source_sha256"] and r["result_sha256"]==current]
+             if r.get("applied_to_sha256",r["origem_sha256"])==old["source_sha256"] and r["result_sha256"]==current]
     if len(matches)!=1:
         return {"status":"stale_issue_without_authenticated_correction"}
     receipt=matches[0]; slug=receipt["slug"]
