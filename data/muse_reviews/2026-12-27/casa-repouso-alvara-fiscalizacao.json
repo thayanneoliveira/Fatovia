@@ -1,0 +1,78 @@
+{
+  "decision": "approved",
+  "criteria": {
+    "facts": true,
+    "stage": true,
+    "caption": true,
+    "media": true,
+    "neutrality": true,
+    "brand": true,
+    "audio": true,
+    "sync": true,
+    "visual_story": true,
+    "visual_variety": true,
+    "edge_quality": true
+  },
+  "evidence": "A alegação de que o local tinha alvarás regulares é fundamentada no documento 0: \"estava com todos os alvarás regulares\". A menção à fiscalização envolvendo o Ministério Público está respaldada no documento 0: \"passou por vistoria conjunta com o Ministério Público em fevereiro\". O incêndio em Porto Belo na noite de Natal com 14 vítimas está presente no documento 0 e 1. A promessa presidencial de fiscalização em casas de repouso consta no documento 1. A previsão legal de fiscalização por conselhos da pessoa idosa, vigilância sanitária e Ministério Público está no documento 2 (Estatuto da Pessoa Idosa, art. 52).",
+  "media_notes": "O Reel possui duração exata de 55.54 segundos. O gancho inicial 'O alvará estava em dia. Catorze pessoas não saíram.' aparece no primeiro quadro de forma legível, sem som, por mais de três segundos, cumprindo o critério de abertura. A identidade visual utiliza fundo creme e elementos verdes, com marca FatoVia discreta e legível na zona segura. As legendas acompanham a narração palavra por palavra com sincronismo adequado. A evolução visual apresenta personagens em ambiente residencial simulado, transição para diagrama de tópicos e depois para saída de emergência, sem repetição estática excessiva ou borrões materiais nas bordas.",
+  "citations": [
+    {
+      "claim": "o local tinha os alvarás regulares",
+      "document": 0,
+      "quote": "estava com todos os alvarás regulares"
+    },
+    {
+      "claim": "fiscalização envolve o Ministério Público",
+      "document": 0,
+      "quote": "passou por vistoria conjunta com o Ministério Público em fevereiro"
+    }
+  ],
+  "technical": {
+    "duration_seconds": 55.542,
+    "video_seconds": 55.541666666666664,
+    "audio_seconds": 55.55133333333333
+  },
+  "reviewer": "independent_media_auditor",
+  "model": "gemini-3.5-flash-lite",
+  "manifest_sha256": "682ca97dc1b0e9ab1f33368e80e8b3628579234d9f8491f5c3c30ae9e12563a5",
+  "run_id": 52127705956,
+  "checked_at": "2026-12-27T13:36:12.556108-03:00",
+  "audit_run": 52138614010,
+  "documents": [
+    {
+      "url": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/casa-de-idosos-em-porto-belo-estava-com-alvara-regular-diz-prefeitura",
+      "retrieved_from": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/casa-de-idosos-em-porto-belo-estava-com-alvara-regular-diz-prefeitura",
+      "version": "bba46b10c1fda22268a36b2118dc6ee64e10a039fdb49a0bc333858974f06ea2",
+      "context_sha256": "210dbc8482e18eef7311609b46f12c5b1a70c8b09000a059fdae6fafa46cd460",
+      "context_scope": "full"
+    },
+    {
+      "url": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/lula-lamenta-incendio-em-lar-de-idosos-de-sc-e-promete-fiscalizacao",
+      "retrieved_from": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/lula-lamenta-incendio-em-lar-de-idosos-de-sc-e-promete-fiscalizacao",
+      "version": "a1edbc80d47bc4f04e9c3294011326e62537819484e56b3ee7d789fb23b14258",
+      "context_sha256": "671d55c852b73e45de82f504c0f8b5675447dccbb3505f95ac66f4af2f38be69",
+      "context_scope": "selected_complete_articles_and_windows"
+    },
+    {
+      "url": "https://www2.camara.leg.br/legin/fed/lei/2003/lei-10741-1-outubro-2003-497511-normaatualizada-pl.html",
+      "retrieved_from": "https://legis.senado.gov.br/norma/552617/publicacao/34620865",
+      "version": "537e899d65c348560738b767cebb8b131943f325ed5a850f04e9aba1f2d4c15f",
+      "context_sha256": "662a5ef6fb775745f5b8e99ca1f0536f09fb9ca10fe00ec7eb30864670911936",
+      "context_scope": "selected_complete_articles_and_windows"
+    },
+    {
+      "url": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/noticias/2026/12/nota-a-imprensa-4",
+      "retrieved_from": "https://agenciagov.ebc.com.br/noticias/202612/lula-confirma-rui-costa-como-ministro-de-minas-e-energia",
+      "version": "c8d167bf2ff047f2da48d44b8ff4d1dfd9f85a5250c1300fe77f30e586ed997c",
+      "context_sha256": "c1becc7ac43ef750e70f8368eed94a5aa9f3a0482a879e41feaaca5d61f6957a",
+      "context_scope": "selected_complete_articles_and_windows"
+    },
+    {
+      "url": "https://vigilanciasanitaria.saude.sc.gov.br/index.php/regimento-interno.html?view=category&download=782:resolucao-rdc-no-502-de-27-de-maio-de-2021&id=50:ilpi",
+      "retrieved_from": "https://vigilanciasanitaria.saude.sc.gov.br/index.php/regimento-interno.html?view=category&download=782:resolucao-rdc-no-502-de-27-de-maio-de-2021&id=50:ilpi",
+      "version": "15cb74208d460aed55861861689349a1674d3d63f8041b410d0aa4f5683b90fd",
+      "context_sha256": "6aa2ba5ba97c9b16c71a3623f27b8b05521e8d5accc9dcc15894041a1eb03a49",
+      "context_scope": "selected_complete_articles_and_windows"
+    }
+  ]
+}
