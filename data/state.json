@@ -3396,6 +3396,7 @@
     }
   ],
   "publishing": {
+    "container_id": "18120449789156683",
     "distribution": {
       "basis": "deterministic_default",
       "cohort_hours": 24,
@@ -3410,8 +3411,9 @@
     "format": "reel",
     "id": "reel:politizei-2026-12-26-cesta-basica-imposto-zero-caixa",
     "protocol": 2,
+    "staged_at": "2026-12-26T21:43:09.153165-03:00",
     "started_at": "2026-12-26T21:43:06.517109-03:00",
-    "status": "checkpointed",
+    "status": "publish_pending",
     "version": "3c1eccf4d8f1b9"
   },
   "reel_pending": [],
