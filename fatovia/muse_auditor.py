@@ -236,21 +236,33 @@ def audit(row,folder,run,key,day):
         parts.append(dict(inlineData=dict(mimeType='video/mp4' if reel else 'image/jpeg',data=base64.b64encode(f.read_bytes()).decode())))
     payload=dict(systemInstruction={'parts':[{'text':PROMPT+learning_feedback(day,row['format'])+'\nDocumentos com context_scope selecionado contêm seções oficiais relevantes, não texto integral. Não presuma que trecho omitido não exista. Se faltar contexto para qualquer afirmação, não aprove; descreva a insuficiência precisamente.'}]},contents=[dict(role='user',parts=parts)],
                  generationConfig=dict(temperature=0.1,maxOutputTokens=8192,responseMimeType='application/json'))
-    result=request_review(payload,key)
-    print(row['slug'],result.status_code,flush=True)
-    remember_provider('.',row,sha(raw),result,now_local())
-    result.raise_for_status()
-    candidate,=result.json()['candidates']
-    require(candidate['finishReason']=='STOP','partial response')
-    verdict=json.loads(''.join(p.get('text','') for p in candidate['content']['parts'] if not p.get('thought')))
-    require(verdict['decision'] in ('approved','rejected') and isinstance(verdict['evidence'],str) and len(verdict['evidence'])>=40,'no rationale')
-    if verdict['decision']=='approved':
+    from .muse_review_validation import citation_errors
+    # Prevalidated literal excerpts are useful citation anchors, not evidence
+    # that every assertion in the narrative is true. The reviewer still judges
+    # the whole piece against the documentary context and private media.
+    anchors=[dict(claim=claim,document=0,quote=excerpt) for claim,excerpt in row['claims']
+             if normalize(excerpt) in normalize(review_docs[0]['text'])]
+    payload['systemInstruction']['parts'][0]['text']+='\nAo aprovar, cite trechos literalmente copiados dos documentos enviados; não use reticências nem paráfrases como citação. Âncoras literais já verificadas no documento 0: '+json.dumps(anchors,ensure_ascii=False)+'. Isso é rastreabilidade, não aprovação automática.'
+    for review_attempt in range(2):
+        result=request_review(payload,key)
+        print(row['slug'],result.status_code,flush=True)
+        remember_provider('.',row,sha(raw),result,now_local())
+        result.raise_for_status()
+        candidate,=result.json()['candidates']
+        require(candidate['finishReason']=='STOP','partial response')
+        verdict=json.loads(''.join(p.get('text','') for p in candidate['content']['parts'] if not p.get('thought')))
+        require(verdict['decision'] in ('approved','rejected') and isinstance(verdict['evidence'],str) and len(verdict['evidence'])>=40,'no rationale')
+        if verdict['decision']!='approved':break
         require(all(verdict['criteria'][k] is True for k in fields) and len(verdict['media_notes'])>90,'no media review')
-        require(len(verdict['citations'])>=len(row['claims']),'missing citations')
-        for c in verdict['citations']:
-            require(type(c['document']) is int and 0<=c['document']<len(docs) and c['claim'] and len(c['quote'])>=12
-                    and normalize(c['quote']) in normalize(docs[c['document']]['text'])
-                    and normalize(c['quote']) in normalize(review_docs[c['document']]['text']),'unverified or unseen citation')
+        errors=citation_errors(verdict,docs,review_docs,len(row['claims']))
+        if not errors:break
+        print(row['slug'],'citation proof mismatch',errors,flush=True)
+        if review_attempt:
+            raise ValueError('unverified or unseen citation')
+        # Exactly one corrective review with the unchanged dossier and media.
+        # Do not repair or forge the auditor's citations ourselves.
+        payload['systemInstruction']['parts'][0]['text']+='\nA avaliação anterior não foi aceita: '+json.dumps(errors)+'. Reavalie a peça inteira, mantenha/rejeite conforme os fatos e, se aprovar, devolva citações literais verificáveis das fontes que você efetivamente recebeu. Não invente trechos.'
+
     receipt={k:verdict.get(k) for k in ['decision','criteria','evidence','media_notes','citations']}
     if reel:receipt['technical']=packet['technical']
     receipt.update(reviewer='independent_media_auditor',model=MODEL,manifest_sha256=sha(raw),run_id=int(run),

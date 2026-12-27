@@ -23,7 +23,7 @@ class ExactRetryTests(unittest.TestCase):
  def test_scope(self):self.assertEqual(self.exact()["pieces"],[ROW])
  def test_stale(self):self.assertIsNone(self.exact("e"*64))
  def test_other_format(self):self.assertIsNone(self.exact(artifact="exact-reel"))
- def test_future(self):self.assertIsNone(self.exact(now=NOW-timedelta(minutes=40)))
+ def test_future(self):self.assertIsNone(self.exact(now=NOW-timedelta(minutes=59)))
  def test_approved(self):
   self.write("muse_reviews",dict(manifest_sha256=HASH,decision="approved",reviewer="independent_media_auditor"))
   self.assertIsNone(self.exact())
@@ -33,7 +33,8 @@ class ExactRetryTests(unittest.TestCase):
  def test_source_cooldown_increments(self):
   self.assertTrue(remember_source(self.root,ROW,HASH,ConnectionError("secret"),NOW))
   r=load(self.root,ROW,HASH);self.assertEqual(r["attempt"],2)
-  self.assertTrue(deferred(self.root,ROW,HASH,NOW+timedelta(minutes=20)))
+  self.assertTrue(deferred(self.root,ROW,HASH,NOW+timedelta(minutes=3)))
+  self.assertFalse(deferred(self.root,ROW,HASH,NOW+timedelta(minutes=4)))
   self.assertNotIn("secret",json.dumps(r))
  def test_404_not_transient(self):
   res=Response();res.status_code=404
