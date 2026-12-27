@@ -13,8 +13,8 @@
     "visual_variety": true,
     "edge_quality": true
   },
-  "evidence": "O pronunciamento oficial de Natal em 24/12/2026 afirma que 'a partir do ano que vem, os alimentos vão ficar mais baratos, com o fim do imposto sobre a cesta básica' (etapa: menção à promessa oficial) e traz o reconhecimento de que 'Sei que o custo de vida ainda está alto' (etapa: contexto econômico).",
-  "media_notes": "O ganho observado no primeiro quadro (00:00-00:03) traz um dilema cotidiano direto sobre o impacto real da promessa governamental no orçamento, estabelecendo com clareza o tom investigativo do reel. A abertura está totalmente alinhada à história central. O áudio é limpo, com excelente inteligibilidade. A legenda exibe progressão palavra por palavra sincronizada perfeitamente com a narração. A direção visual utiliza ilustrações em tons de verde e creme com contornos nítidos, marca discreta da @fato.via fora da zona de interface e transições fluidas que explicam o mecanismo do preço (imposto, custos de produção e margem) sem poluição visual.",
+  "evidence": "Afirmação sobre a promessa de alimentos mais baratos com o fim do imposto sobre a cesta básica sustentada pelo documento oficial (etapa: pronunciamento presidencial de Natal em 24/12/2026, com o trecho literal: 'os alimentos vão ficar mais baratos, com o fim do imposto sobre a cesta básica'). Afirmação sobre o reconhecimento de que o custo de vida ainda está alto devidamente respaldada pela fonte oficial (etapa: pronunciamento presidencial, com o trecho literal: 'Sei que o custo de vida ainda está alto').",
+  "media_notes": "O gancho observado gera um dilema/curiosidade cotidiana, conectando o anúncio oficial do governo ao impacto real no orçamento familiar e ao valor efetivamente pago no caixa do mercado. Os primeiros segundos ajudam a entender a proposta da reportagem ao questionar quanto da promessa de imposto zero realmente retorna para o bolso do consumidor. A abertura corresponde perfeitamente à história e ao tema abordado. Visualmente, o vídeo apresenta uma progressão clara: começa com a personagem no caixa do supermercado analisando a nota fiscal, transita para a representação esquemática dos fatores que compõem o preço (impostos, transporte, energia, margem) e conclui com a orientação prática ao consumidor sobre a importância de guardar a nota e comparar os mesmos itens no mesmo estabelecimento. A marca @fato.via está presente de forma discreta no canto superior esquerdo e fora da zona de interface em todos os quadros. O áudio é limpo, com excelente inteligibilidade, timbre natural, sem ruídos incômodos e com sincronia perfeita entre a locução, as legendas palavra por palavra e as animações gráficas exibidas na tela ao longo de toda a duração de 60.71 segundos.",
   "citations": [
     {
       "claim": "os alimentos vão ficar mais baratos",
@@ -28,21 +28,21 @@
     }
   ],
   "technical": {
-    "duration_seconds": 56.09,
-    "video_seconds": 56.083333333333336,
-    "audio_seconds": 56.111333333333334
+    "duration_seconds": 60.71,
+    "video_seconds": 60.708333333333336,
+    "audio_seconds": 60.73133333333333
   },
   "reviewer": "independent_media_auditor",
   "model": "gemini-3.5-flash-lite",
-  "manifest_sha256": "523d543d4b3b4ca5a788602201448c68a0dc83410cd9da3a8e1d61089988be5a",
-  "run_id": 52022835745,
-  "checked_at": "2026-12-26T20:14:18.988154-03:00",
-  "audit_run": 52023318645,
+  "manifest_sha256": "5e01b6e3096b4979d2da9e5ac4b7ebe169d3f9270a4ef127dbd0cc157b4658b9",
+  "run_id": 52031338425,
+  "checked_at": "2026-12-26T21:30:39.661249-03:00",
+  "audit_run": 52031729120,
   "documents": [
     {
       "url": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/noticias/2026/12/pronunciamento-do-presidente-lula-por-ocasiao-do-natal",
       "retrieved_from": "https://agenciagov.ebc.com.br/noticias/202612/pronunciamento-presidente-lula-natal-2026",
-      "version": "ad7370b94ec810c6fe4d6b9d304f54bd5434dfc1a5f3d3f5d1e35aab687d44e9",
+      "version": "19152e3abc88bd20cea65385133ae9332ad7fc1498105d432cbcc31f4d85a29c",
       "context_sha256": "c2e23c29d195a9a707c7503939cb05e765295a362dfce2a77cec92218141fbe8",
       "context_scope": "full"
     }
