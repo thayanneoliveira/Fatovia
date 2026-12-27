@@ -1,4 +1,5 @@
 name: FatoVia | Reel do Politizei
+run-name: ${{ inputs.recovery_key && format('Recuperar {0}', inputs.recovery_key) || 'FatoVia | Reel do Politizei' }}
 on:
   workflow_run:
     workflows: ['FatoVia | Provas do Politizei']
@@ -11,6 +12,15 @@ on:
     inputs:
       proof:
         required: true
+        type: string
+      recovery_key:
+        required: false
+        type: string
+      issue_day:
+        required: false
+        type: string
+      source_sha256:
+        required: false
         type: string
 permissions:
   contents: read
@@ -56,23 +66,53 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Confirm recovery still needs the current private Reel
+        id: freshness
+        if: inputs.recovery_key != ''
+        env:
+          EXPECTED_DAY: ${{ inputs.issue_day }}
+          EXPECTED_SOURCE: ${{ inputs.source_sha256 }}
+        run: |
+          python - <<'PY'
+          import os
+          from fatovia.muse_package import issue, now_local
+          from fatovia.muse_producer_recovery import pending
+          day=now_local().date().isoformat()
+          packet=issue(day)
+          assert day==os.environ["EXPECTED_DAY"] and packet["source_sha256"]==os.environ["EXPECTED_SOURCE"]
+          needed=any(r["format"]=="reel" for r in pending(packet))
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:
+              f.write("needed="+str(needed).lower()+"\n")
+          PY
       - uses: actions/download-artifact@v4
+        if: inputs.recovery_key == '' || steps.freshness.outputs.needed == 'true'
         with:
           github-token: ${{ github.token }}
           run-id: ${{ env.PROOF }}
           name: private-audio
           path: voice
       - uses: actions/download-artifact@v4
+        if: inputs.recovery_key == '' || steps.freshness.outputs.needed == 'true'
         with:
           github-token: ${{ github.token }}
           run-id: ${{ env.PROOF }}
           name: private-timing
-      - run: |
+      - if: inputs.recovery_key == '' || steps.freshness.outputs.needed == 'true'
+        env:
+          EXPECTED_DAY: ${{ inputs.issue_day }}
+          EXPECTED_SOURCE: ${{ inputs.source_sha256 }}
+        run: |
+          if [ -n "$EXPECTED_DAY" ] || [ -n "$EXPECTED_SOURCE" ]; then
+            day=$(TZ=America/Sao_Paulo date +%F)
+            test "$day" = "$EXPECTED_DAY"
+            test "$(python -m fatovia.muse_package "$day" | jq -r .source_sha256)" = "$EXPECTED_SOURCE"
+          fi
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-dejavu-core libegl1 libgl1-mesa-dri
           pip install -q -r requirements.txt moderngl trimesh scipy faster-whisper
           PYTHONPATH=. python production/politizei/reel.py "$(TZ=America/Sao_Paulo date +%F)"
       - uses: actions/upload-artifact@v4
+        if: inputs.recovery_key == '' || steps.freshness.outputs.needed == 'true'
         with:
           name: exact-reel
           path: video/
@@ -196,3 +236,4 @@ jobs:
           path: video/
           if-no-files-found: error
           retention-days: 7
+

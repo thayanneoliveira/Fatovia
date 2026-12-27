@@ -1,4 +1,5 @@
 name: FatoVia | Provas do Politizei
+run-name: ${{ inputs.recovery_key && format('Recuperar {0}', inputs.recovery_key) || github.event.head_commit.message || 'FatoVia | Provas do Politizei' }}
 on:
   push:
     branches: [main]
@@ -17,8 +18,22 @@ on:
         description: Recuperar exclusivamente um carrossel elegível pelo slug
         required: false
         type: string
+      voice_only:
+        description: Recuperar somente a voz e o alinhamento do Reel atual
+        required: false
+        type: boolean
+        default: false
+      voice_run:
+        description: Run com voz Algenib selada para recuperar alinhamento
+        required: false
+        type: string
+      recovery_key:
+        description: Identificador de recuperação técnica por versão
+        required: false
+        type: string
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: muse-proofs
   cancel-in-progress: false
@@ -38,6 +53,7 @@ jobs:
           EXPECTED_SOURCE: ${{ inputs.source_sha256 }}
           EXPECTED_DAY: ${{ inputs.issue_day }}
           ONLY_SLUG: ${{ inputs.only_slug }}
+          VOICE_ONLY: ${{ inputs.voice_only }}
         run: |
           pip install -q -r requirements.txt reportlab pymupdf
           day=$(TZ=America/Sao_Paulo date +%F)
@@ -50,12 +66,20 @@ jobs:
           # An exact private render receipt is distinct from review/hosting.
           # A correction to one piece must not recreate another's proof.
           mkdir -p package
-          if [ -n "$ONLY_SLUG" ]; then
+          if [ "$VOICE_ONLY" = true ]; then
+            test -z "$ONLY_SLUG" && test -n "$EXPECTED_DAY" && test -n "$EXPECTED_SOURCE"
+            printf '%s\n' '{"status":"reel_voice_only"}' > package/report.json
+          elif [ -n "$ONLY_SLUG" ]; then
             # Single-piece recovery must be tied to the exact current edition.
             test -n "$EXPECTED_DAY" && test -n "$EXPECTED_SOURCE"
             jq -e --arg slug "$ONLY_SLUG" '(.pieces | map(select(.format == "carousel" and .slug == $slug and (.problems | length == 0)))) as $selected | if ($selected | length) == 1 then .pieces = $selected else error("not exactly one eligible carousel") end' edition.json > selected.json
-            python production/politizei/cards.py selected.json package
-            python -m fatovia.muse_package "$day" package
+            python -m fatovia.muse_proof_index select selected.json > missing.json
+            if jq -e '.pieces | length > 0' missing.json >/dev/null; then
+              python production/politizei/cards.py missing.json package
+              python -m fatovia.muse_package "$day" package
+            else
+              printf '%s\n' '{"status":"exact_private_proof_preserved"}' > package/report.json
+            fi
           else
             python -m fatovia.muse_proof_index select edition.json > selected.json
             if jq -e '.pieces | length > 0' selected.json >/dev/null; then
@@ -89,9 +113,24 @@ jobs:
         with:
           path: voice
           key: muse-voice-${{ steps.voice.outputs.key }}
+      - uses: actions/download-artifact@v4
+        if: steps.voice.outputs.key != '' && steps.cache.outputs.cache-hit != 'true' && inputs.voice_run != ''
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.voice_run }}
+          name: private-audio
+          path: voice
+      - name: Verify sealed recovered voice without provider access
+        if: steps.voice.outputs.key != '' && inputs.voice_run != ''
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from fatovia.narration import generate, STYLE
+          generate(Path('script.txt').read_text(), Path('voice'), STYLE+" Read verbatim at 158 words per minute in Brazilian Portuguese.", env={})
+          PY
       - name: Verify zero cost
         id: cost
-        if: steps.voice.outputs.key != '' && steps.cache.outputs.cache-hit != 'true' && github.run_attempt == 1
+        if: steps.voice.outputs.key != '' && steps.cache.outputs.cache-hit != 'true' && inputs.voice_run == '' && github.run_attempt == 1
         env:
           FATOVIA_GEMINI_API_KEY: ${{ secrets.FATOVIA_GEMINI_API_KEY }}
           FREE_OVERRIDE: ${{ vars.FATOVIA_GEMINI_FREE_TIER_VERIFIED }}
@@ -142,3 +181,4 @@ jobs:
         continue-on-error: true
         timeout-minutes: 3
         run: python -m fatovia.muse_sources "$DAY"
+

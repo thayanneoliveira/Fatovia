@@ -1,0 +1,75 @@
+name: FatoVia | Recuperação técnica do Politizei
+on:
+  push:
+    branches: [main]
+    paths: ['intake/politizei/*.md', '.github/workflows/muse-producer-recovery.yml', 'fatovia/muse_producer_recovery.py', 'tests/test_muse_producer_recovery.py']
+  workflow_run:
+    workflows: ['FatoVia | Provas do Politizei', 'FatoVia | Reel do Politizei', 'FatoVia | Entrada autenticada Muse']
+    types: [completed]
+    branches: [main]
+  schedule:
+    # Lightweight lost-event checkpoint, 06:12..23:12 São Paulo.
+    - cron: '12 9-23,0-2 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: muse-producer-recovery
+  cancel-in-progress: false
+jobs:
+  recover:
+    if: github.repository == 'thayanneoliveira/Fatovia' && github.run_attempt == 1 && (github.event_name != 'workflow_run' || (github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.event != 'pull_request' && github.event.workflow_run.conclusion != 'success'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate deterministic recovery
+        if: github.event_name == 'push'
+        run: python -m unittest discover -s tests -p 'test_muse_producer_recovery.py'
+      - name: Prepare only a current, structured Muse edition
+        id: prepare
+        run: |
+          set -euo pipefail
+          day=$(TZ=America/Sao_Paulo date +%F)
+          echo "day=$day" >> "$GITHUB_OUTPUT"
+          test -f "intake/politizei/$day.md" || { echo "missing_intake"; exit 0; }
+          python -m fatovia.muse_producer_recovery prepare "$day" > recovery.json
+          cat recovery.json
+          if test -f "production/politizei/issues/$day.json"; then
+            git add -- "production/politizei/issues/$day.json"
+          fi
+          if test -f "production/politizei/scenes/$day.json"; then
+            git add -- "production/politizei/scenes/$day.json"
+          fi
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "FatoVia: recuperar preparação privada da Muse"
+            git fetch origin main
+            git diff --quiet HEAD^ origin/main -- intake/politizei production/politizei data/muse_feedback data/muse_proofs data/muse_reviews data/muse_reel_requirements fatovia
+            git rebase origin/main
+            git push origin HEAD:main
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+          status=$(jq -r .status recovery.json)
+          if [[ "$status" == prepared || "$status" == preserved_existing_issue ]]; then
+            echo "check=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Recover only missing private media
+        if: steps.prepare.outputs.check == 'true'
+        env:
+          DAY: ${{ steps.prepare.outputs.day }}
+          CHANGED: ${{ steps.prepare.outputs.changed }}
+        run: |
+          set -euo pipefail
+          args=()
+          if [ "$CHANGED" = true ]; then args+=(--newly-prepared); fi
+          python -m fatovia.muse_producer_recovery dispatch "$DAY" "${args[@]}"
