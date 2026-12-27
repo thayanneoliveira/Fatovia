@@ -1868,6 +1868,32 @@
     }
   ],
   "metrics": [],
+  "muse_pending": [
+    {
+      "caption": "Se você é MEI e ouviu que “o governo zerou a dívida”, a frase certa é menor: em 1º de janeiro de 2027, a Receita Federal e a PGFN cancelam automaticamente a parte do INSS do DAS-MEI vencida até 13 de outubro de 2026, com juros e multas. É o perdão previsto na Lei Complementar nº 238/2026 e regulamentado pela Portaria Conjunta RFB/PGFN nº 740/2026. Não precisa fazer pedido, mesmo com a dívida parcelada ou em cobrança; parcelamento só dessas dívidas é encerrado, e o que mistura ICMS e ISS é recalculado.\n\nO limite importa: ICMS e ISS, cobrados na mesma guia, não são perdoados e continuam devidos ao estado e ao município. Valores já pagos não serão devolvidos. E até 31 de dezembro de 2026 as dívidas continuam válidas, o perdão só passa a valer em janeiro.\n\nDuas obrigações continuam suas. A declaração anual, a DASN-Simei, segue obrigatória, inclusive a de anos anteriores: quem tem declaração atrasada ou mês não apurado deve regularizar o registro até 31/12 para a dívida estar nos sistemas e entrar na baixa automática. E quem continuar como MEI precisa pagar em dia o DAS de janeiro a junho de 2027; se não pagar, o perdão é cancelado e a dívida volta.\n\nFalta uma resposta: os meses perdoados contam como tempo de contribuição para aposentadoria e benefícios? A Receita diz que enviará ao INSS a lista das dívidas perdoadas para análise. Até essa definição sair, não trate mês perdoado como mês contribuído.\n\nConfira sua situação no Portal e-CAC da Receita Federal; dívida inscrita em Dívida Ativa da União se consulta no Portal Regularize, da PGFN.\n\nFontes para o dossiê conferir: Receita Federal, comunicado sobre o perdão automático do MEI; PGFN, perguntas frequentes do perdão do MEI; Lei Complementar nº 238/2026 e Portaria Conjunta RFB/PGFN nº 740/2026.\n\n#FatoVia #MEI #Trabalho #INSS #Divida #Bolso #PoliticaNoCotidiano\n\nID editorial: politizei-2026-12-27-mei-perdao-divida-inss-condicao/e0e0af25bd7b76",
+      "cards": [
+        "docs/media/politizei/2026-12-27/mei-perdao-divida-inss-condicao/e0e0af25bd7b76/01.jpg",
+        "docs/media/politizei/2026-12-27/mei-perdao-divida-inss-condicao/e0e0af25bd7b76/02.jpg",
+        "docs/media/politizei/2026-12-27/mei-perdao-divida-inss-condicao/e0e0af25bd7b76/03.jpg",
+        "docs/media/politizei/2026-12-27/mei-perdao-divida-inss-condicao/e0e0af25bd7b76/04.jpg",
+        "docs/media/politizei/2026-12-27/mei-perdao-divida-inss-condicao/e0e0af25bd7b76/05.jpg",
+        "docs/media/politizei/2026-12-27/mei-perdao-divida-inss-condicao/e0e0af25bd7b76/06.jpg",
+        "docs/media/politizei/2026-12-27/mei-perdao-divida-inss-condicao/e0e0af25bd7b76/07.jpg"
+      ],
+      "editorial_score": 4,
+      "evidence": {
+        "content_sha256": "328549bd9ea77c78bb09d94afa979587ccc5ba997a1ad4a98d6f7ef8a47db7cd"
+      },
+      "format": "carousel",
+      "id": "politizei-2026-12-27-mei-perdao-divida-inss-condicao",
+      "muse_slug": "mei-perdao-divida-inss-condicao",
+      "source": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/novembro/perdao-das-dividas-do-mei-sera-automatico-nao-e-preciso-fazer-pedido",
+      "status": "ready",
+      "summary_hash": "b20fe6a7ecec2ae1d05be53f51124e0b4d85fad350d25c33414ba42d15c9a76c",
+      "title": "Carrossel — perdão da dívida do MEI, só o INSS",
+      "version": "e0e0af25bd7b76"
+    }
+  ],
   "pending": [
     {
       "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
@@ -3416,7 +3442,25 @@
       "version": "3c1eccf4d8f1b9"
     }
   ],
-  "publishing": null,
+  "publishing": {
+    "distribution": {
+      "basis": "deterministic_default",
+      "cohort_hours": 24,
+      "estimated_lifts": {},
+      "local_hour_bucket": 8,
+      "max_history_days": 60,
+      "quota_changed": false,
+      "reason": "no_competing_formats",
+      "revision": "muse-distribution-v1",
+      "selected_format": "carousel"
+    },
+    "format": "carousel",
+    "id": "politizei-2026-12-27-mei-perdao-divida-inss-condicao",
+    "protocol": 2,
+    "started_at": "2026-12-27T11:37:00.953839-03:00",
+    "status": "checkpointed",
+    "version": "e0e0af25bd7b76"
+  },
   "reel_pending": [],
   "rejected_candidates": [
     {
