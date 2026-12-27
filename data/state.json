@@ -1850,6 +1850,32 @@
     }
   ],
   "metrics": [],
+  "muse_pending": [
+    {
+      "caption": "Alerta bom é o que chega antes da água e o que você sabe usar quando ele toca.\n\nEm 25/12/2026, a Secretaria Nacional de Proteção e Defesa Civil divulgou orientações para o verão sob influência do El Niño. O prognóstico climático de janeiro a março de 2027, elaborado pelo Inmet com outros institutos, aponta calor mais intenso que a média em todo o país e chuvas fortes no Sudeste e no Sul. Prognóstico de trimestre não é promessa de temporal numa data: ele serve para preparar casa, rua e rotina antes do episódio.\n\nO risco é duplo. O calor extremo pode causar desidratação, agravar doenças crônicas e provocar insolação. Os temporais podem gerar enxurradas e deslizamentos em áreas urbanas. Por isso a orientação oficial junta duas frentes: beber água mesmo sem sede, evitar exposição ao sol das 10h às 17h e, para a chuva, proteger documentos em sacos plásticos, elevar móveis, manter lanterna e nunca atravessar rua alagada.\n\nO passo usável hoje: enviar SMS para 40199 com o CEP da residência para receber alertas. E a cobrança que fica: da prefeitura e da Defesa Civil do seu município, mapa claro das áreas de risco, aviso rápido por canais que cheguem a todo mundo e plano de acolhimento para quem precisa sair de casa. Alerta sem estrutura vira só barulho no celular.\n\nFontes para o dossiê conferir: Ministério da Integração e do Desenvolvimento Regional, orientações da Defesa Civil Nacional de 25/12/2026; prognóstico climático do Inmet para janeiro a março de 2027.\n\n#FatoVia #DefesaCivil #Calor #Chuva #ElNino #PoliticaNoCotidiano\n\nID editorial: politizei-2026-12-26-calor-temporal-alerta-celular/3823d23f8c0f25",
+      "cards": [
+        "docs/media/politizei/2026-12-26/calor-temporal-alerta-celular/3823d23f8c0f25/01.jpg",
+        "docs/media/politizei/2026-12-26/calor-temporal-alerta-celular/3823d23f8c0f25/02.jpg",
+        "docs/media/politizei/2026-12-26/calor-temporal-alerta-celular/3823d23f8c0f25/03.jpg",
+        "docs/media/politizei/2026-12-26/calor-temporal-alerta-celular/3823d23f8c0f25/04.jpg",
+        "docs/media/politizei/2026-12-26/calor-temporal-alerta-celular/3823d23f8c0f25/05.jpg",
+        "docs/media/politizei/2026-12-26/calor-temporal-alerta-celular/3823d23f8c0f25/06.jpg",
+        "docs/media/politizei/2026-12-26/calor-temporal-alerta-celular/3823d23f8c0f25/07.jpg"
+      ],
+      "editorial_score": 4,
+      "evidence": {
+        "content_sha256": "537ec836e37bcd3659b8f17557ef41f5aff1d62e774d2f43528319bee1262eb2"
+      },
+      "format": "carousel",
+      "id": "politizei-2026-12-26-calor-temporal-alerta-celular",
+      "muse_slug": "calor-temporal-alerta-celular",
+      "source": "https://www.gov.br/mdr/pt-br/noticias/confira-dicas-para-se-proteger-dos-efeitos-extremos-do-el-nino-neste-verao",
+      "status": "ready",
+      "summary_hash": "c85e9b8837853aeeae353fc766b39339e401034e77a2e5a10398d6b19ef7a3e3",
+      "title": "Carrossel — calor, temporal e o alerta no celular",
+      "version": "3823d23f8c0f25"
+    }
+  ],
   "pending": [
     {
       "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
@@ -3350,7 +3376,25 @@
       "version": "5e431f781ccce4"
     }
   ],
-  "publishing": null,
+  "publishing": {
+    "distribution": {
+      "basis": "deterministic_default",
+      "cohort_hours": 24,
+      "estimated_lifts": {},
+      "local_hour_bucket": 20,
+      "max_history_days": 60,
+      "quota_changed": false,
+      "reason": "no_competing_formats",
+      "revision": "muse-distribution-v1",
+      "selected_format": "carousel"
+    },
+    "format": "carousel",
+    "id": "politizei-2026-12-26-calor-temporal-alerta-celular",
+    "protocol": 2,
+    "started_at": "2026-12-26T21:18:25.164798-03:00",
+    "status": "checkpointed",
+    "version": "3823d23f8c0f25"
+  },
   "reel_pending": [],
   "rejected_candidates": [
     {
