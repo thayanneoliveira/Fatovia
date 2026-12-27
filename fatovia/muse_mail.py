@@ -5,6 +5,7 @@ from datetime import date, datetime
 from email.utils import getaddresses
 from pathlib import Path
 from .muse_edition import parse
+from .muse_correction_evidence import permits_correction
 from zoneinfo import ZoneInfo
 TZ = ZoneInfo("America/Sao_Paulo")
 
@@ -143,8 +144,7 @@ def plan_payload(row,raw,today,root,transport_meta):
         require(issued["source_sha256"]==sha(current),"stale issue")
         target=[r for r in issued["pieces"] if r["slug"]==slug]
         require(len(target)==1,"unknown correction slug")
-        review=json.loads((root/"data/muse_reviews"/day/(slug+".json")).read_text())
-        require(review["decision"] in ("rejected","needs_fixes") and review["manifest_sha256"]==row["manifesto_reprovado_sha256"],"no exact rejected manifest")
+        require(permits_correction(root,target[0],row["manifesto_reprovado_sha256"]),"no exact rejected manifest")
         blocks=split(current); indices=[i for i,x in enumerate(blocks) if i and piece_name(x)==target[0]["name"]]
         require(len(indices)==1,"piece identity")
         i=indices[0]

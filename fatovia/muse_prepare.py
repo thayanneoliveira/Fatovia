@@ -13,6 +13,7 @@ from pathlib import Path
 import re
 from urllib.parse import urlparse
 from .muse_edition import parse
+from .muse_correction_evidence import permits_correction
 
 BLOCK = re.compile(r"(?m)^\*\*Dossiê técnico JSON\*\*\s*\n```json\s*\n(.*?)\n```[ \t]*$", re.S)
 FIELDS = {"slug", "section", "reference", "source", "claims", "additional", "problems"}
@@ -47,7 +48,7 @@ def clean_punctuation(t):
     t=re.sub(r"(?<=\d)[—–](?=\d)", "-", t)
     return re.sub(r" *[—–] *", ", ", re.sub(r" +[—–] +(?=(?:e|ou|nem|para)\b)", " ", t))
 
-def issue_for(raw, day, root):
+def issue_for(raw, day, root, *, recompile_reel_slug=None):
     p = parse(raw, day)
     seen = set()
     found = False
@@ -120,7 +121,11 @@ def issue_for(raw, day, root):
             planfile=Path(root,"production/politizei/scenes",day.isoformat()+".json")
             try:
                 import hashlib
-                if planfile.exists():
+                if recompile_reel_slug==row["slug"] and proposed_visual is not None:
+                    from .muse_visual_plan import compile_author_plan
+                    plan=compile_author_plan(proposed_visual,row["script"])
+                    p["generated_scene_plan"]=plan
+                elif planfile.exists():
                     plan=json.loads(planfile.read_bytes())
                 elif proposed_visual is not None:
                     from .muse_visual_plan import compile_author_plan
@@ -180,14 +185,12 @@ def prepare_correction(root,day,src,out,raw):
     if len(matches)!=1:
         return {"status":"stale_issue_without_authenticated_correction"}
     receipt=matches[0]; slug=receipt["slug"]
-    review_path=Path(root,"data/muse_reviews",str(day),slug+".json")
-    try:
-        review=json.loads(review_path.read_bytes())
-        if review["decision"] not in ("rejected","needs_fixes") or review["manifest_sha256"]!=receipt["manifesto_reprovado_sha256"]:
-            return {"status":"correction_review_mismatch","slug":slug}
-    except (OSError,ValueError,KeyError,TypeError):
+    prior=[r for r in old["pieces"] if r["slug"]==slug]
+    if len(prior)!=1 or not permits_correction(root,prior[0],receipt["manifesto_reprovado_sha256"]):
         return {"status":"correction_review_mismatch","slug":slug}
-    fresh=issue_for(raw,day,root)
+    scene_path=Path(root,"production/politizei/scenes",str(day)+".json")
+    prior_scene=scene_path.read_bytes() if scene_path.exists() else None
+    fresh=issue_for(raw,day,root,recompile_reel_slug=slug if prior[0]["format"]=="reel" else None)
     if fresh is None: return {"status":"missing_structured_dossier"}
     def identities(doc): return [(r["slug"],r["name"],r["format"]) for r in doc["pieces"]]
     if (old.get("date")!=str(day) or old.get("author")!="Muse" or old.get("publish_allowed") is not False
@@ -195,6 +198,7 @@ def prepare_correction(root,day,src,out,raw):
         or sum(r["slug"]==slug for r in old["pieces"])!=1):
         return {"status":"correction_issue_identity_mismatch","slug":slug}
     row=next(r for r in fresh["pieces"] if r["slug"]==slug)
+    generated=fresh.pop("generated_scene_plan",None)
     # Keep all unrelated row origins, proof hashes, editorial repairs and media.
     # A changed scenario is never promoted from a stale plan.
     old["pieces"]=[row if r["slug"]==slug else r for r in old["pieces"]]
@@ -203,8 +207,15 @@ def prepare_correction(root,day,src,out,raw):
     with tempfile.NamedTemporaryFile(dir=out.parent,delete=False) as f:
         f.write(data); temp=Path(f.name)
     try:
-        if out.read_bytes()!=prior_bytes or src.read_bytes()!=raw:
+        if (out.read_bytes()!=prior_bytes or src.read_bytes()!=raw
+            or (scene_path.read_bytes() if scene_path.exists() else None)!=prior_scene):
             return {"status":"concurrent_correction_preserved"}
+        if generated is not None and row["format"]=="reel" and not row["problems"]:
+            scene_path.parent.mkdir(parents=True,exist_ok=True)
+            with tempfile.NamedTemporaryFile(dir=scene_path.parent,delete=False) as f:
+                f.write((json.dumps(generated,ensure_ascii=False,indent=2)+"\n").encode()); new_scene=Path(f.name)
+            try:os.replace(new_scene,scene_path)
+            finally:new_scene.unlink(missing_ok=True)
         os.replace(temp,out)
     finally:
         temp.unlink(missing_ok=True)
