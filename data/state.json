@@ -1932,6 +1932,32 @@
     }
   ],
   "metrics": [],
+  "muse_pending": [
+    {
+      "caption": "A montagem do governo para o mandato que começa em 5 de janeiro de 2027 deve abrir até 14 vagas no Congresso: 11 na Câmara e 3 no Senado, entre parlamentares já anunciados para ministérios e nomes ainda cotados. Parte foi oficializada pelo Planalto em 23 de dezembro, como os senadores Camilo Santana, para a Casa Civil, e Rui Costa, para Minas e Energia, e os deputados Jack Rocha e Reginaldo Lopes. Outra parte segue em negociação, e nome cotado não é nomeação: só abre vaga quem for nomeado e se afastar.\n\nA regra está no artigo 56 da Constituição: deputado ou senador investido no cargo de ministro de Estado não perde o mandato. Ele se afasta da cadeira enquanto estiver no governo e pode voltar se deixar o ministério. Nesse período, o suplente é convocado. No Senado, cada senador é eleito já com seus suplentes na chapa. Na Câmara, a convocação segue a ordem da lista do partido ou da federação pela qual o titular foi eleito, o que significa que o suplente pode ser de outra sigla da federação e ter posição diferente da do titular em relação ao governo.\n\nO calendário também importa: a posse presidencial é em 5 de janeiro, mas a nova legislatura do Congresso só começa em 1º de fevereiro de 2027. É a partir daí que os deputados eleitos em outubro tomam posse e podem abrir espaço para suplentes. Ou seja, parte das trocas acontece em janeiro, parte só em fevereiro.\n\nA cobrança é simples e concreta: Câmara e Senado devem publicar quem foi convocado, para qual cadeira e a partir de quando. E o eleitor ganha um nome novo para acompanhar: o suplente que passar a votar nas leis que afetam a sua vida.\n\nFontes para o dossiê conferir: Constituição Federal, art. 56; Planalto, nota de 23/12/2026 com ministros anunciados; Câmara e Senado, atos de convocação de suplentes em janeiro e fevereiro de 2027.\n\n#FatoVia #Congresso #Suplente #Voto #Camara #Senado #PoliticaNoCotidiano\n\nID editorial: politizei-2026-12-27-suplentes-cadeiras-ministros-congresso/a68a7810e5be18",
+      "cards": [
+        "docs/media/politizei/2026-12-27/suplentes-cadeiras-ministros-congresso/a68a7810e5be18/01.jpg",
+        "docs/media/politizei/2026-12-27/suplentes-cadeiras-ministros-congresso/a68a7810e5be18/02.jpg",
+        "docs/media/politizei/2026-12-27/suplentes-cadeiras-ministros-congresso/a68a7810e5be18/03.jpg",
+        "docs/media/politizei/2026-12-27/suplentes-cadeiras-ministros-congresso/a68a7810e5be18/04.jpg",
+        "docs/media/politizei/2026-12-27/suplentes-cadeiras-ministros-congresso/a68a7810e5be18/05.jpg",
+        "docs/media/politizei/2026-12-27/suplentes-cadeiras-ministros-congresso/a68a7810e5be18/06.jpg",
+        "docs/media/politizei/2026-12-27/suplentes-cadeiras-ministros-congresso/a68a7810e5be18/07.jpg"
+      ],
+      "editorial_score": 2,
+      "evidence": {
+        "content_sha256": "80115e88c68a081d4eda19fdbf16cb0f931fb13a779264f2ac5c5cfb301ed0e4"
+      },
+      "format": "carousel",
+      "id": "politizei-2026-12-27-suplentes-cadeiras-ministros-congresso",
+      "muse_slug": "suplentes-cadeiras-ministros-congresso",
+      "source": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+      "status": "ready",
+      "summary_hash": "b20fe6a7ecec2ae1d05be53f51124e0b4d85fad350d25c33414ba42d15c9a76c",
+      "title": "Carrossel — suplentes que assumem cadeiras de ministros",
+      "version": "a68a7810e5be18"
+    }
+  ],
   "pending": [
     {
       "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
@@ -3528,7 +3554,25 @@
       "version": "c4304aef1df89f"
     }
   ],
-  "publishing": null,
+  "publishing": {
+    "distribution": {
+      "basis": "deterministic_default",
+      "cohort_hours": 24,
+      "estimated_lifts": {},
+      "local_hour_bucket": 12,
+      "max_history_days": 60,
+      "quota_changed": false,
+      "reason": "no_competing_formats",
+      "revision": "muse-distribution-v1",
+      "selected_format": "carousel"
+    },
+    "format": "carousel",
+    "id": "politizei-2026-12-27-suplentes-cadeiras-ministros-congresso",
+    "protocol": 2,
+    "started_at": "2026-12-27T12:04:12.233609-03:00",
+    "status": "checkpointed",
+    "version": "a68a7810e5be18"
+  },
   "reel_pending": [],
   "rejected_candidates": [
     {
