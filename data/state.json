@@ -3531,6 +3531,7 @@
     }
   ],
   "publishing": {
+    "container_id": "18120549767156683",
     "distribution": {
       "basis": "deterministic_default",
       "cohort_hours": 24,
@@ -3545,8 +3546,9 @@
     "format": "carousel",
     "id": "politizei-2026-12-27-cnh-prorrogada-prazo-8-janeiro",
     "protocol": 2,
+    "staged_at": "2026-12-27T12:02:31.168521-03:00",
     "started_at": "2026-12-27T12:02:29.349981-03:00",
-    "status": "checkpointed",
+    "status": "publish_pending",
     "version": "c4304aef1df89f"
   },
   "reel_pending": [],
