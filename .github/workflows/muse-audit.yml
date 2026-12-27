@@ -14,7 +14,7 @@ on:
     - cron: '46 * * * *'
   push:
     branches: [main]
-    paths: ['.github/workflows/muse-audit.yml', 'fatovia/muse_auditor.py', 'fatovia/muse_sources.py', 'fatovia/muse_proof_index.py', 'fatovia/muse_audit_backoff.py']
+    paths: ['.github/workflows/muse-audit.yml', 'fatovia/muse_auditor.py', 'fatovia/muse_sources.py', 'fatovia/muse_proof_index.py', 'fatovia/muse_audit_backoff.py', 'data/muse_proofs/*/*.json']
 permissions:
   contents: write
   actions: read
