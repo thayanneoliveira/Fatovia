@@ -1932,6 +1932,32 @@
     }
   ],
   "metrics": [],
+  "muse_pending": [
+    {
+      "caption": "No sábado (26/12), o presidente anunciou mais dois nomes do governo que começa em 5 de janeiro de 2027: Gilberto Kassab, presidente nacional do PSD, no Ministério das Cidades, e Fátima Bezerra no Ministério das Mulheres. Anúncio não é nomeação consumada; a posse está prevista para janeiro.\n\nO anúncio mais importante do dia não foi um nome, foi uma regra. Segundo o relato da live, Lula afirmou que os ministros são indicações dos partidos com o compromisso de integrar diretamente a base governista: se o partido que está no governo não votar com o governo, os ministros estão convidados a sair e a legenda volta para a oposição. Ele afirmou que governar exige montar maioria.\n\nIsso coloca uma pergunta prática na sua vida. O Ministério das Cidades cuida de habitação, mobilidade e saneamento, a casa, o ônibus e a água. Se a permanência do ministro depende do voto da bancada, a cobrança precisa ser dupla: a pasta entrega moradia, transporte e saneamento com prazo e número? E o partido do ministro vota, no Congresso, a favor do programa que ele executa?\n\nA regra anunciada só se prova em 2027, votação a votação. O documento que verifica é público: o painel de votação da Câmara e do Senado, partido por partido, nas pautas do governo. Se um partido com ministro votar contra, o que acontece? E se o ministro não entregar, mas a bancada votar junto, ele fica? Perguntas para verificar, não acusações.\n\nFonte: Agência Brasil, matéria de 26/12/2026 sobre o anúncio; Câmara e Senado, painéis de votação de 2027.\n\n#FatoVia #Centrao #Ministerio #Congresso #Governabilidade #PoliticaNoCotidiano\n\nID editorial: politizei-2026-12-27-ministro-partido-voto-governo-fidelidade/400eb83f1b6041",
+      "cards": [
+        "docs/media/politizei/2026-12-27/ministro-partido-voto-governo-fidelidade/400eb83f1b6041/01.jpg",
+        "docs/media/politizei/2026-12-27/ministro-partido-voto-governo-fidelidade/400eb83f1b6041/02.jpg",
+        "docs/media/politizei/2026-12-27/ministro-partido-voto-governo-fidelidade/400eb83f1b6041/03.jpg",
+        "docs/media/politizei/2026-12-27/ministro-partido-voto-governo-fidelidade/400eb83f1b6041/04.jpg",
+        "docs/media/politizei/2026-12-27/ministro-partido-voto-governo-fidelidade/400eb83f1b6041/05.jpg",
+        "docs/media/politizei/2026-12-27/ministro-partido-voto-governo-fidelidade/400eb83f1b6041/06.jpg",
+        "docs/media/politizei/2026-12-27/ministro-partido-voto-governo-fidelidade/400eb83f1b6041/07.jpg"
+      ],
+      "editorial_score": 1,
+      "evidence": {
+        "content_sha256": "4fc409c4add78489cd14453369dffb9154dfbb92290e02726784c262a95ee8ea"
+      },
+      "format": "carousel",
+      "id": "politizei-2026-12-27-ministro-partido-voto-governo-fidelidade",
+      "muse_slug": "ministro-partido-voto-governo-fidelidade",
+      "source": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/lula-anuncia-kassab-em-cidades-e-fatima-bezerra-na-pasta-de-mulheres",
+      "status": "ready",
+      "summary_hash": "4bd7a1aad4f533104a0a0a8e5c5caaf30df757365e9108429e2e0a5f2cb3cde5",
+      "title": "Carrossel — fidelidade do centrão e o preço do ministério",
+      "version": "400eb83f1b6041"
+    }
+  ],
   "pending": [
     {
       "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
@@ -3552,7 +3578,25 @@
       "version": "a68a7810e5be18"
     }
   ],
-  "publishing": null,
+  "publishing": {
+    "distribution": {
+      "basis": "deterministic_default",
+      "cohort_hours": 24,
+      "estimated_lifts": {},
+      "local_hour_bucket": 12,
+      "max_history_days": 60,
+      "quota_changed": false,
+      "reason": "no_competing_formats",
+      "revision": "muse-distribution-v1",
+      "selected_format": "carousel"
+    },
+    "format": "carousel",
+    "id": "politizei-2026-12-27-ministro-partido-voto-governo-fidelidade",
+    "protocol": 2,
+    "started_at": "2026-12-27T13:21:06.475568-03:00",
+    "status": "checkpointed",
+    "version": "400eb83f1b6041"
+  },
   "reel_pending": [],
   "rejected_candidates": [
     {
