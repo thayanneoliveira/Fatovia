@@ -1932,32 +1932,6 @@
     }
   ],
   "metrics": [],
-  "muse_pending": [
-    {
-      "caption": "Se a sua CNH venceu entre 5 de junho e 8 de dezembro de 2026, você ganhou tempo e ele está acabando. O Contran prorrogou excepcionalmente a validade dessas habilitações até 9 de dezembro de 2026, pela Resolução nº 1.033/2026, no período de adaptação às novas regras de renovação. Encerrada a prorrogação, corre o prazo de 30 dias de tolerância previsto no Código de Trânsito: o limite final para regularizar é 8 de janeiro de 2027.\n\nA partir de 9 de janeiro, dirigir com a habilitação vencida há mais de 30 dias é infração gravíssima: multa de R$ 293,47, sete pontos no prontuário e retenção do veículo até a apresentação de um condutor habilitado. Para quem dirige para trabalhar, o prejuízo não é só a multa: é ficar sem poder dirigir.\n\nA renovação simplificada, prevista na Lei nº 15.428/2026, é para quem está cadastrado no Registro Nacional Positivo de Condutores, o RNPC, sem infração sujeita a pontuação nos últimos 12 meses. Até os 49 anos, pode ser usada sem limite de vezes; dos 50 aos 69, uma única vez; a partir dos 70, não pode ser usada. E atenção ao limite: mesmo no caminho simplificado, o exame de aptidão física e mental continua obrigatório, com eventuais restrições médicas. A validade da nova habilitação segue a idade: até 10 anos para quem tem até 49, até cinco dos 50 aos 69 e até três a partir dos 70.\n\nA renovação é feita no Detran do estado onde você é habilitado, e o caminho concreto varia. Confira hoje a data da sua CNH, sua situação no RNPC e como agendar o exame, fim de ano aperta a agenda das clínicas credenciadas.\n\nFontes para o dossiê conferir: Contran, Resolução nº 1.033/2026; Lei nº 15.428/2026; Detran estadual, orientação de renovação simplificada e prazos.\n\n#FatoVia #CNH #Transito #Detran #Prazo #PoliticaNoCotidiano\n\nID editorial: politizei-2026-12-27-cnh-prorrogada-prazo-8-janeiro/c4304aef1df89f",
-      "cards": [
-        "docs/media/politizei/2026-12-27/cnh-prorrogada-prazo-8-janeiro/c4304aef1df89f/01.jpg",
-        "docs/media/politizei/2026-12-27/cnh-prorrogada-prazo-8-janeiro/c4304aef1df89f/02.jpg",
-        "docs/media/politizei/2026-12-27/cnh-prorrogada-prazo-8-janeiro/c4304aef1df89f/03.jpg",
-        "docs/media/politizei/2026-12-27/cnh-prorrogada-prazo-8-janeiro/c4304aef1df89f/04.jpg",
-        "docs/media/politizei/2026-12-27/cnh-prorrogada-prazo-8-janeiro/c4304aef1df89f/05.jpg",
-        "docs/media/politizei/2026-12-27/cnh-prorrogada-prazo-8-janeiro/c4304aef1df89f/06.jpg",
-        "docs/media/politizei/2026-12-27/cnh-prorrogada-prazo-8-janeiro/c4304aef1df89f/07.jpg"
-      ],
-      "editorial_score": 3,
-      "evidence": {
-        "content_sha256": "258509263881c03085222c5c78ceecd26d2d75887968699bbffdafaa03e92d59"
-      },
-      "format": "carousel",
-      "id": "politizei-2026-12-27-cnh-prorrogada-prazo-8-janeiro",
-      "muse_slug": "cnh-prorrogada-prazo-8-janeiro",
-      "source": "https://portal.rr.gov.br/detran-rr-orienta-condutores-sobre-prazo-para-renovacao-simplificada-da-cnh/",
-      "status": "ready",
-      "summary_hash": "b20fe6a7ecec2ae1d05be53f51124e0b4d85fad350d25c33414ba42d15c9a76c",
-      "title": "Carrossel — CNH prorrogada e renovação simplificada",
-      "version": "c4304aef1df89f"
-    }
-  ],
   "pending": [
     {
       "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
@@ -3528,29 +3502,33 @@
       "title": "Carrossel — perdão da dívida do MEI, só o INSS",
       "topics": [],
       "version": "e0e0af25bd7b76"
+    },
+    {
+      "distribution": {
+        "basis": "deterministic_default",
+        "cohort_hours": 24,
+        "estimated_lifts": {},
+        "local_hour_bucket": 12,
+        "max_history_days": 60,
+        "quota_changed": false,
+        "reason": "no_competing_formats",
+        "revision": "muse-distribution-v1",
+        "selected_format": "carousel"
+      },
+      "evidence_sha256": "258509263881c03085222c5c78ceecd26d2d75887968699bbffdafaa03e92d59",
+      "format": "carousel",
+      "id": "politizei-2026-12-27-cnh-prorrogada-prazo-8-janeiro",
+      "media_id": "18181596463452265",
+      "permalink": "https://www.instagram.com/p/DhdNE4GlY3b/",
+      "published_at": "2026-12-27T12:03:26.695970-03:00",
+      "summary": "",
+      "summary_hash": "b20fe6a7ecec2ae1d05be53f51124e0b4d85fad350d25c33414ba42d15c9a76c",
+      "title": "Carrossel — CNH prorrogada e renovação simplificada",
+      "topics": [],
+      "version": "c4304aef1df89f"
     }
   ],
-  "publishing": {
-    "container_id": "18120549767156683",
-    "distribution": {
-      "basis": "deterministic_default",
-      "cohort_hours": 24,
-      "estimated_lifts": {},
-      "local_hour_bucket": 12,
-      "max_history_days": 60,
-      "quota_changed": false,
-      "reason": "no_competing_formats",
-      "revision": "muse-distribution-v1",
-      "selected_format": "carousel"
-    },
-    "format": "carousel",
-    "id": "politizei-2026-12-27-cnh-prorrogada-prazo-8-janeiro",
-    "protocol": 2,
-    "staged_at": "2026-12-27T12:02:31.168521-03:00",
-    "started_at": "2026-12-27T12:02:29.349981-03:00",
-    "status": "publish_pending",
-    "version": "c4304aef1df89f"
-  },
+  "publishing": null,
   "reel_pending": [],
   "rejected_candidates": [
     {
