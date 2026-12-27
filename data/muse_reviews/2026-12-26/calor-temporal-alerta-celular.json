@@ -1,0 +1,45 @@
+{
+  "decision": "approved",
+  "criteria": {
+    "facts": true,
+    "stage": true,
+    "caption": true,
+    "media": true,
+    "neutrality": true,
+    "brand": true
+  },
+  "evidence": "Todas as informações apresentadas na legenda social e nos 7 cards do carrossel encontram amparo direto nas fontes oficiais divulgadas pela Secretaria Nacional de Proteção e Defesa Civil (Sedec/MIDR) em 25/12/2026. A etapa editorial está rigorosamente respeitada, distinguindo o prognóstico climático, as orientações de autoproteção e a cobrança cidadã por infraestrutura municipal. A legenda complementa os cards sem transcrevê-los e a neutralidade foi mantida.",
+  "media_notes": "O carrossel de 7 imagens cumpre integralmente os padrões visuais da marca FatoVia, utilizando identidade verde e creme, margens limpas, tipografia legível e sem travessões. Card 01 apresenta gancho claro. Cards de 02 a 06 detalham o contexto, os riscos e as condutas práticas. Card 07 fecha perfeitamente com os ícones de salvamento e compartilhamento ao lado das instruções de utilidade. Informação concreta entregue ao leitor: o número SMS 40199 para cadastro de alertas de Defesa Civil por CEP e os procedimentos de segurança contra ondas de calor e temporais.",
+  "citations": [
+    {
+      "claim": "calor mais intenso do que a média em todo o país",
+      "document": 0,
+      "quote": "calor mais intenso do que a média em todo o país e por fortes chuvas no Sudeste e no Sul"
+    },
+    {
+      "claim": "envie um SMS para o número 40199, informando o CEP de sua residência",
+      "document": 0,
+      "quote": "envie um SMS para o número 40199, informando o CEP de sua residência"
+    },
+    {
+      "claim": "Beba bastante água, mesmo se estiver sem sede",
+      "document": 0,
+      "quote": "Beba bastante água, mesmo se estiver sem sede"
+    }
+  ],
+  "reviewer": "independent_media_auditor",
+  "model": "gemini-3.5-flash-lite",
+  "manifest_sha256": "537ec836e37bcd3659b8f17557ef41f5aff1d62e774d2f43528319bee1262eb2",
+  "run_id": 52016135416,
+  "checked_at": "2026-12-26T21:15:37.302211-03:00",
+  "audit_run": 52030121488,
+  "documents": [
+    {
+      "url": "https://www.gov.br/mdr/pt-br/noticias/confira-dicas-para-se-proteger-dos-efeitos-extremos-do-el-nino-neste-verao",
+      "retrieved_from": "https://www.gov.br/mdr/pt-br/noticias/confira-dicas-para-se-proteger-dos-efeitos-extremos-do-el-nino-neste-verao",
+      "version": "a2f3ae751cdb5418871cd79165a515892b1b2650d85a72e553829ec53bddf4dd",
+      "context_sha256": "6b743d144ecd6905c7d58548911bb4e963415a6d7a2b459fba18f39dc9244b99",
+      "context_scope": "selected_complete_articles_and_windows"
+    }
+  ]
+}
