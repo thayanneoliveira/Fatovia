@@ -17,9 +17,14 @@ from .muse_source_identity import official
 # Do not expand the accepted input-origin list merely for these exact routes.
 OFFICIAL_ROUTES = {
     # Updated official statute, same federal law. Never evidence of an incident or announcement.
+    # Same updated statute in the Federal Senate's legislation repository.
+    # Preserve the requested URL and require document and relevant article identity.
     'https://www.planalto.gov.br/ccivil_03/leis/2003/l10.741.htm': (
-        'https://www2.camara.leg.br/legin/fed/lei/2003/lei-10741-1-outubro-2003-497511-normaatualizada-pl.html',
-        ('Art. 48.', 'Art. 52.', 'serão fiscalizadas pelos Conselhos', 'Vigilância Sanitária', 'Ministério Público')),
+        'https://legis.senado.gov.br/norma/552617/publicacao/34620865',
+        ('10.741', 'Art. 48.', 'Art. 52.', 'serão fiscalizadas pelos Conselhos da Pessoa Idosa', 'Ministério Público', 'outros previstos em lei')),
+    'https://www2.camara.leg.br/legin/fed/lei/2003/lei-10741-1-outubro-2003-497511-normaatualizada-pl.html': (
+        'https://legis.senado.gov.br/norma/552617/publicacao/34620865',
+        ('10.741', 'Art. 48.', 'Art. 52.', 'serão fiscalizadas pelos Conselhos da Pessoa Idosa', 'Ministério Público', 'outros previstos em lei')),
 
     # Agência Gov, with information from Planalto, reproduces the 23/12
     # announced cabinet names. This does not establish an enacted ministry,

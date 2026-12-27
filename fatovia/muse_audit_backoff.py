@@ -40,7 +40,13 @@ def load(root,row,manifest):
     except (OSError,ValueError,TypeError,KeyError):return None
 def deferred(root,row,manifest,now):
     r=load(root,row,manifest)
-    try:return bool(r and datetime.fromisoformat(r["next_retry_at"])>now)
+    try:
+        if r and r.get("failure_kind")=="source" and r.get("source_url") and r.get("retrieval_url_at_failure"):
+            from .muse_sources import official_retrieval_url
+            # A newly verified official route is a different recovery operation,
+            # not another immediate attempt at the same unavailable endpoint.
+            if official_retrieval_url(r["source_url"])!=r["retrieval_url_at_failure"]:return False
+        return bool(r and datetime.fromisoformat(r["next_retry_at"])>now)
     except (ValueError,TypeError,KeyError):return False
 def remember(root,row,manifest,response,now):
     if response.status_code not in (429,502,503,504):return
@@ -75,7 +81,10 @@ def remember_source(root,row,manifest,error,now,url=None):
         failure_kind="source",limit="source_unavailable",http_status=status,
         retry_after_seconds=0,quota_ids=[],attempt=attempt,recorded_at=now.isoformat(),
         next_retry_at=(now+timedelta(seconds=delay)).isoformat(),publish_allowed=False)
-    if url in [row.get('source')]+row.get('additional',[]): record['source_url']=url
+    if url in [row.get('source')]+row.get('additional',[]):
+        from .muse_sources import official_retrieval_url
+        record['source_url']=url
+        record['retrieval_url_at_failure']=official_retrieval_url(url)
     path=retry_path(root,row);path.parent.mkdir(parents=True,exist_ok=True)
     tmp=path.with_suffix(".tmp");tmp.write_text(json.dumps(record,ensure_ascii=False,indent=2)+"\n");tmp.replace(path)
     return True
