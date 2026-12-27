@@ -210,7 +210,7 @@ def audit(row,folder,run,key,day):
         try:
             docs.append(document(url))
         except requests.RequestException as exc:
-            if remember_source('.',row,sha(raw),exc,now_local()):
+            if remember_source('.',row,sha(raw),exc,now_local(),url):
                 print(row['slug'],'temporary source retrieval; retry receipt updated',flush=True)
             raise
         except ValueError as exc:
