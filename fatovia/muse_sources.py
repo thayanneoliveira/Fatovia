@@ -1,15 +1,13 @@
 """Check approved claim excerpts against official text again at delivery."""
 from html import unescape
 from urllib.parse import urlparse
-import re,sys,unicodedata
+import re,sys
 import requests
 from .muse_package import issue
+from .muse_document_text import normalize_layout
 
 def normalize(text):
-    compact = ' '.join(unicodedata.normalize('NFC',text).casefold().split())
-    # HTML extraction can insert a space between an inline tag and its comma.
-    # Normalize only a comma followed by a word boundary, not numeric decimals.
-    return re.sub(r'(?<=\S) +,(?= |$)', ',', compact)
+    return normalize_layout(text).casefold()
 
 def official(url):
     u=urlparse(url)

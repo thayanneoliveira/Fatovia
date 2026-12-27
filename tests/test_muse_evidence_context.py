@@ -73,3 +73,13 @@ class ContextBudgetTest(unittest.TestCase):
         row={**self.row,"claims":[["prazo","10 dias"]]}
         out=prepare_context([{"text":"O prazo é de 10 dias."}],row)
         self.assertIn("10 dias",out[0]["text"])
+
+    def test_inline_comma_layout_is_shared_by_context_and_claim_checks(self):
+        quote = 'envie um SMS para o número 40199, informando o CEP de sua residência'
+        row = {**self.row, 'claims': [('cadastro', quote)]}
+        doc = {'text': 'Cadastre-se: envie um SMS para o número 40199 , informando o CEP de sua residência. '+('Informação não relacionada. '*1000)}
+        out=prepare_context([doc],row)
+        self.assertIn(quote,out[0]['text'])
+        self.assertIn('40199 ,',doc['text'])
+        with self.assertRaisesRegex(ValueError,'primary claim missing'):
+            prepare_context([doc],{**row,'claims':[('cadastro',quote.replace('40199','40198'))]})

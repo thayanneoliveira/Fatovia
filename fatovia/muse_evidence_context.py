@@ -3,6 +3,7 @@ Long documents are reduced to complete relevant legal articles and bounded
 context windows. The reviewer must refuse when contextual evidence is insufficient.
 """
 import re,hashlib
+from .muse_document_text import normalize_layout
 MAX_TOTAL=22000
 MAX_DOC=10000
 ARTICLE=re.compile(r"(?<!\w)(?:Art\.|ART\.|Artigo)\s*(\d+[A-Za-z-]*)(?:[º°o.]?)\s")
@@ -10,7 +11,7 @@ REF=re.compile(r"\barts?\.?\s*(\d+(?:\s*(?:,|e|a)\s*\d+)*)",re.I)
 WORD=re.compile(r"[\wÀ-ÿ]+",re.UNICODE)
 STOP=set("a o e de da do das dos em por que com na no as os para ao à se um uma uns umas é ser são ou esse essa neste pelo pela sua seu seus suas mais como tem faz não sim".split())
 
-def normalize(s):return " ".join(s.split())
+def normalize(s):return normalize_layout(s)
 def digest(s):return hashlib.sha256(s.encode()).hexdigest()
 def matches(text,phrase,min_length=12):
     phrase=normalize(phrase)
