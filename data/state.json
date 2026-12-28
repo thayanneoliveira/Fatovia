@@ -2196,27 +2196,6 @@
     }
   ],
   "metrics": [],
-  "muse_pending": [
-    {
-      "caption": "A bet saiu do seu celular, mas a proibição ainda não é definitiva. Ela vale por uma medida provisória, a MP nº 1.394, de 25 de setembro de 2026, que proibiu explorar, oferecer e anunciar apostas de quota fixa no Brasil, aposta esportiva e cassino online, inclusive de empresa de fora. As loterias autorizadas por lei, como as da Caixa, ficaram fora.\n\nMedida provisória tem força de lei desde a publicação, mas é temporária: precisa ser aprovada pelo Congresso para continuar. A ficha oficial da MP mostra o prazo de deliberação de 25/09/2026 a 04/03/2027, já prorrogado, em regime de urgência desde 9 de novembro e a comissão mista que dá o primeiro parecer ainda aguardando instalação. O Congresso volta em fevereiro, com posse e eleição das presidências das Casas, e o ritmo de votações só engrena depois do Carnaval: sobram poucas semanas.\n\nOs caminhos são três. Aprovar: a proibição vira lei. Mudar o texto: reportagens de 27/12 relatam pressão para liberar ao menos a aposta esportiva e manter só o cassino online proibido. Não votar: a MP perde a eficácia em 4 de março. Isso não reabre aplicativo no dia seguinte, porque as autorizações antigas foram extintas pela própria MP; uma volta dependeria de novas regras e permissões. Mas a decisão teria sido tomada pelo relógio, não pelo voto.\n\nDo outro lado da conta, a exposição de motivos da MP estima perda de arrecadação federal de cerca de R$ 5,15 bilhões em 2027. É o custo que o governo assumiu e que o Congresso precisa pesar em público.\n\nA cobrança tem nome e data: comissão instalada, relator nomeado e votação na Câmara e no Senado antes de 4 de março. Se o seu deputado ou senador é contra ou a favor, que ele diga votando.\n\nFontes para o dossiê conferir: Planalto, texto da MP nº 1.394/2026 e exposição de motivos; Congresso Nacional, ficha de tramitação da MPV 1394/2026.\n\n#FatoVia #Bets #Apostas #Congresso #Divida #Futebol #PoliticaNoCotidiano\n\nID editorial: reel:politizei-2026-12-28-bets-proibicao-prazo-marco/3f408c7347498a",
-      "evidence": {
-        "content_sha256": "3cb0344b926644d62d684c5b3311ec0d52a56376e3f5ce99e5643a1c524e7510"
-      },
-      "format": "reel",
-      "id": "reel:politizei-2026-12-28-bets-proibicao-prazo-marco",
-      "muse_slug": "bets-proibicao-prazo-marco",
-      "script_sha256": "c0f6f5f5d535d2e2ec714fc50fbcc3d8d7bbdc3b9e9dd71e2de5274f10005d39",
-      "source": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/mpv/mpv1394.htm",
-      "status": "ready",
-      "summary_hash": "76d26d2681d611ec2209593e0f701e3c142809b8807b134488c8a0c91b550542",
-      "title": "Reel — proibição das bets e o prazo de 4 de março",
-      "version": "3f408c7347498a",
-      "video_path": "docs/media/reels/politizei-2026-12-28-bets-proibicao-prazo-marco-3f408c7347498a.mp4",
-      "video_sha256": "ebe149b2585b513b136ec5a93d766c1da12a8ce994e93acdc0919426b2964511",
-      "visual_revision": "V6",
-      "voice": "Algenib"
-    }
-  ],
   "pending": [
     {
       "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
@@ -3931,29 +3910,33 @@
       "title": "Carrossel — novo calendário do Bolsa Família em quatro dias",
       "topics": [],
       "version": "8174a1b8ef8f53"
+    },
+    {
+      "distribution": {
+        "basis": "deterministic_default",
+        "cohort_hours": 24,
+        "estimated_lifts": {},
+        "local_hour_bucket": 16,
+        "max_history_days": 60,
+        "quota_changed": false,
+        "reason": "no_competing_formats",
+        "revision": "muse-distribution-v1",
+        "selected_format": "reel"
+      },
+      "evidence_sha256": "3cb0344b926644d62d684c5b3311ec0d52a56376e3f5ce99e5643a1c524e7510",
+      "format": "reel",
+      "id": "reel:politizei-2026-12-28-bets-proibicao-prazo-marco",
+      "media_id": "18124202587797328",
+      "permalink": "https://www.instagram.com/reel/DhglvgUN3aw/",
+      "published_at": "2026-12-28T19:36:37.387407-03:00",
+      "summary": "",
+      "summary_hash": "76d26d2681d611ec2209593e0f701e3c142809b8807b134488c8a0c91b550542",
+      "title": "Reel — proibição das bets e o prazo de 4 de março",
+      "topics": [],
+      "version": "3f408c7347498a"
     }
   ],
-  "publishing": {
-    "container_id": "18120761234156683",
-    "distribution": {
-      "basis": "deterministic_default",
-      "cohort_hours": 24,
-      "estimated_lifts": {},
-      "local_hour_bucket": 16,
-      "max_history_days": 60,
-      "quota_changed": false,
-      "reason": "no_competing_formats",
-      "revision": "muse-distribution-v1",
-      "selected_format": "reel"
-    },
-    "format": "reel",
-    "id": "reel:politizei-2026-12-28-bets-proibicao-prazo-marco",
-    "protocol": 2,
-    "staged_at": "2026-12-28T19:36:09.043094-03:00",
-    "started_at": "2026-12-28T19:36:06.768517-03:00",
-    "status": "publish_pending",
-    "version": "3f408c7347498a"
-  },
+  "publishing": null,
   "reel_pending": [],
   "rejected_candidates": [
     {
