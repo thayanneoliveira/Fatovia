@@ -128,6 +128,21 @@ class TestPrepare(unittest.TestCase):
         self.assertFalse(res[0]["problems"]);self.assertIn("dossie_invalido: section/reference",res[1]["problems"])
         self.assertIn("dossie_invalido: primary source not supported",res[2]["problems"])
 
+    def test_dou_document_and_verified_procon_route(self):
+        from fatovia.muse_prepare import official_url
+        dou="https://www.in.gov.br/web/dou/-/portaria-mds-n-1.243-de-22-de-dezembro-de-2026-752398766"
+        sc="https://noticias.sc.gov.br/presentes-de-natal-conheca-as-regras-para-trocas-e-devolucoes-no-comercio/"
+        for url in (dou,sc):
+            self.assertTrue(official_url(url))
+            self.assertFalse(official_url(url+"#unverified"))
+            self.assertFalse(official_url(url.replace("https://","http://")))
+        for url in ("https://www.in.gov.br/", "https://www.in.gov.br/web/dou/-/", "https://www.in.gov.br.example.net/web/dou/-/fake", "https://noticias.sc.gov.br/unverified/"):
+            self.assertFalse(official_url(url))
+        a=meta("a");a["source"]=dou
+        b=meta("b");b["source"]=sc
+        rows=issue_for(edition(piece(1,a),piece(2,b)),D,".")["pieces"]
+        self.assertTrue(all(not row["problems"] and not row["publish_allowed"] for row in rows))
+
     def test_recover_only_placeholder_same_origin_and_no_receipt(self):
         with tempfile.TemporaryDirectory() as td:
             root=Path(td);src=root/"intake/politizei"/(str(D)+".md");src.parent.mkdir(parents=True)
