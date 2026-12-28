@@ -2014,6 +2014,32 @@
     }
   ],
   "metrics": [],
+  "muse_pending": [
+    {
+      "caption": "Na primeira segunda depois do Natal, a fila da troca mistura três situações diferentes e cada uma tem uma regra. Separar o seu caso antes de sair de casa evita discutir pelo direito errado.\n\nPrimeiro caso: presente comprado em loja física, sem defeito, que não serviu ou não agradou. O Código de Defesa do Consumidor não obriga a loja a trocar por tamanho, cor ou preferência; vale a política de troca de cada estabelecimento. Mas o limite tem outro lado: se a loja ofereceu troca com prazo e condições, ela deve cumprir o que foi acordado. Cupom de troca, etiqueta e nota fiscal são a sua prova.\n\nSegundo caso: compra feita fora da loja, pela internet ou por telefone. Aí existe o direito de arrependimento: desistir em até sete dias corridos, contados da assinatura ou do recebimento, com restituição integral dos valores pagos, incluindo o frete. Se o presente foi comprado online por outra pessoa, quem cancela dentro do prazo é quem fez a compra, então o relógio dos sete dias é o primeiro cuidado.\n\nTerceiro caso: produto com defeito, comprado de qualquer jeito. O prazo para reclamar é de 30 dias para produto não durável e de 90 dias para durável, contados da entrega; defeito oculto conta a partir de quando o problema aparece. Em regra, o fornecedor tem até 30 dias para resolver; se não resolver, você pode optar por outro produto, devolução do valor ou desconto proporcional.\n\nSe a loja descumprir a política que anunciou ou negar um direito desses, procure o Procon da sua cidade ou o consumidor.gov.br com os documentos guardados.\n\nFontes para o dossiê conferir: Procon/SC, orientação sobre trocas e devoluções de Natal; Código de Defesa do Consumidor, arts. 26, 30 e 49.\n\n#FatoVia #Consumidor #Troca #Presente #Procon #Bolso #PoliticaNoCotidiano\n\nID editorial: politizei-2026-12-28-troca-presente-natal-direitos/2da515ff6cbc36",
+      "cards": [
+        "docs/media/politizei/2026-12-28/troca-presente-natal-direitos/2da515ff6cbc36/01.jpg",
+        "docs/media/politizei/2026-12-28/troca-presente-natal-direitos/2da515ff6cbc36/02.jpg",
+        "docs/media/politizei/2026-12-28/troca-presente-natal-direitos/2da515ff6cbc36/03.jpg",
+        "docs/media/politizei/2026-12-28/troca-presente-natal-direitos/2da515ff6cbc36/04.jpg",
+        "docs/media/politizei/2026-12-28/troca-presente-natal-direitos/2da515ff6cbc36/05.jpg",
+        "docs/media/politizei/2026-12-28/troca-presente-natal-direitos/2da515ff6cbc36/06.jpg",
+        "docs/media/politizei/2026-12-28/troca-presente-natal-direitos/2da515ff6cbc36/07.jpg"
+      ],
+      "editorial_score": 2,
+      "evidence": {
+        "content_sha256": "0d021aae81eeafd1e8c841f2a23445d8713efd56abb4654b031c8d6db77e498d"
+      },
+      "format": "carousel",
+      "id": "politizei-2026-12-28-troca-presente-natal-direitos",
+      "muse_slug": "troca-presente-natal-direitos",
+      "source": "https://noticias.sc.gov.br/presentes-de-natal-conheca-as-regras-para-trocas-e-devolucoes-no-comercio/",
+      "status": "ready",
+      "summary_hash": "a9daedfc796b0e5525f9c0e5e01cdcc532b750d738d1c4638aeaf50bc25cb717",
+      "title": "Carrossel — troca de presente depois do Natal: o que a loja deve e o que não deve",
+      "version": "2da515ff6cbc36"
+    }
+  ],
   "pending": [
     {
       "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
@@ -3682,7 +3708,25 @@
       "version": "317cb04068250b"
     }
   ],
-  "publishing": null,
+  "publishing": {
+    "distribution": {
+      "basis": "deterministic_default",
+      "cohort_hours": 24,
+      "estimated_lifts": {},
+      "local_hour_bucket": 8,
+      "max_history_days": 60,
+      "quota_changed": false,
+      "reason": "no_competing_formats",
+      "revision": "muse-distribution-v1",
+      "selected_format": "carousel"
+    },
+    "format": "carousel",
+    "id": "politizei-2026-12-28-troca-presente-natal-direitos",
+    "protocol": 2,
+    "started_at": "2026-12-28T10:17:37.523598-03:00",
+    "status": "checkpointed",
+    "version": "2da515ff6cbc36"
+  },
   "reel_pending": [],
   "rejected_candidates": [
     {
