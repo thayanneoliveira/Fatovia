@@ -1,34 +1,23 @@
 {
-  "generated_at": "2026-12-28T05:53:14.318153-03:00",
+  "generated_at": "2026-12-28T17:23:47.565672-03:00",
   "note": "Topic co-occurrence is not corroboration of an individual claim or proof of virality.",
   "publication_authorized": false,
   "signals": [
     {
-      "id": "70c4317399247b4cce7e",
-      "published_at": "2026-12-27T15:24:00-03:00",
+      "id": "4b072a0cae9b771eb50c",
+      "published_at": "2026-12-28T15:57:00-03:00",
       "source": "agencia_brasil",
       "status": "discovery_only",
-      "title": "Prazo para autônomos de alta renda emitirem CNPJ técnico vai até março",
+      "title": "Demissões na Sabesp após privatização afetam qualidade da água",
       "topics": [
-        "economia"
+        "ambiente"
       ],
-      "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/prazo-para-autonomos-de-alta-renda-emitirem-cnpj-tecnico-vai-ate-marco"
-    },
-    {
-      "id": "c784fd54b97c39125c72",
-      "published_at": "2026-12-27T14:57:00-03:00",
-      "source": "agencia_brasil",
-      "status": "discovery_only",
-      "title": "Economia Circular vai integrar currículos da Educação Profissional",
-      "topics": [
-        "educacao"
-      ],
-      "url": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-12/economia-circular-vai-integrar-curriculos-da-educacao-profissional"
+      "url": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/demissoes-na-sabesp-apos-privatizacao-afetam-qualidade-da-agua"
     }
   ],
   "sources": {
     "agencia_brasil": {
-      "eligible_signals": 2,
+      "eligible_signals": 1,
       "status": "ok"
     },
     "ibge": {
@@ -49,17 +38,7 @@
         "agencia_brasil"
       ],
       "status": "research_required",
-      "topic": "economia"
-    },
-    {
-      "document_count": 1,
-      "explore_links": 0,
-      "source_count": 1,
-      "sources": [
-        "agencia_brasil"
-      ],
-      "status": "research_required",
-      "topic": "educacao"
+      "topic": "ambiente"
     }
   ]
 }
