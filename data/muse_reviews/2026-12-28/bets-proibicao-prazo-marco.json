@@ -13,11 +13,11 @@
     "visual_variety": true,
     "edge_quality": true
   },
-  "evidence": "Aprovação fundamentada nos documentos oficiais. A afirmação de que apostar em esporte ou cassino online está proibido encontra respaldo literal no documento 0: 'Ficam proibidas, no território nacional, a exploração, a oferta, a intermediação e a publicidade de loterias de aposta de quota fixa', com parágrafo estendendo aos eventos esportivos e virtuais de jogos online. A afirmação sobre a extinção das autorizações antigas baseia-se no documento 0: 'serão extintas ao término do prazo de trinta dias'. A tramitação e o prazo final de 04/03/2027 constam no documento 1.",
-  "media_notes": "O gancho observado nos primeiros segundos aborda um dilema e curiosidade cotidiana ('A bet sumiu. Ela pode voltar sem ninguém votar?'), gerando retenção natural e contexto imediato para a MP 1394/2026. A abertura corresponde rigorosamente à história central sobre a caducidade da medida provisória e a falta de instalação da comissão mista. De 00:00 a 00:15, a animação ilustra o uso de celular e o cenário sem anúncios. De 00:16 a 00:27, insere-se o calendário com os caminhos da MP. De 00:27 a 00:49, o fluxo gráfico detalha os prazos curtos até março. De 00:49 ao fim, retorna-se à cena cotidiana com a família e a cobrança final dos parlamentares. Áudio nítido, sincronizado, sem ruídos e dentro do limite de 120s (57.96s medidos). Legibilidade excelente, marca FatoVia preservada na área superior esquerda em todos os quadros, paleta verde e creme respeitada e sem travessões nos textos.",
+  "evidence": "O texto e o áudio da mídia retratam fielmente a Medida Provisória nº 1.394/2026, abordando a proibição temporária da exploração, oferta, intermediação e publicidade de loterias de aposta de quota fixa, conforme a etapa e os documentos oficiais verificados.",
+  "media_notes": "O gancho inicial apresenta um dilema cotidiano claro ('A bet sumiu. Ela pode voltar sem ninguém votar?'), exibido de forma legível por mais de três segundos no primeiro quadro sem som, fora da zona de interface e sem duplicação com a legenda. A direção visual avança de maneira fluida entre o celular, o calendário com prazos e o cenário familiar, com boa nitidez de bordas e consistência na paleta verde e creme. Áudio limpo, sincronizado e sem falhas técnicas.",
   "citations": [
     {
-      "claim": "apostar em esporte ou em cassino online está proibido",
+      "claim": "é proibido explorar, oferecer ou intermediar bets esportivas e de cassino online, e também fazer propaganda delas",
       "document": 0,
       "quote": "Ficam proibidas, no território nacional, a exploração, a oferta, a intermediação e a publicidade de loterias de aposta de quota fixa"
     },
@@ -28,16 +28,16 @@
     }
   ],
   "technical": {
-    "duration_seconds": 57.959,
-    "video_seconds": 57.958333333333336,
-    "audio_seconds": 57.971333333333334
+    "duration_seconds": 61.792,
+    "video_seconds": 61.791666666666664,
+    "audio_seconds": 61.79333333333334
   },
   "reviewer": "independent_media_auditor",
   "model": "gemini-3.5-flash-lite",
-  "manifest_sha256": "53b134964ed9e5a8d6c3c17514c01a1a8f6bc4ce0db870a765aa74faf83918f8",
-  "run_id": 52296967970,
-  "checked_at": "2026-12-28T10:08:47.495239-03:00",
-  "audit_run": 52301467289,
+  "manifest_sha256": "3cb0344b926644d62d684c5b3311ec0d52a56376e3f5ce99e5643a1c524e7510",
+  "run_id": 52398373754,
+  "checked_at": "2026-12-28T19:30:09.922487-03:00",
+  "audit_run": 52399330986,
   "documents": [
     {
       "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/mpv/mpv1394.htm",
@@ -49,8 +49,8 @@
     {
       "url": "https://www.congressonacional.leg.br/en_US/materias/medidas-provisorias/-/mpv/175871",
       "retrieved_from": "https://www.congressonacional.leg.br/en_US/materias/medidas-provisorias/-/mpv/175871",
-      "version": "ad0f98ef3bef03f294f76653fede5e540f7537ecca459751a0f0a10019acc502",
-      "context_sha256": "e7ff8acf7209375e5a2a57b2651f6b7ab1cc893fc6e56958f21bacfbc79aa7f5",
+      "version": "6bd43ebb6d28b4a6c508c8fae797b75b78dd4f218422f057f87aeae8d6d01c79",
+      "context_sha256": "9a9a9ad5426925a225099398b9d0ed55a894877ae0634817b211c71cb1b38885",
       "context_scope": "selected_complete_articles_and_windows"
     }
   ]
