@@ -3733,6 +3733,7 @@
     }
   ],
   "publishing": {
+    "container_id": "18120708071156683",
     "distribution": {
       "basis": "deterministic_default",
       "cohort_hours": 24,
@@ -3747,8 +3748,9 @@
     "format": "carousel",
     "id": "politizei-2026-12-28-bolsa-familia-calendario-quatro-dias",
     "protocol": 2,
+    "staged_at": "2026-12-28T11:17:43.944940-03:00",
     "started_at": "2026-12-28T11:17:41.112389-03:00",
-    "status": "checkpointed",
+    "status": "publish_pending",
     "version": "8174a1b8ef8f53"
   },
   "reel_pending": [],
