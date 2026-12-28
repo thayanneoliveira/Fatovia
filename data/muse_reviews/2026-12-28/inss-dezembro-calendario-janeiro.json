@@ -1,0 +1,45 @@
+{
+  "decision": "approved",
+  "criteria": {
+    "facts": true,
+    "stage": true,
+    "caption": true,
+    "media": true,
+    "neutrality": true,
+    "brand": true
+  },
+  "evidence": "O texto e a legenda detalham o calendário de pagamento da folha de dezembro do INSS com total fidelidade às fontes oficiais, informando corretamente as datas de liberação conforme a faixa de rendimento e o número do benefício, além de esclarecer a regra do dígito verificador e orientar sobre os canais de consulta oficial (Meu INSS e Central 135).",
+  "media_notes": "A peça utiliza um carrossel de 7 cards em cores verde e creme, com identidade visual padronizada do FatoVia. Card 01: Apresenta o gancho de forma clara e legível sobre o calendário do INSS. Card 02: Detalha o calendário para quem recebe até um salário mínimo. Card 03: Explica as datas para quem recebe acima do mínimo. Card 04: Orienta sobre o dígito final que vale para o cálculo. Card 05: Esclarece que o valor recebido em janeiro é referente à competência de dezembro, sem reajuste antecipado. Card 06: Informa onde conferir a informação (Meu INSS e Central 135). Card 07: Conclui com os ícones adequados de salvar e compartilhar, instruindo o leitor a verificar o dia de pagamento antes de ir ao banco e a auxiliar familiares ou conhecidos com dúvidas sobre o repasse. O leitor consegue guardar e compartilhar a tabela exata do seu final de benefício para evitar deslocamentos desnecessários ao banco durante o recesso de fim de ano.",
+  "citations": [
+    {
+      "claim": "final 3 em 28/12",
+      "document": 0,
+      "quote": "FINAL 3 — 28/DEZEMBRO"
+    },
+    {
+      "claim": "a folha de dezembro é toda em janeiro",
+      "document": 0,
+      "quote": "os benefícios acima de um salário mínimo começam a ser pagos em 4 de janeiro"
+    },
+    {
+      "claim": "o dígito depois do traço é verificador",
+      "document": 0,
+      "quote": "sem considerar o último dígito verificador, que aparece depois do traço"
+    }
+  ],
+  "reviewer": "independent_media_auditor",
+  "model": "gemini-3.5-flash-lite",
+  "manifest_sha256": "97badac41e51f9aff578a4368c7613521f4a7394c83407b89b57f21dfaeb1d34",
+  "run_id": 52296693377,
+  "checked_at": "2026-12-28T20:01:48.161810-03:00",
+  "audit_run": 52404314483,
+  "documents": [
+    {
+      "url": "https://www.gov.br/inss/pt-br/noticias/comeca-nesta-terca-22-o-pagamento-de-beneficios-referentes-ao-mes-de-dezembro",
+      "retrieved_from": "https://www.gov.br/inss/pt-br/noticias/comeca-nesta-terca-22-o-pagamento-de-beneficios-referentes-ao-mes-de-dezembro",
+      "version": "860fb613f654f958046a549d6549dbefe68cc8a4ec1518a439c1bf49a1e907c8",
+      "context_sha256": "2f069134486e2b84f6b20d10cd4df61ad3d0d78b4e8ca7ed90b4bff91f6bee96",
+      "context_scope": "selected_complete_articles_and_windows"
+    }
+  ]
+}
