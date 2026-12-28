@@ -73,6 +73,31 @@ class TestRecovery(unittest.TestCase):
             self.assertEqual(fixed["pieces"][1]["problems"], [])
             self.assertTrue(valid_scene(root, fixed["pieces"][1]))
 
+    def test_cli_recovers_parser_placeholder_with_other_valid_reel(self):
+        from fatovia.muse_producer_recovery import main
+        with tempfile.TemporaryDirectory() as t:
+            root = Path(t); out = fixture(root); prepare(root,D)
+            doc = json.loads(out.read_bytes())
+            doc["pieces"][0].update(slug="Peca1", source="", claims=[], additional=[],
+                problems=["dossie_invalido: primary source not supported"])
+            preserved=doc["pieces"][1]
+            dump(out,doc)
+            cwd=os.getcwd()
+            try:
+                os.chdir(root)
+                with patch("sys.argv",["recovery","prepare",str(D)]), \
+                     patch.dict(os.environ,{"GITHUB_REPOSITORY":"owner/repo"}), \
+                     patch("fatovia.muse_producer_recovery.current_day",return_value=D), \
+                     patch("fatovia.muse_producer_recovery.daily_runs",return_value={MAIL:[],PRODUCTION:[],REEL:[]}), \
+                     patch("sys.stdout",new_callable=io.StringIO) as stdout:
+                    main()
+                    self.assertEqual(json.loads(stdout.getvalue())["ready"],["card"])
+                restored=json.loads(out.read_bytes())
+                self.assertEqual(restored["pieces"][0]["slug"],"card")
+                self.assertEqual(restored["pieces"][1],preserved)
+            finally:
+                os.chdir(cwd)
+
     def test_invalid_scene_does_not_request_voice(self):
         with tempfile.TemporaryDirectory() as t:
             root = Path(t); out = fixture(root); prepare(root, D)
