@@ -1,0 +1,57 @@
+{
+  "decision": "approved",
+  "criteria": {
+    "facts": true,
+    "stage": true,
+    "caption": true,
+    "media": true,
+    "neutrality": true,
+    "brand": true,
+    "audio": true,
+    "sync": true,
+    "visual_story": true,
+    "visual_variety": true,
+    "edge_quality": true
+  },
+  "evidence": "Aprovação fundamentada nos documentos oficiais. A afirmação de que apostar em esporte ou cassino online está proibido encontra respaldo literal no documento 0: 'Ficam proibidas, no território nacional, a exploração, a oferta, a intermediação e a publicidade de loterias de aposta de quota fixa', com parágrafo estendendo aos eventos esportivos e virtuais de jogos online. A afirmação sobre a extinção das autorizações antigas baseia-se no documento 0: 'serão extintas ao término do prazo de trinta dias'. A tramitação e o prazo final de 04/03/2027 constam no documento 1.",
+  "media_notes": "O gancho observado nos primeiros segundos aborda um dilema e curiosidade cotidiana ('A bet sumiu. Ela pode voltar sem ninguém votar?'), gerando retenção natural e contexto imediato para a MP 1394/2026. A abertura corresponde rigorosamente à história central sobre a caducidade da medida provisória e a falta de instalação da comissão mista. De 00:00 a 00:15, a animação ilustra o uso de celular e o cenário sem anúncios. De 00:16 a 00:27, insere-se o calendário com os caminhos da MP. De 00:27 a 00:49, o fluxo gráfico detalha os prazos curtos até março. De 00:49 ao fim, retorna-se à cena cotidiana com a família e a cobrança final dos parlamentares. Áudio nítido, sincronizado, sem ruídos e dentro do limite de 120s (57.96s medidos). Legibilidade excelente, marca FatoVia preservada na área superior esquerda em todos os quadros, paleta verde e creme respeitada e sem travessões nos textos.",
+  "citations": [
+    {
+      "claim": "apostar em esporte ou em cassino online está proibido",
+      "document": 0,
+      "quote": "Ficam proibidas, no território nacional, a exploração, a oferta, a intermediação e a publicidade de loterias de aposta de quota fixa"
+    },
+    {
+      "claim": "as autorizações antigas foram extintas",
+      "document": 0,
+      "quote": "serão extintas ao término do prazo de trinta dias"
+    }
+  ],
+  "technical": {
+    "duration_seconds": 57.959,
+    "video_seconds": 57.958333333333336,
+    "audio_seconds": 57.971333333333334
+  },
+  "reviewer": "independent_media_auditor",
+  "model": "gemini-3.5-flash-lite",
+  "manifest_sha256": "53b134964ed9e5a8d6c3c17514c01a1a8f6bc4ce0db870a765aa74faf83918f8",
+  "run_id": 52296967970,
+  "checked_at": "2026-12-28T10:08:47.495239-03:00",
+  "audit_run": 52301467289,
+  "documents": [
+    {
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/mpv/mpv1394.htm",
+      "retrieved_from": "https://legis.senado.gov.br/norma/44059160/publicacao/44061634",
+      "version": "ea62b60002224d7c0c14e7d8740737983564b8dee635a294338d8cd9db0f634f",
+      "context_sha256": "025f7f08be13f8c2ac9c26e5320686dd279a6a86c209ae4a0aa31928038a4095",
+      "context_scope": "selected_complete_articles_and_windows"
+    },
+    {
+      "url": "https://www.congressonacional.leg.br/en_US/materias/medidas-provisorias/-/mpv/175871",
+      "retrieved_from": "https://www.congressonacional.leg.br/en_US/materias/medidas-provisorias/-/mpv/175871",
+      "version": "ad0f98ef3bef03f294f76653fede5e540f7537ecca459751a0f0a10019acc502",
+      "context_sha256": "e7ff8acf7209375e5a2a57b2651f6b7ab1cc893fc6e56958f21bacfbc79aa7f5",
+      "context_scope": "selected_complete_articles_and_windows"
+    }
+  ]
+}
