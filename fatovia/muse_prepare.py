@@ -219,6 +219,16 @@ def prepare_correction(root,day,src,out,raw):
             "blocked":{slug:row["problems"]} if row["problems"] else {},
             "only_slug":slug if row["format"]=="carousel" else ""}
 
+def parser_placeholder(i,row,current):
+    """A parser-only placeholder eligible for deterministic re-preparation."""
+    allowed={"dossie_invalido: section/reference","dossie_invalido: primary source not supported",
+             "dossie_invalido: additional sources","plano_visual_pendente_produtor"}
+    problems=set(row["problems"])
+    return (row["slug"]==f"Peca{i}" and not row.get("source") and not row.get("claims")
+        and problems and problems<=allowed and any(p.startswith("dossie_invalido:") for p in problems)
+        and row.get("origin")==current and row.get("publish_allowed") is False)
+
+
 def recover_unprepared(root,day,src,out,raw):
     """Retry parser-only placeholders on unchanged authenticated source.
 
@@ -232,14 +242,8 @@ def recover_unprepared(root,day,src,out,raw):
     if (old.get("source_sha256")!=current or old.get("date")!=str(day)
         or old.get("author")!="Muse" or old.get("publish_allowed") is not False):
         return None
-    allowed={"dossie_invalido: section/reference","dossie_invalido: primary source not supported",
-             "dossie_invalido: additional sources","plano_visual_pendente_produtor"}
-    def placeholder(i,row):
-        problems=set(row["problems"])
-        return (row["slug"]==f"Peca{i}" and not row.get("source") and not row.get("claims")
-            and problems and problems<=allowed and any(p.startswith("dossie_invalido:") for p in problems)
-            and row.get("origin")==current and row.get("publish_allowed") is False)
-    if not any(placeholder(i,row) for i,row in enumerate(old["pieces"],1)):return None
+    if not any(parser_placeholder(i,row,current) for i,row in enumerate(old["pieces"],1)):
+        return None
     fresh=issue_for(raw,day,root)
     if fresh is None:return None
     generated=fresh.pop("generated_scene_plan",None)
@@ -249,7 +253,7 @@ def recover_unprepared(root,day,src,out,raw):
         return None
     candidates=[]; taken={r["slug"] for r in old["pieces"]}
     for i,(previous,new) in enumerate(zip(old["pieces"],fresh["pieces"]),1):
-        if (not placeholder(i,previous) or new["problems"] or new["slug"] in taken):
+        if (not parser_placeholder(i,previous,current) or new["problems"] or new["slug"] in taken):
             continue
         if any(Path(root,"data",kind,str(day),slug+".json").exists()
                for kind in ("muse_proofs","muse_reviews","muse_ready")
