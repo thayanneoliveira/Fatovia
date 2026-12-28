@@ -3709,6 +3709,7 @@
     }
   ],
   "publishing": {
+    "container_id": "18120697160156683",
     "distribution": {
       "basis": "deterministic_default",
       "cohort_hours": 24,
@@ -3723,8 +3724,9 @@
     "format": "carousel",
     "id": "politizei-2026-12-28-troca-presente-natal-direitos",
     "protocol": 2,
+    "staged_at": "2026-12-28T10:17:40.033533-03:00",
     "started_at": "2026-12-28T10:17:37.523598-03:00",
-    "status": "checkpointed",
+    "status": "publish_pending",
     "version": "2da515ff6cbc36"
   },
   "reel_pending": [],
