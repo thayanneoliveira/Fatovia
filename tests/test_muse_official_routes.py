@@ -54,3 +54,12 @@ def test_source_excerpt_recovers_inline_markup_comma_without_changing_numbers():
     assert normalize(excerpt.replace('40199', '40198')) not in normalize(rendered)
     assert normalize('0 ,67%') != normalize('0,67%')
     assert normalize('O acesso não é gratuito') != normalize('O acesso é gratuito')
+
+
+def test_mp_bets_route_requires_exact_identity_and_both_articles():
+    origin="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/mpv/mpv1394.htm"
+    target, markers=OFFICIAL_ROUTES[origin]
+    assert target=="https://legis.senado.gov.br/norma/44059160/publicacao/44061634"
+    for i in range(len(markers)):
+        assert not route_evidence_valid(origin, " ".join(m for j,m in enumerate(markers) if i!=j))
+    assert route_evidence_valid(origin, " ".join(markers))
