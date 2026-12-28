@@ -2014,32 +2014,6 @@
     }
   ],
   "metrics": [],
-  "muse_pending": [
-    {
-      "caption": "Se você recebe Bolsa Família, a data do dinheiro muda em 2027. A Portaria MDS nº 1.243, de 22 de dezembro de 2026, já publicada e em vigor, reorganiza o calendário: em vez de dez dias úteis de pagamentos, serão quatro dias úteis consecutivos, a partir da terceira semana de cada mês, mantendo a ordem pelo último dígito do NIS do responsável familiar.\n\nO modelo regular começa em março de 2027: NIS final 1 e 2 no primeiro dia; 3, 4 e 5 no segundo; 6, 7 e 8 no terceiro; 9 e 0 no quarto. Janeiro e fevereiro são meses de transição, com outro desenho: final 1 no primeiro dia, final 2 no segundo, final 3 no terceiro e finais de 4 a 9 e 0 concentrados no quarto dia. Quem tem NIS final alto e esperava o fim da fila antiga precisa olhar janeiro com atenção, porque a concentração acontece justamente no grupo dele.\n\nSegundo o MDS, a ideia é antecipar o acesso das famílias ao benefício, depois da experiência de pagamentos concentrados no último trimestre de 2026, nas ações de preparação para o Super El Niño. O valor do benefício não muda por causa do calendário. O limite prático é outro: juntar mais famílias nos mesmos dias exige que aplicativo, lotéricas e agências aguentem o movimento sem fila maior.\n\nA cobrança concreta: o MDS e a Caixa devem publicar as datas de cada mês com antecedência e mostrar como fica o atendimento nos quatro dias, principalmente nos municípios pequenos. Confira o final do seu NIS no aplicativo Bolsa Família ou no Caixa Tem e marque o seu dia antes de janeiro virar.\n\nFontes para o dossiê conferir: Diário Oficial da União, Portaria MDS nº 1.243/2026; MDS, notícia de 23/12/2026 sobre o novo calendário.\n\n#FatoVia #BolsaFamilia #Beneficio #Familia #Bolso #PoliticaNoCotidiano\n\nID editorial: politizei-2026-12-28-bolsa-familia-calendario-quatro-dias/8174a1b8ef8f53",
-      "cards": [
-        "docs/media/politizei/2026-12-28/bolsa-familia-calendario-quatro-dias/8174a1b8ef8f53/01.jpg",
-        "docs/media/politizei/2026-12-28/bolsa-familia-calendario-quatro-dias/8174a1b8ef8f53/02.jpg",
-        "docs/media/politizei/2026-12-28/bolsa-familia-calendario-quatro-dias/8174a1b8ef8f53/03.jpg",
-        "docs/media/politizei/2026-12-28/bolsa-familia-calendario-quatro-dias/8174a1b8ef8f53/04.jpg",
-        "docs/media/politizei/2026-12-28/bolsa-familia-calendario-quatro-dias/8174a1b8ef8f53/05.jpg",
-        "docs/media/politizei/2026-12-28/bolsa-familia-calendario-quatro-dias/8174a1b8ef8f53/06.jpg",
-        "docs/media/politizei/2026-12-28/bolsa-familia-calendario-quatro-dias/8174a1b8ef8f53/07.jpg"
-      ],
-      "editorial_score": 4,
-      "evidence": {
-        "content_sha256": "4257656d28b873c0f6583c69f42fb5d3f04ed14aa0e4d7658ab5dc90692c9edc"
-      },
-      "format": "carousel",
-      "id": "politizei-2026-12-28-bolsa-familia-calendario-quatro-dias",
-      "muse_slug": "bolsa-familia-calendario-quatro-dias",
-      "source": "https://www.in.gov.br/web/dou/-/portaria-mds-n-1.243-de-22-de-dezembro-de-2026-752398766",
-      "status": "ready",
-      "summary_hash": "a9daedfc796b0e5525f9c0e5e01cdcc532b750d738d1c4638aeaf50bc25cb717",
-      "title": "Carrossel — novo calendário do Bolsa Família em quatro dias",
-      "version": "8174a1b8ef8f53"
-    }
-  ],
   "pending": [
     {
       "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
@@ -3730,29 +3704,33 @@
       "title": "Carrossel — troca de presente depois do Natal: o que a loja deve e o que não deve",
       "topics": [],
       "version": "2da515ff6cbc36"
+    },
+    {
+      "distribution": {
+        "basis": "deterministic_default",
+        "cohort_hours": 24,
+        "estimated_lifts": {},
+        "local_hour_bucket": 8,
+        "max_history_days": 60,
+        "quota_changed": false,
+        "reason": "no_competing_formats",
+        "revision": "muse-distribution-v1",
+        "selected_format": "carousel"
+      },
+      "evidence_sha256": "4257656d28b873c0f6583c69f42fb5d3f04ed14aa0e4d7658ab5dc90692c9edc",
+      "format": "carousel",
+      "id": "politizei-2026-12-28-bolsa-familia-calendario-quatro-dias",
+      "media_id": "17917560021604926",
+      "permalink": "https://www.instagram.com/p/DhfsvkdFCio/",
+      "published_at": "2026-12-28T11:18:39.144992-03:00",
+      "summary": "",
+      "summary_hash": "a9daedfc796b0e5525f9c0e5e01cdcc532b750d738d1c4638aeaf50bc25cb717",
+      "title": "Carrossel — novo calendário do Bolsa Família em quatro dias",
+      "topics": [],
+      "version": "8174a1b8ef8f53"
     }
   ],
-  "publishing": {
-    "container_id": "18120708071156683",
-    "distribution": {
-      "basis": "deterministic_default",
-      "cohort_hours": 24,
-      "estimated_lifts": {},
-      "local_hour_bucket": 8,
-      "max_history_days": 60,
-      "quota_changed": false,
-      "reason": "no_competing_formats",
-      "revision": "muse-distribution-v1",
-      "selected_format": "carousel"
-    },
-    "format": "carousel",
-    "id": "politizei-2026-12-28-bolsa-familia-calendario-quatro-dias",
-    "protocol": 2,
-    "staged_at": "2026-12-28T11:17:43.944940-03:00",
-    "started_at": "2026-12-28T11:17:41.112389-03:00",
-    "status": "publish_pending",
-    "version": "8174a1b8ef8f53"
-  },
+  "publishing": null,
   "reel_pending": [],
   "rejected_candidates": [
     {
