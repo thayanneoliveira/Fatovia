@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T22:44:46.811454-03:00",
+  "generated_at": "2026-12-28T05:53:14.318153-03:00",
   "note": "Topic co-occurrence is not corroboration of an individual claim or proof of virality.",
   "publication_authorized": false,
   "signals": [
@@ -24,22 +24,11 @@
         "educacao"
       ],
       "url": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-12/economia-circular-vai-integrar-curriculos-da-educacao-profissional"
-    },
-    {
-      "id": "829969bc6739fe4dc16c",
-      "published_at": "2026-12-27T12:14:00-03:00",
-      "source": "agencia_brasil",
-      "status": "discovery_only",
-      "title": "Milhares de cariocas sofrem quinto dia de calor extremo sem energia",
-      "topics": [
-        "infraestrutura"
-      ],
-      "url": "https://agenciabrasil.ebc.com.br/meio-ambiente/noticia/2026-12/milhares-de-cariocas-sofrem-quinto-dia-de-calor-extremo-sem-energia"
     }
   ],
   "sources": {
     "agencia_brasil": {
-      "eligible_signals": 3,
+      "eligible_signals": 2,
       "status": "ok"
     },
     "ibge": {
@@ -47,8 +36,8 @@
       "status": "unavailable"
     },
     "senado": {
-      "error_type": "ConnectTimeout",
-      "status": "unavailable"
+      "eligible_signals": 0,
+      "status": "ok"
     }
   },
   "topic_groups": [
@@ -71,16 +60,6 @@
       ],
       "status": "research_required",
       "topic": "educacao"
-    },
-    {
-      "document_count": 1,
-      "explore_links": 0,
-      "source_count": 1,
-      "sources": [
-        "agencia_brasil"
-      ],
-      "status": "research_required",
-      "topic": "infraestrutura"
     }
   ]
 }
