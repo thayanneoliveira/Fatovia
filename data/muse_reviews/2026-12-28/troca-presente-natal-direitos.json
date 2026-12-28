@@ -1,0 +1,45 @@
+{
+  "decision": "approved",
+  "criteria": {
+    "facts": true,
+    "stage": true,
+    "caption": true,
+    "media": true,
+    "neutrality": true,
+    "brand": true
+  },
+  "evidence": "O carrossel detalha corretamente as regras de trocas e devoluções pós-Natal, dividindo em loja física sem defeito, compra online e produto com defeito, com respaldo nas fontes oficiais. A alegação sobre a troca em loja física é fundamentada pela citação: 'a troca de produtos sem defeito não é uma obrigação prevista no Código de Defesa do Consumidor (CDC)'. O direito de arrependimento em compras online é respaldado por: 'podendo solicitar o cancelamento da compra em até sete dias corridos'. Os prazos para defeitos são respaldados por: 'o prazo de 30 dias para reclamar de defeitos em produtos não duráveis e de 90 dias em produtos duráveis'.",
+  "media_notes": "O carrossel possui 7 cards bem estruturados na identidade visual verde e creme da FatoVia. A tipografia está legível, sem travessões, mantendo margens adequadas e sem riscos sobre rostos. O card 01 cumpre o gancho e a capa promete o conteúdo entregue. Os cards 02 a 06 detalham as regras passo a passo. O card 07 traz o fechamento correto com os ícones ao lado de 'Salve para conferir...' e 'Compartilhe com quem vai trocar presente nesta semana.', entregando utilidade prática para o leitor guardar e usar na fila da troca.",
+  "citations": [
+    {
+      "claim": "não obriga a loja a trocar por tamanho, cor ou preferência",
+      "document": 0,
+      "quote": "a troca de produtos sem defeito não é uma obrigação prevista no Código de Defesa do Consumidor (CDC)"
+    },
+    {
+      "claim": "desistir em até sete dias corridos",
+      "document": 0,
+      "quote": "podendo solicitar o cancelamento da compra em até sete dias corridos"
+    },
+    {
+      "claim": "30 dias para produto não durável e de 90 dias para durável",
+      "document": 0,
+      "quote": "o prazo de 30 dias para reclamar de defeitos em produtos não duráveis e de 90 dias em produtos duráveis"
+    }
+  ],
+  "reviewer": "independent_media_auditor",
+  "model": "gemini-3.5-flash-lite",
+  "manifest_sha256": "0d021aae81eeafd1e8c841f2a23445d8713efd56abb4654b031c8d6db77e498d",
+  "run_id": 52301115990,
+  "checked_at": "2026-12-28T10:07:47.413371-03:00",
+  "audit_run": 52301326069,
+  "documents": [
+    {
+      "url": "https://noticias.sc.gov.br/presentes-de-natal-conheca-as-regras-para-trocas-e-devolucoes-no-comercio/",
+      "retrieved_from": "https://noticias.sc.gov.br/presentes-de-natal-conheca-as-regras-para-trocas-e-devolucoes-no-comercio/",
+      "version": "bcce4681361ed171b2b60afce87a8f6caec1fe0085d266879044eb5b21417b20",
+      "context_sha256": "a3548d3df7b4872a04548cc137098f6f571540acd029e66d77230ad4c4c878cb",
+      "context_scope": "full"
+    }
+  ]
+}
