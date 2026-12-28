@@ -9,7 +9,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from .muse_prepare import issue_for, prepare
+from .muse_prepare import issue_for, prepare, parser_placeholder
 from .muse_proof_index import checked_record, digest
 from .muse_package import issue, manifest
 from .muse_visual_plan import validate
@@ -294,6 +294,8 @@ def main():
         if out.is_file():
             packet = json.loads(out.read_bytes())
             if (packet["source_sha256"] == hashlib.sha256(src.read_bytes()).hexdigest()
+                and not any(parser_placeholder(i,r,packet["source_sha256"])
+                            for i,r in enumerate(packet["pieces"],1))
                 and all(r["format"] != "reel" or (PLAN_PENDING not in r["problems"]
                          and valid_scene(".", r)) for r in packet["pieces"])):
                 print(json.dumps({"status": "preserved_existing_issue"})); return
