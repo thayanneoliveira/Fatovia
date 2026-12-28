@@ -43,9 +43,7 @@
     {
       "name": "Carrossel — novo calendário do Bolsa Família em quatro dias",
       "publish_allowed": false,
-      "problems": [
-        "dossie_invalido: primary source not supported"
-      ],
+      "problems": [],
       "caption": "Se você recebe Bolsa Família, a data do dinheiro muda em 2027. A Portaria MDS nº 1.243, de 22 de dezembro de 2026, já publicada e em vigor, reorganiza o calendário: em vez de dez dias úteis de pagamentos, serão quatro dias úteis consecutivos, a partir da terceira semana de cada mês, mantendo a ordem pelo último dígito do NIS do responsável familiar.\n\nO modelo regular começa em março de 2027: NIS final 1 e 2 no primeiro dia; 3, 4 e 5 no segundo; 6, 7 e 8 no terceiro; 9 e 0 no quarto. Janeiro e fevereiro são meses de transição, com outro desenho: final 1 no primeiro dia, final 2 no segundo, final 3 no terceiro e finais de 4 a 9 e 0 concentrados no quarto dia. Quem tem NIS final alto e esperava o fim da fila antiga precisa olhar janeiro com atenção, porque a concentração acontece justamente no grupo dele.\n\nSegundo o MDS, a ideia é antecipar o acesso das famílias ao benefício, depois da experiência de pagamentos concentrados no último trimestre de 2026, nas ações de preparação para o Super El Niño. O valor do benefício não muda por causa do calendário. O limite prático é outro: juntar mais famílias nos mesmos dias exige que aplicativo, lotéricas e agências aguentem o movimento sem fila maior.\n\nA cobrança concreta: o MDS e a Caixa devem publicar as datas de cada mês com antecedência e mostrar como fica o atendimento nos quatro dias, principalmente nos municípios pequenos. Confira o final do seu NIS no aplicativo Bolsa Família ou no Caixa Tem e marque o seu dia antes de janeiro virar.\n\nFontes para o dossiê conferir: Diário Oficial da União, Portaria MDS nº 1.243/2026; MDS, notícia de 23/12/2026 sobre o novo calendário.\n\n#FatoVia #BolsaFamilia #Beneficio #Familia #Bolso #PoliticaNoCotidiano",
       "notes": "de conferência e fontes\n\nFontes a conferir: DOU, Portaria MDS nº 1.243, de 22/12/2026 (quatro dias úteis, distribuição por NIS, transição de janeiro e fevereiro); MDS, notícia de 23/12/2026 (modelo regular em março, terceira semana, experiência do fim de 2026). Incertezas: datas concretas de cada mês dependem do calendário pactuado com a Caixa — a peça ensina o desenho, não inventa dia do mês.\n\n**Dossiê técnico JSON**\n```json\n{\n  \"slug\": \"bolsa-familia-calendario-quatro-dias\",\n  \"section\": \"Carrossel\",\n  \"reference\": \"Portaria MDS nº 1.243/2026, novo calendário do Bolsa Família em quatro dias úteis\",\n  \"source\": \"https://www.in.gov.br/web/dou/-/portaria-mds-n-1.243-de-22-de-dezembro-de-2026-752398766\",\n  \"claims\": [\n    [\n      \"serão quatro dias úteis consecutivos\",\n      \"devendo ocorrer em 4 (quatro) dias úteis de cada mês\"\n    ],\n    [\n      \"NIS final 1 e 2 no primeiro dia\",\n      \"seja 1 ou 2 receberão no primeiro dia do calendário de pagamentos\"\n    ],\n    [\n      \"finais de 4 a 9 e 0 concentrados no quarto dia\",\n      \"seja de 4 a 9 ou 0 receberão no quarto dia do calendário de pagamentos\"\n    ]\n  ],\n  \"additional\": [\n    \"https://www.gov.br/mds/pt-br/noticias-e-conteudos/Noticias/2026/bolsa-familia-tera-calendario-de-pagamentos-concentrado-em-quatro-dias-uteis\"\n  ],\n  \"problems\": [],\n  \"notes\": [\n    \"utilidade: a família descobre o próprio dia pelo final do NIS, incluindo a transição de janeiro e fevereiro, e guarda para planejar o mês.\",\n    \"Acompanhar publicação das datas mensais pactuadas com a Caixa.\"\n  ]\n}\n```\n\n---",
       "format": "carousel",
@@ -58,12 +56,31 @@
         "Por que o governo fez isso\nSegundo o MDS, para as famílias acessarem o benefício num intervalo menor. A experiência de pagamentos concentrados no fim de 2026 serviu de teste.",
         "Guarde o seu dia\nSalve para conferir o final do seu NIS e marcar o seu dia de pagamento de janeiro em diante. Compartilhe com quem recebe Bolsa Família e ainda espera pela data antiga."
       ],
-      "slug": "Peca2",
-      "section": "Política no cotidiano",
-      "reference": "2026-12-28",
-      "source": "",
-      "claims": [],
-      "additional": [],
+      "follow_up_notes": [
+        "utilidade: a família descobre o próprio dia pelo final do NIS, incluindo a transição de janeiro e fevereiro, e guarda para planejar o mês.",
+        "Acompanhar publicação das datas mensais pactuadas com a Caixa."
+      ],
+      "slug": "bolsa-familia-calendario-quatro-dias",
+      "section": "Carrossel",
+      "reference": "Portaria MDS nº 1.243/2026, novo calendário do Bolsa Família em quatro dias úteis",
+      "source": "https://www.in.gov.br/web/dou/-/portaria-mds-n-1.243-de-22-de-dezembro-de-2026-752398766",
+      "claims": [
+        [
+          "serão quatro dias úteis consecutivos",
+          "devendo ocorrer em 4 (quatro) dias úteis de cada mês"
+        ],
+        [
+          "NIS final 1 e 2 no primeiro dia",
+          "seja 1 ou 2 receberão no primeiro dia do calendário de pagamentos"
+        ],
+        [
+          "finais de 4 a 9 e 0 concentrados no quarto dia",
+          "seja de 4 a 9 ou 0 receberão no quarto dia do calendário de pagamentos"
+        ]
+      ],
+      "additional": [
+        "https://www.gov.br/mds/pt-br/noticias-e-conteudos/Noticias/2026/bolsa-familia-tera-calendario-de-pagamentos-concentrado-em-quatro-dias-uteis"
+      ],
       "origin": "a9daedfc796b0e5525f9c0e5e01cdcc532b750d738d1c4638aeaf50bc25cb717",
       "day": "2026-12-28"
     },
@@ -112,9 +129,7 @@
     {
       "name": "Carrossel — troca de presente depois do Natal: o que a loja deve e o que não deve",
       "publish_allowed": false,
-      "problems": [
-        "dossie_invalido: primary source not supported"
-      ],
+      "problems": [],
       "caption": "Na primeira segunda depois do Natal, a fila da troca mistura três situações diferentes e cada uma tem uma regra. Separar o seu caso antes de sair de casa evita discutir pelo direito errado.\n\nPrimeiro caso: presente comprado em loja física, sem defeito, que não serviu ou não agradou. O Código de Defesa do Consumidor não obriga a loja a trocar por tamanho, cor ou preferência; vale a política de troca de cada estabelecimento. Mas o limite tem outro lado: se a loja ofereceu troca com prazo e condições, ela deve cumprir o que foi acordado. Cupom de troca, etiqueta e nota fiscal são a sua prova.\n\nSegundo caso: compra feita fora da loja, pela internet ou por telefone. Aí existe o direito de arrependimento: desistir em até sete dias corridos, contados da assinatura ou do recebimento, com restituição integral dos valores pagos, incluindo o frete. Se o presente foi comprado online por outra pessoa, quem cancela dentro do prazo é quem fez a compra, então o relógio dos sete dias é o primeiro cuidado.\n\nTerceiro caso: produto com defeito, comprado de qualquer jeito. O prazo para reclamar é de 30 dias para produto não durável e de 90 dias para durável, contados da entrega; defeito oculto conta a partir de quando o problema aparece. Em regra, o fornecedor tem até 30 dias para resolver; se não resolver, você pode optar por outro produto, devolução do valor ou desconto proporcional.\n\nSe a loja descumprir a política que anunciou ou negar um direito desses, procure o Procon da sua cidade ou o consumidor.gov.br com os documentos guardados.\n\nFontes para o dossiê conferir: Procon/SC, orientação sobre trocas e devoluções de Natal; Código de Defesa do Consumidor, arts. 26, 30 e 49.\n\n#FatoVia #Consumidor #Troca #Presente #Procon #Bolso #PoliticaNoCotidiano",
       "notes": "de conferência e fontes\n\nFontes a conferir: Procon/SC, “Presentes de Natal: conheça as regras para trocas e devoluções no comércio” (loja física sem defeito, arrependimento de sete dias com frete, defeito 30/90 dias e solução em até 30 dias). Incertezas: política de troca varia por loja — a peça não afirma prazo único de troca sem defeito.\n\n**Dossiê técnico JSON**\n```json\n{\n  \"slug\": \"troca-presente-natal-direitos\",\n  \"section\": \"Carrossel\",\n  \"reference\": \"Regras de troca e devolução pós-Natal segundo o CDC e orientação do Procon/SC\",\n  \"source\": \"https://noticias.sc.gov.br/presentes-de-natal-conheca-as-regras-para-trocas-e-devolucoes-no-comercio/\",\n  \"claims\": [\n    [\n      \"não obriga a loja a trocar por tamanho, cor ou preferência\",\n      \"a troca de produtos sem defeito não é uma obrigação prevista no Código de Defesa do Consumidor (CDC)\"\n    ],\n    [\n      \"desistir em até sete dias corridos\",\n      \"podendo solicitar o cancelamento da compra em até sete dias corridos\"\n    ],\n    [\n      \"30 dias para produto não durável e de 90 dias para durável\",\n      \"o prazo de 30 dias para reclamar de defeitos em produtos não duráveis e de 90 dias em produtos duráveis\"\n    ]\n  ],\n  \"additional\": [],\n  \"problems\": [],\n  \"notes\": [\n    \"utilidade: separar troca sem defeito, arrependimento online e defeito antes de ir à loja, com documentos a guardar.\"\n  ]\n}\n```\n\n---",
       "format": "carousel",
@@ -127,11 +142,27 @@
         "Produto com defeito é outra história\nPrazo para reclamar: 30 dias para produto não durável e 90 dias para durável, da entrega. Defeito oculto conta de quando aparece.",
         "Leve a regra certa para a fila\nSalve para conferir, antes de sair, se o seu caso é troca da loja, arrependimento de sete dias ou defeito. Compartilhe com quem vai trocar presente nesta semana."
       ],
-      "slug": "Peca4",
-      "section": "Política no cotidiano",
-      "reference": "2026-12-28",
-      "source": "",
-      "claims": [],
+      "follow_up_notes": [
+        "utilidade: separar troca sem defeito, arrependimento online e defeito antes de ir à loja, com documentos a guardar."
+      ],
+      "slug": "troca-presente-natal-direitos",
+      "section": "Carrossel",
+      "reference": "Regras de troca e devolução pós-Natal segundo o CDC e orientação do Procon/SC",
+      "source": "https://noticias.sc.gov.br/presentes-de-natal-conheca-as-regras-para-trocas-e-devolucoes-no-comercio/",
+      "claims": [
+        [
+          "não obriga a loja a trocar por tamanho, cor ou preferência",
+          "a troca de produtos sem defeito não é uma obrigação prevista no Código de Defesa do Consumidor (CDC)"
+        ],
+        [
+          "desistir em até sete dias corridos",
+          "podendo solicitar o cancelamento da compra em até sete dias corridos"
+        ],
+        [
+          "30 dias para produto não durável e de 90 dias para durável",
+          "o prazo de 30 dias para reclamar de defeitos em produtos não duráveis e de 90 dias em produtos duráveis"
+        ]
+      ],
       "additional": [],
       "origin": "a9daedfc796b0e5525f9c0e5e01cdcc532b750d738d1c4638aeaf50bc25cb717",
       "day": "2026-12-28"
