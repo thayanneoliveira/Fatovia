@@ -1,0 +1,72 @@
+{
+  "renderer": "hybrid-2d",
+  "script_sha256": "080dd38c1c3135d60e925b4de66463146dd50c23b1e4f03b62484251f1ddb76f",
+  "scenes": [
+    [
+      0,
+      "celular_jogo",
+      ""
+    ],
+    [
+      45,
+      "calendario",
+      ""
+    ],
+    [
+      82,
+      "porta",
+      ""
+    ],
+    [
+      124,
+      "relogio",
+      ""
+    ],
+    [
+      143,
+      "familia",
+      ""
+    ]
+  ],
+  "visuals": {
+    "celular_jogo": {
+      "layout": "illustration",
+      "purpose": "reconhecimento: jogo sem anúncio de bet",
+      "setting": "home",
+      "action": "tap",
+      "cast": "torcedor"
+    },
+    "calendario": {
+      "layout": "calendar",
+      "purpose": "prazo final da proibição temporária",
+      "labels": [
+        "fevereiro: Congresso volta",
+        "4 de março: prazo final"
+      ]
+    },
+    "porta": {
+      "layout": "compare",
+      "purpose": "limite: perder a força não é reabrir no dia seguinte",
+      "labels": [
+        "proibição perde a força",
+        "volta exige novas regras"
+      ]
+    },
+    "relogio": {
+      "layout": "steps",
+      "purpose": "o que falta decidir e em que ordem",
+      "labels": [
+        "instalar comissão",
+        "parecer",
+        "votar nas duas Casas"
+      ]
+    },
+    "familia": {
+      "layout": "illustration",
+      "purpose": "fechamento respondível com a própria casa",
+      "setting": "home",
+      "action": "consider",
+      "cast": "torcedor"
+    }
+  }
+}
