@@ -16,6 +16,14 @@ from .muse_source_identity import official
 # covers only the specified purpose, never an unrelated act or a private mirror.
 # Do not expand the accepted input-origin list merely for these exact routes.
 OFFICIAL_ROUTES = {
+    # Official Senate version of MP 1394/2026, arts. 1 and 4.
+    # Exact documentary identity; not a substitute for the current Congress stage.
+    'https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/mpv/mpv1394.htm': (
+        'https://legis.senado.gov.br/norma/44059160/publicacao/44061634',
+        ('MEDIDA PROVISÓRIA Nº 1.394, DE 25 DE SETEMBRO DE 2026',
+         'Ficam proibidas, no território nacional, a exploração, a oferta, a intermediação e a publicidade de loterias de aposta de quota fixa',
+         'serão extintas ao término do prazo de trinta dias')),
+
     # Updated official statute, same federal law. Never evidence of an incident or announcement.
     # Same updated statute in the Federal Senate's legislation repository.
     # Preserve the requested URL and require document and relevant article identity.
