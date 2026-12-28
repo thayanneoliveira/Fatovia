@@ -287,6 +287,7 @@ jobs:
     permissions:
       contents: read
       actions: write
+      pull-requests: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -295,3 +296,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python -m fatovia.muse_event notify "$GITHUB_RUN_ID" "$GITHUB_SHA" "$(TZ=America/Sao_Paulo date +%F)" exact-reel
+
+      - name: Sinalizar crítica da Muse para a prova pronta
+        if: ${{ always() && !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m fatovia.muse_critique_event "$GITHUB_RUN_ID" "$GITHUB_SHA" "$(TZ=America/Sao_Paulo date +%F)"
