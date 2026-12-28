@@ -1,0 +1,52 @@
+{
+  "decision": "approved",
+  "criteria": {
+    "facts": true,
+    "stage": true,
+    "caption": true,
+    "media": true,
+    "neutrality": true,
+    "brand": true
+  },
+  "evidence": "A peça informa corretamente que a Portaria MDS nº 1.243, de 22 de dezembro de 2026 reorganiza o calendário do Bolsa Família para quatro dias úteis consecutivos, conforme respaldado no texto normativo: devendo ocorrer em 4 (quatro) dias úteis de cada mês. A distribuição para março aponta que o NIS final 1 e 2 recebe no primeiro dia, respaldado pela fonte: seja 1 ou 2 receberão no primeiro dia do calendário de pagamentos. A regra de transição para janeiro e fevereiro concentra os finais de 4 a 9 e 0 no quarto dia, conforme o dispositivo: seja de 4 a 9 ou 0 receberão no quarto dia do calendário de pagamentos.",
+  "media_notes": "Os 7 cards do carrossel seguem rigorosamente a identidade visual verde e creme da marca FatoVia, com margens limpas, tipografia legível e sem travessões. A capa (Card 01) apresenta o gancho completo e claro. Os cards intermediários explicam o contexto e o novo mecanismo do calendário do Bolsa Família de forma didática. O Card 07 conclui adequadamente com os ícones de salvamento e compartilhamento ao lado de 'Salve para conferir o final do seu NIS e marcar o seu dia de pagamento de janeiro em diante.' e 'Compartilhe com quem recebe Bolsa Família e ainda espera pela data antiga.'. A informação concreta que o leitor consegue usar e guardar é a nova tabela e regra de datas de pagamento do Bolsa Família para janeiro, fevereiro e março de 2027.",
+  "citations": [
+    {
+      "claim": "serão quatro dias úteis consecutivos",
+      "document": 0,
+      "quote": "devendo ocorrer em 4 (quatro) dias úteis de cada mês"
+    },
+    {
+      "claim": "NIS final 1 e 2 no primeiro dia",
+      "document": 0,
+      "quote": "seja 1 ou 2 receberão no primeiro dia do calendário de pagamentos"
+    },
+    {
+      "claim": "finais de 4 a 9 e 0 concentrados no quarto dia",
+      "document": 0,
+      "quote": "seja de 4 a 9 ou 0 receberão no quarto dia do calendário de pagamentos"
+    }
+  ],
+  "reviewer": "independent_media_auditor",
+  "model": "gemini-3.5-flash-lite",
+  "manifest_sha256": "4257656d28b873c0f6583c69f42fb5d3f04ed14aa0e4d7658ab5dc90692c9edc",
+  "run_id": 52301115990,
+  "checked_at": "2026-12-28T10:58:07.348255-03:00",
+  "audit_run": 52309789954,
+  "documents": [
+    {
+      "url": "https://www.in.gov.br/web/dou/-/portaria-mds-n-1.243-de-22-de-dezembro-de-2026-752398766",
+      "retrieved_from": "https://www.in.gov.br/web/dou/-/portaria-mds-n-1.243-de-22-de-dezembro-de-2026-752398766",
+      "version": "d8bc71e190edf5247ca1dcc3646566a9bcffc10529c4f71ec9e9009917545446",
+      "context_sha256": "f7e6cf0d0f9aa86abcfdb7aff4bdab79a7614586794aeb89c5bf695294ed5695",
+      "context_scope": "full"
+    },
+    {
+      "url": "https://www.gov.br/mds/pt-br/noticias-e-conteudos/Noticias/2026/bolsa-familia-tera-calendario-de-pagamentos-concentrado-em-quatro-dias-uteis",
+      "retrieved_from": "https://www.gov.br/mds/pt-br/noticias-e-conteudos/Noticias/2026/bolsa-familia-tera-calendario-de-pagamentos-concentrado-em-quatro-dias-uteis",
+      "version": "f442a007e4e3cb9069277bd0686a06892b648265bfdca728c7ee0232a301c289",
+      "context_sha256": "7dcdea660dae0dd561edbb3563ecbd89fb71e54be0fb4eba7e76c30565eb402a",
+      "context_scope": "selected_complete_articles_and_windows"
+    }
+  ]
+}
