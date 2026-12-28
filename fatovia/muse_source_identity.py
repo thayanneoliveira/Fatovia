@@ -9,6 +9,8 @@ HOSTS = {"www.camara.leg.br", "www12.senado.leg.br", "www25.senado.leg.br",
          "www.gov.br", "noticias.stf.jus.br", "www.planalto.gov.br",
          "www.agenciabrasilia.df.gov.br", "www.congressonacional.leg.br"}
 STATE_ROUTES = frozenset({
+    # Verified official PROCON/SC guidance, not an enactment of law.
+    "https://noticias.sc.gov.br/presentes-de-natal-conheca-as-regras-para-trocas-e-devolucoes-no-comercio/",
     "https://portal.rr.gov.br/detran-rr-orienta-condutores-sobre-prazo-para-renovacao-simplificada-da-cnh/",
     "https://vigilanciasanitaria.saude.sc.gov.br/index.php/regimento-interno.html?view=category&download=782:resolucao-rdc-no-502-de-27-de-maio-de-2021&id=50:ilpi",
 })
@@ -31,6 +33,7 @@ def official(url):
         if u.scheme!="https" or u.netloc!=host or not u.path.startswith("/") or u.fragment:
             return False
         return (url in STATE_ROUTES or url in DOCUMENTARY_ROUTES or host in HOSTS or
+            (host=="www.in.gov.br" and u.path.startswith("/web/dou/-/") and len(u.path)>len("/web/dou/-/")) or
             (host=="agenciadenoticias.ibge.gov.br" and u.path.startswith("/agencia-noticias/")) or
             (host=="agenciagov.ebc.com.br" and u.path.startswith("/noticias/")) or
             (host=="www.ipea.gov.br" and u.path=="/portal/publicacao-item"))
