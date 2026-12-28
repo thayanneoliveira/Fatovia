@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T17:09:42.385657-03:00",
+  "generated_at": "2026-12-27T22:44:46.811454-03:00",
   "note": "Topic co-occurrence is not corroboration of an individual claim or proof of virality.",
   "publication_authorized": false,
   "signals": [
@@ -47,8 +47,8 @@
       "status": "unavailable"
     },
     "senado": {
-      "eligible_signals": 0,
-      "status": "ok"
+      "error_type": "ConnectTimeout",
+      "status": "unavailable"
     }
   },
   "topic_groups": [
