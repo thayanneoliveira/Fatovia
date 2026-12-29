@@ -4023,6 +4023,7 @@
     }
   ],
   "publishing": {
+    "container_id": "18120888239156683",
     "distribution": {
       "basis": "deterministic_default",
       "cohort_hours": 24,
@@ -4037,8 +4038,9 @@
     "format": "carousel",
     "id": "politizei-2026-12-29-vale-cultura-evento-esportivo",
     "protocol": 2,
+    "staged_at": "2026-12-29T13:48:08.045816-03:00",
     "started_at": "2026-12-29T13:48:04.872145-03:00",
-    "status": "checkpointed",
+    "status": "publish_pending",
     "version": "2013bcdc741c02"
   },
   "reel_pending": [],
