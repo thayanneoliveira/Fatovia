@@ -3963,6 +3963,7 @@
     }
   ],
   "publishing": {
+    "container_id": "18120774008156683",
     "distribution": {
       "basis": "deterministic_default",
       "cohort_hours": 24,
@@ -3977,8 +3978,9 @@
     "format": "carousel",
     "id": "politizei-2026-12-28-inss-dezembro-calendario-janeiro",
     "protocol": 2,
+    "staged_at": "2026-12-28T22:16:33.415876-03:00",
     "started_at": "2026-12-28T22:16:30.867808-03:00",
-    "status": "checkpointed",
+    "status": "publish_pending",
     "version": "5c0cb9518f1026"
   },
   "reel_pending": [],
