@@ -1,0 +1,57 @@
+{
+  "decision": "approved",
+  "criteria": {
+    "facts": true,
+    "stage": true,
+    "caption": true,
+    "media": true,
+    "neutrality": true,
+    "brand": true,
+    "audio": true,
+    "sync": true,
+    "visual_story": true,
+    "visual_variety": true,
+    "edge_quality": true
+  },
+  "evidence": "O conteúdo apresenta com exatidão os dados do Orçamento de 2027 aprovado pelo Congresso em 17/12/2026 e remetido à sanção em 22/12/2026, destacando os R$ 57,4 bilhões destinados a emendas parlamentares e os R$ 11,3 bilhões em ações controladas pelo Executivo, conforme verificado na fonte oficial do Senado. A legenda e o roteiro mantêm rigor factual e clareza na explicação do fluxo orçamentário.",
+  "media_notes": "O gancho visual e falado no primeiro quadro aborda a consequência prática e cotidiana de obras locais ligadas a escolhas políticas, gerando curiosidade imediata e natural. A abertura de 00:00 a 00:03 exibe o gancho de forma legível sem som e sem duplicação excessiva. A direção visual apresenta progressão coerente: cenário urbano inicial com personagens, transição para gráfico de valores em 00:19, diagrama de etapas do orçamento em 00:32 e consulta digital de indicações em 00:46. Áudio limpo, sincronizado com legendas em destaque progressivo e sem sobreposição com a marca @fato.via.",
+  "citations": [
+    {
+      "claim": "R$ 57,4 bilhões em emendas",
+      "document": 0,
+      "quote": "O relatório destinou R$ 57,4 bilhões a essas emendas."
+    },
+    {
+      "claim": "R$ 11,3 bilhões em ações do Executivo",
+      "document": 0,
+      "quote": "Outros R$ 11,3 bilhões em emendas estão em ações controladas pelo Executivo."
+    }
+  ],
+  "technical": {
+    "duration_seconds": 59.834,
+    "video_seconds": 59.833333333333336,
+    "audio_seconds": 59.851333333333336
+  },
+  "reviewer": "independent_media_auditor",
+  "model": "gemini-3.5-flash-lite",
+  "manifest_sha256": "51e6827a8f5a0016396073dc6ac33b101e9146bd1ebdff02caae92047b374587",
+  "run_id": 52564095100,
+  "checked_at": "2026-12-29T13:36:44.351756-03:00",
+  "audit_run": 52565272308,
+  "documents": [
+    {
+      "url": "https://www12.senado.leg.br/noticias/materias/2026/12/17/congresso-nacional-aprova-orcamento-2027",
+      "retrieved_from": "https://www12.senado.leg.br/noticias/materias/2026/12/17/congresso-nacional-aprova-orcamento-2027",
+      "version": "b6ba6bfe7746c38e846b40a7ad6cd553599916ec1110ae26335fc6d8ff7ded2c",
+      "context_sha256": "119a2a57f11df178fc54a56a48980a1bd80120fc669decfd33da89cf35ab3e0f",
+      "context_scope": "full"
+    },
+    {
+      "url": "https://www.congressonacional.leg.br/web/orcamento/acompanhe/orcamento-anual/-/loa/2027",
+      "retrieved_from": "https://www.congressonacional.leg.br/web/orcamento/acompanhe/orcamento-anual/-/loa/2027",
+      "version": "eb75445aca92568940e0f7a46f890755d403f9d4d28306b30d0cd2db2a9ffaf3",
+      "context_sha256": "69f463bbea468edead256cbaa0c5b76b8e7adb3ad1a470e31516c5269bbaafa9",
+      "context_scope": "selected_complete_articles_and_windows"
+    }
+  ]
+}
