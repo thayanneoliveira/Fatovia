@@ -2232,27 +2232,6 @@
     }
   ],
   "metrics": [],
-  "muse_pending": [
-    {
-      "caption": "A praça, o equipamento do posto de saúde ou o asfalto da sua rua podem ter nascido de uma indicação feita em Brasília. É assim que funcionam as emendas parlamentares: deputados e senadores apontam o destino de uma parte do Orçamento da União, para obras, serviços e equipamentos em estados e municípios.\n\nNo Orçamento de 2027, aprovado pelo Congresso em 17 de dezembro de 2026, foram reservados R$ 57,4 bilhões para emendas individuais, de bancada e de comissão. Outros R$ 11,3 bilhões ficaram em ações controladas pelo Executivo, mas indicáveis por parlamentares. Somadas, as duas fatias passam de R$ 68 bilhões sob influência do Congresso.Emenda não é dinheiro pessoal do parlamentar. Mas também não é obra entregue: o Orçamento é uma autorização de gasto. Entre a reserva no papel e a entrega na sua rua ainda existem a sanção presidencial, o texto foi remetido à sanção em 22 de dezembro, , o repasse, a execução pela prefeitura ou pelo estado e a fiscalização. Dotação não prova liberação, pagamento nem entrega.\n\nO debate é sobre critério. Quem defende as emendas diz que o parlamentar conhece a necessidade local. Quem critica diz que a escolha segue o mapa de votos, sem um plano que compare onde o país mais precisa. Os dois argumentos só dá para julgar com a lista aberta: autor da emenda, município, objeto, valor empenhado e pago, e o que foi entregue.\n\nCobrança concreta: peça ao seu deputado e ao seu senador a lista das indicações deles para 2027 e confira, meses depois, o que saiu do papel na sua cidade.\n\nFontes para o dossiê conferir: Secretaria de Relações Institucionais (gov.br), balanço de 22/12/2026 com os R$ 57,4 bilhões em emendas; Agência Senado/Câmara, aprovação do Orçamento de 2027 (PLN 24/2026) em 17/12/2026.\n\n#FatoVia #EmendasParlamentares #Orcamento2027 #Congresso #SuaCidade #PoliticaNoCotidiano\n\nID editorial: reel:politizei-2026-12-29-emendas-orcamento-2027-gavetas/f0b524b26edb64",
-      "evidence": {
-        "content_sha256": "51e6827a8f5a0016396073dc6ac33b101e9146bd1ebdff02caae92047b374587"
-      },
-      "format": "reel",
-      "id": "reel:politizei-2026-12-29-emendas-orcamento-2027-gavetas",
-      "muse_slug": "emendas-orcamento-2027-gavetas",
-      "script_sha256": "fbe222f4e3e8708bbab50c7449af6334cb679daa83f2f438e66bce24717b4a5b",
-      "source": "https://www12.senado.leg.br/noticias/materias/2026/12/17/congresso-nacional-aprova-orcamento-2027",
-      "status": "ready",
-      "summary_hash": "64815769e7c4fc15dbef98dd5256b4cf0ed47ea00bd90043216d17e9f8d6a526",
-      "title": "Reel — emendas do Orçamento de 2027 e a obra da sua rua",
-      "version": "f0b524b26edb64",
-      "video_path": "docs/media/reels/politizei-2026-12-29-emendas-orcamento-2027-gavetas-f0b524b26edb64.mp4",
-      "video_sha256": "9757bf481e2ae0476f593586a323bd84cb8d7772b3b15bc66f1a052462270e9c",
-      "visual_revision": "V6",
-      "voice": "Algenib"
-    }
-  ],
   "pending": [
     {
       "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
@@ -4039,29 +4018,33 @@
       "title": "Carrossel — vale-cultura agora entra no evento esportivo, mas segue R$ 50",
       "topics": [],
       "version": "2013bcdc741c02"
+    },
+    {
+      "distribution": {
+        "basis": "deterministic_default",
+        "cohort_hours": 24,
+        "estimated_lifts": {},
+        "local_hour_bucket": 12,
+        "max_history_days": 60,
+        "quota_changed": false,
+        "reason": "no_competing_formats",
+        "revision": "muse-distribution-v1",
+        "selected_format": "reel"
+      },
+      "evidence_sha256": "51e6827a8f5a0016396073dc6ac33b101e9146bd1ebdff02caae92047b374587",
+      "format": "reel",
+      "id": "reel:politizei-2026-12-29-emendas-orcamento-2027-gavetas",
+      "media_id": "17962542372339442",
+      "permalink": "https://www.instagram.com/reel/DhikgQsAtmd/",
+      "published_at": "2026-12-29T14:04:36.218370-03:00",
+      "summary": "",
+      "summary_hash": "64815769e7c4fc15dbef98dd5256b4cf0ed47ea00bd90043216d17e9f8d6a526",
+      "title": "Reel — emendas do Orçamento de 2027 e a obra da sua rua",
+      "topics": [],
+      "version": "f0b524b26edb64"
     }
   ],
-  "publishing": {
-    "container_id": "18120890720156683",
-    "distribution": {
-      "basis": "deterministic_default",
-      "cohort_hours": 24,
-      "estimated_lifts": {},
-      "local_hour_bucket": 12,
-      "max_history_days": 60,
-      "quota_changed": false,
-      "reason": "no_competing_formats",
-      "revision": "muse-distribution-v1",
-      "selected_format": "reel"
-    },
-    "format": "reel",
-    "id": "reel:politizei-2026-12-29-emendas-orcamento-2027-gavetas",
-    "protocol": 2,
-    "staged_at": "2026-12-29T14:03:42.574934-03:00",
-    "started_at": "2026-12-29T14:03:39.707663-03:00",
-    "status": "publish_pending",
-    "version": "f0b524b26edb64"
-  },
+  "publishing": null,
   "reel_pending": [],
   "rejected_candidates": [
     {
