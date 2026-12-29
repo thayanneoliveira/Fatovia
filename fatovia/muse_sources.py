@@ -16,6 +16,33 @@ from .muse_source_identity import official
 # covers only the specified purpose, never an unrelated act or a private mirror.
 # Do not expand the accepted input-origin list merely for these exact routes.
 OFFICIAL_ROUTES = {
+    # Câmara original; preserve rural scope and the budget condition, not a generic MEI rule.
+    "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp238.htm": (
+        "https://www2.camara.leg.br/legin/fed/leicom/2026/leicomplementar-238-21-outubro-2026-800071-publicacaooriginal-181678-pl.html",
+        ("LEI COMPLEMENTAR Nº 238, DE 21 DE OUTUBRO DE 2026",
+         "será de R$ 110.000,00 (cento e dez mil reais)",
+         "R$ 9.166,67",
+         "no âmbito rural que possua até 2 (dois) empregados que recebam exclusivamente 1 (um) salário mínimo ou o piso salarial da categoria profissional",
+         "a ampliação dos limites de receita bruta anual prevista nesta Lei Complementar fica condicionada à consideração da respectiva renúncia de receita",
+         "1º de janeiro de 2028")),
+    # DOU promulgated text, not a press paraphrase or a legislative draft.
+    "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15596.htm": (
+        "https://www.in.gov.br/web/dou/-/lei-n-15.596-de-23-de-dezembro-de-2026-752400073",
+        ("LEI Nº 15.596, DE 23 DE DEZEMBRO DE 2026",
+         "para incluir os eventos esportivos entre as áreas culturais financiadas pelo vale-cultura",
+         "VII - eventos esportivos.",
+         "Art. 3º Esta Lei entra em vigor na data de sua publicação")),
+    # Consolidated statute for the unchanged amount, eligibility and participation rules.
+    "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12761.htm": (
+        "https://www2.camara.leg.br/legin/fed/lei/2012/lei-12761-27-dezembro-2012-774874-normaatualizada-pl.html",
+        ("LEI Nº 12.761, DE 27 DE DEZEMBRO DE 2012",
+         "pessoal e intransferível",
+         "até 5 (cinco) salários mínimos mensais",
+         "atendimento à totalidade dos empregados",
+         "será de R$ 50,00",
+         "percentual máximo de 10%",
+         "reversão do valor do vale-cultura em pecúnia",
+         "poderá optar pelo não recebimento")),
     # Official Senate version of MP 1394/2026, arts. 1 and 4.
     # Exact documentary identity; not a substitute for the current Congress stage.
     'https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/mpv/mpv1394.htm': (

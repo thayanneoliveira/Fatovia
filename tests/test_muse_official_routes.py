@@ -63,3 +63,26 @@ def test_mp_bets_route_requires_exact_identity_and_both_articles():
     for i in range(len(markers)):
         assert not route_evidence_valid(origin, " ".join(m for j,m in enumerate(markers) if i!=j))
     assert route_evidence_valid(origin, " ".join(markers))
+
+
+def test_exact_mei_route_requires_rural_scope_and_budget_condition():
+    origin="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp238.htm"
+    target, markers=OFFICIAL_ROUTES[origin]
+    assert "181678-pl.html" in target
+    copied=" ".join(markers)
+    assert route_evidence_valid(origin,copied)
+    assert not route_evidence_valid(origin,copied.replace("no âmbito rural ",""))
+    assert not route_evidence_valid(origin,copied.replace("fica condicionada","independe"))
+    assert not official(target)  # Retrieval registration is not broad source admission.
+
+
+def test_vale_cultura_publication_and_baseline_are_distinct_statutes():
+    origin="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15596.htm"
+    baseline="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12761.htm"
+    target, original=OFFICIAL_ROUTES[origin]
+    baseline_target, terms=OFFICIAL_ROUTES[baseline]
+    assert "752400073" in target and "774874-normaatualizada-pl.html" in baseline_target
+    assert not route_evidence_valid(origin," ".join(terms))
+    assert not route_evidence_valid(baseline," ".join(original))
+    for marker in ("VII - eventos esportivos.", "Art. 3º Esta Lei entra em vigor na data de sua publicação"):
+        assert not route_evidence_valid(origin," ".join(original).replace(marker,""))
