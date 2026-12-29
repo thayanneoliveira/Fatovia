@@ -1,24 +1,52 @@
 {
-  "decision": "rejected",
-  "reviewer": "fatovia_supervisor",
-  "scope": "documentary_text_only_negative",
+  "decision": "approved",
   "criteria": {
-    "facts": false,
-    "stage": false,
-    "caption": false,
-    "media": false,
-    "neutrality": false,
-    "brand": false
+    "facts": true,
+    "stage": true,
+    "caption": true,
+    "media": true,
+    "neutrality": true,
+    "brand": true
   },
-  "manifest_sha256": "71e84ca72945be57ab19fe00ce1b3eb748ebedeb8338f03b3a03bc7ea74df874",
-  "run_id": 52560316793,
-  "checked_at": "2026-12-29T13:22:37-03:00",
-  "evidence": "Rejeição factual e de escopo, não uma avaliação da mídia. A redação da peça original afirma que todo MEI poderá ter dois empregados a partir de janeiro. A LC 238/2026, art. 1º na alteração do art. 18-C, restringe essa autorização ao âmbito rural. O art. 3º condiciona o aumento dos tetos à consideração da renúncia na LOA de 2027 a 2029; a ficha oficial da LOA 2027 registra remessa à sanção em 22/12, não publicação da lei. Corrigir escopo e explicitar condição, sem alterar outras peças. Nenhum parecer audiovisual independente foi concluído; necessária nova revisão integral da versão corrigida.",
-  "media_notes": "Constatação documental sobre o roteiro dos sete cards e a legenda da peça registrada no dossiê; não inspecionei os JPEGs para aprovação e não emito aprovação audiovisual.",
-  "sources": [
-    "https://www2.camara.leg.br/legin/fed/leicom/2026/leicomplementar-238-21-outubro-2026-800071-publicacaooriginal-181678-pl.html",
-    "https://www.in.gov.br/web/dou/-/lei-complementar-n-238-de-21-de-outubro-de-2026-739686316",
-    "https://www.congressonacional.leg.br/web/orcamento/acompanhe/orcamento-anual/-/loa/2027"
+  "evidence": "A peça informa corretamente o teto previsto para o MEI em 2027 com base na Lei Complementar nº 238/2026, explicita a condição da LOA e o teto rural, mantendo total fidelidade aos documentos oficiais recuperados.",
+  "media_notes": "Carrossel de 7 cards visualmente impecável, seguindo rigorosamente a identidade visual verde e creme da FatoVia, sem travessões, com excelente legibilidade e fechamento correto no card 07 com os ícones de salvar e compartilhar.",
+  "citations": [
+    {
+      "claim": "Teto previsto para 2027: R$ 110 mil",
+      "document": 0,
+      "quote": "será de R$ 110.000,00 (cento e dez mil reais)"
+    },
+    {
+      "claim": "ampliação condicionada à previsão da renúncia",
+      "document": 0,
+      "quote": "a ampliação dos limites de receita bruta anual prevista nesta Lei Complementar fica condicionada à consideração da respectiva renúncia de receita na lei orçamentária anual dos exercícios de 2027 a 2029"
+    },
+    {
+      "claim": "MEI em atividade rural pode ter até dois empregados",
+      "document": 0,
+      "quote": "no âmbito rural que possua até 2 (dois) empregados"
+    }
   ],
-  "publish_allowed": false
+  "reviewer": "independent_media_auditor",
+  "model": "gemini-3.5-flash-lite",
+  "manifest_sha256": "149dea9351bf2c615c16f45b655fee800289e125bd8a671f20646efaaef4866d",
+  "run_id": 52570186506,
+  "checked_at": "2026-12-29T14:05:06.879723-03:00",
+  "audit_run": 52570429904,
+  "documents": [
+    {
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp238.htm",
+      "retrieved_from": "https://www2.camara.leg.br/legin/fed/leicom/2026/leicomplementar-238-21-outubro-2026-800071-publicacaooriginal-181678-pl.html",
+      "version": "5894bb7b17b2d4db3e1747530fa392a24a70bd8d9c52215e0131f6799e9fd3ac",
+      "context_sha256": "80012eae396f3cd16704ec90e8a76a5cb48d496b5709520e4e5daa7e30e0c98a",
+      "context_scope": "selected_complete_articles_and_windows"
+    },
+    {
+      "url": "https://www.congressonacional.leg.br/web/orcamento/acompanhe/orcamento-anual/-/loa/2027",
+      "retrieved_from": "https://www.congressonacional.leg.br/web/orcamento/acompanhe/orcamento-anual/-/loa/2027",
+      "version": "828449cc1e9c5e9e849bac311f31922e92ea9bde9b0b0bc0ac2275efb771f54a",
+      "context_sha256": "5179763aa45d1c925752ff35c54a1a3bc34749a6a3aa58c62467ac743631cda8",
+      "context_scope": "selected_complete_articles_and_windows"
+    }
+  ]
 }
