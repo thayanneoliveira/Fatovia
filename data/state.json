@@ -2232,6 +2232,32 @@
     }
   ],
   "metrics": [],
+  "muse_pending": [
+    {
+      "caption": "O vale-cultura ganhou um uso novo: evento esportivo. A Lei nº 15.596, de 23 de dezembro de 2026, alterou a Lei nº 12.761/2012, que institui o Programa de Cultura do Trabalhador, para incluir os eventos esportivos entre as áreas culturais financiadas pelo vale-cultura. A lei entrou em vigor na data da publicação, depois que o Congresso derrubou, em 17 de dezembro, o veto ao projeto.\n\nO que não mudou importa tanto quanto o que mudou. O valor mensal continua R$ 50,00 por usuário, o mesmo desde 2012. O vale é pessoal, intransferível e acumulável, sem prazo de validade, mas não pode ser trocado por dinheiro.\n\nTambém não virou direito automático: só recebe quem tem vínculo de emprego com empresa que aderiu ao programa, e o trabalhador precisa aceitar. A prioridade é de quem recebe até cinco salários mínimos mensais; acima disso, só depois de atendidos todos os empregados dessa faixa. Para quem ganha até cinco salários mínimos, o desconto em folha pode ser de até 10% do valor do vale, conforme o regulamento.\n\nNa prática, a pergunta é de habilitação: o cartão só é aceito em locais credenciados pela operadora. A lei nova não traz prazo de adaptação das redes. Antes de contar com o vale na bilheteria, confirme com a operadora do seu cartão e com o local do evento.\n\nCobrança concreta: ao Ministério da Cultura, orientação pública sobre como clubes e organizadores se habilitam; à sua empresa, se ela aderiu ou por que não aderiu.\n\nFontes para o dossiê conferir: Planalto, Lei nº 15.596/2026 e Lei nº 12.761/2012 (valor, faixa salarial e desconto); Ministério da Cultura, gestão do Programa de Cultura do Trabalhador.\n\n#FatoVia #ValeCultura #Esporte #Trabalho #Ingresso #PoliticaNoCotidiano\n\nID editorial: politizei-2026-12-29-vale-cultura-evento-esportivo/2013bcdc741c02",
+      "cards": [
+        "docs/media/politizei/2026-12-29/vale-cultura-evento-esportivo/2013bcdc741c02/01.jpg",
+        "docs/media/politizei/2026-12-29/vale-cultura-evento-esportivo/2013bcdc741c02/02.jpg",
+        "docs/media/politizei/2026-12-29/vale-cultura-evento-esportivo/2013bcdc741c02/03.jpg",
+        "docs/media/politizei/2026-12-29/vale-cultura-evento-esportivo/2013bcdc741c02/04.jpg",
+        "docs/media/politizei/2026-12-29/vale-cultura-evento-esportivo/2013bcdc741c02/05.jpg",
+        "docs/media/politizei/2026-12-29/vale-cultura-evento-esportivo/2013bcdc741c02/06.jpg",
+        "docs/media/politizei/2026-12-29/vale-cultura-evento-esportivo/2013bcdc741c02/07.jpg"
+      ],
+      "editorial_score": 1,
+      "evidence": {
+        "content_sha256": "b77d9261c02c2f1bf745b77ac6c8113c3279185b4ffb555c03eee142b2b582c8"
+      },
+      "format": "carousel",
+      "id": "politizei-2026-12-29-vale-cultura-evento-esportivo",
+      "muse_slug": "vale-cultura-evento-esportivo",
+      "source": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15596.htm",
+      "status": "ready",
+      "summary_hash": "64815769e7c4fc15dbef98dd5256b4cf0ed47ea00bd90043216d17e9f8d6a526",
+      "title": "Carrossel — vale-cultura agora entra no evento esportivo, mas segue R$ 50",
+      "version": "2013bcdc741c02"
+    }
+  ],
   "pending": [
     {
       "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
@@ -3996,7 +4022,25 @@
       "version": "5c0cb9518f1026"
     }
   ],
-  "publishing": null,
+  "publishing": {
+    "distribution": {
+      "basis": "deterministic_default",
+      "cohort_hours": 24,
+      "estimated_lifts": {},
+      "local_hour_bucket": 12,
+      "max_history_days": 60,
+      "quota_changed": false,
+      "reason": "no_competing_formats",
+      "revision": "muse-distribution-v1",
+      "selected_format": "carousel"
+    },
+    "format": "carousel",
+    "id": "politizei-2026-12-29-vale-cultura-evento-esportivo",
+    "protocol": 2,
+    "started_at": "2026-12-29T13:48:04.872145-03:00",
+    "status": "checkpointed",
+    "version": "2013bcdc741c02"
+  },
   "reel_pending": [],
   "rejected_candidates": [
     {
