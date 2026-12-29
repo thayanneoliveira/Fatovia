@@ -2232,6 +2232,32 @@
     }
   ],
   "metrics": [],
+  "muse_pending": [
+    {
+      "caption": "Quem é MEI conhece a cena: o serviço aparece, a conta do ano já está perto do teto, e a pessoa recusa cliente para não sair do regime. A lei prevê uma mudança nessa conta a partir de janeiro de 2027.\n\nA Lei Complementar nº 238/2026 prevê limite anual de R$ 110 mil em 2027, com valor proporcional de R$ 9.166,67 por mês para novos MEIs, e R$ 140 mil a partir de 2028. O art. 3º condiciona o aumento à previsão da renúncia de receita nas leis orçamentárias de 2027 a 2029. A LOA de 2027 foi remetida à sanção em 22/12, sem publicação verificada até 29/12. Antes de planejar o faturamento, acompanhe a confirmação oficial no Portal do Empreendedor.\n\nA mesma lei amplia, para o MEI rural, de um para até dois o número de empregados, com efeitos desde 1º de janeiro de 2027, cada um recebendo exclusivamente um salário mínimo ou o piso salarial da categoria profissional. Em caso de afastamento legal, é permitida a contratação de substitutos em número equivalente ao dos afastados.\n\nDois cuidados. Primeiro: 2026 continua medido pelo teto antigo; a lei nova não apaga excesso deste ano. Segundo: teto é receita bruta, não lucro, empregado, DAS e custos continuam saindo do bolso do negócio.\n\nCobrança prática: antes de recusar ou aceitar serviço em janeiro, confira o faturamento acumulado e sua situação no Portal do Empreendedor (gov.br) e, se for contratar, registre no eSocial antes do primeiro dia de trabalho.\n\nFontes para o dossiê conferir: Presidência da República, texto da Lei Complementar nº 238/2026 (arts. 2º e 10); Portal do Empreendedor/gov.br para a situação do MEI.\n\n#FatoVia #MEI #PequenoNegocio #Trabalho #Bolso #PoliticaNoCotidiano\n\nID editorial: politizei-2026-12-29-mei-teto-110-mil-2027/3eec8d86ba85f5",
+      "cards": [
+        "docs/media/politizei/2026-12-29/mei-teto-110-mil-2027/3eec8d86ba85f5/01.jpg",
+        "docs/media/politizei/2026-12-29/mei-teto-110-mil-2027/3eec8d86ba85f5/02.jpg",
+        "docs/media/politizei/2026-12-29/mei-teto-110-mil-2027/3eec8d86ba85f5/03.jpg",
+        "docs/media/politizei/2026-12-29/mei-teto-110-mil-2027/3eec8d86ba85f5/04.jpg",
+        "docs/media/politizei/2026-12-29/mei-teto-110-mil-2027/3eec8d86ba85f5/05.jpg",
+        "docs/media/politizei/2026-12-29/mei-teto-110-mil-2027/3eec8d86ba85f5/06.jpg",
+        "docs/media/politizei/2026-12-29/mei-teto-110-mil-2027/3eec8d86ba85f5/07.jpg"
+      ],
+      "editorial_score": 2,
+      "evidence": {
+        "content_sha256": "149dea9351bf2c615c16f45b655fee800289e125bd8a671f20646efaaef4866d"
+      },
+      "format": "carousel",
+      "id": "politizei-2026-12-29-mei-teto-110-mil-2027",
+      "muse_slug": "mei-teto-110-mil-2027",
+      "source": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp238.htm",
+      "status": "ready",
+      "summary_hash": "c03a469d60f7115cc2b3be03fe6f931ee2cfa1814ff8005b565c65cec835a693",
+      "title": "Carrossel — mudança prevista no teto do MEI em janeiro",
+      "version": "3eec8d86ba85f5"
+    }
+  ],
   "pending": [
     {
       "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
@@ -4044,7 +4070,25 @@
       "version": "f0b524b26edb64"
     }
   ],
-  "publishing": null,
+  "publishing": {
+    "distribution": {
+      "basis": "deterministic_default",
+      "cohort_hours": 24,
+      "estimated_lifts": {},
+      "local_hour_bucket": 12,
+      "max_history_days": 60,
+      "quota_changed": false,
+      "reason": "no_competing_formats",
+      "revision": "muse-distribution-v1",
+      "selected_format": "carousel"
+    },
+    "format": "carousel",
+    "id": "politizei-2026-12-29-mei-teto-110-mil-2027",
+    "protocol": 2,
+    "started_at": "2026-12-29T14:13:55.711961-03:00",
+    "status": "checkpointed",
+    "version": "3eec8d86ba85f5"
+  },
   "reel_pending": [],
   "rejected_candidates": [
     {
