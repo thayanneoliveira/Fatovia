@@ -1,0 +1,46 @@
+{
+  "renderer": "hybrid-2d",
+  "script_sha256": "ca0641712c9ed2fa1c1e6f46faa15e11630241cdde915765430b39a5f4221f75",
+  "scenes": [
+    [
+      0,
+      "fila",
+      ""
+    ],
+    [
+      44,
+      "placa",
+      ""
+    ],
+    [
+      92,
+      "cidade",
+      ""
+    ]
+  ],
+  "visuals": {
+    "fila": {
+      "layout": "illustration",
+      "purpose": "pessoa aguarda atendimento em fila",
+      "setting": "office",
+      "action": "wait",
+      "cast": "adulto"
+    },
+    "placa": {
+      "layout": "illustration",
+      "purpose": "símbolo visível no atendimento",
+      "setting": "office",
+      "action": "consider",
+      "cast": "adulto"
+    },
+    "cidade": {
+      "layout": "compare",
+      "purpose": "lugares onde procurar o símbolo",
+      "labels": [
+        "balcão",
+        "fila",
+        "transporte"
+      ]
+    }
+  }
+}

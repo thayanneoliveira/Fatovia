@@ -1,0 +1,59 @@
+{
+  "renderer": "hybrid-2d",
+  "script_sha256": "fbe222f4e3e8708bbab50c7449af6334cb679daa83f2f438e66bce24717b4a5b",
+  "scenes": [
+    [
+      0,
+      "praca",
+      ""
+    ],
+    [
+      56,
+      "valores",
+      ""
+    ],
+    [
+      89,
+      "caminho",
+      ""
+    ],
+    [
+      125,
+      "lista",
+      ""
+    ]
+  ],
+  "visuals": {
+    "praca": {
+      "layout": "illustration",
+      "purpose": "reconhecimento: obra no bairro",
+      "setting": "street",
+      "action": "walk",
+      "cast": "moradora"
+    },
+    "valores": {
+      "layout": "compare",
+      "purpose": "as duas fatias sob influência parlamentar",
+      "labels": [
+        "R$ 57,4 bi em emendas",
+        "R$ 11,3 bi indicáveis"
+      ]
+    },
+    "caminho": {
+      "layout": "steps",
+      "purpose": "do papel à entrega",
+      "labels": [
+        "reserva no Orçamento",
+        "sanção e repasse",
+        "execução e conferência"
+      ]
+    },
+    "lista": {
+      "layout": "illustration",
+      "purpose": "cobrança: conferir a lista de indicações",
+      "setting": "home",
+      "action": "tap",
+      "cast": "moradora"
+    }
+  }
+}
