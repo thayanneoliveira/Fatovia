@@ -80,7 +80,8 @@ def decode(message, today):
 
 def decode_payload(row,today):
     require(isinstance(row,dict),"schema")
-    require(set(row) in (FIELDS,FIELDS|{"codificacao"}) and type(row["schema_version"]) is int and row["schema_version"]==1,"schema")
+    optional={"codificacao","conteudo_tamanho_bytes"}
+    require(FIELDS <= set(row) <= FIELDS|optional and type(row["schema_version"]) is int and row["schema_version"]==1,"schema")
     day=row["edicao"]; kind=row["tipo"]; slug=row["slug"]
     require(isinstance(day,str) and day==today.isoformat(),"edition date")
     require(kind in ("entrega","correcao"),"message type")
@@ -100,6 +101,9 @@ def decode_payload(row,today):
     elif "codificacao" not in row: raw=content.encode("utf-8")
     else: raise Rejected("encoding")
     require(len(raw)<=MAX_BODY and raw and sha(raw)==expected,"payload integrity")
+    if "conteudo_tamanho_bytes" in row:
+        size=row["conteudo_tamanho_bytes"]
+        require(type(size) is int and 0 < size == len(raw),"content byte count")
     require(b"\r" not in raw and b"\x00" not in raw,"UTF-8 LF")
     raw.decode("utf-8")
     return row,raw

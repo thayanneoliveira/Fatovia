@@ -42,6 +42,29 @@ class PullTests(unittest.TestCase):
         mf,body=envelope(message(idempotency_key="teste-reserved"))
         with tempfile.TemporaryDirectory() as t:
             with self.assertRaises(Rejected):plan(mf,body,DAY,Path(t))
+    def test_optional_exact_content_byte_count(self):
+        for compressed in (True,False):
+            msg=message()
+            row=json.loads(msg["body"])
+            if not compressed:
+                row.pop("codificacao")
+                row["conteudo"]=RAW.decode("utf-8")
+            for size in (len(RAW), len(RAW)+1, 0, -1, True, str(len(RAW))):
+                msg["body"]=json.dumps(dict(row,conteudo_tamanho_bytes=size))
+                mf,body=envelope(msg)
+                with tempfile.TemporaryDirectory() as t:
+                    root=Path(t)
+                    if type(size) is int and size==len(RAW):
+                        self.assertEqual(plan(mf,body,DAY,root)[Path("intake/politizei/2026-12-22.md")],RAW)
+                    else:
+                        with self.assertRaisesRegex(Rejected,"content byte count"):
+                            plan(mf,body,DAY,root)
+            msg["body"]=json.dumps(dict(row,unexpected_field=len(RAW)))
+            mf,body=envelope(msg)
+            with tempfile.TemporaryDirectory() as t:
+                with self.assertRaisesRegex(Rejected,"schema"):
+                    plan(mf,body,DAY,Path(t))
+
     def test_existing_different_edition_conflict(self):
         mf,body=envelope(message())
         with tempfile.TemporaryDirectory() as t:
