@@ -71,6 +71,8 @@ jobs:
     if: ${{ always() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'workflow_run' && needs.release_verified.outputs.ready == 'true') || (github.event_name == 'push' && github.actor == 'thayanneoliveira' && github.run_attempt == 1)) && github.ref == 'refs/heads/main' && vars.IG_PUBLISH_ENABLED == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 12
+    outputs:
+      confirmation: ${{ steps.handoff.outputs.confirmation }}
     env:
       IG_PUBLISH_ENABLED: ${{ vars.IG_PUBLISH_ENABLED }}
       META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
@@ -138,10 +140,12 @@ jobs:
           git push origin HEAD:main
       - name: Enviar uma unica vez apos checkpoint duravel
         if: steps.stage.outputs.action == 'staged'
-        run: python -m fatovia.publisher publish_staged
+        shell: bash
+        run: python -m fatovia.publisher publish_staged | tee /tmp/fatovia_final.json
       - name: Conciliar transacao anterior sem novo POST
         if: steps.prep.outputs.action == 'reconcile'
-        run: python -m fatovia.publisher reconcile
+        shell: bash
+        run: python -m fatovia.publisher reconcile | tee /tmp/fatovia_final.json
       - name: Persistir resultado, inclusive erro ambiguo
         if: ${{ always() && steps.prep.outcome == 'success' }}
         run: |
@@ -153,4 +157,49 @@ jobs:
             git fetch origin main
             git rebase origin/main
             git push origin HEAD:main
+          fi
+
+      - name: Registrar sinal de continuação apenas após checkpoint final durável
+        id: handoff
+        if: ${{ success() && github.event_name != 'push' && github.run_attempt == 1 }}
+        run: |
+          set -euo pipefail
+          result=/tmp/fatovia_prepare.json
+          if test -f /tmp/fatovia_stage.json; then result=/tmp/fatovia_stage.json; fi
+          if test -f /tmp/fatovia_final.json; then result=/tmp/fatovia_final.json; fi
+          if jq -e '.action=="published" or .action=="recovered" or .action=="recovered_held"' "$result" >/dev/null; then
+            # The previous step already committed/pushed the state. The next
+            # job rechecks the receipt on current main; no replay of this POST.
+            echo "confirmation=$(jq -c '{action,media_id,media_ids}' "$result")" >> "$GITHUB_OUTPUT"
+          fi
+
+  continue-pilot:
+    needs: publish
+    if: ${{ needs.publish.result == 'success' && needs.publish.outputs.confirmation != '' && github.ref == 'refs/heads/main' && github.run_attempt == 1 && vars.IG_PUBLISH_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Acionar somente se outro item exato e elegível restar
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CONFIRMATION: ${{ needs.publish.outputs.confirmation }}
+        run: |
+          set -euo pipefail
+          python -m pip install -q -r requirements.txt
+          printf '%s' "$CONFIRMATION" | python -m fatovia.muse_publish_continuation > /tmp/fatovia_continue.json
+          cat /tmp/fatovia_continue.json
+          if jq -e '.continue==true' /tmp/fatovia_continue.json >/dev/null; then
+            # Concurrency fatovia-state serializes the next real transaction.
+            # A failed/empty attempt never emits a confirmation or loops.
+            gh workflow run publish.yml --repo "$GITHUB_REPOSITORY" --ref main
           fi
