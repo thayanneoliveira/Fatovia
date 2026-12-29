@@ -1,0 +1,50 @@
+{
+  "decision": "approved",
+  "criteria": {
+    "facts": true,
+    "stage": true,
+    "caption": true,
+    "media": true,
+    "neutrality": true,
+    "brand": true,
+    "audio": true,
+    "sync": true,
+    "visual_story": true,
+    "visual_variety": true,
+    "edge_quality": true
+  },
+  "evidence": "A alegação de que a lei torna obrigatória a colocação visível do símbolo é sustentada pelo art. 2º da Lei nº 15.597/2026. A restrição de uso e proibição de outras finalidades está fundamentada no art. 4º da mesma lei.",
+  "media_notes": "O gancho tem efeito de dilema e curiosidade cotidiana ao abordar a invisibilidade da deficiência na fila e a necessidade de explicação repetida. Nos primeiros segundos (00:00 a 00:03), a animação mostra um personagem em uma fila de atendimento, ilustrando o contexto narrado de forma direta. A transição visual aos 00:22 apresenta a mudança de posição do personagem para o balcão de atendimento, garantindo progressão visual útil. Áudio limpo, sincronizado e sem falhas de contorno detectadas.",
+  "citations": [
+    {
+      "claim": "o símbolo de quem enxerga de um olho só tem que estar na parede",
+      "document": 0,
+      "quote": "É obrigatória a colocação, de forma visível, do Símbolo Nacional de Acessibilidade da Pessoa com Visão Monocular"
+    },
+    {
+      "claim": "Uso para outra finalidade é proibido",
+      "document": 0,
+      "quote": "É proibida a utilização do Símbolo Nacional de Acessibilidade da Pessoa com Visão Monocular para outra finalidade"
+    }
+  ],
+  "technical": {
+    "duration_seconds": 37.292,
+    "video_seconds": 37.291666666666664,
+    "audio_seconds": 37.29633333333334
+  },
+  "reviewer": "independent_media_auditor",
+  "model": "gemini-3.5-flash-lite",
+  "manifest_sha256": "4e50eddc4c1728f3e91bfdf7318097b9510d656024e410f6794e9316c3ce9721",
+  "run_id": 52568847591,
+  "checked_at": "2026-12-29T13:57:43.708210-03:00",
+  "audit_run": 52569136217,
+  "documents": [
+    {
+      "url": "https://www.in.gov.br/web/dou/-/lei-n-15.597-de-23-de-dezembro-de-2026-752400176",
+      "retrieved_from": "https://www.in.gov.br/web/dou/-/lei-n-15.597-de-23-de-dezembro-de-2026-752400176",
+      "version": "e58dd18df78b29ef9f26be43dfba44a79272beedad87effed210a2e627fb3e3d",
+      "context_sha256": "5379d82b1286bce52587a80049c3240f24a50adc8f77ec8d518aa153cca2a620",
+      "context_scope": "full"
+    }
+  ]
+}

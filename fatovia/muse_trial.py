@@ -1,6 +1,7 @@
 """Rehearse a reviewed Reel against live media and an isolated Meta double."""
 import json, os
 from datetime import timedelta
+from copy import deepcopy
 from pathlib import Path
 from unittest.mock import patch,Mock
 from . import publisher as pub
@@ -14,15 +15,24 @@ def test_delivery():
     if not reels:
         print('Pending independent Reel receipt')
         return
-    item,=reels
-    from .muse_video import measure
-    print('Measured from approved MP4',measure(Path(item['video_path'])))
     state=json.loads(Path('data/state.json').read_bytes())
     if state.get('publishing'):raise RuntimeError('open transaction')
-    if any(p['id']==item['id'] for p in state['published']):
+    if len({r['id'] for r in reels})!=len(reels):
+        raise ValueError('duplicate reviewed Reel identity')
+    published={p['id'] for p in state['published']}
+    pending=[item for item in reels if item['id'] not in published]
+    if not pending:
         print('Already published')
         return
-    now=today
+    # Every pending version must independently pass the exact same trial
+    # against real persisted history. Simulated posts never consume the
+    # sibling's real quota or change its selection state.
+    for item in pending:
+        test_item(item,deepcopy(state),today)
+
+def test_item(item,state,now):
+    from .muse_video import measure
+    print('Measured from approved MP4',measure(Path(item['video_path'])))
     client=Mock()
     client.existing.return_value=None
     client.create.return_value='LOCAL_CONTAINER'
