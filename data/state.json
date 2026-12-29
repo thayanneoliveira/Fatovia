@@ -4042,6 +4042,7 @@
     }
   ],
   "publishing": {
+    "container_id": "18120890720156683",
     "distribution": {
       "basis": "deterministic_default",
       "cohort_hours": 24,
@@ -4056,8 +4057,9 @@
     "format": "reel",
     "id": "reel:politizei-2026-12-29-emendas-orcamento-2027-gavetas",
     "protocol": 2,
+    "staged_at": "2026-12-29T14:03:42.574934-03:00",
     "started_at": "2026-12-29T14:03:39.707663-03:00",
-    "status": "checkpointed",
+    "status": "publish_pending",
     "version": "f0b524b26edb64"
   },
   "reel_pending": [],
