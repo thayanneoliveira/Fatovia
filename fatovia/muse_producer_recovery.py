@@ -59,13 +59,11 @@ def prepare_current(root, day):
     out = root / "production/politizei/issues" / (str(day) + ".json")
     packet = json.loads(out.read_bytes())
     reels = [r for r in packet["pieces"] if r["format"] == "reel"]
-    missing = [r for r in reels if PLAN_PENDING in r["problems"] or not valid_scene(root,r)]
+    missing = [r for r in reels if (PLAN_PENDING in r["problems"] or not valid_scene(root,r)) and not has_special_lineage(root,r)]
     if not missing:return result
     row = missing[0]
     plan_path=scene_path(root,day,row["slug"],len(reels)>1)
     # Do not recompile a pinned or explicitly reworked media lineage.
-    if has_special_lineage(root,row):
-        return result
     try:
         fresh = issue_for(src.read_bytes(), day, root, recompile_reel_slug=row["slug"])
         if not fresh or fresh["source_sha256"] != packet["source_sha256"]:
@@ -282,7 +280,7 @@ def dispatch(repo, day, newly_prepared=False):
     local = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     # An unrelated radar commit is harmless; a changed production input is not.
     paths = ["intake/politizei", "production/politizei", "data/muse_proofs",
-             "data/muse_reviews", "data/muse_reel_requirements", "fatovia"]
+             "data/muse_reviews", "data/muse_reel_requirements", "data/muse_learning_pilot.json", "fatovia"]
     if local != head and subprocess.run(["git", "diff", "--quiet", local, head, "--", *paths]).returncode != 0:
         return {"status": "dependencies_changed"}
     if day != current_day() or busy(daily_runs(repo, day, (MAIL, PRODUCTION, REEL))):

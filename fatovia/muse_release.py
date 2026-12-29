@@ -137,7 +137,7 @@ def current_head(item,now):
     try:
         subprocess.run(['git','fetch','--quiet','origin','main'],check=True,timeout=25)
         other=subprocess.run(['git','diff','--quiet','HEAD','FETCH_HEAD','--','intake/politizei',
-            'production/politizei','data/muse_reviews','data/muse_creative_reviews','data/muse_ready','data/muse_reel_requirements','data/multiformat_experiment.json',
+            'production/politizei','data/muse_reviews','data/muse_creative_reviews','data/muse_ready','data/muse_reel_requirements','data/multiformat_experiment.json','data/muse_learning_pilot.json',
             'fatovia','data/state.json','docs/media/politizei','docs/media/reels','assets',
             ':(exclude,glob)production/politizei/problems/**'],timeout=10)
         if other.returncode!=0:return False

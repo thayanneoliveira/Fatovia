@@ -57,7 +57,7 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git commit -m "FatoVia: recuperar preparação privada da Muse"
             git fetch origin main
-            git diff --quiet HEAD^ origin/main -- intake/politizei production/politizei data/muse_feedback data/muse_proofs data/muse_reviews data/muse_reel_requirements fatovia
+            git diff --quiet HEAD^ origin/main -- intake/politizei production/politizei data/muse_feedback data/muse_proofs data/muse_reviews data/muse_reel_requirements data/muse_learning_pilot.json fatovia
             git rebase origin/main
             git push origin HEAD:main
             echo "changed=true" >> "$GITHUB_OUTPUT"

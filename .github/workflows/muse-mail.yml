@@ -69,7 +69,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "FatoVia: aplicar entrega autenticada Muse"
           git fetch origin main
-          git diff --quiet HEAD^ origin/main -- intake/politizei data/muse_feedback data/muse_reviews production/politizei/issues production/politizei/scenes || exit 1
+          git diff --quiet HEAD^ origin/main -- intake/politizei data/muse_feedback data/muse_reviews production/politizei/issues production/politizei/scenes data/muse_learning_pilot.json || exit 1
           git rebase origin/main
           git push origin HEAD:main
 

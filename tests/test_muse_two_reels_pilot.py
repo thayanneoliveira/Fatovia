@@ -58,6 +58,22 @@ class PilotTest(unittest.TestCase):
             dump(root/"data/muse_reel_requirements"/(str(D)+".json"), {"a":"a"*64})
             self.assertEqual(choose([a,b],{"b":(22,True)},D,a["origin"],runs,root)[1]["reel_slug"],"b")
 
+    def test_event_routes_the_two_slugs_independently(self):
+        from fatovia.muse_event import notify
+        from test_muse_event import REPO,HEAD,DAY,SOURCE,services,producer,proof
+        events=[]
+        for run,slug in (("99","a"),("100","b")):
+            notify(REPO,run,HEAD,DAY,"voice",SOURCE,slug,
+                   fetch=services(producer(),[proof("private-audio"),proof("private-timing")]),
+                   send=lambda *a,**k:events.append((a,k)))
+        self.assertEqual([e[1]["reel_slug"] for e in events],["a","b"])
+        self.assertEqual([e[1]["proof"] for e in events],["99","100"])
+        with self.assertRaises(ValueError):
+            notify(REPO,"101",HEAD,DAY,"voice",SOURCE,"../evil",
+                   fetch=services(producer(),[proof("private-audio"),proof("private-timing")]),
+                   send=lambda *a,**k:events.append((a,k)))
+        self.assertEqual(len(events),2)
+
     def test_exact_voice_does_not_cross(self):
         with TemporaryDirectory() as tmp:
             root=Path(tmp);fixture(root);prepare(root,D)
