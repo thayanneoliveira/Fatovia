@@ -2196,6 +2196,32 @@
     }
   ],
   "metrics": [],
+  "muse_pending": [
+    {
+      "caption": "Nesta segunda, 28 de dezembro, o INSS retoma o pagamento dos benefícios de dezembro, depois da pausa do Natal. Recebe hoje quem ganha até um salário mínimo e tem benefício terminado em 3. A folha de dezembro segue até 8 de janeiro de 2027 e entender o desenho evita achar que o dinheiro atrasou ou sumiu.\n\nPara quem recebe até um salário mínimo: finais 1 e 2 já foram pagos em 22 e 23 de dezembro; final 3 em 28/12, final 4 em 29/12 e final 5 em 30/12; finais 6, 7, 8, 9 e 0 caem de 4 a 8 de janeiro. Para quem recebe acima de um salário mínimo, a folha de dezembro é toda em janeiro: finais 1 e 6 em 4/01, 2 e 7 em 5/01, 3 e 8 em 6/01, 4 e 9 em 7/01 e 5 e 0 em 8/01.\n\nO final que vale é o último número do benefício antes do traço; o dígito depois do traço é verificador e não conta. E atenção à pegadinha do calendário: o valor depositado em janeiro ainda é o de dezembro, sem o reajuste do ano novo, que só aparece na competência de janeiro.\n\nPara conferir data, valor e banco sem enfrentar fila, use o Extrato de Pagamento no aplicativo ou site Meu INSS, ou a Central 135, de segunda a sábado, das 7h às 22h. Se a sua data já passou e o valor não apareceu no extrato, aí sim é caso de cobrar o INSS com o número do benefício em mãos.\n\nFontes para o dossiê conferir: INSS, notícia de 21/12/2026 com o calendário de dezembro e calendário anual de pagamentos de 2026.\n\n#FatoVia #INSS #Aposentadoria #Pensao #Bolso #PoliticaNoCotidiano\n\nID editorial: politizei-2026-12-28-inss-dezembro-calendario-janeiro/5c0cb9518f1026",
+      "cards": [
+        "docs/media/politizei/2026-12-28/inss-dezembro-calendario-janeiro/5c0cb9518f1026/01.jpg",
+        "docs/media/politizei/2026-12-28/inss-dezembro-calendario-janeiro/5c0cb9518f1026/02.jpg",
+        "docs/media/politizei/2026-12-28/inss-dezembro-calendario-janeiro/5c0cb9518f1026/03.jpg",
+        "docs/media/politizei/2026-12-28/inss-dezembro-calendario-janeiro/5c0cb9518f1026/04.jpg",
+        "docs/media/politizei/2026-12-28/inss-dezembro-calendario-janeiro/5c0cb9518f1026/05.jpg",
+        "docs/media/politizei/2026-12-28/inss-dezembro-calendario-janeiro/5c0cb9518f1026/06.jpg",
+        "docs/media/politizei/2026-12-28/inss-dezembro-calendario-janeiro/5c0cb9518f1026/07.jpg"
+      ],
+      "editorial_score": 3,
+      "evidence": {
+        "content_sha256": "97badac41e51f9aff578a4368c7613521f4a7394c83407b89b57f21dfaeb1d34"
+      },
+      "format": "carousel",
+      "id": "politizei-2026-12-28-inss-dezembro-calendario-janeiro",
+      "muse_slug": "inss-dezembro-calendario-janeiro",
+      "source": "https://www.gov.br/inss/pt-br/noticias/comeca-nesta-terca-22-o-pagamento-de-beneficios-referentes-ao-mes-de-dezembro",
+      "status": "ready",
+      "summary_hash": "a9daedfc796b0e5525f9c0e5e01cdcc532b750d738d1c4638aeaf50bc25cb717",
+      "title": "Carrossel — INSS de dezembro retoma hoje e termina em janeiro",
+      "version": "5c0cb9518f1026"
+    }
+  ],
   "pending": [
     {
       "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
@@ -3936,7 +3962,25 @@
       "version": "3f408c7347498a"
     }
   ],
-  "publishing": null,
+  "publishing": {
+    "distribution": {
+      "basis": "deterministic_default",
+      "cohort_hours": 24,
+      "estimated_lifts": {},
+      "local_hour_bucket": 20,
+      "max_history_days": 60,
+      "quota_changed": false,
+      "reason": "no_competing_formats",
+      "revision": "muse-distribution-v1",
+      "selected_format": "carousel"
+    },
+    "format": "carousel",
+    "id": "politizei-2026-12-28-inss-dezembro-calendario-janeiro",
+    "protocol": 2,
+    "started_at": "2026-12-28T22:16:30.867808-03:00",
+    "status": "checkpointed",
+    "version": "5c0cb9518f1026"
+  },
   "reel_pending": [],
   "rejected_candidates": [
     {
