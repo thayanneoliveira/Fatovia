@@ -4071,6 +4071,7 @@
     }
   ],
   "publishing": {
+    "container_id": "18120892070156683",
     "distribution": {
       "basis": "deterministic_default",
       "cohort_hours": 24,
@@ -4085,8 +4086,9 @@
     "format": "carousel",
     "id": "politizei-2026-12-29-mei-teto-110-mil-2027",
     "protocol": 2,
+    "staged_at": "2026-12-29T14:13:59.011806-03:00",
     "started_at": "2026-12-29T14:13:55.711961-03:00",
-    "status": "checkpointed",
+    "status": "publish_pending",
     "version": "3eec8d86ba85f5"
   },
   "reel_pending": [],
