@@ -113,6 +113,27 @@ def split(raw):
 
 def piece_name(block): return block.splitlines()[0]
 
+def same_piece(old, new, row):
+    """A heading can be corrected only when both dossiers bind the same slug.
+
+    A legacy unstructured block has only its exact heading as identity.
+    Never infer a new slug from a title or accept a format switch.
+    """
+    from .muse_prepare import BLOCK
+    kind=lambda block: "reel" if piece_name(block).startswith("Reel") else "carousel"
+    if kind(old)!=kind(new) or row.get("format",kind(old))!=kind(new):
+        return False
+    before=BLOCK.findall(old);after=BLOCK.findall(new)
+    if not before and not after:
+        return piece_name(old)==piece_name(new)
+    if len(before)!=1 or len(after)!=1:return False
+    try:
+        a,b=(json.loads(x,object_pairs_hook=no_dupes) for x in (before[0],after[0]))
+        return (isinstance(a,dict) and isinstance(b,dict)
+                and SLUG.fullmatch(row["slug"]) and a.get("slug")==b.get("slug")==row["slug"])
+    except (ValueError,TypeError,KeyError):
+        return False
+
 def validate_edition(raw, today, root="."):
     doc=parse(raw,today)
     pieces=doc["pieces"]
@@ -161,7 +182,7 @@ def plan_payload(row,raw,today,root,transport_meta):
         i=indices[0]
         incoming=split(raw)
         if len(incoming)==2 and not incoming[0]:
-            require(piece_name(incoming[1])==piece_name(blocks[i]),"different piece")
+            require(same_piece(blocks[i],incoming[1],target[0]),"different piece")
             replacement=incoming[1]
             # Keep the original boundary separator if the sender omitted it.
             require(replacement.endswith("\n\n") or i==len(blocks)-1,"piece must retain boundary")
@@ -169,12 +190,13 @@ def plan_payload(row,raw,today,root,transport_meta):
             result=(blocks[0]+"".join("## "+x for x in blocks[1:])).encode()
         else:
             require(len(incoming)==len(blocks) and incoming[0]==blocks[0],"correction changed edition context")
-            require(all(piece_name(incoming[j])==piece_name(blocks[j]) for j in range(1,len(blocks))),"different piece")
+            require(same_piece(blocks[i],incoming[i],target[0]),"different piece")
             # A stale full package may contain older versions of other pieces
             # already corrected through the authenticated lineage. Never copy
-            # those blocks; reject all other unexplained differences.
-            allowed_names={r["name"] for r in issued["pieces"] if r["slug"] in {x["slug"] for x in chain}}
-            require(all(x==y or piece_name(x) in allowed_names for j,(x,y) in enumerate(zip(blocks,incoming)) if j and j!=i),"correction changed another piece")
+            # those blocks; reject all other unexplained differences or moves.
+            allowed={r["name"]:r for r in issued["pieces"] if r["slug"] in {x["slug"] for x in chain}}
+            require(all(x==y or (piece_name(x) in allowed and same_piece(x,y,allowed[piece_name(x)]))
+                        for j,(x,y) in enumerate(zip(blocks,incoming)) if j and j!=i),"correction changed another piece")
             if chain:
                 blocks[i]=incoming[i]
                 result=(blocks[0]+"".join("## "+x for x in blocks[1:])).encode()
@@ -182,7 +204,7 @@ def plan_payload(row,raw,today,root,transport_meta):
                 result=raw
         if chain:record["applied_to_sha256"]=current_hash
         require(result!=current,"no correction")
-        validate_edition(result,today)
+        validate_edition(result,today,root)
     record.update(transport_meta,result_sha256=sha(result),state="applied")
     writes={receipt:(json.dumps(record,indent=2,ensure_ascii=False)+"\n").encode()}
     if not prev.is_file() or prev.read_bytes()!=result: writes[path]=result

@@ -191,7 +191,9 @@ def prepare_correction(root,day,src,out,raw):
     prior_scene=scene_file.read_bytes() if scene_file.exists() else None
     fresh=issue_for(raw,day,root,recompile_reel_slug=slug if prior[0]["format"]=="reel" else None)
     if fresh is None: return {"status":"missing_structured_dossier"}
-    def identities(doc): return [(r["slug"],r["name"],r["format"]) for r in doc["pieces"]]
+    # The authenticated target slug and format identify the piece, not an
+    # editable factual headline. Every sibling retains its exact prior name.
+    def identities(doc): return [(r["slug"],None if r["slug"]==slug else r["name"],r["format"]) for r in doc["pieces"]]
     if (old.get("date")!=str(day) or old.get("author")!="Muse" or old.get("publish_allowed") is not False
         or fresh["context"]!=old["context"] or identities(fresh)!=identities(old)
         or sum(r["slug"]==slug for r in old["pieces"])!=1):
