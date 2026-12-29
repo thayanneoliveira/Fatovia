@@ -64,7 +64,7 @@ def indoor(d,setting):
     box(d,(92,505,445,868),SKY,14,INK,5)
     line(d,[(270,505),(270,868)],CREAM,9);line(d,[(92,689),(445,689)],CREAM,9)
     box(d,(620,790,1002,1010),TEAL,35);box(d,(609,958,1012,1052),GREEN,22)
-def person(d,x,y,s,skin,shirt,hair,t,action,face=1,child=False,hand=None,elder=False):
+def person(d,x,y,s,skin,shirt,hair,t,action,face=1,child=False,hand=None,elder=False,adult_proportions=False):
     # y=head; consistent skin/clothes; motion linked to the action, not camera.
     p=lambda a,b:(x+a*s,y+b*s);step=math.sin(t*7)*25 if action=='walk' else 0
     def limb(a,b,c,w):line(d,[p(*a),p(*b)],c,max(2,round(w*s)));circle(d,*p(*b),w*s/2,c)
@@ -73,9 +73,19 @@ def person(d,x,y,s,skin,shirt,hair,t,action,face=1,child=False,hand=None,elder=F
         limb((side*17,162),(side*27,218),'#394e4e',27);limb((side*27,218),(side*24+step*side,266),'#394e4e',23)
         box(d,(x+(side*24+step*side-15)*s,y+259*s,x+(side*24+step*side+23)*s,y+275*s),INK,8)
     box(d,(x-45*s,y+73*s,x+45*s,y+176*s),shirt,20,INK,3)
-    circle(d,*p(0,30),42*s,hair,INK,2);circle(d,*p(face*5,37),34*s,skin,INK,2)
-    for off in (-13,13):circle(d,*p(off+face*6,34),3.9*s,INK)
-    line(d,[p(face*4,49),p(face*12,49)],INK,3)
+    if adult_proportions:
+        # Narrower head, visible neck, broader shoulders; keep the same limb scale.
+        box(d,(x-19*s,y+49*s,x+19*s,y+93*s),skin,12)
+        box(d,(x-53*s,y+78*s,x+53*s,y+109*s),shirt,14)
+        circle(d,*p(0,32),30*s,hair,INK,2)
+        d.ellipse((x-24*s,y+14*s,x+29*s,y+67*s),fill=skin,outline=INK,width=2)
+        d.pieslice((x-30*s,y+4*s,x+30*s,y+42*s),180,360,fill=hair)
+        for off in (-9,10):circle(d,*p(off+face*3,36),2.7*s,INK)
+        line(d,[p(-4,53),p(10,52)],INK,2)
+    else:
+        circle(d,*p(0,30),42*s,hair,INK,2);circle(d,*p(face*5,37),34*s,skin,INK,2)
+        for off in (-13,13):circle(d,*p(off+face*6,34),3.9*s,INK)
+        line(d,[p(face*4,49),p(face*12,49)],INK,3)
     if elder:
         # Adult head/body proportions, grey hair and subtle age cues; not a child.
         line(d,[p(-21,43),p(-15,45)],'#7e5946',2)
@@ -297,6 +307,9 @@ class SmoothDraw:
 
 def make_scene(plan):
     specs=plan['visuals']
+    if plan.get('official_sign_scene') == 'lei-15597-dou-anexo-a':
+        from .scene_monocular_15597 import make_official_scene
+        return make_official_scene(plan)
     elder_context=any(v.get('cast')=='filha_e_mae' and ('casa de repouso' in v['purpose'].casefold() or 'pessoa idosa' in v['purpose'].casefold()) for v in specs.values())
     shopping=any(v.get('cast')=='compradora' and 'mercado' in v['purpose'].casefold() for v in specs.values())
     def scene(t,kind,dt):

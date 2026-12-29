@@ -1,6 +1,7 @@
 {
   "renderer": "hybrid-2d",
   "script_sha256": "ca0641712c9ed2fa1c1e6f46faa15e11630241cdde915765430b39a5f4221f75",
+  "official_sign_scene": "lei-15597-dou-anexo-a",
   "scenes": [
     [
       0,
@@ -8,8 +9,18 @@
       ""
     ],
     [
-      44,
+      12,
       "placa",
+      ""
+    ],
+    [
+      44,
+      "contexto",
+      ""
+    ],
+    [
+      60,
+      "balcao",
       ""
     ],
     [
@@ -41,6 +52,20 @@
         "fila",
         "transporte"
       ]
+    },
+    "contexto": {
+      "layout": "illustration",
+      "purpose": "aproximação da placa ao explicar seus limites",
+      "setting": "office",
+      "action": "consider",
+      "cast": "adulto"
+    },
+    "balcao": {
+      "layout": "illustration",
+      "purpose": "atendimento em contexto com placa instalada",
+      "setting": "office",
+      "action": "consider",
+      "cast": "adulto"
     }
   }
 }
