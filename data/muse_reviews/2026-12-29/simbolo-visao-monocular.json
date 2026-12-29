@@ -1,0 +1,50 @@
+{
+  "decision": "approved",
+  "criteria": {
+    "facts": true,
+    "stage": true,
+    "caption": true,
+    "media": true,
+    "neutrality": true,
+    "brand": true,
+    "audio": true,
+    "sync": true,
+    "visual_story": true,
+    "visual_variety": true,
+    "edge_quality": true
+  },
+  "evidence": "A lei instituiu o Símbolo Nacional de Acessibilidade da Pessoa com Visão Monocular conforme o Art. 1º da Lei nº 15.597/2026: 'Art. 1º É instituído o Símbolo Nacional de Acessibilidade da Pessoa com Visão Monocular, na forma do Anexo desta Lei, e a sua utilização obedecerá ao disposto nesta Lei.' A obrigatoriedade de colocação visível está no Art. 2º: 'Art. 2º É obrigatória a colocação, de forma visível, do Símbolo Nacional de Acessibilidade da Pessoa com Visão Monocular em todos os locais que possibilitem acesso, circulação e utilização por pessoas com deficiências e em todos os serviços que forem postos à sua disposição ou que possibilitem o seu uso.' A restrição de uso consta no Art. 4º: 'Art. 4º É proibida a utilização do Símbolo Nacional de Acessibilidade da Pessoa com Visão Monocular para outra finalidade que não seja identificar ou assinalar local ou serviço habilitado ao uso por pessoas com deficiências ou indicar prioridade em atendimento.'",
+  "media_notes": "O gancho inicial traz um dilema cotidiano real (a invisibilidade de certas deficiências nas filas e a necessidade de explicação repetida), gerando conexão imediata com o tema. A animação avança de forma limpa, com boa variedade visual ao transitar pelos conceitos da lei, mantendo a identidade verde e creme e a marca FatoVia visível sem obstruções. A narração está sincronizada com as legendas, e o encerramento traz a pergunta final sem vinheta posterior.",
+  "citations": [
+    {
+      "claim": "o símbolo de quem enxerga de um olho só tem que estar na parede",
+      "document": 0,
+      "quote": "É obrigatória a colocação, de forma visível, do Símbolo Nacional de Acessibilidade da Pessoa com Visão Monocular"
+    },
+    {
+      "claim": "Uso para outra finalidade é proibido",
+      "document": 0,
+      "quote": "É proibida a utilização do Símbolo Nacional de Acessibilidade da Pessoa com Visão Monocular para outra finalidade"
+    }
+  ],
+  "technical": {
+    "duration_seconds": 37.292,
+    "video_seconds": 37.291666666666664,
+    "audio_seconds": 37.29633333333334
+  },
+  "reviewer": "independent_media_auditor",
+  "model": "gemini-3.5-flash-lite",
+  "manifest_sha256": "3b4b766414843a0eb68852892c8d1f1805f94c48a2eeea95b612eea7a70404df",
+  "run_id": 52562664320,
+  "checked_at": "2026-12-29T13:27:46.361438-03:00",
+  "audit_run": 52563592919,
+  "documents": [
+    {
+      "url": "https://www.in.gov.br/web/dou/-/lei-n-15.597-de-23-de-dezembro-de-2026-752400176",
+      "retrieved_from": "https://www.in.gov.br/web/dou/-/lei-n-15.597-de-23-de-dezembro-de-2026-752400176",
+      "version": "fed01873444b3d27cb6c545746719c08dc75481765dc969cde0f43427e121980",
+      "context_sha256": "5379d82b1286bce52587a80049c3240f24a50adc8f77ec8d518aa153cca2a620",
+      "context_scope": "full"
+    }
+  ]
+}
