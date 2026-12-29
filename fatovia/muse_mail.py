@@ -109,12 +109,16 @@ def split(raw):
 
 def piece_name(block): return block.splitlines()[0]
 
-def validate_edition(raw, today):
+def validate_edition(raw, today, root="."):
     doc=parse(raw,today)
     pieces=doc["pieces"]
-    require(len(pieces)==5 and sum(p["format"]=="reel" for p in pieces)==1
-         and sum(p["format"]=="carousel" for p in pieces)==4
-         and len({p["name"] for p in pieces})==5,"edition structure")
+    from .muse_pilot import pilot_active
+    counts = (sum(p["format"]=="reel" for p in pieces), sum(p["format"]=="carousel" for p in pieces))
+    require((counts==(1,4) or (counts==(2,2) and pilot_active(today,root)))
+         and len(pieces)==sum(counts) and len({p["name"] for p in pieces})==len(pieces),"edition structure")
+    if counts==(2,2):
+        scripts=[p.get("script","").strip() for p in pieces if p["format"]=="reel"]
+        require(all(scripts) and len(set(scripts))==2,"duplicate Reel script")
     # The independent review, not the inbound email, rules on editorial issues.
     return doc
 
@@ -133,7 +137,7 @@ def plan_payload(row,raw,today,root,transport_meta):
         require(all(old.get(k)==v for k,v in record.items()),"idempotency conflict")
         return {}
     if row["tipo"]=="entrega":
-        validate_edition(raw,today)
+        validate_edition(raw,today,root)
         if prev.is_file(): require(prev.read_bytes()==raw,"existing edition conflict; use correction")
         result=raw
     else:

@@ -13,6 +13,7 @@ from pathlib import Path
 import re
 from .muse_edition import parse
 from .muse_correction_evidence import permits_correction
+from .muse_pilot import scene_path
 
 BLOCK = re.compile(r"(?m)^\*\*Dossiê técnico JSON\*\*\s*\n```json\s*\n(.*?)\n```[ \t]*$", re.S)
 FIELDS = {"slug", "section", "reference", "source", "claims", "additional", "problems"}
@@ -40,6 +41,7 @@ def clean_punctuation(t):
 
 def issue_for(raw, day, root, *, recompile_reel_slug=None):
     p = parse(raw, day)
+    multi = sum(r["format"]=="reel" for r in p["pieces"])>1
     seen = set()
     found = False
     for i, row in enumerate(p["pieces"], 1):
@@ -108,19 +110,21 @@ def issue_for(raw, day, root, *, recompile_reel_slug=None):
             row["script"]=clean_punctuation(row["script"])
             # No substitute for an original visual plan. Do not start a paid
             # or quota-consuming voice call for a Reel awaiting its scene plan.
-            planfile=Path(root,"production/politizei/scenes",day.isoformat()+".json")
+            planfile=scene_path(root,day,row["slug"],multi)
             try:
                 import hashlib
                 if recompile_reel_slug==row["slug"] and proposed_visual is not None:
                     from .muse_visual_plan import compile_author_plan
                     plan=compile_author_plan(proposed_visual,row["script"])
-                    p["generated_scene_plan"]=plan
+                    if multi:p.setdefault("generated_scene_plans",{})[row["slug"]]=plan
+                    if not multi:p["generated_scene_plan"]=plan
                 elif planfile.exists():
                     plan=json.loads(planfile.read_bytes())
                 elif proposed_visual is not None:
                     from .muse_visual_plan import compile_author_plan
                     plan=compile_author_plan(proposed_visual,row["script"])
-                    p["generated_scene_plan"]=plan
+                    if multi:p.setdefault("generated_scene_plans",{})[row["slug"]]=plan
+                    if not multi:p["generated_scene_plan"]=plan
                 else:
                     raise ValueError("visual plan missing")
                 scene=Path(root,"production/politizei","scene_"+day.isoformat().replace("-","_")+".py")
@@ -183,8 +187,8 @@ def prepare_correction(root,day,src,out,raw):
     prior=[r for r in old["pieces"] if r["slug"]==slug]
     if len(prior)!=1 or not permits_correction(root,prior[0],receipt["manifesto_reprovado_sha256"]):
         return {"status":"correction_review_mismatch","slug":slug}
-    scene_path=Path(root,"production/politizei/scenes",str(day)+".json")
-    prior_scene=scene_path.read_bytes() if scene_path.exists() else None
+    scene_file=scene_path(root,day,slug,sum(r["format"]=="reel" for r in old["pieces"])>1)
+    prior_scene=scene_file.read_bytes() if scene_file.exists() else None
     fresh=issue_for(raw,day,root,recompile_reel_slug=slug if prior[0]["format"]=="reel" else None)
     if fresh is None: return {"status":"missing_structured_dossier"}
     def identities(doc): return [(r["slug"],r["name"],r["format"]) for r in doc["pieces"]]
@@ -194,6 +198,7 @@ def prepare_correction(root,day,src,out,raw):
         return {"status":"correction_issue_identity_mismatch","slug":slug}
     row=next(r for r in fresh["pieces"] if r["slug"]==slug)
     generated=fresh.pop("generated_scene_plan",None)
+    generated=fresh.pop("generated_scene_plans",{}).get(slug,generated)
     # Keep all unrelated row origins, proof hashes, editorial repairs and media.
     # A changed scenario is never promoted from a stale plan.
     old["pieces"]=[row if r["slug"]==slug else r for r in old["pieces"]]
@@ -203,13 +208,13 @@ def prepare_correction(root,day,src,out,raw):
         f.write(data); temp=Path(f.name)
     try:
         if (out.read_bytes()!=prior_bytes or src.read_bytes()!=raw
-            or (scene_path.read_bytes() if scene_path.exists() else None)!=prior_scene):
+            or (scene_file.read_bytes() if scene_file.exists() else None)!=prior_scene):
             return {"status":"concurrent_correction_preserved"}
         if generated is not None and row["format"]=="reel" and not row["problems"]:
-            scene_path.parent.mkdir(parents=True,exist_ok=True)
-            with tempfile.NamedTemporaryFile(dir=scene_path.parent,delete=False) as f:
+            scene_file.parent.mkdir(parents=True,exist_ok=True)
+            with tempfile.NamedTemporaryFile(dir=scene_file.parent,delete=False) as f:
                 f.write((json.dumps(generated,ensure_ascii=False,indent=2)+"\n").encode()); new_scene=Path(f.name)
-            try:os.replace(new_scene,scene_path)
+            try:os.replace(new_scene,scene_file)
             finally:new_scene.unlink(missing_ok=True)
         os.replace(temp,out)
     finally:
@@ -247,6 +252,7 @@ def recover_unprepared(root,day,src,out,raw):
     fresh=issue_for(raw,day,root)
     if fresh is None:return None
     generated=fresh.pop("generated_scene_plan",None)
+    generated_many=fresh.pop("generated_scene_plans",{})
     if (old.get("context")!=fresh["context"] or
         [(r["name"],r["format"]) for r in old["pieces"]]!=
         [(r["name"],r["format"]) for r in fresh["pieces"]]):
@@ -259,14 +265,17 @@ def recover_unprepared(root,day,src,out,raw):
                for kind in ("muse_proofs","muse_reviews","muse_ready")
                for slug in (previous["slug"],new["slug"])):
             continue
-        if new["format"]=="reel" and generated is None:
+        if new["format"]=="reel" and generated is None and new["slug"] not in generated_many:
             continue
         candidates.append((i-1,new));taken.add(new["slug"])
     if not candidates:return None
     if out.read_bytes()!=prior_bytes or src.read_bytes()!=raw:
         return {"status":"concurrent_preparation_preserved"}
-    if any(new["format"]=="reel" for _,new in candidates):
-        scene=Path(root,"production/politizei/scenes",str(day)+".json")
+    for _,new in candidates:
+        if new["format"]!="reel":continue
+        multi=sum(r["format"]=="reel" for r in old["pieces"])>1
+        generated=generated_many.get(new["slug"],generated)
+        scene=scene_path(root,day,new["slug"],multi)
         scene.parent.mkdir(parents=True,exist_ok=True)
         try:
             with scene.open("x",encoding="utf-8") as f:
@@ -299,8 +308,9 @@ def prepare(root, day):
     doc=issue_for(raw,day,root)
     if doc is None: return {"status":"missing_structured_dossier"}
     generated=doc.pop("generated_scene_plan",None)
-    if generated is not None:
-        scene_file=root/"production/politizei/scenes"/(day.isoformat()+".json")
+    generated_many=doc.pop("generated_scene_plans",{})
+    for slug,generated in ({None:generated} if generated is not None else generated_many).items():
+        scene_file=scene_path(root,day,slug or "legacy",slug is not None)
         scene_file.parent.mkdir(parents=True,exist_ok=True)
         try:
             with scene_file.open("x",encoding="utf-8") as f:

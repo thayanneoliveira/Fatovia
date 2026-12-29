@@ -19,7 +19,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   recover:
-    if: github.repository == 'thayanneoliveira/Fatovia' && github.run_attempt == 1 && (github.event_name != 'workflow_run' || (github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.event != 'pull_request' && (github.event.workflow_run.conclusion != 'success' || github.event.workflow_run.path == '.github/workflows/muse-production.yml')))
+    if: github.repository == 'thayanneoliveira/Fatovia' && github.run_attempt == 1 && (github.event_name != 'workflow_run' || (github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.event != 'pull_request' && (github.event.workflow_run.conclusion != 'success' || github.event.workflow_run.path == '.github/workflows/muse-production.yml' || github.event.workflow_run.path == '.github/workflows/muse-reel.yml')))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -48,6 +48,9 @@ jobs:
           fi
           if test -f "production/politizei/scenes/$day.json"; then
             git add -- "production/politizei/scenes/$day.json"
+          fi
+          if test -d "production/politizei/scenes/$day"; then
+            git add -- "production/politizei/scenes/$day"
           fi
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"

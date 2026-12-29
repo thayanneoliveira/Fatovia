@@ -84,14 +84,18 @@ def quota(state,now,fmt,item=None):
     if local.date().isoformat() in state.get("blackout_dates",[]):return False
     flexible=bool((item or {}).get("muse_slug"))
     if not flexible and slot(now)!=fmt and not (fmt=="reel" and one_off_match(item or {},now)):return False
+    caps=CAPS
+    if flexible:
+        from .muse_pilot import pilot_edition, PILOT
+        if pilot_edition(local.date()):caps=PILOT
     history=[]
     for p in state.get("published",[])+reserved_history(state):
         stamp=datetime.fromisoformat(p["published_at"].replace("Z","+00:00")).astimezone(TZ)
         if stamp.date()==now.astimezone(TZ).date():
             if kind(p) not in CAPS:return False
             history.append((stamp,kind(p)))
-    return (sum(f==fmt for _,f in history)<CAPS[fmt] and
-            len(history)<5 and
+    return (sum(f==fmt for _,f in history)<caps[fmt] and
+            len(history)<sum(caps.values()) and
             (flexible or (not any(t.hour==local.hour for t,_ in history) and
             not any(now-t<timedelta(hours=3) for t,_ in history))))
 def video_path(item):

@@ -4,6 +4,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from fatovia.muse_package import issue,manifest,write,sha
 from fatovia.muse_visual_plan import validate
+from fatovia.muse_pilot import scene_path
 from fatovia.reel_captions import phrase_groups
 from fatovia.muse_video import measure
 from vertical import render
@@ -24,7 +25,7 @@ def rework(day):
     prior=json.loads(receipt.read_bytes())
     if prior['manifest_sha256']!=sha(raw) or prior['decision']!='approved':
         raise ValueError('original independent factual verdict missing')
-    plan=json.loads(Path('production/politizei/scenes',day+'.json').read_bytes());validate(plan,row['script'])
+    plan=json.loads(scene_path('.',day,row['slug'],sum(r['format']=='reel' for r in issue(day)['pieces'])>1).read_bytes());validate(plan,row['script'])
     aligned,audit=json.loads((source/'captions.json').read_bytes())
     direction=json.loads((source/'direction.json').read_bytes())
     if direction['hook']!=row['opening'] or direction['word_count']!=len(aligned) or audit.get('word_coverage')!=1.0:

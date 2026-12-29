@@ -23,6 +23,10 @@ on:
         required: false
         type: boolean
         default: false
+      reel_slug:
+        description: Slug exato do Reel a recuperar
+        required: false
+        type: string
       voice_run:
         description: Run com voz Algenib selada para recuperar alinhamento
         required: false
@@ -46,6 +50,7 @@ jobs:
       source: ${{ steps.event.outputs.source }}
       carousels: ${{ steps.event.outputs.carousels }}
       voice: ${{ steps.voice.outputs.key }}
+      reel_slug: ${{ steps.voice.outputs.slug }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -110,14 +115,24 @@ jobs:
       - name: Check daily voice input
         if: inputs.only_slug == ''
         id: voice
+        env:
+          REEL_SLUG: ${{ inputs.reel_slug }}
         run: |
           python - <<'PY'
           import json,hashlib,os
           from fatovia.muse_proof_index import checked_record
-          scripts=[r["script"] for r in json.load(open("edition.json"))["pieces"] if r["format"]=="reel" and not r["problems"] and not checked_record('.',r)]
-          if len(scripts)==1:
-              open("script.txt","w").write(scripts[0])
-              print("key="+hashlib.sha256(scripts[0].encode()).hexdigest(),file=open(os.environ["GITHUB_OUTPUT"],"a"))
+          from fatovia.muse_producer_recovery import valid_scene
+          from fatovia.muse_pilot import reel_row
+          packet=json.load(open("edition.json"))
+          wanted=os.environ.get("REEL_SLUG","")
+          if wanted:reel_row(packet,wanted)
+          rows=[r for r in packet["pieces"] if r["format"]=="reel" and (not wanted or r["slug"]==wanted) and not r["problems"] and not checked_record('.',r) and valid_scene('.',r)]
+          if rows:
+              row=rows[0]
+              open("script.txt","w").write(row["script"])
+              with open(os.environ["GITHUB_OUTPUT"],"a") as out:
+                  print("key="+hashlib.sha256(row["script"].encode()).hexdigest(),file=out)
+                  print("slug="+row["slug"],file=out)
           PY
       - uses: actions/cache@v4
         id: cache
@@ -213,4 +228,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           DAY: ${{ needs.review.outputs.day }}
           SOURCE: ${{ needs.review.outputs.source }}
-        run: python -m fatovia.muse_event notify "$GITHUB_RUN_ID" "$GITHUB_SHA" "$DAY" voice "$SOURCE"
+          REEL_SLUG: ${{ needs.review.outputs.reel_slug }}
+        run: python -m fatovia.muse_event notify "$GITHUB_RUN_ID" "$GITHUB_SHA" "$DAY" voice "$SOURCE" "$REEL_SLUG"

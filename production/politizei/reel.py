@@ -4,12 +4,15 @@ from pathlib import Path
 from functools import lru_cache
 from PIL import Image,ImageFont,ImageDraw
 from fatovia.muse_package import issue,sha,write
+from fatovia.muse_pilot import reel_row, scene_path
 from fatovia.narration import payload,STYLE,validate_wav
 from fatovia.reel_captions import phrase_groups,timed_captions
 from fatovia.reel_art import v,human
 
 day=sys.argv[1]
-row,=[x for x in issue(day)['pieces'] if x['format']=='reel']
+packet=issue(day)
+row=reel_row(packet,sys.argv[2] if len(sys.argv)>2 else '')
+multi=sum(x['format']=='reel' for x in packet['pieces'])>1
 out=Path('video')/row['slug']
 out.mkdir(parents=True,exist_ok=True)
 fp,=Path('voice').glob('*.wav')
@@ -37,7 +40,7 @@ logo=Image.open('assets/fatovia-approved.png').convert('RGB')
 def badge(a,x,y,z):
  mask=Image.new('L',(z,z));ImageDraw.Draw(mask).ellipse((0,0,z-1,z-1),fill=255)
  a.im.paste(logo.resize((z,z)),(x-z//2,y-z//2),mask)
-plan=json.loads(Path('production/politizei/scenes',day+'.json').read_text())
+plan=json.loads(scene_path('.',day,row['slug'],multi).read_text())
 assert plan['script_sha256']==sha(row['script'].encode())
 if day>='2026-12-21' or plan.get('renderer') in ('market-3d','edition-3d','hybrid-2d'):
  from vertical import render

@@ -47,7 +47,7 @@ def dispatch(repo,flow,**fields):
     command=["gh","workflow","run",flow,"--repo",repo,"--ref","main"]
     for k,v in fields.items():command+=["-f",f"{k}={v}"]
     subprocess.run(command,check=True,timeout=40)
-def notify(repo,run_id,head,day,kind,source="",fetch=api,send=dispatch):
+def notify(repo,run_id,head,day,kind,source="",slug="",fetch=api,send=dispatch):
     need(str(run_id).isdigit() and HEAD.fullmatch(head),"invalid event origin")
     items=fetch(repo,f"actions/runs/{run_id}/artifacts")["artifacts"]
     if kind in ("exact-carousels","exact-reel"):
@@ -55,9 +55,11 @@ def notify(repo,run_id,head,day,kind,source="",fetch=api,send=dispatch):
         send(repo,"muse-audit.yml",day=day,proof_run=run_id,proof_type=kind,proof_head=head,proof_digest=digest)
     elif kind=="voice":
         need(HASH.fullmatch(source),"invalid edition hash")
+        need(not slug or re.fullmatch(r"[A-Za-z0-9_-]{1,64}",slug),"invalid Reel slug")
         audio=artifact(items,"private-audio");timing=artifact(items,"private-timing")
         send(repo,"muse-reel.yml",proof=run_id,proof_head=head,audio_digest=audio,timing_digest=timing,
-             issue_day=day,source_sha256=source,recovery_key=f"event-{run_id}")
+             issue_day=day,source_sha256=source,recovery_key=f"event-{run_id}",
+             **({"reel_slug":slug} if slug else {}))
     else:raise ValueError("invalid event kind")
 
 if __name__=="__main__":

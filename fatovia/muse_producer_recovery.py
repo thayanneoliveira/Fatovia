@@ -13,6 +13,7 @@ from .muse_prepare import issue_for, prepare, parser_placeholder
 from .muse_proof_index import checked_record, digest
 from .muse_package import issue, manifest
 from .muse_visual_plan import validate
+from .muse_pilot import scene_path
 from .narration import MODEL, STYLE, VOICE, payload, validate_wav
 
 TZ = ZoneInfo("America/Sao_Paulo")
@@ -28,6 +29,24 @@ def dump(path, value):
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def has_special_lineage(root, row):
+    """A pinned or reworked Reel must not disable the sibling's recovery."""
+    root=Path(root)
+    for folder in ("data/muse_reel_requirements","production/politizei/delivery","production/politizei/rework"):
+        path=root/folder/(str(row["day"])+".json")
+        if not path.exists():continue
+        try:
+            marker=json.loads(path.read_bytes())
+            if folder=="data/muse_reel_requirements":
+                if row["slug"] in marker:return True
+            elif marker.get("slug")==row["slug"] or marker.get("original")==digest(row):
+                return True
+            elif not marker.get("slug") and not marker.get("original"):
+                return True # ambiguous old marker: preserve safely
+        except (ValueError,OSError,TypeError,AttributeError):return True
+    return False
+
+
 def prepare_current(root, day):
     """Use Muse's structured input and recover only an exact literal visual plan."""
     root = Path(root)
@@ -39,23 +58,19 @@ def prepare_current(root, day):
         return result
     out = root / "production/politizei/issues" / (str(day) + ".json")
     packet = json.loads(out.read_bytes())
-    plan_path = root / "production/politizei/scenes" / (str(day) + ".json")
     reels = [r for r in packet["pieces"] if r["format"] == "reel"]
-    if len(reels) != 1:
-        return result
-    row = reels[0]
-    if PLAN_PENDING not in row["problems"] and valid_scene(root, row):
-        return result
+    missing = [r for r in reels if PLAN_PENDING in r["problems"] or not valid_scene(root,r)]
+    if not missing:return result
+    row = missing[0]
+    plan_path=scene_path(root,day,row["slug"],len(reels)>1)
     # Do not recompile a pinned or explicitly reworked media lineage.
-    if any((root / folder / (str(day) + ".json")).exists() for folder in
-           ("data/muse_reel_requirements", "production/politizei/rework",
-            "production/politizei/delivery")):
+    if has_special_lineage(root,row):
         return result
     try:
         fresh = issue_for(src.read_bytes(), day, root, recompile_reel_slug=row["slug"])
         if not fresh or fresh["source_sha256"] != packet["source_sha256"]:
             return result
-        plan = fresh.get("generated_scene_plan")
+        plan = fresh.get("generated_scene_plans",{}).get(row["slug"],fresh.get("generated_scene_plan"))
         candidate, = [r for r in fresh["pieces"] if r["slug"] == row["slug"]]
         if plan is None:
             return result
@@ -76,7 +91,9 @@ def prepare_current(root, day):
 
 def valid_scene(root, row):
     try:
-        plan = json.loads(Path(root, "production/politizei/scenes", row["day"] + ".json").read_bytes())
+        multi = scene_path(root,row["day"],row["slug"],True)
+        path = multi if multi.parent.is_dir() else scene_path(root,row["day"],row["slug"])
+        plan = json.loads(path.read_bytes())
         if plan.get("renderer") == "hybrid-2d":
             validate(plan, row["script"])
             return True
@@ -159,14 +176,14 @@ def artifacts(repo, run):
 def recover_artifacts(repo, rows, runs, directory):
     """Inspect private artifacts only when an exact proof record is missing."""
     remaining = {r["slug"]: r for r in rows}
-    voice = None
+    voices = {}
+    multi = sum(r["format"]=="reel" for r in rows)>1
     for flow, art, fmt in ((REEL, "exact-reel", "reel"),
                             (PRODUCTION, "exact-carousels", "carousel")):
         for run in runs[flow]:
             wanted = [r for r in remaining.values() if r["format"] == fmt]
-            reel = next((r for r in remaining.values() if r["format"] == "reel"), None)
-            if not wanted and not (flow == PRODUCTION and reel and
-                                    (voice is None or not voice[1])):
+            reels = [r for r in remaining.values() if r["format"]=="reel" and not voices.get(r["slug"],(None,False))[1]]
+            if not wanted and not (flow == PRODUCTION and reels):
                 break
             names = artifacts(repo, run["id"])
             if art in names and wanted:
@@ -175,15 +192,15 @@ def recover_artifacts(repo, rows, runs, directory):
                 for row in wanted:
                     if exact_media(row, dst):
                         remaining.pop(row["slug"], None)
-            if flow == PRODUCTION and reel and "private-audio" in names and (
-                    voice is None or not voice[1]):
+            if flow == PRODUCTION and reels and "private-audio" in names:
                 dst = Path(directory) / str(run["id"]) / "private-audio"
                 gh("run", "download", str(run["id"]), "-R", repo, "-n", "private-audio", "-D", str(dst))
-                if exact_voice(reel, dst):
-                    has_timing = "private-timing" in names
-                    if voice is None or has_timing:
-                        voice = (run["id"], has_timing)
-    return list(remaining.values()), voice
+                for reel in reels:
+                    if exact_voice(reel, dst):
+                        has_timing = "private-timing" in names
+                        if reel["slug"] not in voices or has_timing:
+                            voices[reel["slug"]] = (run["id"], has_timing)
+    return list(remaining.values()), voices if multi else next(iter(voices.values()),None)
 
 
 def choose(rows, voice, day, source, runs, root="."):
@@ -191,18 +208,18 @@ def choose(rows, voice, day, source, runs, root="."):
     root = Path(root)
     for row in rows:
         if row["format"] == "reel":
-            if any((root / p / (str(day) + ".json")).exists() for p in
-                   ("data/muse_reel_requirements", "production/politizei/delivery",
-                    "production/politizei/rework")):
+            if has_special_lineage(root,row):
                 continue
-            if voice and voice[1]:
-                flow, inputs = REEL, {"proof": str(voice[0]), "issue_day": str(day),
+            selected_voice = voice.get(row["slug"]) if isinstance(voice,dict) else voice
+            if selected_voice and selected_voice[1]:
+                flow, inputs = REEL, {"proof": str(selected_voice[0]), "issue_day": str(day),
                                      "source_sha256": source}
             else:
                 flow, inputs = PRODUCTION, {"issue_day": str(day), "source_sha256": source,
                                             "voice_only": "true"}
-                if voice:
-                    inputs["voice_run"] = str(voice[0])
+                if selected_voice:
+                    inputs["voice_run"] = str(selected_voice[0])
+            inputs["reel_slug"] = row["slug"]
         else:
             flow, inputs = PRODUCTION, {"issue_day": str(day), "source_sha256": source,
                                         "only_slug": row["slug"]}
@@ -243,7 +260,7 @@ def dispatch(repo, day, newly_prepared=False):
         missing, voice = recover_artifacts(repo, rows, runs, tmp)
     if not missing:
         return {"status": "exact_artifacts_preserved", "blocked": blocked}
-    if newly_prepared and len(missing) == len(rows) and voice is None and all(
+    if newly_prepared and len(missing) == len(rows) and not voice and all(
             r["problems"] or r["format"] != "reel" or valid_scene(".", r)
             for r in packet["pieces"]):
         # The normal full batch is appropriate for a fresh structured edition.

@@ -88,9 +88,14 @@ jobs:
             exit 0
           fi
           day=$(TZ=America/Sao_Paulo date +%F)
-          reel=$(jq -r '.pieces[] | select(.format=="reel") | .slug' "production/politizei/issues/$day.json")
-          if ! git diff --cached --quiet -- docs/media/reels || { [[ "$reel" =~ ^[a-zA-Z0-9_-]+$ ]] && ! git diff --cached --quiet -- "data/muse_ready/$day/$reel.json"; }; then
+          if ! git diff --cached --quiet -- docs/media/reels; then
             echo "reel=true" >> "$GITHUB_OUTPUT"
+          else
+            while read -r reel; do
+              if [[ "$reel" =~ ^[a-zA-Z0-9_-]+$ ]] && ! git diff --cached --quiet -- "data/muse_ready/$day/$reel.json"; then
+                echo "reel=true" >> "$GITHUB_OUTPUT"; break
+              fi
+            done < <(jq -r '.pieces[] | select(.format=="reel") | .slug' "production/politizei/issues/$day.json")
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
