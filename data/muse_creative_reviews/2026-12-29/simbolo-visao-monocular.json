@@ -2,12 +2,10 @@
   "schema": 1,
   "reviewer": "Muse",
   "scope": "complete_mp4",
-  "decision": "revise",
-  "manifest_sha256": "3b4b766414843a0eb68852892c8d1f1805f94c48a2eeea95b612eea7a70404df",
-  "video_sha256": "d47d4195c4e9323c469961e1c27dd42c48893400c3655ec5c52e3efb40d6ed13",
-  "observations": "Muse confirmou hash, tamanho e 37,292s, áudio não ouvido e sincronismo fino não aferido. Gancho legível nos 3s, história clara, limite cedo e sem promessa de atendimento automático. O símbolo oficial não aparece; cena do começo ao meio estática, lista balcão/fila/transporte no fim. Figura menor parece criança sem necessidade. Ajuste pontual: mostrar símbolo oficial em placa no trecho da lei, manter legenda progressiva. Aprendizado futuro: variar cena a cada poucos segundos.",
-  "material_blockers": [
-    "O símbolo oficial não aparece durante a história; falta ensinar a reconhecê-lo em placa no atendimento."
-  ],
-  "checked_at": "2026-12-29T13:49:55-03:00"
+  "decision": "ready",
+  "manifest_sha256": "4e50eddc4c1728f3e91bfdf7318097b9510d656024e410f6794e9316c3ce9721",
+  "video_sha256": "5321aecec0cd381318afb5ff8f676d759ffe0193ce17329f78b1c2fe8b459a37",
+  "observations": "Muse confirmou hash, tamanho e duração 37,292s; áudio não ouvido, sincronismo fino não aferido. O bloqueio anterior caiu: símbolo branco sobre azul aparece no balcão a partir de cerca de 4s e permanece legível, gancho completo nos 3s, legenda progressiva sem sobreposição nos quadros, limite placa não cria direito nem atendimento automático claro, fechamento respondível. Personagem adulta, movimento simples mas suficiente. Melhoria futura sem bloqueio: cena ainda estática por trechos longos.",
+  "material_blockers": [],
+  "checked_at": "2026-12-29T17:00:59.419Z"
 }
