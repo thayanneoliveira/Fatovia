@@ -43,3 +43,22 @@ A Meta confirmou o Reel às 15h40 de São Paulo na execução 50871157155. Foi u
 
 O plano de cenas deve partir do mecanismo e da história da pauta, não de uma biblioteca de bonecos ou modelos repetidos. O gancho visual mostra a tensão já nos primeiros 3s; a cada avanço narrativo, o mundo visual também deve avançar. Escolher livremente personagens coerentes, ambientes, ação, objetos, câmera, cortes, diagramas e gráficos explicativos, evitando que o Reel pareça carrossel animado. Alternar cenas humanas com mecanismos visuais concretos é uma opção, não fórmula. Não reutilizar boneco/ambiente de uma pauta anterior por padrão; só quando a continuidade for intencional e natural. A cena de abertura, o meio e o final devem ter funções visuais diferentes. Cortes e movimento devem ter propósito, não apenas variar a tela. 3D nativo em 1080p com antisserrilhamento 4x MSAA, contornos nítidos e legendas progressivas em zona segura. A capa mantém o gancho.
 O revisor independente avalia a peça inteira, inclusive visual_story, visual_variety e edge_quality, exemplificando visualmente as observações de início, meio e final. Se faltar riqueza, progressão, clareza ou nitidez material, indicar a cena e reparo técnico; não reescrever a pauta nem reabrir áudio ou fonte que não mudou. O novo MP4 exige parecer vinculado aos novos bytes; não alterar post anterior.
+
+### Direção visual por avanço narrativo (sem fórmula)
+Para a Muse: o plano de cenas deve acompanhar o desenvolvimento do argumento, não
+apenas ilustrar palavras ou alternar imagens antigas. Para cada mudança material da
+fala, escolha a composição capaz de explicar a nova ideia. Não existe mínimo de
+cortes; uma cena contínua é adequada enquanto avança por ação, objetos ou revelação.
+Em visual_plan, use layout: illustration, setting, action, cast e purpose
+concretos (cada anchor é uma frase literal e única do roteiro).
+Contextos disponíveis: town_square (praça), worksite (obra), clinic
+(unidade de saúde), civic_desk (mesa pública/documento), public_record
+(consulta de indicações), service_queue, service_counter, transit_entry,
+report_phone (registro genérico). Alternar com compare, flow, steps ou
+calendar quando o mecanismo exigir comparação ou etapas. A composição deve
+deixar claro se é ilustração, nunca simular documento/autorização ou resultado
+factual específico. O símbolo de lei exige arquivo oficial verificado e vinculante;
+não inventar desenhos. sign_detail e sign_limit não estão disponíveis no plano genérico; exigem ligação
+explícita ao ativo oficial e à edição cujo anexo já foi verificado. Se faltar contexto adequado, pedir novo
+plano antes de sintetizar voz; não substituir obra/hospital por ônibus, consulta
+de orçamento por bilhetagem ou figurante infantil sem relação com a história.

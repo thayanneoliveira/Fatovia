@@ -1,7 +1,7 @@
 """Pure contract for a private data-driven hybrid Reel visual plan."""
 import hashlib,re
 LAYOUTS={'illustration','flow','steps','calendar','compare'}
-SETTINGS={'street','park','bus','home','office'}
+SETTINGS={'street','park','bus','home','office','service_queue','service_counter','transit_entry','report_phone','public_record','worksite','civic_desk','clinic','town_square'}
 ACTIONS={'wait','tap','ride','walk','consider','work'}
 ID=re.compile(r'[a-z][a-z0-9_]{0,40}\Z')
 

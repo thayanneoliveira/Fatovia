@@ -43,7 +43,7 @@ def bus(d,x,y,s=1,doors=False):
 def tree(d,x,y,s=1):
     box(d,(x-13*s,y-20*s,x+13*s,y+150*s),'#886f54',8)
     for dx,dy,r in [(-57,-35,73),(37,-60,88),(0,-119,78)]:circle(d,x+dx*s,y+dy*s,r*s,'#6f9f7c')
-def city(d,park=False):
+def city(d,park=False,transit=False):
     d.rectangle((0,0,W,H),fill='#e5ebdc');d.rectangle((0,610,W,1450),fill=SKY)
     for i,(x,h) in enumerate([(5,160),(155,280),(302,210),(465,330),(650,220),(850,260),(970,180)]):
         box(d,(x,740-h,x+110,740),'#93afa3',4)
@@ -57,8 +57,9 @@ def city(d,park=False):
         d.rectangle((0,1080,W,1375),fill='#63766d')
         line(d,[(0,1068),(W,1068)],CREAM,8)
         for x in range(30,1080,180):line(d,[(x,1285),(x+92,1285)],'#cdd4c2',6)
-        line(d,[(93,723),(93,1060)],INK,12);box(d,(35,710,151,815),CREAM,20,GREEN,6)
-        bus(d,55,735,.15)
+        if transit:
+            line(d,[(93,723),(93,1060)],INK,12);box(d,(35,710,151,815),CREAM,20,GREEN,6)
+            bus(d,55,735,.15)
 def indoor(d,setting):
     d.rectangle((0,0,W,H),fill='#ece1cc');d.rectangle((0,1110,W,H),fill='#c5b499')
     box(d,(92,505,445,868),SKY,14,INK,5)
@@ -105,10 +106,11 @@ def illustration(d,s,t):
     skin=rng.choice(['#916048','#b77e58','#704b3a']);shirt=rng.choice([TEAL,'#b76453','#537b9c'])
     second=rng.choice(['#a86d49','#daa17d'])
     if setting in ('street','park'):
-        city(d,setting=='park')
-        if setting=='street':
+        transit=act=='ride' or 'transporte' in s['purpose'].casefold() or 'ônibus' in s['purpose'].casefold()
+        city(d,setting=='park',transit)
+        if setting=='street' and transit:
             bus(d,lerp(1100,505,u) if act=='wait' else 505,778,1.05,doors=act=='tap')
-        else:
+        elif setting=='park' and ('ônibus' in s['purpose'].casefold() or 'transporte' in s['purpose'].casefold()):
             # A rear bus lane establishes contact with the landscape; no bus over the grass.
             d.rectangle((0,780,W,910),fill='#657970')
             line(d,[(0,903),(W,903)],CREAM,6)
@@ -128,15 +130,15 @@ def illustration(d,s,t):
     else:indoor(d,setting)
     adultx=lerp(330,425,u) if act=='walk' else 340
     childx=adultx-150
-    if act=='tap':
+    if act=='tap' and setting=='bus':
         # Close to a ticket validator: card moves with the hand; no fabricated balance or fare.
         box(d,(558,720,713,1068),INK,18);box(d,(577,740,696,858),GOLD,10);circle(d,635,786,25,TEAL)
         hx,hy=lerp(430,590,u),lerp(956,820,u)
         person(d,adultx,730,1.19,skin,shirt,'#302b27',t,'tap',1,hand=(hx,hy))
         box(d,(hx-27,hy-15,hx+24,hy+12),CREAM,5,INK,2)
     else:
-        hand=(adultx+79,875) if act in ('consider','wait') else None
-        person(d,adultx,729,1.18,skin,shirt,'#302b27',t,act,1,hand=hand)
+        hand=(adultx+79,875) if act in ('consider','wait','tap') else None
+        person(d,adultx,729,1.18,skin,shirt,'#302b27',t,act,1,hand=hand,adult_proportions=True)
         if hand:box(d,(hand[0]-15,hand[1]-25,hand[0]+18,hand[1]+25),CREAM,5,INK,3)
     if elder_pair and act=='consider':
         # A document on the table makes the final question actionable.
@@ -145,7 +147,7 @@ def illustration(d,s,t):
     if elder_pair:
         # Match adults at the same floor level, with distinct clothes and body proportions.
         person(d,adultx+260,744,1.12,second,'#8275a0','#c5c6c4',t,act,-1,elder=True)
-    else:
+    elif any(k in cast for k in ('crianca','filho','filha','menino','menina')):
         person(d,childx,855,.74,second,GOLD,'#472e2a',t,act,1,child=True)
     if setting=='park':
         tree(d,92,1010,.65);box(d,(650,1050,952,1104),'#856749',9);line(d,[(690,1104),(690,1170)],INK,9);line(d,[(914,1104),(914,1170)],INK,9)
@@ -307,6 +309,7 @@ class SmoothDraw:
 
 def make_scene(plan):
     specs=plan['visuals']
+    from .scene_contexts import CONTEXTS, shot as contextual_shot
     if plan.get('official_sign_scene') == 'lei-15597-dou-anexo-a':
         from .scene_monocular_15597 import make_official_scene
         return make_official_scene(plan)
@@ -314,6 +317,8 @@ def make_scene(plan):
     shopping=any(v.get('cast')=='compradora' and 'mercado' in v['purpose'].casefold() for v in specs.values())
     def scene(t,kind,dt):
         s=specs[kind]
+        if s.get('setting') in CONTEXTS:
+            return contextual_shot(s,dt)
         if shopping:
             im=Image.new('RGB',(2*W,2*H),CREAM)
             shopping_scene(SmoothDraw(im),s,dt)
