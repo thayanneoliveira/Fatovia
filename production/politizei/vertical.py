@@ -89,10 +89,23 @@ def edition_groups(aligned, starts):
     cuts=[positions[i] for i in starts]+[len(aligned)]
     return [([w['text'] for w in aligned[a:b]],aligned[a:b]) for a,b in zip(cuts,cuts[1:])]
 
-def render(row,plan,aligned,groups,fp,duration,out):
-    assert row['opening'] and row['script'].endswith('?') and row['direction']
+def validate_render_input(row,plan):
+    if not isinstance(row.get('opening'),str) or not row['opening'].strip() or not isinstance(row.get('script'),str) or not row['script'].strip():
+        raise ValueError('missing opening or script')
     if plan.get('renderer')=='hybrid-2d':
+        # Editorial meaning (including the closing effect) is judged by the
+        # independent and Muse reviewers, not the private media renderer.
+        # Structured Muse direction is already bound to the exact script.
+        # Do not require a duplicate, unused free-prose heading.
         import_module('production.politizei.hybrid2d').validate(plan,row['script'])
+    else:
+        if not row['script'].endswith('?'):
+            raise ValueError('missing closing question')
+        if not row.get('direction'):
+            raise ValueError('missing legacy visual direction')
+
+def render(row,plan,aligned,groups,fp,duration,out):
+    validate_render_input(row,plan)
     scene=scene_provider(row['day'],plan)
     shots=plan['scenes']
     starts=[next(a['start'] for a in aligned if a['reference_start']<=idx<=a['reference_end']) for idx,*_ in shots]

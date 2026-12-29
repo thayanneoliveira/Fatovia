@@ -8,6 +8,27 @@ class ReelHookLayout(unittest.TestCase):
     def setUpClass(cls):
         spec=importlib.util.spec_from_file_location('politizei_vertical_hook',Path(__file__).resolve().parents[1]/'production/politizei/vertical.py')
         cls.v=importlib.util.module_from_spec(spec);spec.loader.exec_module(cls.v)
+    def test_structured_direction_without_redundant_prose(self):
+        from test_muse_hybrid_2d import plan_for
+        row={'opening':'Uma história?', 'script':'Uma história clara hoje?'}
+        plan=plan_for(row['script'])
+        self.v.validate_render_input(row,plan)
+        self.v.validate_render_input(dict(row,direction='Descrição visual'),plan)
+        with self.assertRaisesRegex(ValueError,'script mismatch'):
+            self.v.validate_render_input(dict(row,script=row['script']+' Outra?'),plan)
+        plan['visuals']['action']['purpose']=''
+        with self.assertRaisesRegex(ValueError,'purpose'):
+            self.v.validate_render_input(row,plan)
+        with self.assertRaisesRegex(ValueError,'legacy visual direction'):
+            self.v.validate_render_input(row,{'renderer':'edition-3d'})
+        self.v.validate_render_input(dict(row,direction='Direção'),{'renderer':'edition-3d'})
+        for script in ('Uma pergunta? Procure a lista.', 'Introdução. Você já viu?', 'Uma história sem pergunta.'):
+            self.v.validate_render_input(dict(row,script=script),plan_for(script))
+        for change in ({'opening':''},{'script':'  '}):
+            with self.assertRaisesRegex(ValueError,'missing opening or script'):
+                self.v.validate_render_input(dict(row,**change),plan)
+        with self.assertRaisesRegex(ValueError,'closing question'):
+            self.v.validate_render_input(dict(row,script='Uma pergunta? Procure a lista.',direction='Direção'),{'renderer':'edition-3d'})
     def test_full_long_hook_remains_readable(self):
         text='Uma criança vítima de violência sexual chega ao hospital. Quem decide como ela é atendida?'
         lines,z=self.v.fit_hook(text)
