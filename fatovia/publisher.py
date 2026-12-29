@@ -680,8 +680,8 @@ def main():
                 "pending": len(state.get("pending", [])),
                 "transaction_open": bool(state.get("publishing")),
                 "allowed_hours": preferred_hours(state),
-                "limit": 5 if mf.mode(now) else daily_limit(state),
-                "format_caps": mf.CAPS if mf.mode(now) else {"carousel":2,"reel":0},
+                "limit": sum(mf.effective_caps(now).values()) if mf.mode(now) else daily_limit(state),
+                "format_caps": mf.effective_caps(now) if mf.mode(now) else {"carousel":2,"reel":0},
                 "multiformat_slots": mf.SLOTS if mf.mode(now) else None,
                 "pilot_recovery_windows_brt": ["09:00–11:00 (exclusive)", "17:00–19:00 (exclusive)"],
             }

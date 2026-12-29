@@ -79,15 +79,17 @@ def reserved_history(state):
     return [{"published_at":h["transaction"]["started_at"],"format":h["transaction"].get("format","carousel")}
             for h in state.get("publication_holds",[]) if h.get("resolution") is None and h["kind"]=="uncertain"]
 
+def effective_caps(now):
+    from .muse_pilot import pilot_edition, PILOT
+    return PILOT if pilot_edition(now.astimezone(TZ).date()) else CAPS
+
 def quota(state,now,fmt,item=None):
     local=now.astimezone(TZ)
     if local.date().isoformat() in state.get("blackout_dates",[]):return False
     flexible=bool((item or {}).get("muse_slug"))
     if not flexible and slot(now)!=fmt and not (fmt=="reel" and one_off_match(item or {},now)):return False
-    caps=CAPS
-    if flexible:
-        from .muse_pilot import pilot_edition, PILOT
-        if pilot_edition(local.date()):caps=PILOT
+    caps=effective_caps(now)
+    if caps!=CAPS and not flexible:return False
     history=[]
     for p in state.get("published",[])+reserved_history(state):
         stamp=datetime.fromisoformat(p["published_at"].replace("Z","+00:00")).astimezone(TZ)
