@@ -1,0 +1,47 @@
+{
+  "decision": "approved",
+  "criteria": {
+    "facts": true,
+    "stage": true,
+    "caption": true,
+    "media": true,
+    "neutrality": true,
+    "brand": true
+  },
+  "evidence": "A inclusão de eventos esportivos está fundamentada na alteração promovida pela Lei nº 15.596/2026 na Lei nº 12.761/2012, conforme o texto oficial que define os serviços e produtos culturais. A vigência da lei na data de publicação está respaldada pelo art. 3º da norma. O valor de R$ 50,00, as regras de elegibilidade, prioridade por faixa salarial e desconto em folha estão garantidos nos artigos 7º e 8º da Lei nº 12.761/2012.",
+  "media_notes": "Carrossel com 7 cards visuais rigorosamente dentro da identidade visual verde e creme do FatoVia. Tipografia clara, legível e sem travessões. O card 01 cumpre a promessa do tema e introduz o uso do vale-cultura para eventos esportivos. Os cards intermediários detalham o valor de R$ 50, as regras de concessão, descontos e os cuidados na bilheteria. O card 07 traz o fechamento correto exigido pelas diretrizes, utilizando os ícones de salvamento e compartilhamento ao lado das instruções contextuais de utilidade. O leitor pode guardar a informação para conferir a habilitação do cartão com a operadora antes de tentar utilizá-lo em estádios ou arenas e compartilhar a novidade com trabalhadores que possuem o benefício.",
+  "citations": [
+    {
+      "claim": "também pode pagar evento esportivo",
+      "document": 0,
+      "quote": "para incluir os eventos esportivos entre as áreas culturais financiadas pelo vale-cultura"
+    },
+    {
+      "claim": "A lei vale desde 23 de dezembro",
+      "document": 0,
+      "quote": "Esta Lei entra em vigor na data de sua publicação"
+    }
+  ],
+  "reviewer": "independent_media_auditor",
+  "model": "gemini-3.5-flash-lite",
+  "manifest_sha256": "b77d9261c02c2f1bf745b77ac6c8113c3279185b4ffb555c03eee142b2b582c8",
+  "run_id": 52560316793,
+  "checked_at": "2026-12-29T13:24:05.216759-03:00",
+  "audit_run": 52562905201,
+  "documents": [
+    {
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15596.htm",
+      "retrieved_from": "https://www.in.gov.br/web/dou/-/lei-n-15.596-de-23-de-dezembro-de-2026-752400073",
+      "version": "6b9428366002d535b877fdb71dc76e2cbec009fd8c2338c5e3cd246d28a0d031",
+      "context_sha256": "7bc0301988788c129da58424139cef1dcc468a2998e1318d549a6b7053d7763f",
+      "context_scope": "full"
+    },
+    {
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12761.htm",
+      "retrieved_from": "https://www2.camara.leg.br/legin/fed/lei/2012/lei-12761-27-dezembro-2012-774874-normaatualizada-pl.html",
+      "version": "40b115ee37cd1fb2894ad0b4ec695fbf6445a28a0191019b5ab636216f01f95f",
+      "context_sha256": "2656ec9f4ead467e0927d49f3cf37addb42319a6745e23c41a885d0790aa76fa",
+      "context_scope": "full"
+    }
+  ]
+}
