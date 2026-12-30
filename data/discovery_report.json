@@ -1,34 +1,45 @@
 {
-  "generated_at": "2026-12-30T08:20:59.998175-03:00",
+  "generated_at": "2026-12-30T15:45:38.159171-03:00",
   "note": "Topic co-occurrence is not corroboration of an individual claim or proof of virality.",
   "publication_authorized": false,
   "signals": [
     {
-      "id": "6f2a5f313c5ed95ff7b8",
-      "published_at": "2026-12-30T07:14:00-03:00",
+      "id": "871d59b0dcb5fd1d923f",
+      "published_at": "2026-12-30T14:49:00-03:00",
       "source": "agencia_brasil",
       "status": "discovery_only",
-      "title": "Receita paga lote da malha fina do Imposto de Renda nesta quarta",
+      "title": "Ligue 180: orientações contra violência mais que dobram em dezembro",
       "topics": [
-        "economia"
+        "seguranca"
       ],
-      "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/receita-paga-lote-da-malha-fina-do-imposto-de-renda-nesta-quarta"
+      "url": "https://agenciabrasil.ebc.com.br/direitos-humanos/noticia/2026-12/ligue-180-orientacoes-contra-violencia-mais-que-dobram-em-dezembro"
     },
     {
-      "id": "bc2edfd31101826f5a2e",
-      "published_at": "2026-12-29T20:05:00-03:00",
+      "id": "c14416981aa44e6bbe9d",
+      "published_at": "2026-12-30T13:55:00-03:00",
       "source": "agencia_brasil",
       "status": "discovery_only",
-      "title": "TCE suspende pregões de limpeza e desassoreamento do Rio Tietê em SP",
+      "title": "Fecomércio espera solução para falta de energia no Rio",
+      "topics": [
+        "infraestrutura"
+      ],
+      "url": "https://agenciabrasil.ebc.com.br/meio-ambiente/noticia/2026-12/fecomercio-espera-solucao-para-falta-de-energia-no-rio"
+    },
+    {
+      "id": "1468f659cba7d50be4f1",
+      "published_at": "2026-12-30T12:14:00-03:00",
+      "source": "agencia_brasil",
+      "status": "discovery_only",
+      "title": "Calor extremo: Saúde publica orientações para proteger idosos",
       "topics": [
         "saude"
       ],
-      "url": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/tce-suspende-pregoes-de-limpeza-e-desassoreamento-do-rio-tiete-em-sp"
+      "url": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-12/saude-publica-orientacoes-para-proteger-idosos-do-calor-extremo"
     }
   ],
   "sources": {
     "agencia_brasil": {
-      "eligible_signals": 2,
+      "eligible_signals": 3,
       "status": "ok"
     },
     "ibge": {
@@ -36,8 +47,8 @@
       "status": "unavailable"
     },
     "senado": {
-      "eligible_signals": 0,
-      "status": "ok"
+      "error_type": "ConnectTimeout",
+      "status": "unavailable"
     }
   },
   "topic_groups": [
@@ -49,7 +60,7 @@
         "agencia_brasil"
       ],
       "status": "research_required",
-      "topic": "economia"
+      "topic": "infraestrutura"
     },
     {
       "document_count": 1,
@@ -60,6 +71,16 @@
       ],
       "status": "research_required",
       "topic": "saude"
+    },
+    {
+      "document_count": 1,
+      "explore_links": 0,
+      "source_count": 1,
+      "sources": [
+        "agencia_brasil"
+      ],
+      "status": "research_required",
+      "topic": "seguranca"
     }
   ]
 }
