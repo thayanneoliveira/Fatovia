@@ -1,8 +1,19 @@
 {
-  "generated_at": "2026-12-29T18:56:42.615880-03:00",
+  "generated_at": "2026-12-30T00:46:59.554646-03:00",
   "note": "Topic co-occurrence is not corroboration of an individual claim or proof of virality.",
   "publication_authorized": false,
   "signals": [
+    {
+      "id": "bc2edfd31101826f5a2e",
+      "published_at": "2026-12-29T20:05:00-03:00",
+      "source": "agencia_brasil",
+      "status": "discovery_only",
+      "title": "TCE suspende pregões de limpeza e desassoreamento do Rio Tietê em SP",
+      "topics": [
+        "saude"
+      ],
+      "url": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/tce-suspende-pregoes-de-limpeza-e-desassoreamento-do-rio-tiete-em-sp"
+    },
     {
       "id": "b7597f3a81e29e05fe15",
       "published_at": "2026-12-29T18:07:00-03:00",
@@ -24,17 +35,6 @@
         "saude"
       ],
       "url": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/vorcaro-passa-mal-no-presidio-e-e-levado-hospital-em-brasilia"
-    },
-    {
-      "id": "52a02e4ce6c901ae585a",
-      "published_at": "2026-12-29T16:02:00-03:00",
-      "source": "agencia_brasil",
-      "status": "discovery_only",
-      "title": "Saiba como proteger a saúde dos idosos nos dias de calor intenso",
-      "topics": [
-        "saude"
-      ],
-      "url": "https://agenciabrasil.ebc.com.br/meio-ambiente/noticia/2026-12/saiba-como-proteger-saude-dos-idosos-nos-dias-de-calor-intenso"
     }
   ],
   "sources": {

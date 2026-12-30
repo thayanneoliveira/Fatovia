@@ -1,21 +1,21 @@
 {
   "collection": {
-    "attempted": 0,
-    "new_reel_samples": 0,
+    "attempted": 5,
+    "new_reel_samples": 2,
     "note": "No retroactive reconstruction; base incomplete samples excluded. Optional null is unavailable, not zero; watch time is raw API value. No changes to ranking or quotas.",
     "recent_media": 50,
     "reel_optional_metrics": {
       "ig_reels_avg_watch_time": {
-        "observed": 0,
+        "observed": 2,
         "unavailable": 0
       },
       "reels_skip_rate": {
-        "observed": 0,
+        "observed": 2,
         "unavailable": 0
       }
     },
-    "samples_24h": 43,
-    "samples_72h": 32
+    "samples_24h": 45,
+    "samples_72h": 35
   },
   "learning": {
     "cohort_breakdown": {
@@ -33,76 +33,76 @@
           "n": 0
         },
         "reach": {
-          "median": 3.0,
-          "n": 34
+          "median": 3,
+          "n": 35
         },
         "reels_skip_rate": {
           "median": null,
           "n": 0
         },
-        "samples": 34,
+        "samples": 35,
         "saved": {
-          "median": 0.0,
-          "n": 34
+          "median": 0,
+          "n": 35
         },
         "saved_per_reach": {
           "median": 0.0,
-          "n": 34
+          "n": 35
         },
         "shares": {
-          "median": 0.0,
-          "n": 34
+          "median": 0,
+          "n": 35
         },
         "shares_per_reach": {
           "median": 0.0,
-          "n": 34
+          "n": 35
         },
         "views": {
-          "median": 11.0,
-          "n": 34
+          "median": 11,
+          "n": 35
         }
       },
       "24h_reel": {
         "duration_seconds": {
-          "median": 61.60416666666667,
-          "n": 4
+          "median": 61.791666666666664,
+          "n": 5
         },
         "follows": {
           "median": null,
           "n": 0
         },
         "ig_reels_avg_watch_time": {
-          "median": 11616,
-          "n": 5
+          "median": 11829.0,
+          "n": 6
         },
         "reach": {
-          "median": 142,
-          "n": 9
+          "median": 136.0,
+          "n": 10
         },
         "reels_skip_rate": {
-          "median": 49.4,
-          "n": 5
+          "median": 48.05,
+          "n": 6
         },
-        "samples": 9,
+        "samples": 10,
         "saved": {
-          "median": 1,
-          "n": 9
+          "median": 0.5,
+          "n": 10
         },
         "saved_per_reach": {
-          "median": 0.004149,
-          "n": 9
+          "median": 0.0020745,
+          "n": 10
         },
         "shares": {
-          "median": 0,
-          "n": 9
+          "median": 0.0,
+          "n": 10
         },
         "shares_per_reach": {
           "median": 0.0,
-          "n": 9
+          "n": 10
         },
         "views": {
-          "median": 169,
-          "n": 9
+          "median": 160.5,
+          "n": 10
         }
       },
       "72h_carousel": {
@@ -120,79 +120,79 @@
         },
         "reach": {
           "median": 3,
-          "n": 27
+          "n": 29
         },
         "reels_skip_rate": {
           "median": null,
           "n": 0
         },
-        "samples": 27,
+        "samples": 29,
         "saved": {
           "median": 0,
-          "n": 27
+          "n": 29
         },
         "saved_per_reach": {
           "median": 0.0,
-          "n": 27
+          "n": 29
         },
         "shares": {
           "median": 0,
-          "n": 27
+          "n": 29
         },
         "shares_per_reach": {
           "median": 0.0,
-          "n": 27
+          "n": 29
         },
         "views": {
           "median": 12,
-          "n": 27
+          "n": 29
         }
       },
       "72h_reel": {
         "duration_seconds": {
-          "median": 63.20833333333333,
-          "n": 2
+          "median": 62.5,
+          "n": 3
         },
         "follows": {
           "median": null,
           "n": 0
         },
         "ig_reels_avg_watch_time": {
-          "median": 11382,
-          "n": 3
+          "median": 10448.0,
+          "n": 4
         },
         "reach": {
-          "median": 149,
-          "n": 5
+          "median": 139.5,
+          "n": 6
         },
         "reels_skip_rate": {
-          "median": 49.7,
-          "n": 3
+          "median": 54.95,
+          "n": 4
         },
-        "samples": 5,
+        "samples": 6,
         "saved": {
-          "median": 0,
-          "n": 5
+          "median": 0.5,
+          "n": 6
         },
         "saved_per_reach": {
-          "median": 0.0,
-          "n": 5
+          "median": 0.002066,
+          "n": 6
         },
         "shares": {
-          "median": 0,
-          "n": 5
+          "median": 0.5,
+          "n": 6
         },
         "shares_per_reach": {
-          "median": 0.0,
-          "n": 5
+          "median": 0.0024685,
+          "n": 6
         },
         "views": {
-          "median": 171,
-          "n": 5
+          "median": 162.0,
+          "n": 6
         }
       }
     },
-    "eligible_72h": 5,
+    "eligible_72h": 6,
     "min_samples": 20,
     "recommended_daily_limit": 4,
     "recommended_hours": [
