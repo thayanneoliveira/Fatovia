@@ -318,7 +318,7 @@ def make_scene(plan):
     def scene(t,kind,dt):
         s=specs[kind]
         if s.get('setting') in CONTEXTS:
-            return contextual_shot(s,dt)
+            return contextual_shot({**s,'_edition_style':plan.get('script_sha256','')},dt)
         if shopping:
             im=Image.new('RGB',(2*W,2*H),CREAM)
             shopping_scene(SmoothDraw(im),s,dt)
@@ -330,3 +330,4 @@ def make_scene(plan):
         else:diagram(d,s,dt)
         return im.resize((W,H),Image.Resampling.LANCZOS)
     return scene
+

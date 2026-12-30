@@ -1,6 +1,6 @@
 """Reusable, explicitly selected editorial contexts. No inference of official marks."""
 from PIL import Image, ImageDraw
-import math
+import math, hashlib
 from functools import lru_cache
 from .hybrid2d import W,H,INK,GREEN,CREAM,PALE,TEAL,SKY,RUST,GOLD,box,line,circle,label,person,ease,bus,tree,city
 
@@ -56,9 +56,10 @@ def actor_detail(d,x,y,z,colors,t,action,hand,style):
     d.ellipse((x-23*z,y+11*z,x+29*z,y+65*z),fill=skin)
     d.pieslice((x-29*z,y+1*z,x+30*z,y+40*z),180,360,fill=hair)
     circle(d,*p(-18,42),6*z,skin)
-    # off-centre eyes and nose create a three-quarter view, not a duplicated front-facing avatar.
-    circle(d,*p(0,34),2.4*z,INK);circle(d,*p(18,34),2.2*z,INK)
-    d.polygon([p(20,36),p(31,45),p(19,47)],fill=skin);line(d,[p(9,53),p(20,52)],'#5a443a',2)
+    # Preserve facial landmarks inside the contour; nose stays between the eyes and mouth.
+    circle(d,*p(-2,34),2.4*z,INK);circle(d,*p(14,34),2.2*z,INK)
+    line(d,[p(8,35),p(12,43),p(7,45)],'#805944',2)
+    line(d,[p(3,53),p(15,52)],'#5a443a',2)
     for side in (-1,1):
         elbow=(side*45+phase*side*8,119)
         seg((side*33,88),elbow,shirt,17)
@@ -73,9 +74,13 @@ def actor_detail(d,x,y,z,colors,t,action,hand,style):
 def shot(s,t,sign=None):
     context=s['setting']; a=ease(t/2.7)
     im=backdrop('#eef1e5','#c1d0be').copy(); d=ImageDraw.Draw(im)
-    def actor(x,y=735,z=1.8,style=0,action='wait',hand=None):
+    cast=s.get('cast','')
+    identity=f'{s.get("_edition_style","")}:{cast}'
+    lead=int.from_bytes(hashlib.sha256(identity.encode()).digest()[:2],'big')%4 if cast else 0
+    def actor(x,y=735,z=1.8,style=0,action='wait',hand=None,primary=False):
         colors=[('#ad7655','#95594c','#3b2d26'),('#784b35','#4b7193','#201f20'),('#d1a080','#49634d','#61514b'),('#8c5d48','#e0b56d','#1e2629')]
-        skin,shirt,hair=colors[style%4]
+        style=lead if primary else (style+lead)%4
+        skin,shirt,hair=colors[style]
         actor_detail(d,x,y,z,(skin,shirt,hair),t,action,hand,style)
     def sign_at(cx,y,width):
         if sign is None: raise ValueError('official sign required; never synthesize one')
@@ -96,7 +101,7 @@ def shot(s,t,sign=None):
         box(d,(634,830,1080,1140),GREEN,25)
         label(d,'ATENDIMENTO',838,876,365,40,CREAM)
         for x,y,z,style in [(160,705,1.58,2),(370,752,1.72,0),(560,780,1.75,3)]:
-            actor(x+25*a,y,z,style,'walk' if t<2.6 else 'wait')
+            actor(x+25*a,y,z,style,'walk' if t<2.6 else 'wait',primary=x==370)
         line(d,[(86,1250),(994,1250)],CREAM,7)
     elif context=='sign_detail':
         d.rectangle((0,390,W,1250),fill='#c7d8ce')
@@ -122,7 +127,7 @@ def shot(s,t,sign=None):
         d.polygon([(565,1030),(1035,1000),(1080,1037),(625,1080)],fill='#4a7e69')
         if sign:sign_at(780,445,305)
         actor(760,690,1.65,1,'consider')
-        actor(235+60*a,740,1.85,0,'consider',(420+70*a,990))
+        actor(235+60*a,740,1.85,0,'consider',(420+70*a,990),primary=True)
         d.polygon([(570,1020),(1030,1000),(1080,1035),(1080,1310),(570,1238)],fill=TEAL,outline=INK)
         box(d,(538,1000,1080,1040),INK,12)
         box(d,(735,870,960,1000),INK,12)
@@ -146,7 +151,7 @@ def shot(s,t,sign=None):
         for k in range(3):line(d,[(785+28*a,901+k*55),(909+28*a,901+k*55)],'#91afa6',6)
         box(d,(82+28*a,1008,670+28*a,1035),GOLD,9)
         if sign:sign_at(528+28*a,867,216)
-        actor(135+95*a,735,1.68,2,'walk' if t<2.6 else 'wait')
+        actor(135+95*a,735,1.68,2,'walk' if t<2.6 else 'wait',primary=True)
     elif context=='report_phone':
         d.rectangle((0,385,W,1390),fill='#d8bca4')
         d.polygon([(0,1040),(1080,925),(1080,H),(0,H)],fill='#a88260')
@@ -202,11 +207,11 @@ def shot(s,t,sign=None):
             line(d,[(710,1148),(655,1118)],INK,10)
             for x in (110,930):line(d,[(x,1020),(x,1260)],INK,15)
             for y in (1060,1135):line(d,[(110,y),(930,y)],RUST,26)
-            actor(578+55*a,652,1.68,3,'walk' if t<2.6 else 'wait')
+            actor(578+55*a,652,1.68,3,'walk' if t<2.6 else 'wait',primary=True)
         else:
             box(d,(370,900,720,960),'#8a7352',9)
             for x in (405,690):line(d,[(x,958),(x,1050)],INK,12)
-            actor(200+170*a,808,1.85,0,'walk')
+            actor(200+170*a,808,1.85,0,'walk',primary=True)
             actor(842,780,1.8,2)
     elif context=='clinic':
         d.rectangle((0,1020,W,H),fill='#c5d5d5')
@@ -218,6 +223,7 @@ def shot(s,t,sign=None):
         line(d,[(540,732),(540,1120)],CREAM,9)
         box(d,(78,1090,1000,1125),'#617e75',8)
         plant(d,933,1175,.8)
-        actor(264+90*a,780,1.64,1,'walk')
+        actor(264+90*a,780,1.64,1,'walk',primary=True)
     else:raise ValueError('unknown context')
     return im
+

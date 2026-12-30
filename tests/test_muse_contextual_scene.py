@@ -40,3 +40,15 @@ class ContextualPlanTest(unittest.TestCase):
             self.assertEqual(draw_person.call_count,1)
             self.assertFalse(any(c.args[1]==(558,720,713,1068) for c in draw_box.call_args_list))
 
+
+    def test_principal_cast_keeps_palette_across_contexts(self):
+        from production.politizei import scene_contexts
+        with patch.object(scene_contexts,'actor_detail') as actor:
+            shot({'setting':'service_queue','cast':'moradora'},1)
+            queue_palettes=[c.args[4] for c in actor.call_args_list]
+            self.assertEqual(len(set(queue_palettes)),4)
+            # Primary is third actor: clerk, first customer, protagonist, last customer.
+            main=queue_palettes[2]
+            actor.reset_mock()
+            shot({'setting':'clinic','cast':'moradora'},1)
+            self.assertEqual(actor.call_args.args[4],main)
