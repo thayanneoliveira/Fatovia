@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T17:52:38.385333-03:00",
+  "generated_at": "2026-12-30T17:19:44.376980-03:00",
   "limitations": [
     "No causal attribution",
     "No comparison across unlike units or frequencies",
@@ -82,7 +82,7 @@
         "formato": "json"
       },
       "response_sha256": "f091f4caaf41426c82966e4c176e9d9ceade349b803480b4e2e8c39ca2247b44",
-      "retrieved_at": "2026-12-29T17:52:38.385333-03:00",
+      "retrieved_at": "2026-12-30T17:19:44.376980-03:00",
       "series": "16122",
       "source_url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.16122/dados/ultimos/12",
       "status": "ok",
@@ -97,11 +97,6 @@
       "metadata": "https://dadosabertos.bcb.gov.br/dataset/432-taxa-de-juros---meta-selic-definida-pelo-copom",
       "name": "Meta Selic definida pelo Copom",
       "observations": [
-        {
-          "period": "2026-11-30",
-          "source_date": "2026-11-30",
-          "value": "13.75"
-        },
         {
           "period": "2026-12-01",
           "source_date": "2026-12-01",
@@ -246,16 +241,21 @@
           "period": "2026-12-29",
           "source_date": "2026-12-29",
           "value": "13.75"
+        },
+        {
+          "period": "2026-12-30",
+          "source_date": "2026-12-30",
+          "value": "13.75"
         }
       ],
       "publication_authorized": false,
       "query_params": {
-        "dataFinal": "29/12/2026",
-        "dataInicial": "30/11/2026",
+        "dataFinal": "30/12/2026",
+        "dataInicial": "01/12/2026",
         "formato": "json"
       },
-      "response_sha256": "84ba587537516e66d4adb3408ef42311d400138e55b02f4abea4f601278e499d",
-      "retrieved_at": "2026-12-29T17:52:38.385333-03:00",
+      "response_sha256": "8a40979ac557dda2d1afa0fb181dcdc833761a099c66b4d4291248171ae5bcfe",
+      "retrieved_at": "2026-12-30T17:19:44.376980-03:00",
       "series": "432",
       "source_url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados",
       "status": "ok",
