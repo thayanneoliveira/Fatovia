@@ -1,0 +1,87 @@
+name: Lab Flash-only continuation for exact MP4s
+on:
+  push:
+    branches: ['lab/av-critic-20261231']
+    paths: ['.github/workflows/lab-av-critic-flash-20261231.yml']
+permissions:
+  contents: read
+jobs:
+  real:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify existing zero-spend project attestation
+        id: cost
+        env:
+          FREE_OVERRIDE: ${{ vars.FATOVIA_GEMINI_FREE_TIER_VERIFIED }}
+          FATOVIA_GEMINI_API_KEY: ${{ secrets.FATOVIA_GEMINI_API_KEY }}
+        run: python -m fatovia.free_tier
+      - name: Blind critique of previously repository-hosted original MP4s
+        if: steps.cost.outputs.verified == 'true'
+        env:
+          FATOVIA_GEMINI_API_KEY: ${{ secrets.FATOVIA_GEMINI_API_KEY }}
+        run: |
+          command -v ffprobe || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+          cat > /tmp/av_real.py <<'PY'
+          import base64, hashlib, json, os, subprocess, time, urllib.request, urllib.error
+          from pathlib import Path
+          KEY=os.environ['FATOVIA_GEMINI_API_KEY']
+          ROOT='https://raw.githubusercontent.com/thayanneoliveira/Fatovia/'
+          CASES=[
+           ('X1','c6ddb02662cd9851e851b82c63a2333ffba589de','docs/media/reels/politizei-2026-12-26-cesta-basica-imposto-zero-caixa-3c1eccf4d8f1b9.mp4'),
+           ('X2','7104b68b88e1dc70a1d5bc9ba766db46cc76cd52','docs/media/reels/politizei-2026-12-29-emendas-orcamento-2027-gavetas-f0b524b26edb64.mp4'),
+           ('X3','f45734b4820039bc982c90317e43332d27c90b34','docs/media/reels/politizei-2026-12-29-simbolo-visao-monocular-2e445d5e2e57e6.mp4')]
+          criteria={'strong':'O efeito é alcançado de forma convincente e consistente no material real.', 'adequate':'Alcança o efeito de forma suficiente para a história, mesmo com possíveis melhorias.', 'weak':'Há prejuízo material ao efeito, não mera escolha de gosto.', 'unknown':'Não consigo avaliar com evidência suficiente.'}
+          rubrics={
+           'story':'A história tem reconhecimento humano, tensão, progressão e desfecho, com fatos entrando naturalmente na ação, em vez de leitura institucional de regras?',
+           'rhythm':'O ritmo visual e de narração mantêm progressão perceptível, sem trechos ociosos ou repetitivos? Uma pausa intencional não é defeito.',
+           'variety':'As cenas variam ações, objetos, enquadramentos, ambientes ou perspectivas quando o avanço da história pede? Não conte cortes nem penalize continuidade de personagem; julgue a função narrativa. Reprovar repetição automática de cenário, personagem e placas sem novas ações.',
+           'coherence':'As poses, direção do olhar, anatomia estilizada, expressão e relações espaciais são coerentes com a ação?',
+           'sync':'O texto falado aparece progressivamente e de forma sincronizada, com legibilidade e sem duplicações prejudiciais?',
+           'hook':'Nos três primeiros segundos, mesmo sem som, está clara uma tensão ou situação reconhecível relevante para a história?'}
+          def post(endpoint,obj):
+           t=time.monotonic()
+           req=urllib.request.Request('https://generativelanguage.googleapis.com/v1beta/'+endpoint, data=json.dumps(obj).encode(),headers={'Content-Type':'application/json','x-goog-api-key':KEY},method='POST')
+           try:
+            with urllib.request.urlopen(req,timeout=110) as f:r=json.load(f)
+           except urllib.error.HTTPError as e:
+            j=json.load(e).get('error',{})
+            print(json.dumps({'endpoint':endpoint,'http':e.code,'status':j.get('status'),'error':str(j.get('message'))[:350].replace(KEY,'[redacted]')}),flush=True)
+            return None
+           return r,round(time.monotonic()-t,2)
+          manifest=[]
+          for id,sha,path in CASES:
+           p=Path('/tmp')/(id+'.mp4')
+           try:
+            subprocess.run(['git','show',sha+':'+path],stdout=p.open('wb'),stderr=subprocess.DEVNULL,check=True)
+           except subprocess.CalledProcessError:
+            with urllib.request.urlopen(ROOT+sha+'/'+path,timeout=35) as f:p.write_bytes(f.read(70_000_000))
+           raw=p.read_bytes(); assert raw[4:8]==b'ftyp', 'not MP4'
+           h=hashlib.sha256(raw).hexdigest()
+           duration=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','default=noprint_wrappers=1:nokey=1',str(p)]))
+           print(json.dumps({'real_mp4':id,'sha256':h,'size':len(raw),'duration':duration}),flush=True)
+           manifest.append((id,h,raw,duration))
+          # Two independent critic calls: same exact file bytes, never sees Decision answers or historical verdicts.
+          for id,h,raw,duration in manifest:
+           if len(raw)>14_000_000:
+            print(json.dumps({'flash':id,'status':'skipped_inline_size'}));continue
+           instructions='Você é crítico independente de uma animação editorial. Analise o MP4 recebido de início ao fim, inclusive áudio. Prioridade: clareza da história, ritmo, depois visual. Identifique se há prejuízo real de variedade de cenas, função do enquadramento, ação e continuidade; continuidade de personagem e tomadas longas intencionais não são defeitos. Não procure fatos políticos nem imponha receita. Dê um parecer de até 220 palavras em português: veredito visual SUFICIENTE / INSUFICIENTE / INCONCLUSIVO; duas observações concretas com intervalos mm:ss e o que a cena mostra; uma observação sobre áudio/legenda se verificável; a menor correção se houver. Não invente quadros nem horários. Descreva o que de fato observou, e declare limites de amostragem quando necessários.'
+           req={'model':'gemini-3.8-flash','input':[{'type':'video','mime_type':'video/mp4','data':base64.b64encode(raw).decode()},{'type':'text','text':instructions}]}
+           rr=post('interactions',req)
+           if not rr:break
+           res,s=rr
+           def extract(obj):
+            if isinstance(obj,dict):
+             if obj.get('type')=='text' and 'text' in obj:return [obj['text']]
+             return sum((extract(v) for k,v in obj.items() if k not in ('input','thought','thoughts')),[])
+            elif isinstance(obj,list):return sum((extract(v) for v in obj),[])
+            return []
+           texts=extract(res.get('steps',res.get('outputs',[])))
+           if not texts and isinstance(res.get('output_text'),str):texts=[res['output_text']]
+           print(json.dumps({'flash':id,'model':req['model'],'sha256':h,'elapsed_seconds':s,'text':texts,'usage':res.get('usage'),'status':res.get('status')},ensure_ascii=False),flush=True)
+          PY
+          python /tmp/av_real.py
+      - name: Stop if existing zero-spend attestation fails
+        if: steps.cost.outputs.verified != 'true'
+        run: exit 1
