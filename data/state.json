@@ -2506,33 +2506,6 @@
     }
   ],
   "metrics": [],
-  "muse_pending": [
-    {
-      "caption": "Quem já procurou alguém desaparecido sabe que as primeiras horas são uma corrida contra o relógio — e que cada pessoa olhando em volta conta. Uma lei publicada em 30 de dezembro de 2026 tenta transformar o celular de quem está perto numa rede de busca.\n\nA Lei nº 15.619, de 2026, exige alerta público imediato, em celulares, nos casos de desaparecimento de crianças, adolescentes, idosos e pessoas com deficiência. Batizado de Alerta Pri, o aviso deve ser enviado de forma gratuita pelas empresas de telefonia móvel aos usuários que estiverem na região do desaparecimento. A lei prevê que o governo busque firmar convênios com operadoras e com provedores de mensagens e redes sociais, e a coordenação, a validação e a autorização de cada aviso ficam com uma autoridade designada pelo Poder Executivo — justamente para padronizar as informações e reduzir falsas comunicações e uso indevido do sistema.\n\nO nome homenageia Priscila Belfort, desaparecida em 2004 no Rio de Janeiro, depois de sair do trabalho para almoçar, e nunca encontrada. Para tornar o alerta obrigatório, a lei altera o Estatuto da Criança e do Adolescente, o Estatuto da Pessoa Idosa, o Estatuto da Pessoa com Deficiência e a Política Nacional de Busca de Pessoas Desaparecidas. Ela nasceu do PL nº 3.543/2025.\n\nO limite é de etapa: lei publicada não é alerta funcionando em todo o país. A operação nacional depende de regulamentação, definição da autoridade e convênios.\n\nCobrança concreta: cobre do governo federal o nome da autoridade responsável, os convênios assinados e um teste público do alerta. E, se alguém perto de você desaparecer, não espere 24 horas: ligue 190 e registre a ocorrência com uma foto recente.\n\nA situação narrada é hipotética.\n\nFontes: Lei nº 15.619/2026 (Planalto, arts. 2–6); Agência Senado, 30/12/2026.\nhttps://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15619.htm\nhttps://www12.senado.leg.br/noticias/materias/2026/12/30/alerta-no-celular-vai-divulgar-desaparecimento-de-idosos-criancas-e-pcds\n\n#FatoVia #AlertaPri #Desaparecidos #Celular #Seguranca #PoliticaNoCotidiano\n\nID editorial: reel:politizei-2026-12-31-alerta-pri-celular-desaparecidos/5adcd037edc994",
-      "evidence": {
-        "content_sha256": "ce83961053457d3a5fe9551a1661a7efb0d78962bfb60e3b90cd77bd5089f230"
-      },
-      "format": "reel",
-      "id": "reel:politizei-2026-12-31-alerta-pri-celular-desaparecidos",
-      "muse_slug": "alerta-pri-celular-desaparecidos",
-      "source_urls": [
-        "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15619.htm",
-        "https://www12.senado.leg.br/noticias/materias/2026/12/30/alerta-no-celular-vai-divulgar-desaparecimento-de-idosos-criancas-e-pcds"
-      ],
-      "status": "ready",
-      "summary": "Alerta Pri: lei publicada em 30/12/2026, operação nacional depende de regulamentação e convênios; situação hipotética.",
-      "summary_hash": "f8fa65d3a974fb7a444ad9b09fffaadb7dd272fec736556892626e7772a70c27",
-      "title": "Reel — Alerta Pri",
-      "topics": [
-        "seguranca"
-      ],
-      "version": "5adcd037edc994",
-      "video_path": "docs/media/reels/politizei-2026-12-31-alerta-pri-celular-desaparecidos-5adcd037edc994.mp4",
-      "video_sha256": "5adcd037edc9941481bc378c7dfed532da3a7a89972629de9104741520b03625",
-      "visual_revision": "V6",
-      "voice": "Algenib"
-    }
-  ],
   "pending": [
     {
       "brand_sha256": "df41d13bb11db469d2850c69c0ece41eeb7e33a262e7622b59afb21ef81c7ce6",
@@ -4367,19 +4340,24 @@
       "title": "Carrossel — mudança prevista no teto do MEI em janeiro",
       "topics": [],
       "version": "3eec8d86ba85f5"
+    },
+    {
+      "evidence_sha256": "ce83961053457d3a5fe9551a1661a7efb0d78962bfb60e3b90cd77bd5089f230",
+      "format": "reel",
+      "id": "reel:politizei-2026-12-31-alerta-pri-celular-desaparecidos",
+      "media_id": "18191666581420762",
+      "permalink": "https://www.instagram.com/reel/DhnwPIEgIcP/",
+      "published_at": "2026-12-31T14:23:08.038980-03:00",
+      "summary": "Alerta Pri: lei publicada em 30/12/2026, operação nacional depende de regulamentação e convênios; situação hipotética.",
+      "summary_hash": "f8fa65d3a974fb7a444ad9b09fffaadb7dd272fec736556892626e7772a70c27",
+      "title": "Reel — Alerta Pri",
+      "topics": [
+        "seguranca"
+      ],
+      "version": "5adcd037edc994"
     }
   ],
-  "publishing": {
-    "container_id": "18121244513156683",
-    "format": "reel",
-    "id": "reel:politizei-2026-12-31-alerta-pri-celular-desaparecidos",
-    "manual_owner_approval": true,
-    "protocol": 2,
-    "staged_at": "2026-12-31T14:22:58.450773-03:00",
-    "started_at": "2026-12-31T14:22:30.515792-03:00",
-    "status": "uncertain",
-    "version": "5adcd037edc994"
-  },
+  "publishing": null,
   "reel_pending": [],
   "rejected_candidates": [
     {
