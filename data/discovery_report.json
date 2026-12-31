@@ -1,23 +1,34 @@
 {
-  "generated_at": "2026-12-31T14:33:14.316351-03:00",
+  "generated_at": "2026-12-31T19:52:25.219296-03:00",
   "note": "Topic co-occurrence is not corroboration of an individual claim or proof of virality.",
   "publication_authorized": false,
   "signals": [
     {
-      "id": "4a90317200c89e518ba8",
-      "published_at": "2026-12-31T11:49:00-03:00",
+      "id": "698cf537e713ca107ed7",
+      "published_at": "2026-12-31T14:56:00-03:00",
       "source": "agencia_brasil",
       "status": "discovery_only",
-      "title": "Covid-19: crianças e idosos concentram 74% das hospitalizações",
+      "title": "Parte de Porto Alegre pode passar virada do ano sem água e luz",
       "topics": [
-        "saude"
+        "ambiente"
       ],
-      "url": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-12/covid-19-criancas-e-idosos-concentram-74-das-hospitalizacoes"
+      "url": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/parte-de-porto-alegre-pode-passar-virada-de-ano-sem-agua-e-luz"
+    },
+    {
+      "id": "ffd0d719232283435ab4",
+      "published_at": "2026-12-31T14:12:00-03:00",
+      "source": "agencia_brasil",
+      "status": "discovery_only",
+      "title": "ONS prepara novas medidas para controlar excedente de energia",
+      "topics": [
+        "infraestrutura"
+      ],
+      "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/ons-prepara-novas-medidas-para-controlar-excedente-de-energia"
     }
   ],
   "sources": {
     "agencia_brasil": {
-      "eligible_signals": 1,
+      "eligible_signals": 2,
       "status": "ok"
     },
     "ibge": {
@@ -38,7 +49,17 @@
         "agencia_brasil"
       ],
       "status": "research_required",
-      "topic": "saude"
+      "topic": "ambiente"
+    },
+    {
+      "document_count": 1,
+      "explore_links": 0,
+      "source_count": 1,
+      "sources": [
+        "agencia_brasil"
+      ],
+      "status": "research_required",
+      "topic": "infraestrutura"
     }
   ]
 }
