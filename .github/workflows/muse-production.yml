@@ -1,189 +1,50 @@
 name: FatoVia | Provas do Politizei
-run-name: ${{ inputs.recovery_key && format('Recuperar {0}', inputs.recovery_key) || github.event.head_commit.message || 'FatoVia | Provas do Politizei' }}
 on:
-  push:
-    branches: [main]
-    paths: ['production/politizei/issues/*.json']
   workflow_dispatch:
     inputs:
-      source_sha256:
-        description: SHA-256 da edição recebida (opcional em recuperação manual)
-        required: false
-        type: string
-      issue_day:
-        description: Dia de São Paulo da edição recebida
-        required: false
-        type: string
-      only_slug:
-        description: Recuperar exclusivamente um carrossel elegível pelo slug
-        required: false
-        type: string
-      voice_only:
-        description: Recuperar somente a voz e o alinhamento do Reel atual
-        required: false
-        type: boolean
-        default: false
-      reel_slug:
-        description: Slug exato do Reel a recuperar
-        required: false
-        type: string
-      voice_run:
-        description: Run com voz Algenib selada para recuperar alinhamento
-        required: false
-        type: string
-      recovery_key:
-        description: Identificador de recuperação técnica por versão
-        required: false
+      script:
+        description: "Roteiro revisado (prévia isolada)"
+        required: true
         type: string
 permissions:
   contents: read
-  actions: read
-concurrency:
-  group: muse-proofs
-  cancel-in-progress: false
 jobs:
-  review:
+  voice:
+    if: github.ref == 'refs/heads/lab/alerta-pri-cinema-20261231'
     runs-on: ubuntu-latest
-    timeout-minutes: 12
-    outputs:
-      day: ${{ steps.event.outputs.day }}
-      source: ${{ steps.event.outputs.source }}
-      carousels: ${{ steps.event.outputs.carousels }}
-      voice: ${{ steps.voice.outputs.key }}
-      reel_slug: ${{ steps.voice.outputs.slug }}
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          fetch-depth: 2
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - env:
-          EXPECTED_SOURCE: ${{ inputs.source_sha256 }}
-          EXPECTED_DAY: ${{ inputs.issue_day }}
-          ONLY_SLUG: ${{ inputs.only_slug }}
-          VOICE_ONLY: ${{ inputs.voice_only }}
-        run: |
-          pip install -q -r requirements.txt reportlab pymupdf
-          day=$(TZ=America/Sao_Paulo date +%F)
-          echo "DAY=$day" >> "$GITHUB_ENV"
-          python -m fatovia.muse_package "$day" > edition.json
-          if [ -n "$EXPECTED_SOURCE" ] || [ -n "$EXPECTED_DAY" ]; then
-            test "$day" = "$EXPECTED_DAY"
-            test "$(jq -r .source_sha256 edition.json)" = "$EXPECTED_SOURCE"
-          fi
-          # An exact private render receipt is distinct from review/hosting.
-          # A correction to one piece must not recreate another's proof.
-          mkdir -p package
-          if [ "$VOICE_ONLY" = true ]; then
-            test -z "$ONLY_SLUG" && test -n "$EXPECTED_DAY" && test -n "$EXPECTED_SOURCE"
-            printf '%s\n' '{"status":"reel_voice_only"}' > package/report.json
-          elif [ -n "$ONLY_SLUG" ]; then
-            # Single-piece recovery must be tied to the exact current edition.
-            test -n "$EXPECTED_DAY" && test -n "$EXPECTED_SOURCE"
-            jq -e --arg slug "$ONLY_SLUG" '(.pieces | map(select(.format == "carousel" and .slug == $slug and (.problems | length == 0)))) as $selected | if ($selected | length) == 1 then .pieces = $selected else error("not exactly one eligible carousel") end' edition.json > selected.json
-            python -m fatovia.muse_proof_index select selected.json > missing.json
-            if jq -e '.pieces | length > 0' missing.json >/dev/null; then
-              python production/politizei/cards.py missing.json package
-              python -m fatovia.muse_package "$day" package
-            else
-              printf '%s\n' '{"status":"exact_private_proof_preserved"}' > package/report.json
-            fi
-          else
-            python -m fatovia.muse_proof_index select edition.json > selected.json
-            if jq -e '.pieces | length > 0' selected.json >/dev/null; then
-              python production/politizei/cards.py selected.json package
-              python -m fatovia.muse_package "$day" package
-            else
-              printf '%s\n' '{"status":"exact_private_proofs_preserved"}' > package/report.json
-            fi
-          fi
-          cat package/report.json
-      - id: event
-        run: |
-          echo "day=$DAY" >> "$GITHUB_OUTPUT"
-          echo "source=$(jq -er .source_sha256 edition.json)" >> "$GITHUB_OUTPUT"
-          if find package -mindepth 2 -name manifest.json -print -quit | grep -q .; then
-            echo "carousels=true" >> "$GITHUB_OUTPUT"
-          fi
-      - uses: actions/upload-artifact@v4
-        with:
-          name: exact-carousels
-          path: package/
-          retention-days: 7
-      - name: Check daily voice input
-        if: inputs.only_slug == ''
-        id: voice
-        env:
-          REEL_SLUG: ${{ inputs.reel_slug }}
-        run: |
-          python - <<'PY'
-          import json,hashlib,os
-          from fatovia.muse_proof_index import checked_record
-          from fatovia.muse_producer_recovery import valid_scene
-          from fatovia.muse_pilot import reel_row
-          packet=json.load(open("edition.json"))
-          wanted=os.environ.get("REEL_SLUG","")
-          if wanted:reel_row(packet,wanted)
-          rows=[r for r in packet["pieces"] if r["format"]=="reel" and (not wanted or r["slug"]==wanted) and not r["problems"] and not checked_record('.',r) and valid_scene('.',r)]
-          if rows:
-              row=rows[0]
-              open("script.txt","w").write(row["script"])
-              with open(os.environ["GITHUB_OUTPUT"],"a") as out:
-                  print("key="+hashlib.sha256(row["script"].encode()).hexdigest(),file=out)
-                  print("slug="+row["slug"],file=out)
-          PY
-      - uses: actions/cache@v4
-        id: cache
-        if: steps.voice.outputs.key != ''
-        with:
-          path: voice
-          key: muse-voice-${{ steps.voice.outputs.key }}
-      - uses: actions/download-artifact@v4
-        if: steps.voice.outputs.key != '' && steps.cache.outputs.cache-hit != 'true' && inputs.voice_run != ''
-        with:
-          github-token: ${{ github.token }}
-          run-id: ${{ inputs.voice_run }}
-          name: private-audio
-          path: voice
-      - name: Verify sealed recovered voice without provider access
-        if: steps.voice.outputs.key != '' && inputs.voice_run != ''
-        run: |
-          python - <<'PY'
-          from pathlib import Path
-          from fatovia.narration import generate, STYLE
-          generate(Path('script.txt').read_text(), Path('voice'), STYLE+" Read verbatim at 158 words per minute in Brazilian Portuguese.", env={})
-          PY
+      - run: pip install -q -r requirements.txt faster-whisper scipy
       - name: Verify zero cost
         id: cost
-        if: steps.voice.outputs.key != '' && steps.cache.outputs.cache-hit != 'true' && inputs.voice_run == '' && github.run_attempt == 1
         env:
           FATOVIA_GEMINI_API_KEY: ${{ secrets.FATOVIA_GEMINI_API_KEY }}
           FREE_OVERRIDE: ${{ vars.FATOVIA_GEMINI_FREE_TIER_VERIFIED }}
         run: python -m fatovia.free_tier
-      - name: Private narration
+      - name: Generate exact approved voice
         if: steps.cost.outputs.verified == 'true'
         env:
           FATOVIA_GEMINI_FREE_TIER_VERIFIED: ${{ steps.cost.outputs.verified }}
           FATOVIA_GEMINI_API_KEY: ${{ secrets.FATOVIA_GEMINI_API_KEY }}
+          SCRIPT: ${{ inputs.script }}
         run: |
           python - <<'PY'
           from fatovia.narration import generate, STYLE
           from pathlib import Path
-          generate(Path("script.txt").read_text(),Path("voice"),STYLE+" Read verbatim at 158 words per minute in Brazilian Portuguese.")
+          import os
+          s=os.environ['SCRIPT']
+          Path('script.txt').write_text(s)
+          generate(s,Path('voice'),STYLE+" Read verbatim at 158 words per minute in Brazilian Portuguese.")
           PY
-      - uses: actions/upload-artifact@v4
-        if: steps.voice.outputs.key != ''
-        with:
-          name: private-audio
-          path: voice/
-          if-no-files-found: error
-          retention-days: 3
-      - name: Align audio
-        if: steps.voice.outputs.key != ''
+      - name: Align private voice
+        if: steps.cost.outputs.verified == 'true'
         run: |
-          pip install -q faster-whisper scipy
           python - <<'PY'
           from faster_whisper import WhisperModel
           import glob,json
@@ -192,41 +53,17 @@ jobs:
           rate,data=read(glob.glob('voice/*.wav')[0])
           assert rate==24000
           audio=resample_poly(data.astype('float32')/32768,2,3)
-          model=WhisperModel("small",device="cpu",compute_type="int8",cpu_threads=4)
-          segments,_=model.transcribe(audio,language="pt",word_timestamps=True)
-          words=[[w.start,w.end,w.word] for seg in segments for w in seg.words]
-          json.dump(words,open("alignment.json","w"),ensure_ascii=False)
+          model=WhisperModel('small',device='cpu',compute_type='int8',cpu_threads=4)
+          segments,_=model.transcribe(audio,language='pt',word_timestamps=True)
+          json.dump([[w.start,w.end,w.word] for seg in segments for w in seg.words],open('alignment.json','w'),ensure_ascii=False)
           PY
       - uses: actions/upload-artifact@v4
-        if: steps.voice.outputs.key != ''
+        if: steps.cost.outputs.verified == 'true'
         with:
-          name: private-timing
-          path: alignment.json
-          retention-days: 3
-      # Documentary verification belongs to the independent auditor, not the private renderer.
-  notify:
-    needs: review
-    if: ${{ always() && !cancelled() && github.ref == 'refs/heads/main' && (needs.review.outputs.carousels == 'true' || needs.review.outputs.voice != '') }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 3
-    permissions:
-      contents: read
-      actions: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - name: Entregar evento da prova de carrosséis
-        if: needs.review.outputs.carousels == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          DAY: ${{ needs.review.outputs.day }}
-        run: python -m fatovia.muse_event notify "$GITHUB_RUN_ID" "$GITHUB_SHA" "$DAY" exact-carousels
-      - name: Entregar evento da voz e alinhamento
-        if: needs.review.outputs.voice != '' && !cancelled()
-        env:
-          GH_TOKEN: ${{ github.token }}
-          DAY: ${{ needs.review.outputs.day }}
-          SOURCE: ${{ needs.review.outputs.source }}
-          REEL_SLUG: ${{ needs.review.outputs.reel_slug }}
-        run: python -m fatovia.muse_event notify "$GITHUB_RUN_ID" "$GITHUB_SHA" "$DAY" voice "$SOURCE" "$REEL_SLUG"
+          name: alerta-pri-private-voice
+          path: |
+            voice/
+            script.txt
+            alignment.json
+          retention-days: 1
+          if-no-files-found: error
