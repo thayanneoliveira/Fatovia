@@ -1,69 +1,44 @@
 name: FatoVia | Provas do Politizei
+run-name: Publicação manual exata Alerta Pri
 on:
   workflow_dispatch:
     inputs:
-      script:
-        description: "Roteiro revisado (prévia isolada)"
+      authorization:
+        description: "Hash SHA-256 integral do MP4 autorizado pela proprietária"
         required: true
         type: string
 permissions:
-  contents: read
+  contents: write
+concurrency:
+  group: fatovia-state
+  cancel-in-progress: false
 jobs:
-  voice:
-    if: github.ref == 'refs/heads/lab/alerta-pri-cinema-20261231'
+  manual:
+    if: github.ref == 'refs/heads/lab/alerta-pri-cinema-20261231' && github.actor == 'thayanneoliveira' && github.run_attempt == 1 && inputs.authorization == '5adcd037edc9941481bc378c7dfed532da3a7a89972629de9104741520b03625' && vars.IG_PUBLISH_ENABLED == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 9
+    env:
+      IG_PUBLISH_ENABLED: ${{ vars.IG_PUBLISH_ENABLED }}
+      META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+      META_IG_USER_ID: ${{ vars.META_IG_USER_ID }}
+      META_API_HOST: ${{ vars.META_API_HOST }}
+      META_GRAPH_VERSION: v25.0
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main
+          path: production
+          persist-credentials: true
+      - uses: actions/checkout@v4
+        with:
+          ref: lab/alerta-pri-cinema-20261231
+          path: manual
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install -q -r requirements.txt faster-whisper scipy
-      - name: Verify zero cost
-        id: cost
-        env:
-          FATOVIA_GEMINI_API_KEY: ${{ secrets.FATOVIA_GEMINI_API_KEY }}
-          FREE_OVERRIDE: ${{ vars.FATOVIA_GEMINI_FREE_TIER_VERIFIED }}
-        run: python -m fatovia.free_tier
-      - name: Generate exact approved voice
-        if: steps.cost.outputs.verified == 'true'
-        env:
-          FATOVIA_GEMINI_FREE_TIER_VERIFIED: ${{ steps.cost.outputs.verified }}
-          FATOVIA_GEMINI_API_KEY: ${{ secrets.FATOVIA_GEMINI_API_KEY }}
-          SCRIPT: ${{ inputs.script }}
-        run: |
-          python - <<'PY'
-          from fatovia.narration import generate, STYLE
-          from pathlib import Path
-          import os
-          s=os.environ['SCRIPT']
-          Path('script.txt').write_text(s)
-          generate(s,Path('voice'),STYLE+" Read verbatim at 158 words per minute in Brazilian Portuguese.")
-          PY
-      - name: Align private voice
-        if: steps.cost.outputs.verified == 'true'
-        run: |
-          python - <<'PY'
-          from faster_whisper import WhisperModel
-          import glob,json
-          from scipy.io.wavfile import read
-          from scipy.signal import resample_poly
-          rate,data=read(glob.glob('voice/*.wav')[0])
-          assert rate==24000
-          audio=resample_poly(data.astype('float32')/32768,2,3)
-          model=WhisperModel('small',device='cpu',compute_type='int8',cpu_threads=4)
-          segments,_=model.transcribe(audio,language='pt',word_timestamps=True)
-          json.dump([[w.start,w.end,w.word] for seg in segments for w in seg.words],open('alignment.json','w'),ensure_ascii=False)
-          PY
-      - uses: actions/upload-artifact@v4
-        if: steps.cost.outputs.verified == 'true'
-        with:
-          name: alerta-pri-private-voice
-          path: |
-            voice/
-            script.txt
-            alignment.json
-          retention-days: 1
-          if-no-files-found: error
+      - working-directory: production
+        run: pip install -q -r requirements.txt
+      - name: Publicar somente a mídia explicitamente aprovada
+        working-directory: production
+        run: PYTHONPATH=. python ../manual/tools/publish_alerta_pri_owner_once.py ../manual/data/manual_publication/alerta-pri-2026-12-31.json
