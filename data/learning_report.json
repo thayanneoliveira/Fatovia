@@ -1,6 +1,6 @@
 {
   "collection": {
-    "attempted": 0,
+    "attempted": 2,
     "new_reel_samples": 0,
     "note": "No retroactive reconstruction; base incomplete samples excluded. Optional null is unavailable, not zero; watch time is raw API value. No changes to ranking or quotas.",
     "recent_media": 50,
@@ -15,7 +15,7 @@
       }
     },
     "samples_24h": 48,
-    "samples_72h": 40
+    "samples_72h": 42
   },
   "learning": {
     "cohort_breakdown": {
@@ -120,32 +120,32 @@
         },
         "reach": {
           "median": 3,
-          "n": 33
+          "n": 35
         },
         "reels_skip_rate": {
           "median": null,
           "n": 0
         },
-        "samples": 33,
+        "samples": 35,
         "saved": {
           "median": 0,
-          "n": 33
+          "n": 35
         },
         "saved_per_reach": {
           "median": 0.0,
-          "n": 33
+          "n": 35
         },
         "shares": {
           "median": 0,
-          "n": 33
+          "n": 35
         },
         "shares_per_reach": {
           "median": 0.0,
-          "n": 33
+          "n": 35
         },
         "views": {
-          "median": 14,
-          "n": 33
+          "median": 13,
+          "n": 35
         }
       },
       "72h_reel": {
