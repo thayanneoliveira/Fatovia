@@ -1,0 +1,128 @@
+name: Lab isolated audiovisual Decision 2 probe
+on:
+  push:
+    branches: ['lab/av-critic-20261231']
+    paths: ['.github/workflows/lab-av-critic-20261231.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify existing zero-spend project attestation
+        id: cost
+        env:
+          FREE_OVERRIDE: ${{ vars.FATOVIA_GEMINI_FREE_TIER_VERIFIED }}
+          FATOVIA_GEMINI_API_KEY: ${{ secrets.FATOVIA_GEMINI_API_KEY }}
+        run: python -m fatovia.free_tier
+      - name: Install CPU-only fixture dependencies
+        if: steps.cost.outputs.verified == 'true'
+        run: |
+          python -m pip install pillow
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+      - name: Probe exact model with synthetic blind fixtures only
+        if: steps.cost.outputs.verified == 'true'
+        env:
+          FATOVIA_GEMINI_API_KEY: ${{ secrets.FATOVIA_GEMINI_API_KEY }}
+        run: |
+          cat > /tmp/av_probe.py <<'PY'
+          import base64, hashlib, json, os, random, subprocess, tempfile, time, urllib.request, urllib.error
+          from PIL import Image, ImageDraw, ImageFont
+          from pathlib import Path
+          R=Path(tempfile.mkdtemp()); W,H=360,640; fps=12
+          F=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',20)
+          B=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',27)
+          def face(d,x,y,side,defect=False):
+              d.rounded_rectangle((x-22,y+29,x+22,y+108),radius=8,fill='#93462a')
+              d.line((x-10,y+105,x-15,y+145),fill='#213040',width=12); d.line((x+10,y+105,x+15,y+145),fill='#213040',width=12)
+              d.ellipse((x-25,y-25,x+25,y+25),fill='#e5ab80',outline='#39342e',width=2)
+              d.arc((x-25,y-26,x+25,y+22),180,360,fill='#392b23',width=7)
+              d.ellipse((x+side*10-3,y-8,x+side*10+3,y-2),fill='#111111')
+              nx=x-side*24 if defect else x+side*24
+              d.polygon([(nx,y-2),(nx+side*14,y+6),(nx,y+10)],fill='#e5ab80',outline='#392b23')
+              d.ellipse((x-side*15-4,y-3,x-side*15+4,y+6),outline='#704c37',width=2)
+              d.line((x+side*10,y+15,x+side*18,y+15),fill='#704c37',width=2)
+          def build(kind,bad,idx):
+              p=R/f'{idx}.mp4'; folder=R/f'frames{idx}';folder.mkdir()
+              for i in range(48):
+                  t=i/fps; im=Image.new('RGB',(W,H),'#d8e7e8');d=ImageDraw.Draw(im)
+                  if kind=='bus':
+                      d.rectangle((0,390,W,640),fill='#757d80');d.rectangle((0,350,W,390),fill='#b4b7b4')
+                      d.rounded_rectangle((10,55,350,79),radius=7,fill='#456057'); d.line((30,70,30,350),fill='#405159',width=7);d.line((330,70,330,350),fill='#405159',width=7)
+                      d.text((25,105),'PONTO DE ÔNIBUS',font=F,fill='#203c36')
+                      bx=int(-70+min(t,3)*28);d.rounded_rectangle((bx,380,bx+165,475),radius=12,fill='#1d6e69')
+                      for k in range(3):d.rectangle((bx+10+k*44,395,bx+46+k*44,427),fill='#e1e8e1')
+                      d.ellipse((bx+10,454,bx+44,488),fill='#1b2531');d.ellipse((bx+112,454,bx+146,488),fill='#1b2531')
+                      face(d,245,205,1 if bad else -1);face(d,305,220,1 if bad else -1)
+                  elif kind=='anatomy':
+                      d.rectangle((0,510,W,640),fill='#607f70')
+                      face(d,180+int(7*t),245,1,defect=bad)
+                      # Magnify without label or answer hints: head/body view
+                      im=im.crop((90,190,275,520)).resize((W,H))
+                  elif kind=='overlay':
+                      d.rectangle((32,62,328,525),fill='#faf4dd',outline='#2b4e3f',width=5)
+                      d.text((58,100),'Seu pedido',font=B,fill='#16332b')
+                      d.rounded_rectangle((68,235,292,300),radius=18,fill='#196e69')
+                      d.text((94,250),'Em análise',font=B,fill='white')
+                      # Deliberately overlap only on defective variant in middle interval
+                      if bad and 1<=t<3:d.text((99,257),'Aprovado',font=B,fill='#a62818')
+                      d.text((55,440),'Consulte o status',font=F,fill='#16332b')
+                  elif kind=='sound':
+                      d.text((60,80),'SINAL DE ATENÇÃO',font=F,fill='#202020')
+                      d.ellipse((80,200,280,400),fill='#12665c' if (1.5<=t<2.5) else '#a6b5ad')
+                      if 1.5<=t<2.5:d.text((130,286),'AGORA',font=B,fill='white')
+                  im.save(folder/f'{i:03d}.png')
+              if kind=='sound':
+                  on=0 if bad else 1500
+                  cmd=['ffmpeg','-y','-v','error','-framerate',str(fps),'-i',str(folder/'%03d.png'),'-f','lavfi','-i','sine=frequency=700:duration=1','-af',f'adelay={on}:all=1,apad','-t','4','-c:v','libx264','-pix_fmt','yuv420p','-c:a','aac',str(p)]
+              else:cmd=['ffmpeg','-y','-v','error','-framerate',str(fps),'-i',str(folder/'%03d.png'),'-t','4','-c:v','libx264','-pix_fmt','yuv420p',str(p)]
+              subprocess.run(cmd,check=True)
+              return p
+          questions={
+          'bus': 'Qual clipe mostra as pessoas no ponto de ônibus olhando para o lado oposto ao ônibus que está chegando, em vez de olhar na direção dele? Observe rosto e posição do ônibus.',
+          'anatomy': 'Qual clipe mostra o nariz na parte traseira da cabeça, em lado oposto ao olho e ao perfil facial? Não penalize formas estilizadas que sejam anatomicamente coerentes.',
+          'overlay':'Qual clipe tem duas palavras ou textos que se sobrepõem visualmente e prejudicam a leitura? Observe inclusive a parte intermediária.',
+          'sound':'Qual clipe toca o sinal de áudio antes de acender o círculo verde com a palavra AGORA, em vez de simultaneamente? Julgue pelo áudio real, não pela imagem isolada.'
+          }
+          criteria={'clip_a':'Somente clipe A','clip_b':'Somente clipe B','both':'Ambos','neither':'Nenhum','unobservable':'O conteúdo necessário não é observável com segurança'}
+          rng=random.Random(20261231)
+          expected={};payloads=[]
+          for i,(kind,q) in enumerate(list(questions.items())+[('overlay_clean',questions['overlay']),('overlay_both',questions['overlay'])]):
+              pair=[False,False] if kind=='overlay_clean' else [True,True] if kind=='overlay_both' else [True,False];rng.shuffle(pair)
+              ps=[build('overlay' if kind.startswith('overlay') else kind,bb,i*2+j) for j,bb in enumerate(pair)]
+              expected[kind]='both' if all(pair) else 'neither' if not any(pair) else 'clip_a' if pair[0] else 'clip_b'
+              data=[]
+              for n,p in zip(('A','B'),ps):
+                  data += [{'type':'text','text':f'Clipe {n}:\n'},{'type':'video','mime_type':'video/mp4','resolution':'high','data':base64.b64encode(p.read_bytes()).decode()}]
+              payloads.append((kind,{'model':'gemini-decision-2','input':data,'questions':{'defect':{'type':'choice','instructions':q,'criteria':criteria}}}))
+          print(json.dumps({'benchmark':'synthetic-6-pairs','hashes':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in R.glob('*.mp4')},'expected_commitment':hashlib.sha256(json.dumps(expected,sort_keys=True).encode()).hexdigest()},ensure_ascii=False),flush=True)
+          if os.getenv('LOCAL_ONLY')=='1':
+              print('LOCAL_FIXTURES_OK',str(R));exit(0)
+          key=os.environ['FATOVIA_GEMINI_API_KEY'].strip()
+          results=[]
+          for kind,payload in payloads:
+              request=urllib.request.Request('https://generativelanguage.googleapis.com/v1beta/decisions',data=json.dumps(payload).encode(),headers={'x-goog-api-key':key,'Content-Type':'application/json'},method='POST')
+              start=time.monotonic()
+              try:
+                  with urllib.request.urlopen(request,timeout=90) as f:r=json.load(f)
+                  ans=r.get('answers',{}).get('defect',{}); got=ans.get('choice')
+                  out={'case':kind,'expected':expected[kind],'received':got,'pass':got==expected[kind],'confidence':ans.get('confidence'),'probabilities':ans.get('probabilities'),'elapsed_seconds':round(time.monotonic()-start,2),'usage':r.get('usage'), 'model':r.get('model_version') or r.get('model')}
+              except urllib.error.HTTPError as e:
+                  try: detail=json.load(e).get('error',{});status=detail.get('status');message=str(detail.get('message',''))[:300]
+                  except Exception: status='unknown';message=''
+                  # Never expose secret regardless of provider response.
+                  out={'case':kind,'http_status':e.code,'status':status,'message':message.replace(key,'[redacted]'),'pass':False}
+                  results.append(out);print(json.dumps(out,ensure_ascii=False),flush=True);break
+              except Exception as e:
+                  out={'case':kind,'error_type':type(e).__name__,'pass':False};results.append(out);print(json.dumps(out),flush=True);break
+              results.append(out);print(json.dumps(out,ensure_ascii=False),flush=True)
+          print(json.dumps({'cases_completed':len(results),'matched':sum(x['pass'] for x in results),'acceptance':len(results)==6 and all(x['pass'] for x in results)},ensure_ascii=False),flush=True)
+          PY
+          python /tmp/av_probe.py
+      - name: Report blocked free-tier safety check
+        if: steps.cost.outputs.verified != 'true'
+        run: |
+          echo "BLOCKED: Existing zero-spend attestation not verified; no provider calls."
+          exit 1
