@@ -4370,12 +4370,14 @@
     }
   ],
   "publishing": {
+    "container_id": "18121244513156683",
     "format": "reel",
     "id": "reel:politizei-2026-12-31-alerta-pri-celular-desaparecidos",
     "manual_owner_approval": true,
     "protocol": 2,
+    "staged_at": "2026-12-31T14:22:58.450773-03:00",
     "started_at": "2026-12-31T14:22:30.515792-03:00",
-    "status": "checkpointed",
+    "status": "publish_pending",
     "version": "5adcd037edc994"
   },
   "reel_pending": [],
