@@ -1,8 +1,19 @@
 {
-  "generated_at": "2027-01-01T01:06:02.187454-03:00",
+  "generated_at": "2027-01-01T10:59:23.990245-03:00",
   "note": "Topic co-occurrence is not corroboration of an individual claim or proof of virality.",
   "publication_authorized": false,
   "signals": [
+    {
+      "id": "a5fd3cc6516295357060",
+      "published_at": "2027-01-01T10:00:00-03:00",
+      "source": "agencia_brasil",
+      "status": "discovery_only",
+      "title": "Salário-paternidade pode ser pedido a partir desta sexta; entenda",
+      "topics": [
+        "economia"
+      ],
+      "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/salario-paternidade-pode-ser-pedido-partir-desta-sexta-entenda"
+    },
     {
       "id": "698cf537e713ca107ed7",
       "published_at": "2026-12-31T14:56:00-03:00",
@@ -13,17 +24,6 @@
         "ambiente"
       ],
       "url": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/parte-de-porto-alegre-pode-passar-virada-de-ano-sem-agua-e-luz"
-    },
-    {
-      "id": "ffd0d719232283435ab4",
-      "published_at": "2026-12-31T14:12:00-03:00",
-      "source": "agencia_brasil",
-      "status": "discovery_only",
-      "title": "ONS prepara novas medidas para controlar excedente de energia",
-      "topics": [
-        "infraestrutura"
-      ],
-      "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/ons-prepara-novas-medidas-para-controlar-excedente-de-energia"
     }
   ],
   "sources": {
@@ -59,7 +59,7 @@
         "agencia_brasil"
       ],
       "status": "research_required",
-      "topic": "infraestrutura"
+      "topic": "economia"
     }
   ]
 }
