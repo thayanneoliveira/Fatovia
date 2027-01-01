@@ -1,34 +1,23 @@
 {
-  "generated_at": "2027-01-01T10:59:23.990245-03:00",
+  "generated_at": "2027-01-01T18:51:23.688702-03:00",
   "note": "Topic co-occurrence is not corroboration of an individual claim or proof of virality.",
   "publication_authorized": false,
   "signals": [
     {
-      "id": "a5fd3cc6516295357060",
-      "published_at": "2027-01-01T10:00:00-03:00",
+      "id": "6567a3f4b95f9265b35e",
+      "published_at": "2027-01-01T16:02:00-03:00",
       "source": "agencia_brasil",
       "status": "discovery_only",
-      "title": "Salário-paternidade pode ser pedido a partir desta sexta; entenda",
+      "title": "Após alta hospitalar, Vorcaro passa Ano Novo na Papudinha",
       "topics": [
-        "economia"
+        "saude"
       ],
-      "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/salario-paternidade-pode-ser-pedido-partir-desta-sexta-entenda"
-    },
-    {
-      "id": "698cf537e713ca107ed7",
-      "published_at": "2026-12-31T14:56:00-03:00",
-      "source": "agencia_brasil",
-      "status": "discovery_only",
-      "title": "Parte de Porto Alegre pode passar virada do ano sem água e luz",
-      "topics": [
-        "ambiente"
-      ],
-      "url": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/parte-de-porto-alegre-pode-passar-virada-de-ano-sem-agua-e-luz"
+      "url": "https://agenciabrasil.ebc.com.br/justica/noticia/2027-01/apos-alta-hospitalar-vorcaro-passa-ano-novo-na-papudinha"
     }
   ],
   "sources": {
     "agencia_brasil": {
-      "eligible_signals": 2,
+      "eligible_signals": 1,
       "status": "ok"
     },
     "ibge": {
@@ -49,17 +38,7 @@
         "agencia_brasil"
       ],
       "status": "research_required",
-      "topic": "ambiente"
-    },
-    {
-      "document_count": 1,
-      "explore_links": 0,
-      "source_count": 1,
-      "sources": [
-        "agencia_brasil"
-      ],
-      "status": "research_required",
-      "topic": "economia"
+      "topic": "saude"
     }
   ]
 }
