@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "tipo": "entrega",
+  "edicao": "2027-01-02",
+  "slug": null,
+  "idempotency_key": "entrega-2027-01-02-73e809cc3c3d",
+  "origem_sha256": null,
+  "manifesto_reprovado_sha256": null,
+  "conteudo_sha256": "73e809cc3c3d1ef3106b6bb09b64aca125af23f4be7fdadc6421d68eaf370e6d",
+  "transport": "pull",
+  "arquivo": "entrega_2027-01-02_73e809cc3c3d.json",
+  "arquivo_sha256": "944c301d448459748e8455aedddf34d399aabb16e240d642b50052db944172f6",
+  "result_sha256": "73e809cc3c3d1ef3106b6bb09b64aca125af23f4be7fdadc6421d68eaf370e6d",
+  "state": "applied"
+}

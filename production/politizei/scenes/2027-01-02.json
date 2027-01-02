@@ -1,0 +1,70 @@
+{
+  "renderer": "hybrid-2d",
+  "script_sha256": "3735dbb5f31194a6bc65dee64b2b41fcf6761b5329598ecbd98486d59022ebf5",
+  "scenes": [
+    [
+      0,
+      "bomba",
+      ""
+    ],
+    [
+      26,
+      "botijao",
+      ""
+    ],
+    [
+      47,
+      "divisao",
+      ""
+    ],
+    [
+      81,
+      "estrada",
+      ""
+    ],
+    [
+      113,
+      "placas",
+      ""
+    ]
+  ],
+  "visuals": {
+    "bomba": {
+      "layout": "illustration",
+      "purpose": "abastecer e ver o visor da bomba girar",
+      "setting": "street",
+      "action": "wait",
+      "cast": "motorista"
+    },
+    "botijao": {
+      "layout": "illustration",
+      "purpose": "troca do botijão de gás na porta de casa",
+      "setting": "home",
+      "action": "work",
+      "cast": "moradora"
+    },
+    "divisao": {
+      "layout": "compare",
+      "purpose": "separar imposto fixo, custo e margem no preço do litro",
+      "labels": [
+        "imposto fixo por litro",
+        "custo e frete",
+        "margem do posto"
+      ]
+    },
+    "estrada": {
+      "layout": "illustration",
+      "purpose": "caminhão de entrega ligando diesel e preço da comida",
+      "setting": "street",
+      "action": "ride",
+      "cast": "caminhoneiro"
+    },
+    "placas": {
+      "layout": "illustration",
+      "purpose": "comparar placas de preço de postos vizinhos",
+      "setting": "street",
+      "action": "consider",
+      "cast": "motorista"
+    }
+  }
+}
